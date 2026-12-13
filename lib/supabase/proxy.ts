@@ -110,6 +110,8 @@ const PROTECTED_PATHS: (string | RegExp)[] = [
   /^\/standards\/[^/]+\/lessons\/[^/]+\/quiz(?:\/|$)/,
   // Practice sessions (the Practice tab itself shows a sign-in prompt).
   /^\/practice\/.+/,
+  // Challenges (the Challenge tab itself shows a sign-in prompt).
+  /^\/challenge\/.+/,
 ];
 
 /** Pages only for signed-out visitors. */

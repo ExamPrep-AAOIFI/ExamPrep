@@ -421,8 +421,7 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   name>", Continue learning, Today (`TodayCard`: minutes vs daily goal,
   streak, reviews due) and Overall progress; the big banner is only for
   signed-out visitors. No standards list on Home.
-  Practice is described in "Practice" below; Challenge is a "Coming soon"
-  screen (`components/coming-soon.tsx`).
+  Practice and Challenge are described in their own sections below.
   `components/main-nav.tsx` shows them as a bottom tab bar below `lg` and
   inline in the header from `lg` up. The bottom bar is hidden on lesson and
   quiz pages (`lib/focus-routes.ts`).
@@ -586,6 +585,59 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
 - Admin: Content → standard → Mock exam edits `mock.yaml` (lesson 0 in
   `editQuestion` and report locations); Question quality lists mock questions
   tagged "mock".
+
+## Challenges
+
+- Migration `20261224000000_challenges.sql`: `challenge_runs` +
+  `challenge_answers` (solo: `daily`, one per user per Malaysia-time day, and
+  `speed`), `teams` + `team_members` (status invited | member | declined |
+  left | removed), `matches` + `match_players` + `match_answers` (live:
+  `duel`, `team`: home team vs away team). Students read only rows they take
+  part in (`is_match_player()`, `is_team_member()`); the server writes
+  everything with the admin client. Triggers notify invited players
+  (`duel_invite`, `team_challenge`, `team_invite`).
+- Rules and numbers: `lib/challenge/settings.ts` only (points, speed bonus,
+  question counts 5/10/15, seconds per question, invite expiry, team sizes,
+  time zone). Questions come only from lessons every player passed
+  (`lib/challenge/pool.ts`: `passedLessonKeys`, `commonLessons`; references
+  with the option order; the daily draw is ranked by the day, so everyone
+  with the same lessons gets the same questions). No passed lesson: "Pass
+  Lesson 1 first". Challenges never write `lesson_progress`.
+- Solo (`lib/challenge/solo.ts`): one question at a time, each graded by
+  `answerRunQuestion` (the next question only after the answer); the speed
+  round's deadline is enforced on the server (`LIVE_GRACE_MS`).
+- Teams (`lib/challenge/teams.ts`): create (unique name), invite by
+  username or the invite link (`/challenge/teams/join/<code>`), accept or
+  decline, leave (the creator's role passes to the earliest member), the
+  creator removes members.
+- Live (`lib/challenge/live.ts`): there is no game server. A duel is created
+  with a standard, lessons both passed and a count (`duelOptions` lists
+  them); a team match by the home team's creator with the away team's name,
+  a standard and a count; its lessons are those every player in the lobby
+  passed, drawn at `startTeamMatch` (at least `TEAM_MIN_PLAYERS_PER_SIDE`
+  per side). `settleMatch()` moves a match on (lobby expiry, next question
+  when everyone answered or the time is up, finish) with conditional
+  updates on `current_index`, so it is safe when several clients ask at
+  once; `getMatchState` (every client, on each Realtime event and on a
+  timer) calls it. `answerLive` grades with the server's clock:
+  `livePoints()` = 10 + up to 5 for speed. Team score: the average per
+  player who joined. `matchView()` sends only the current question, never
+  an answer before the player has answered; between rounds `previous`
+  holds the answer, explanation, clause and every player's result; at the
+  end `review` holds the player's own answers. `rematch()` repeats a match.
+  A player who closes the page can reopen it (missed rounds score 0).
+- Realtime: private channels `match:<id>` (presence in the lobby, broadcasts
+  from the triggers: `state`, `players`, `answered`, with no answers in them)
+  and `user:<id>` (`invite`). Policies on `realtime.messages` use
+  `can_use_channel()`. `useLiveChannel()` (`components/challenge/`) joins
+  them; the match screen also polls (`LIVE_POLL_MS`), so it works without
+  Realtime. Answers always go through Server Functions.
+- Pages (`lib/challenge/routes.ts`): `/challenge` (hub, invites waiting),
+  `/challenge/daily`, `/challenge/speed`, `/challenge/duel` (`?username=`
+  prefills), `/challenge/teams` (+ `/[team]`, `/join/[code]`),
+  `/challenge/run/[run]` (+ `/results`), `/challenge/match/[match]` (lobby,
+  live, final), `/challenge/mine`. Runs and matches are focus routes with an
+  `ActivityTracker`; Server Functions in `app/challenge/actions.ts`.
 
 ## Progress
 
