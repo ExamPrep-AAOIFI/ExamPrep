@@ -13,6 +13,7 @@ import {
 } from "react";
 
 import { ReportButton } from "@/components/report/report-button";
+import { marksChanged } from "@/app/profile/actions";
 import { Button } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/client";
 import { getSupabaseEnv } from "@/lib/supabase/env";
@@ -102,7 +103,10 @@ export function LessonMarksProvider({
         : await supabase
             .from("lesson_bookmarks")
             .upsert({ user_id: userId, standard, lesson, card_key: key, card_title: title.slice(0, 200) });
-      if (error) {
+      if (!error) {
+        void marksChanged();
+      } else {
+        console.error("[marks] bookmark not saved", error.code, error.message);
         setBookmarks((prev) => {
           const next = new Set(prev);
           if (on) next.add(key);
@@ -130,7 +134,11 @@ export function LessonMarksProvider({
             updated_at: new Date().toISOString(),
           })
         : await supabase.from("lesson_notes").delete().match({ standard, lesson, card_key: key });
-      if (error) return false;
+      if (error) {
+        console.error("[marks] note not saved", error.code, error.message);
+        return false;
+      }
+      void marksChanged();
       setNotes((prev) => {
         const next = new Map(prev);
         if (text) next.set(key, text);

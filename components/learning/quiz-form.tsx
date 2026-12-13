@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 
 import { submitQuiz } from "@/app/standards/[standard]/lessons/[lesson]/quiz/actions";
 import { Button } from "@/components/ui/button";
@@ -34,6 +34,7 @@ export function QuizForm({
   const [index, setIndex] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
+  const submitting = useRef(false);
 
   // Restore answers after a reload (after hydration, so markup matches).
   useEffect(() => {
@@ -65,13 +66,18 @@ export function QuizForm({
   const firstUnanswered = answers.findIndex((a) => a === null);
 
   function submit() {
+    // A second tap in the same frame, before `pending` re-renders.
+    if (submitting.current) return;
     if (firstUnanswered >= 0) {
       setIndex(firstUnanswered);
       setError("Please answer every question before submitting.");
       return;
     }
+    submitting.current = true;
     startTransition(async () => {
       const result = await submitQuiz(attemptId, answers as number[]);
+      // On success we leave the page (redirect); on an error, allow a retry.
+      submitting.current = false;
       if (result?.message) setError(result.message);
       else {
         try {

@@ -7,6 +7,7 @@ import { getCurrentUser } from "@/lib/auth/profile";
 import { USERNAME_COOKIE } from "@/lib/auth/username-gate";
 import { usernameProblem, type UsernameCheck } from "@/lib/auth/username";
 import { getSupabaseEnv } from "@/lib/supabase/env";
+import { revalidateProfilePages, updateOwnProfile } from "@/lib/profile/save";
 import { createClient } from "@/lib/supabase/server";
 
 /**
@@ -52,15 +53,13 @@ export async function updateUsername(value: string): Promise<string | null> {
   const user = await getCurrentUser();
   if (!user) redirect("/login");
   const supabase = await createClient();
-  const { error } = await supabase
-    .from("profiles")
-    .update({ username: value })
-    .eq("id", user.id);
+  const error = await updateOwnProfile(supabase, user.id, { username: value });
   if (error) {
     if (error.code === "23505") return "That username is taken. Try another one.";
     if (error.code === "23514") return "That username isn't allowed. Try another one.";
     return "Your username could not be saved. Please try again.";
   }
+  revalidateProfilePages();
   (await cookies()).set(USERNAME_COOKIE, user.id, {
     httpOnly: true,
     sameSite: "lax",

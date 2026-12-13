@@ -1,6 +1,6 @@
 "use server";
 
-import { refresh } from "next/cache";
+import { refresh, revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
@@ -9,6 +9,7 @@ import { DAILY_GOALS, getCurrentUser, type DailyGoal } from "@/lib/auth/profile"
 import { USERNAME_COOKIE } from "@/lib/auth/username-gate";
 import { usernameProblem } from "@/lib/auth/username";
 import { isValidTimeZone, todayIn } from "@/lib/profile/dates";
+import { revalidateProfilePages, updateOwnProfile } from "@/lib/profile/save";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
@@ -29,8 +30,9 @@ async function requireUser() {
 async function updateProfile(values: Record<string, unknown>): Promise<string | null> {
   const user = await requireUser();
   const supabase = await createClient();
-  const { error } = await supabase.from("profiles").update(values).eq("id", user.id);
-  if (error) return "Could not save. Please try again.";
+  const failed = await updateOwnProfile(supabase, user.id, values);
+  if (failed) return "Could not save. Please try again.";
+  revalidateProfilePages();
   refresh();
   return null;
 }
@@ -71,6 +73,7 @@ export async function saveDetails(_prev: DetailsState, formData: FormData): Prom
     const error = await updateProfile({ display_name: name });
     if (error) return { error };
   }
+  revalidateProfilePages();
   redirect("/profile");
 }
 
@@ -88,13 +91,14 @@ export async function saveAvatar(path: string | null): Promise<string | null> {
   }
   const storage = supabase.storage.from(AVATAR_BUCKET);
   const avatarUrl = path ? storage.getPublicUrl(path).data.publicUrl : null;
-  const { error } = await supabase.from("profiles").update({ avatar_url: avatarUrl }).eq("id", user.id);
-  if (error) return "Your photo could not be saved. Please try again.";
+  const failed = await updateOwnProfile(supabase, user.id, { avatar_url: avatarUrl });
+  if (failed) return "Your photo could not be saved. Please try again.";
 
   // Tidy up: keep only the new file.
   const { data: files } = await storage.list(user.id, { limit: 100 });
   const old = (files ?? []).map((f) => `${user.id}/${f.name}`).filter((p) => p !== path);
   if (old.length) await storage.remove(old);
+  revalidateProfilePages();
   refresh();
   return null;
 }
@@ -115,13 +119,14 @@ export async function recordActivity(browserTimeZone: string): Promise<void> {
   if (!isValidTimeZone(zone) && isValidTimeZone(browserTimeZone)) {
     zone = browserTimeZone;
     const supabase = await createClient();
-    await supabase.from("profiles").update({ time_zone: zone }).eq("id", user.id);
+    await updateOwnProfile(supabase, user.id, { time_zone: zone });
   }
-  await db.rpc("record_activity_minute", {
+  const { error } = await db.rpc("record_activity_minute", {
     p_user: user.id,
     p_day: todayIn(zone),
     p_goal: user.dailyGoalMinutes,
   });
+  if (error) console.error("[activity] record failed", { code: error.code, message: error.message });
 }
 
 export type DeleteState = { error?: string };
@@ -155,4 +160,14 @@ export async function deleteAccount(_prev: DeleteState, formData: FormData): Pro
   const jar = await cookies();
   jar.delete(USERNAME_COOKIE);
   redirect("/?account=deleted");
+}
+
+/**
+ * Bookmarks and notes are written from the browser (row-level security).
+ * Afterwards the lesson card calls this, so Profile → Bookmarks and notes
+ * isn't served from a cache on the next visit.
+ */
+export async function marksChanged(): Promise<void> {
+  const user = await getCurrentUser();
+  if (user) revalidatePath("/profile");
 }

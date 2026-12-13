@@ -7,6 +7,7 @@ import { Suspense } from "react";
 import { ActivityTracker } from "@/components/learning/activity-tracker";
 import { Notice } from "@/components/learning/notice";
 import { QuizForm } from "@/components/learning/quiz-form";
+import { StartQuizButton } from "@/components/learning/start-quiz-button";
 import { BackLink } from "@/components/study/back-link";
 import { Button } from "@/components/ui/button";
 import { getCurrentUser } from "@/lib/auth/profile";
@@ -161,9 +162,7 @@ async function Quiz({
           </Notice>
         ) : null}
         <form action={startQuiz.bind(null, slug, position)} className="mt-6">
-          <Button type="submit" size="lg" className="w-full sm:w-auto">
-            Start the quiz
-          </Button>
+          <StartQuizButton className="w-full sm:w-auto">Start the quiz</StartQuizButton>
         </form>
       </section>
     </>

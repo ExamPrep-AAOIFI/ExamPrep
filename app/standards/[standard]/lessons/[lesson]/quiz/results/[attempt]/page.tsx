@@ -7,6 +7,7 @@ import { Suspense } from "react";
 import { startQuiz } from "@/app/standards/[standard]/lessons/[lesson]/quiz/actions";
 import { Notice } from "@/components/learning/notice";
 import { ResultCard } from "@/components/learning/result-card";
+import { StartQuizButton } from "@/components/learning/start-quiz-button";
 import { BackLink } from "@/components/study/back-link";
 import { ClauseChip } from "@/components/study/clause-chip";
 import { Button } from "@/components/ui/button";
@@ -134,10 +135,10 @@ async function Results({ params }: Pick<Props, "params">) {
           ) : null}
           {!passed ? (
             <form action={startQuiz.bind(null, slug, position)}>
-              <Button type="submit" size="lg" className="w-full">
+              <StartQuizButton className="w-full">
                 <RotateCcw aria-hidden />
                 Try again
-              </Button>
+              </StartQuizButton>
             </form>
           ) : null}
           <Button asChild variant="outline" size="lg">
