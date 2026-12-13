@@ -1,7 +1,8 @@
 /**
  * Screens where the student is concentrating: no bottom navigation, and the
- * "new version" notice waits until they leave. A component can also mark a
- * focus moment with the `data-hold-updates` attribute (an open checkpoint).
+ * "new version" notice and announcements wait until they leave. A component
+ * can also mark a focus moment with the `data-hold-updates` attribute (an
+ * open checkpoint, the report form).
  */
 const LESSON = /^\/standards\/[^/]+\/lessons\/[^/]+\/?$/;
 const QUIZ = /^\/standards\/[^/]+\/(?:lessons\/[^/]+\/)?quiz(?:\/|$)/;
@@ -14,4 +15,12 @@ export function hidesBottomNav(pathname: string): boolean {
 /** Quizzes: never interrupt them with notices. */
 export function holdsUpdates(pathname: string): boolean {
   return QUIZ.test(pathname);
+}
+
+/**
+ * In the browser: a quiz or a focus moment (`[data-hold-updates]`) is on
+ * screen, so notices and announcements must wait.
+ */
+export function isHeld(pathname: string): boolean {
+  return holdsUpdates(pathname) || document.querySelector("[data-hold-updates]") !== null;
 }

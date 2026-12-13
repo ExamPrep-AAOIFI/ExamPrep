@@ -45,7 +45,7 @@ export default async function TermsPage({
         meta="Search by term, plain spelling or meaning. No accents needed."
       />
       <div className="mt-8">
-        <TermsBrowser terms={terms} standardLabel={standard.label} />
+        <TermsBrowser terms={terms} standard={standard.slug} standardLabel={standard.label} />
       </div>
     </main>
   );

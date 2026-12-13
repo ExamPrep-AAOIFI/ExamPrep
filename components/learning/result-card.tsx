@@ -1,5 +1,6 @@
 import { Check, X } from "lucide-react";
 
+import { ReportButton } from "@/components/report/report-button";
 import { ClauseChip } from "@/components/study/clause-chip";
 import { Badge } from "@/components/ui/badge";
 import type { ResultItem } from "@/lib/learning/attempts";
@@ -16,7 +17,17 @@ const DIFFICULTY: Record<ResultItem["difficulty"], { label: string; className: s
  * correct one, the why notes, the explanation, the clause and the
  * difficulty (shown only now, after answering).
  */
-export function ResultCard({ item, number }: { item: ResultItem; number: number }) {
+export function ResultCard({
+  item,
+  number,
+  standard,
+  lesson,
+}: {
+  item: ResultItem;
+  number: number;
+  standard: string;
+  lesson: number;
+}) {
   const difficulty = DIFFICULTY[item.difficulty];
   return (
     <article className="rounded-xl border border-border bg-card p-5 shadow-soft md:p-6">
@@ -106,6 +117,14 @@ export function ResultCard({ item, number }: { item: ResultItem; number: number 
             ))}
           </p>
         ) : null}
+      </div>
+
+      <div className="-mb-2 mt-2 flex justify-end">
+        <ReportButton
+          className="-mr-2"
+          where={`Question ${number}`}
+          location={{ kind: "question", standard, lesson, questionId: item.id }}
+        />
       </div>
     </article>
   );

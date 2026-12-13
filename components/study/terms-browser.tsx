@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { useDeferredValue, useMemo, useRef, useState } from "react";
 
+import { ReportButton } from "@/components/report/report-button";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { Term, TermCategory } from "@/lib/content/types";
@@ -39,9 +40,12 @@ function normalise(text: string): string {
 
 export function TermsBrowser({
   terms,
+  standard,
   standardLabel,
 }: {
   terms: Term[];
+  /** The standard's slug, for "Report a problem". */
+  standard: string;
   standardLabel: string;
 }) {
   const [query, setQuery] = useState("");
@@ -148,7 +152,12 @@ export function TermsBrowser({
         <ul className="grid gap-4 md:grid-cols-2">
           {results.map((term) => (
             <li key={term.id} className="flex">
-              <TermCard term={term} standardLabel={standardLabel} onShowTerm={showTerm} />
+              <TermCard
+                term={term}
+                standard={standard}
+                standardLabel={standardLabel}
+                onShowTerm={showTerm}
+              />
             </li>
           ))}
         </ul>
@@ -176,10 +185,12 @@ export function TermsBrowser({
 
 function TermCard({
   term,
+  standard,
   standardLabel,
   onShowTerm,
 }: {
   term: Term;
+  standard: string;
   standardLabel: string;
   onShowTerm: (name: string) => void;
 }) {
@@ -239,6 +250,18 @@ function TermCard({
           ) : null}
         </footer>
       ) : null}
+      <div
+        className={cn(
+          "-mb-2 flex justify-end",
+          term.clauses.length > 0 || term.related.length > 0 ? "-mt-2" : "mt-auto",
+        )}
+      >
+        <ReportButton
+          className="-mr-2"
+          where={term.term}
+          location={{ kind: "term", standard, termId: term.id }}
+        />
+      </div>
     </article>
   );
 }

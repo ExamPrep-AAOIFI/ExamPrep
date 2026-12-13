@@ -185,7 +185,7 @@ async function Results({ params }: Pick<Props, "params">) {
         <ol className="mt-4 grid gap-4">
           {items.map((item, i) => (
             <li key={i}>
-              <ResultCard item={item} number={i + 1} />
+              <ResultCard item={item} number={i + 1} standard={slug} lesson={position} />
             </li>
           ))}
         </ol>

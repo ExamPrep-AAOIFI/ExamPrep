@@ -22,17 +22,19 @@ export default function PrivacyPage() {
         <li>Your progress: lessons passed, quiz answers and scores, and the minutes you spend on lessons and quizzes.</li>
         <li>Your bookmarks and notes.</li>
         <li>Problems you report to us, with where in the app you reported them.</li>
+        <li>Your notifications, and which announcements you have already seen.</li>
       </ul>
 
       <h2>Why</h2>
       <ul>
         <li>To let you log in and keep your progress across devices.</li>
         <li>To show your streak, stats and learning path.</li>
-        <li>To fix mistakes you report.</li>
+        <li>To fix mistakes you report, and tell you when we have.</li>
       </ul>
       <p>
         Your profile, progress and notes are private: other students cannot see
-        them. Your username may be shown to others in future features, such as
+        them. Reviewers and admins can read the reports you send, so they can
+        check and fix them. Your username may be shown to others in future features, such as
         challenges. Your theme and text size are saved only on your device.
       </p>
 

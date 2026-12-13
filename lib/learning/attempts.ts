@@ -263,6 +263,8 @@ function optionCount({ q, order }: { q: Question; order: number[] }) {
 // ---- Results ------------------------------------------------------------------
 
 export type ResultItem = {
+  /** The question's id (for "Report a problem"; shown only after answering). */
+  id: string;
   prompt: string;
   type: Question["type"];
   difficulty: Question["difficulty"];
@@ -289,6 +291,7 @@ export function buildResults(attempt: AttemptRow): ResultItem[] {
       const chosen = typeof answer === "boolean" ? (answer ? 0 : 1) : null;
       const correctIndex = q.answer ? 0 : 1;
       return {
+        id: q.id,
         prompt: q.prompt,
         type: q.type,
         difficulty: q.difficulty,
@@ -306,6 +309,7 @@ export function buildResults(attempt: AttemptRow): ResultItem[] {
     const correctIndex = order.findIndex((o) => q.options[o]?.correct);
     const isCorrect = chosen >= 0 && chosen === correctIndex;
     return {
+      id: q.id,
       prompt: q.prompt,
       type: q.type,
       difficulty: q.difficulty,
