@@ -7,6 +7,7 @@ import { redirect } from "next/navigation";
 import { updateUsername } from "@/app/auth/username-actions";
 import { friendlyAuthError } from "@/lib/auth/errors";
 import { DAILY_GOALS, getCurrentUser, type DailyGoal } from "@/lib/auth/profile";
+import { PROFILE_VISIBILITIES, type ProfileVisibility } from "@/lib/auth/profile-types";
 import { REVIEW_SIZES } from "@/lib/practice/settings";
 import { PUSH_MAX_DEVICES, PUSH_SWITCHES } from "@/lib/push/settings";
 import { USERNAME_COOKIE } from "@/lib/auth/username-gate";
@@ -228,6 +229,21 @@ export async function changePassword(_prev: PasswordState, formData: FormData): 
 export async function setLeagueHidden(hidden: boolean): Promise<string | null> {
   const problem = await updateProfile({ league_hidden: Boolean(hidden) });
   if (!problem) revalidatePath("/challenge", "layout");
+  return problem;
+}
+
+/** Profile → Privacy: who can see my profile. */
+export async function setProfileVisibility(value: string): Promise<string | null> {
+  if (!PROFILE_VISIBILITIES.includes(value as ProfileVisibility)) return "Please choose one of the options.";
+  const problem = await updateProfile({ profile_visibility: value });
+  if (!problem) revalidatePath("/u", "layout");
+  return problem;
+}
+
+/** Profile → Privacy: show my certificate on my profile. */
+export async function setShowCertificate(show: boolean): Promise<string | null> {
+  const problem = await updateProfile({ show_certificate: Boolean(show) });
+  if (!problem) revalidatePath("/u", "layout");
   return problem;
 }
 

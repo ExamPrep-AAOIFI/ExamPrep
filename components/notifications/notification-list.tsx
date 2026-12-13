@@ -1,4 +1,4 @@
-import { CalendarDays, ChevronRight, CircleCheck, Flame, Megaphone, MessageSquareText, Swords, Trophy, Users } from "lucide-react";
+import { CalendarDays, ChevronRight, CircleCheck, Flame, Megaphone, MessageSquareText, Swords, Trophy, UserPlus, Users } from "lucide-react";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
@@ -41,7 +41,9 @@ export function NotificationList({ rows }: { rows: NotificationRow[] }) {
                       ? CalendarDays
                       : n.type === "streak_reminder"
                         ? Flame
-                        : Megaphone;
+                        : n.type === "friend_request" || n.type === "friend_accepted"
+                          ? UserPlus
+                          : Megaphone;
         const content = (
           <>
             <Icon

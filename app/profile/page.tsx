@@ -18,7 +18,13 @@ import {
   BellRing,
   Trophy,
   Award,
+  Medal,
+  Shield,
+  UserRound,
+  UsersRound,
 } from "lucide-react";
+import { BADGES } from "@/lib/badges/settings";
+import { PROFILE_VISIBILITY_LABELS } from "@/lib/auth/profile-types";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -151,6 +157,37 @@ async function Profile() {
         </ListGroup>
       </PageSection>
 
+      <PageSection id="badges-friends" title="Badges and friends">
+        <ListGroup>
+          <ListRow
+            href={profileRoutes.badges}
+            icon={<Medal />}
+            tone="gold"
+            title="Badges"
+            details={`${counts.badges} of ${BADGES.length} earned`}
+          />
+          <ListRow
+            href={profileRoutes.friends}
+            icon={<UsersRound />}
+            title="Friends"
+            details={[
+              plural(counts.friends, "friend"),
+              counts.friendRequests ? plural(counts.friendRequests, "request") : null,
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+          />
+          {user.username ? (
+            <ListRow
+              href={profileRoutes.publicProfile(user.username)}
+              icon={<UserRound />}
+              title="My public profile"
+              details={`Visible to: ${PROFILE_VISIBILITY_LABELS[user.profileVisibility].label}`}
+            />
+          ) : null}
+        </ListGroup>
+      </PageSection>
+
       {/* Reviewers and admins only (each admin page checks the role again). */}
       {isStaffRole(user.role) ? (
         <PageSection id="admin" title="Admin">
@@ -189,6 +226,12 @@ async function Profile() {
             icon={<Trophy />}
             title="Weekly league"
             details={user.leagueHidden ? "Hidden from the leaderboard" : "Shown on the leaderboard"}
+          />
+          <ListRow
+            href={profileRoutes.privacy}
+            icon={<Shield />}
+            title="Privacy"
+            details={`Profile: ${PROFILE_VISIBILITY_LABELS[user.profileVisibility].label}${user.showCertificate ? " · certificate shown" : ""}`}
           />
           <ListRow
             href={profileRoutes.account}

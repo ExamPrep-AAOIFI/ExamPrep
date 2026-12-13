@@ -3,6 +3,7 @@ import { Fraunces, Inter, Noto_Naskh_Arabic } from "next/font/google";
 import { Suspense } from "react";
 
 import { AnnouncementSheet } from "@/components/announcements/announcement-sheet";
+import { BadgeToast } from "@/components/badges/badge-toast";
 import { BottomNav } from "@/components/main-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -83,6 +84,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </Suspense>
         <Suspense fallback={null}>
           <AnnouncementSheet />
+        </Suspense>
+        <Suspense fallback={null}>
+          <BadgeToast />
         </Suspense>
       </body>
     </html>

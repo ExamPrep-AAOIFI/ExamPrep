@@ -46,6 +46,18 @@ export default function PrivacyPage() {
           date, nothing else.
         </li>
         <li>
+          Your badges and when you earned them. Your friends, friend requests
+          (sent, accepted or declined) and the people you blocked.
+        </li>
+        <li>
+          Your public profile (/u/your-username): your photo, name, username,
+          country (if you chose one), badges, current streak and lessons
+          passed, and your certificate only if you choose to show it. By
+          default only your friends see it; you can change this to Everyone
+          or Only me in Profile → Privacy. People you block always see it as
+          private.
+        </li>
+        <li>
           The weekly league: your points are worked out from your challenges.
           Other students see your name, username, photo and points on the
           leaderboard (and among last week&apos;s top 3), unless you choose

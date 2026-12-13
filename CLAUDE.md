@@ -717,6 +717,37 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   Certificates (`/admin/certificates`): the switch, the list, Revoke with a
   reason (a revoked certificate is never reissued).
 
+## Badges, friends and the public profile
+
+- Migration `20261227000000_badges_friends.sql`: `user_badges` (server
+  writes; students read theirs and set `seen_at`), `badge_facts(user)`
+  (service role only: the counts the rules need), `friendships` (one row
+  per pair: pending, accepted, declined), `blocks`, `is_blocked_between()`
+  (service role), triggers that notify `friend_request` and
+  `friend_accepted`, `profiles.profile_visibility` (everyone | friends |
+  private, default friends), `show_certificate` (default off), `country`,
+  and `public_profile(username)` (anon and signed in).
+- Badges: every rule in `lib/badges/settings.ts` (id, name, description,
+  lucide icon, fact, minimum; never rename an id). `checkBadges()`
+  (`lib/badges/check.ts`) checks them on the server; the streak uses
+  `summariseStreaks`. `BadgeToast` (in the root layout) calls
+  `checkMyBadges()` between pages (throttled, never while `isHeld()`), and
+  shows a calm toast for each new badge (one summary toast for several).
+  Profile → Badges (`/profile/badges`) shows all of them.
+- Friends (`lib/friends/`; limits in `settings.ts`): add by username
+  (accepts theirs if they already asked), accept or decline, cancel,
+  remove, block (ends any friendship or request), unblock. Server Functions
+  in `app/profile/friends/actions.ts`, admin client after
+  `getCurrentUser()`. Blocked people can't send requests, challenge or
+  invite to a team (`duelOptions`, `inviteToTeam`). Profile → Friends
+  (`/profile/friends`): requests, friends with Challenge (opens the duel
+  with `?username=`), sent requests, blocked.
+- Public profile `/u/[username]` (not protected): only through
+  `public_profile()`, which applies blocks and "Who can see my profile"
+  first (Only me / Friends only / Everyone); otherwise "This profile is
+  private". The server reads the streak with the admin client only once the
+  profile is visible. Profile → Settings → Privacy (`/profile/privacy`).
+
 ## Progress
 
 - `/progress` (protected; linked from Home's "Your progress" row and the

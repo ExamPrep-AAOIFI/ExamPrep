@@ -3,6 +3,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { getStandard } from "@/lib/content/load";
+import { isBlockedBetween } from "@/lib/friends/data";
 import type { QuizQuestionView } from "@/lib/learning/types";
 
 import {
@@ -244,6 +245,7 @@ export async function duelOptions(
   const opponent = await findByUsername(db, username);
   if (!opponent) return { ok: false, message: "We couldn't find that username." };
   if (opponent.id === hostId) return { ok: false, message: "Choose someone other than yourself." };
+  if (await isBlockedBetween(db, hostId, opponent.id)) return { ok: false, message: "You can't challenge this person." };
   const choices = choicesFrom(commonLessons(await passedLessonKeys(db, [hostId, opponent.id])));
   return { ok: true, opponent, choices };
 }
