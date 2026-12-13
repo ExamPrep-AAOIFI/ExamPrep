@@ -1,28 +1,20 @@
-import "server-only";
-
-import { getStandards } from "@/lib/content/load";
-import { routes } from "@/lib/content/routes";
-
 /** Keys for the main navigation; the client maps each to its icon. */
-export type NavKey = "home" | "lessons" | "terms" | "revise" | "profile";
+export type NavKey = "home" | "learn" | "practice" | "challenge" | "profile";
 export type NavItem = { key: NavKey; href: string; label: string };
 
 /**
  * The app's main destinations, shown in the bottom bar on phones and
- * tablets and in the header on laptops. Study links go to the first
- * standard until there is a standard picker.
+ * tablets and in the header on laptops. Lessons, key points and terms live
+ * inside Learn (each standard's page links to them).
  */
+const MAIN_NAV: NavItem[] = [
+  { key: "home", href: "/", label: "Home" },
+  { key: "learn", href: "/learn", label: "Learn" },
+  { key: "practice", href: "/practice", label: "Practice" },
+  { key: "challenge", href: "/challenge", label: "Challenge" },
+  { key: "profile", href: "/profile", label: "Profile" },
+];
+
 export function getMainNav(): NavItem[] {
-  const first = getStandards()[0]?.slug;
-  return [
-    { key: "home", href: "/", label: "Home" },
-    ...(first
-      ? ([
-          { key: "lessons", href: routes.standard(first), label: "Lessons" },
-          { key: "terms", href: routes.terms(first), label: "Terms" },
-          { key: "revise", href: routes.keyPoints(first), label: "Revise" },
-        ] satisfies NavItem[])
-      : []),
-    { key: "profile", href: "/profile", label: "Profile" },
-  ];
+  return MAIN_NAV;
 }

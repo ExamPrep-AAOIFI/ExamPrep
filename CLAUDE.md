@@ -74,7 +74,7 @@ Code:
   (`PROTECTED_PATHS`, currently `/profile`) to `/login`, and signed-in users
   from `/login` and `/signup` to `/profile`. Pages still check
   `getCurrentUser()` themselves; the proxy is not the only guard.
-- Pages: `/signup`, `/login`, `/profile`. Add new protected pages to
+- Pages: `/signup`, `/login`, `/profile` (account details and Appearance). Add new protected pages to
   `PROTECTED_PATHS` and check the user in the page.
 
 Supabase dashboard settings (Authentication → URL Configuration): Site URL is
@@ -116,8 +116,20 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   h1–h4 by default), Inter for body (`font-sans`), Noto Naskh Arabic
   (`font-arabic`). Show Arabic with `<Arabic>` or `<WithArabic>` from
   `components/study/arabic.tsx` (RTL, slightly larger).
-- Dark mode: the `dark` class on `<html>`, set before first paint by
-  `lib/theme.ts` (saved choice, else system setting); `ThemeToggle` switches.
+- Themes: Ivory (brand light, `:root`), White (`.theme-white`: pure white
+  surfaces, same brand colours), Dark (`.dark`) and System (Ivory or Dark,
+  following the device). `lib/theme.ts` holds the inline `<head>` script that
+  sets the classes before first paint, and `setTheme()`. The choice is saved
+  in `localStorage` (`theme`). Any new colour token needs a value in all
+  three blocks that passes WCAG AA.
+- Text size: Small, Default, Large, Extra large. `lib/text-size.ts` sets
+  `data-text-size` on `<html>` before first paint (saved as
+  `studyhub:text-size`); `app/globals.css` scales the root font size. So use
+  rem-based sizes (Tailwind's defaults or `text-[1.0625rem]`), not px, for
+  any text that should scale.
+- Appearance settings (`components/appearance/`): `AppearanceSettings`
+  (text size + theme) is shown in Profile → Appearance and in the lesson top
+  bar's "Aa" menu (`AppearanceMenu`).
 - Lesson text: 17px on mobile, 18px from `md`, line height 1.7, about 65–70
   characters per line.
 - Motion: `animate-fade-in` for page entry, `animate-grow-x` for bars. A
@@ -128,7 +140,10 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
 
 ### Navigation and notices
 
-- Main nav items come from `getMainNav()` in `lib/navigation.ts`.
+- Main nav: Home · Learn · Practice · Challenge · Profile, from
+  `getMainNav()` in `lib/navigation.ts`. Learn (`/learn`) lists the
+  standards; each standard's page holds its lessons, key points and terms.
+  Practice and Challenge are "Coming soon" screens (`components/coming-soon.tsx`).
   `components/main-nav.tsx` shows them as a bottom tab bar below `lg` and
   inline in the header from `lg` up. The bottom bar is hidden on lesson and
   quiz pages (`lib/focus-routes.ts`).

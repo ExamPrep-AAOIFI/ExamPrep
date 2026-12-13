@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Arabic } from "@/components/study/arabic";
+import { BackLink } from "@/components/study/back-link";
 import { LessonCard } from "@/components/study/lesson-card";
 import { PageHeader } from "@/components/study/page-header";
 import { ProgressMeter } from "@/components/study/progress-meter";
@@ -43,8 +44,10 @@ export default async function StandardPage({
   const totalMinutes = lessons.reduce((sum, l) => sum + l.estimatedMinutes, 0);
 
   return (
-    <main className="mx-auto w-full max-w-3xl animate-fade-in px-4 pt-8 pb-20 sm:px-6 md:pt-12">
+    <main className="mx-auto w-full max-w-3xl animate-fade-in px-4 pt-6 pb-20 sm:px-6 md:pt-10">
+      <BackLink href="/learn">Learn</BackLink>
       <PageHeader
+        className="mt-4"
         eyebrow={
           <>
             <Badge className="px-3 py-1 text-[0.8125rem] font-semibold tracking-wide">

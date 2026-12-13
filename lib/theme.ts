@@ -1,8 +1,69 @@
+/*
+ * Theme choice: Ivory (the brand's light theme), White (pure white
+ * surfaces, same brand colours), Dark, or System (Ivory or Dark, following
+ * the device). Saved on the device in localStorage.
+ *
+ * The inline script below runs in <head> before first paint, so the page
+ * never flashes the wrong theme. Client components use the helpers.
+ */
+
 export const THEME_STORAGE_KEY = "theme";
+export const THEMES = ["ivory", "white", "dark", "system"] as const;
+export type Theme = (typeof THEMES)[number];
+
+/** Browser bar colour for each resolved theme (matches --background). */
+const THEME_COLORS = { ivory: "#f6f1e7", white: "#ffffff", dark: "#12241e" };
 
 /**
- * Inline script for <head>: picks the saved theme, or the system setting if
- * the user never chose, and sets the "dark" class before first paint. Also
- * follows system changes while no choice is saved.
+ * Sets the classes on <html> for a choice: `dark`, `theme-white`, the
+ * colour scheme, `data-theme` and the browser bar colour. Self-contained,
+ * because the inline script embeds its source.
  */
-export const themeScript = `(function(){try{var k="${THEME_STORAGE_KEY}",d=document.documentElement,m=window.matchMedia("(prefers-color-scheme: dark)");function a(){var s=localStorage.getItem(k);var dark=s?s==="dark":m.matches;d.classList.toggle("dark",dark);d.style.colorScheme=dark?"dark":"light"}a();m.addEventListener("change",a)}catch(e){}})()`;
+function applyChoice(choice: string, colors: Record<string, string>): void {
+  const d = document.documentElement;
+  // Older builds saved "light"; it was the Ivory theme.
+  let s = choice === "light" ? "ivory" : choice;
+  if (s !== "ivory" && s !== "white" && s !== "dark") s = "system";
+  const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const resolved = s === "system" ? (dark ? "dark" : "ivory") : s;
+  d.classList.toggle("dark", resolved === "dark");
+  d.classList.toggle("theme-white", resolved === "white");
+  d.style.colorScheme = resolved === "dark" ? "dark" : "light";
+  d.setAttribute("data-theme", s);
+  document
+    .querySelectorAll('meta[name="theme-color"]')
+    .forEach((m) => m.setAttribute("content", colors[resolved]));
+}
+
+/**
+ * Inline script for <head>: applies the saved theme (or System) before
+ * first paint, and follows device changes while System is chosen.
+ */
+export const themeScript = `(function(){try{var a=${applyChoice.toString()},c=${JSON.stringify(THEME_COLORS)};function r(){var s=null;try{s=localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)})}catch(e){}a(s||"system",c)}r();window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){if(document.documentElement.getAttribute("data-theme")==="system")a("system",c)})}catch(e){}})()`;
+
+/** The current choice, as last applied to <html>. */
+export function readTheme(): Theme {
+  const t = document.documentElement.getAttribute("data-theme");
+  return (THEMES as readonly string[]).includes(t ?? "") ? (t as Theme) : "system";
+}
+
+/** Applies and saves a choice. */
+export function setTheme(theme: Theme): void {
+  applyChoice(theme, THEME_COLORS);
+  try {
+    if (theme === "system") localStorage.removeItem(THEME_STORAGE_KEY);
+    else localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch {
+    // Private mode: the choice lasts until the page is closed.
+  }
+}
+
+/** For useSyncExternalStore: calls back when <html>'s theme changes. */
+export function subscribeTheme(onChange: () => void): () => void {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+  return () => observer.disconnect();
+}

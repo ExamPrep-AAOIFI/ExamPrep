@@ -1,11 +1,9 @@
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 
-import { Arabic } from "@/components/study/arabic";
+import { StandardCard } from "@/components/study/standard-card";
 import { Button } from "@/components/ui/button";
 import { getLessons, getStandards } from "@/lib/content/load";
-import { routes } from "@/lib/content/routes";
 import { getCurrentUser } from "@/lib/auth/profile";
 
 export default function Home() {
@@ -33,31 +31,7 @@ export default function Home() {
         <ul className="grid gap-4">
           {standards.map((s) => (
             <li key={s.slug}>
-              <Link
-                href={routes.standard(s.slug)}
-                className="group flex items-center gap-5 rounded-xl border border-border bg-card p-5 shadow-soft transition-[border-color,transform] duration-200 hover:-translate-y-px hover:border-primary/35 active:translate-y-0 md:p-6"
-              >
-                <span className="grid size-14 shrink-0 place-items-center rounded-xl bg-primary font-serif text-lg font-semibold text-primary-foreground">
-                  {s.label}
-                </span>
-                <span className="min-w-0 flex-1 space-y-1">
-                  <span className="block font-serif text-xl leading-snug font-semibold text-heading">
-                    {s.title}
-                  </span>
-                  {s.arabicTitle ? (
-                    <Arabic className="block text-lg text-muted-foreground">
-                      {s.arabicTitle}
-                    </Arabic>
-                  ) : null}
-                  <span className="block text-sm text-muted-foreground">
-                    {getLessons(s.slug).length} lessons
-                  </span>
-                </span>
-                <ArrowRight
-                  aria-hidden
-                  className="size-5 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-primary"
-                />
-              </Link>
+              <StandardCard standard={s} lessonCount={getLessons(s.slug).length} />
             </li>
           ))}
         </ul>

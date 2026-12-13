@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
 import { logOut } from "@/app/auth/actions";
+import { AppearanceSettings } from "@/components/appearance/appearance-settings";
 import { FormMessage } from "@/components/auth/form-message";
 import { Button } from "@/components/ui/button";
 import {
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function ProfilePage() {
   return (
-    <main className="flex flex-1 items-center justify-center px-4 py-12 sm:px-6 md:px-8">
+    <main className="flex flex-1 flex-col items-center gap-6 px-4 py-12 sm:px-6 md:px-8">
       <Card className="w-full max-w-md md:max-w-lg md:py-10">
         <CardHeader className="gap-2 md:px-10">
           <CardTitle className="text-2xl font-bold tracking-tight md:text-3xl">
@@ -41,6 +42,27 @@ export default function ProfilePage() {
           >
             <ProfileDetails />
           </Suspense>
+        </CardContent>
+      </Card>
+
+      <Card
+        aria-labelledby="appearance-heading"
+        className="w-full max-w-md md:max-w-lg md:py-10"
+        role="region"
+      >
+        <CardHeader className="gap-2 md:px-10">
+          <CardTitle
+            id="appearance-heading"
+            className="text-2xl font-bold tracking-tight"
+          >
+            Appearance
+          </CardTitle>
+          <CardDescription className="text-base">
+            Saved on this device.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="md:px-10">
+          <AppearanceSettings idPrefix="profile" />
         </CardContent>
       </Card>
     </main>

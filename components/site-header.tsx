@@ -2,12 +2,12 @@ import Link from "next/link";
 
 import { BrandMark } from "@/components/brand-mark";
 import { HeaderNav } from "@/components/main-nav";
-import { ThemeToggle } from "@/components/theme-toggle";
 import type { NavItem } from "@/lib/navigation";
 
 /**
  * Slim app header: wordmark home link, the main links (laptop only; phones
- * and tablets use the bottom bar) and the theme switch.
+ * and tablets use the bottom bar). Theme and text size are in Profile →
+ * Appearance.
  */
 export function SiteHeader({ nav }: { nav: NavItem[] }) {
   return (
@@ -20,10 +20,7 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
           <BrandMark />
           StudyHub
         </Link>
-        <div className="flex items-center gap-2">
-          <HeaderNav items={nav} />
-          <ThemeToggle />
-        </div>
+        <HeaderNav items={nav} />
       </div>
     </header>
   );
