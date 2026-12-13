@@ -1,3 +1,4 @@
+import { prefsOf, type PushPrefs } from "@/lib/push/settings";
 import "server-only";
 
 import { redirect } from "next/navigation";
@@ -33,6 +34,10 @@ export type CurrentUser = {
   timeZone: string | null;
   /** Items in the daily review (5, 10, 20 or 30). */
   dailyReviewSize: ReviewSize;
+  /** "Hide me from the league" (still earns points). */
+  leagueHidden: boolean;
+  /** Profile → Notifications switches. */
+  pushPrefs: PushPrefs;
   /** False when the profile row is missing (for example, the migration has not been run). */
   hasProfile: boolean;
 };
@@ -101,6 +106,8 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
     dailyReviewSize: REVIEW_SIZES.includes(Number(profile?.daily_review_size) as ReviewSize)
       ? (Number(profile?.daily_review_size) as ReviewSize)
       : DEFAULT_REVIEW_SIZE,
+    leagueHidden: profile?.league_hidden === true,
+    pushPrefs: prefsOf(profile),
     hasProfile: Boolean(profile),
   };
 }

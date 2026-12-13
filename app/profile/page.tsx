@@ -15,6 +15,8 @@ import {
   Timer,
   UserCog,
   FileText,
+  BellRing,
+  Trophy,
 } from "lucide-react";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
@@ -35,6 +37,7 @@ import { versionLine } from "@/lib/legal";
 import { getProfileSummary } from "@/lib/profile/data";
 import { countdownLabel, daysBetween } from "@/lib/profile/dates";
 import { profileRoutes } from "@/lib/profile/routes";
+import { PUSH_SWITCHES, type PushPrefs } from "@/lib/push/settings";
 
 export const metadata: Metadata = {
   title: "Profile",
@@ -161,6 +164,18 @@ async function Profile() {
             details={<AppearanceDetail />}
           />
           <ListRow
+            href={profileRoutes.notifications}
+            icon={<BellRing />}
+            title="Notifications"
+            details={pushDetail(user.pushPrefs)}
+          />
+          <ListRow
+            href={profileRoutes.league}
+            icon={<Trophy />}
+            title="Weekly league"
+            details={user.leagueHidden ? "Hidden from the leaderboard" : "Shown on the leaderboard"}
+          />
+          <ListRow
             href={profileRoutes.account}
             icon={<UserCog />}
             title="Account"
@@ -202,4 +217,9 @@ async function Profile() {
       <p className="mt-4 text-center text-sm text-muted-foreground">{versionLine()}</p>
     </>
   );
+}
+
+function pushDetail(prefs: PushPrefs): string {
+  const on = PUSH_SWITCHES.filter((s) => prefs[s.key]).length;
+  return on === 0 ? "All off" : on === PUSH_SWITCHES.length ? "All on" : `${on} of ${PUSH_SWITCHES.length} on`;
 }

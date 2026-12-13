@@ -203,7 +203,9 @@ Code:
   `admin_note`. A trigger allows 10 reports per user per 24 hours.
   Profile → My reports (`/profile/reports`) lists them.
 - Notifications: `notifications` rows are added only by database triggers
-  (a report becoming `fixed` or `rejected`). Users read theirs and may set
+  (a report becoming `fixed` or `rejected`, challenge invites and results)
+  and, for the two cron reminders, by `add_reminder_notification()`
+  (service role only). Users read theirs and may set
   only `read_at`. `components/notification-bell.tsx` in the header (the header row is full width, so the bell sits at the right edge);
   `/notifications` (protected) marks them read when opened and fires
   `NOTIFICATIONS_EVENT`.
@@ -638,6 +640,42 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   `/challenge/run/[run]` (+ `/results`), `/challenge/match/[match]` (lobby,
   live, final), `/challenge/mine`. Runs and matches are focus routes with an
   `ActivityTracker`; Server Functions in `app/challenge/actions.ts`.
+
+## Weekly league and push notifications
+
+- Migration `20261225000000_league_push.sql`: `profiles.league_hidden` and
+  the five `push_*` switches (users may update them), `league_week(from,
+  to)` (definer: raw counts per student for a week, public profile fields
+  only, hidden students left out except the caller), `league_winners` (each
+  week's top 3, written only by the server; read through
+  `league_winners_for(week)`), `push_subscriptions` (server writes),
+  `notifications.pushed_at`, the `challenge_result` trigger and
+  `add_reminder_notification()`.
+- League: points and the week (Monday 00:00 Malaysia time) in
+  `lib/league/settings.ts` and `lib/league/week.ts`; `leaguePoints()` turns
+  the counts into points; `getLeague()` / `saveWinners()` in
+  `lib/league/data.ts`. Page `/challenge/league` (own rank always shown,
+  last week's winners); Profile → Weekly league (`/profile/league`) has
+  "Hide me from the league".
+- Push: every push is first a row in `notifications` (the bell list).
+  `deliverPush()` (`lib/push/deliver.ts`) claims unpushed rows of the types
+  in `PUSH_TYPE_SWITCH` (`lib/push/settings.ts`), checks the student's
+  switches and sends to each device; gone subscriptions are deleted. Call
+  it with `after()` after anything that adds such notifications (challenge
+  actions do). Encryption and VAPID are our own (`lib/push/webpush.ts`,
+  RFC 8291/8292, node:crypto; the npm package is MPL-2.0).
+- Keys: `NEXT_PUBLIC_VAPID_PUBLIC_KEY` (public) and `VAPID_PRIVATE_KEY`
+  (server only), from `node scripts/generate-vapid-keys.mjs`; optional
+  `VAPID_SUBJECT`. Without them push is off and everything else works.
+- Browser: `public/sw.js` (push and notification click only; no offline
+  cache; never redirected by the proxy, served no-cache). Profile →
+  Notifications (`/profile/notification-settings`, `PushSettings`) asks
+  for permission only after "Turn on notifications"; on iPhone/iPad it
+  first explains adding StudyHub to the home screen.
+- Cron (vercel.json, behind `isCronRequest()`): `/api/cron/daily-ready`
+  (00:02 Malaysia time: saves last week's winners, "daily challenge ready")
+  and `/api/cron/streak-reminder` (20:07 Malaysia time: students below
+  today's goal in their own time zone). Both in `lib/push/reminders.ts`.
 
 ## Progress
 
