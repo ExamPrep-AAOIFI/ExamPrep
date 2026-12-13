@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter, Noto_Naskh_Arabic } from "next/font/google";
+import { Suspense } from "react";
 
 import { BottomNav } from "@/components/main-nav";
 import { SiteHeader } from "@/components/site-header";
@@ -67,8 +68,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-dvh flex-col">
         <SiteHeader nav={nav} />
         {children}
-        <BottomNav items={nav} />
-        <UpdateNotice />
+        {/* They read the URL: on pages whose path is only known per request
+            (quiz results), it streams in. */}
+        <Suspense fallback={null}>
+          <BottomNav items={nav} />
+        </Suspense>
+        <Suspense fallback={null}>
+          <UpdateNotice />
+        </Suspense>
       </body>
     </html>
   );

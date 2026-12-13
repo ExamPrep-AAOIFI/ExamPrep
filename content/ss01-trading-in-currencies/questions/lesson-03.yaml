@@ -1,6 +1,21 @@
 standard: SS01
 lesson: 3
 status: in_review
+# Where each question's `section` is taught: the lesson heading id (the card
+# a student is sent back to after a wrong answer).
+sections:
+  whole-amount: possession-of-the-whole-amount
+  one-side: one-sided-and-partial-possession
+  partial: one-sided-and-partial-possession
+  actual: actual-and-constructive-possession
+  actual-constructive: actual-and-constructive-possession
+  constructive: constructive-possession-the-definition
+  form-a: form-a-crediting-the-customers-account
+  transfer-delay: the-rule-on-transfer-delays
+  form-b: forms-b-and-c-cheques-and-card-payment-slips
+  form-c: forms-b-and-c-cheques-and-card-payment-slips
+  basis: summary-table-and-shariah-basis
+
 questions:
   - id: SS01-L3-Q01
     type: true_false

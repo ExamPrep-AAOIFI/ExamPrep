@@ -2,6 +2,19 @@ standard: SS01
 lesson: 1
 status: in_review
 # Question pool for this lesson. Each quiz attempt draws 15 (see content/README.md).
+# Where each question's `section` is taught: the lesson heading id (the card
+# a student is sent back to after a wrong answer).
+sections:
+  scope-covered: scope-what-ss-1-covers
+  scope-not-covered: scope-what-ss-1-does-not-cover
+  condition-1: condition-1-both-countervalues-received-before-parting
+  condition-2: condition-2-same-currency-equal-amounts
+  condition-3: condition-3-no-option-and-no-deferment
+  condition-4: conditions-4-and-5
+  condition-5: conditions-4-and-5
+  same-vs-different: same-currency-vs-different-currencies-and-the-shariah-basis
+  basis: same-currency-vs-different-currencies-and-the-shariah-basis
+
 questions:
   - id: SS01-L1-Q01
     type: true_false

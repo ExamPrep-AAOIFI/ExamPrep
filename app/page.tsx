@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { Suspense } from "react";
 
+import {
+  ContinueLearning,
+  ContinueLearningView,
+} from "@/components/learning/continue-learning";
 import { StandardCard } from "@/components/study/standard-card";
 import { Button } from "@/components/ui/button";
 import { getLessons, getStandards } from "@/lib/content/load";
@@ -8,6 +12,7 @@ import { getCurrentUser } from "@/lib/auth/profile";
 
 export default function Home() {
   const standards = getStandards();
+  const first = standards[0];
 
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 animate-fade-in px-4 pt-12 pb-20 sm:px-6 md:pt-20">
@@ -23,6 +28,25 @@ export default function Home() {
           examples and quick revision pages.
         </p>
       </section>
+
+      {first ? (
+        <div className="mt-10">
+          {/* Progress is per student, so it streams in. */}
+          <Suspense
+            fallback={
+              <ContinueLearningView
+                slug={first.slug}
+                label={first.label}
+                total={getLessons(first.slug).length}
+                passed={0}
+                signedIn
+              />
+            }
+          >
+            <ContinueLearning slug={first.slug} />
+          </Suspense>
+        </div>
+      ) : null}
 
       <section aria-labelledby="standards-heading" className="mt-12">
         <h2 id="standards-heading" className="sr-only">

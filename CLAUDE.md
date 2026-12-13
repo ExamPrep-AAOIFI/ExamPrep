@@ -13,7 +13,8 @@ An exam prep web app for the AAOIFI CPSS (Shari'ah Standards) exam.
 ## Supabase
 
 Env vars (set in Vercel; copy `.env.example` to `.env.local` for local work):
-`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and the
+server-only `SUPABASE_SECRET_KEY` (never with a `NEXT_PUBLIC_` prefix).
 
 Helpers live in `lib/supabase/`:
 
@@ -24,11 +25,16 @@ Helpers live in `lib/supabase/`:
   renamed middleware) to refresh login sessions on every request.
 - `env.ts`: `getSupabaseEnv()` returns the settings, or `null` if missing.
 - `check-connection.ts`: `checkSupabaseConnection()`, used by `/status`.
+- `admin.ts` (`import "server-only"`): `createAdminClient()` with the secret
+  key, or `null` when `SUPABASE_SECRET_KEY` is missing (show
+  `MISSING_SECRET_MESSAGE`). It bypasses row-level security: use it only for
+  rows students may not write themselves (quiz attempts, lesson progress),
+  only after `getCurrentUser()`, and scope every query to that user's id.
 
 Rules:
 
 - Import the server or browser helper, never `createClient` from
-  `@supabase/supabase-js` directly.
+  `@supabase/supabase-js` directly (the one exception is `admin.ts`).
 - On the server, check who the user is with `supabase.auth.getClaims()` (or
   `getUser()`), never trust `getSession()`.
 - If env vars are missing, the app must still build and show a helpful
@@ -71,7 +77,8 @@ Code:
   `{ id, email, displayName, role, hasProfile }` or `null`. Call it from a
   component inside `<Suspense>`.
 - `lib/supabase/proxy.ts`: sends signed-out visitors from protected pages
-  (`PROTECTED_PATHS`, currently `/profile`) to `/login`, and signed-in users
+  (`PROTECTED_PATHS`: `/profile`, and a pattern for lesson quizzes and their
+  results) to `/login`, and signed-in users
   from `/login` and `/signup` to `/profile`. Pages still check
   `getCurrentUser()` themselves; the proxy is not the only guard.
 - Pages: `/signup`, `/login`, `/profile` (account details and Appearance). Add new protected pages to
@@ -179,6 +186,34 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
 - Routes (see `lib/content/routes.ts`): `/standards/[standard]`,
   `/standards/[standard]/lessons/[n]`, `/standards/[standard]/key-points`,
   `/standards/[standard]/terms`. All prerendered via `generateStaticParams`.
+
+## Learning path and lesson quizzes
+
+- Each standard's page (inside Learn) is its learning path: lessons in order,
+  each Locked, Ready, In progress or Passed. Lesson 1 starts Ready; passing a
+  lesson's quiz makes the next one Ready. Locked lessons open in Preview
+  (reading never counts towards progress, and their quiz is closed).
+- Rules (pass mark, question mix, difficulty target) live only in
+  `lib/learning/settings.ts`.
+- `lib/learning/` (server only, except `types.ts`):
+  - `questions.ts` reads `content/<std>/questions/` (the only code that
+    does). Each file's `sections:` map links a question's `section` to the
+    lesson heading id, for the "re-read" links.
+  - `draw.ts` draws an attempt (type mix, difficulty target, avoiding the
+    previous attempt's questions) and shuffles options.
+  - `attempts.ts` creates, shows (`toQuestionViews`: prompt and option texts
+    only), grades and saves attempts; `buildResults` for the results screen.
+  - `progress.ts`: `getPathProgress(slug)` (cached per request) and
+    `computeStatuses()`. Call it inside `<Suspense>`.
+- Tables (migration `20261214000000_create_learning_progress.sql`):
+  `lesson_progress` and `quiz_attempts`. Students can only read their own
+  rows; the server writes them with the admin client after grading.
+- Routes: `/standards/[s]/lessons/[n]/quiz` (Server Functions `startQuiz`,
+  `submitQuiz` in `actions.ts`) and `.../quiz/results/[attempt]`. Both
+  check `getCurrentUser()`; the quiz refuses locked lessons.
+- Per-student parts of static pages (path statuses, quiz panel, Preview
+  badge, Home's "Continue learning") are server components in `<Suspense>`,
+  in `components/learning/`.
 
 ## Exam rules
 

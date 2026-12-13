@@ -1,6 +1,16 @@
 standard: SS01
 lesson: 6
 status: in_review
+# Where each question's `section` is taught: the lesson heading id (the card
+# a student is sent back to after a wrong answer).
+sections:
+  case-1: case-1-set-off-of-two-debts
+  case-2: case-2-settling-a-debt-in-another-currency
+  remittance: remittances-in-another-currency
+  margin: practices-of-institutions-trading-beyond-ones-own-funds
+  conditional-loan: practices-of-institutions-a-loan-conditional-on-trading
+  basis: summary-table-and-shariah-basis
+
 questions:
   - id: SS01-L6-Q01
     type: true_false

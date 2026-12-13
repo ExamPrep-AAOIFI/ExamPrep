@@ -64,6 +64,7 @@ type Deck = {
   index: number;
   mode: ViewMode;
   overview: React.ReactNode;
+  quiz: React.ReactNode;
   next: NextLink;
   go: (index: number) => void;
   setMode: (mode: ViewMode) => void;
@@ -81,11 +82,14 @@ export function useCardDeck(): Deck {
 export function CardDeck({
   cards,
   overview,
+  quiz = null,
   next,
   children,
 }: {
   cards: CardMeta[];
   overview: React.ReactNode;
+  /** The lesson quiz panel, shown at the end of the summary card. */
+  quiz?: React.ReactNode;
   next: NextLink;
   children: React.ReactNode;
 }) {
@@ -193,8 +197,8 @@ export function CardDeck({
   }, []);
 
   const value = useMemo<Deck>(
-    () => ({ cards, index, mode, overview, next, go, setMode }),
-    [cards, index, mode, overview, next, go, setMode],
+    () => ({ cards, index, mode, overview, quiz, next, go, setMode }),
+    [cards, index, mode, overview, quiz, next, go, setMode],
   );
 
   return <DeckContext value={value}>{children}</DeckContext>;
@@ -212,7 +216,7 @@ export function LessonCard({
   index: number;
   children: React.ReactNode;
 }) {
-  const { cards, index: current, mode, overview } = useCardDeck();
+  const { cards, index: current, mode, overview, quiz } = useCardDeck();
   const active = index === current;
   const cardsMode = mode === "cards";
   const title = cards[index]?.title ?? "";
@@ -234,6 +238,7 @@ export function LessonCard({
     >
       {type === "overview" ? overview : null}
       {children}
+      {type === "summary" ? quiz : null}
       {type === "summary" && cardsMode ? <NextLessonCard /> : null}
     </section>
   );

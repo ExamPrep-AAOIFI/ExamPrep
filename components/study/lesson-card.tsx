@@ -1,18 +1,25 @@
-import { ChevronRight, Circle, Clock } from "lucide-react";
+import { Check, ChevronRight, Clock, Lock } from "lucide-react";
 import Link from "next/link";
 
-import { Badge } from "@/components/ui/badge";
+import { LessonStatusBadge } from "@/components/learning/lesson-status-badge";
 import type { LessonMeta } from "@/lib/content/types";
+import type { LessonStatus } from "@/lib/learning/types";
+import { cn } from "@/lib/utils";
 
-/** A lesson in the standard overview list. The whole card is a link. */
+/**
+ * A lesson on the learning path. The whole card is a link. `status` is the
+ * student's (left out while it loads); Locked lessons open in Preview.
+ */
 export function LessonCard({
   href,
   position,
   lesson,
+  status,
 }: {
   href: string;
   position: number;
   lesson: LessonMeta;
+  status?: LessonStatus;
 }) {
   const preview = lesson.goals.slice(0, 2);
   const more = lesson.goals.length - preview.length;
@@ -23,9 +30,22 @@ export function LessonCard({
     >
       <span
         aria-hidden
-        className="grid size-10 shrink-0 place-items-center rounded-full border border-primary/20 bg-secondary font-serif text-lg font-semibold text-secondary-foreground tabular-nums"
+        className={cn(
+          "grid size-10 shrink-0 place-items-center rounded-full border font-serif text-lg font-semibold tabular-nums",
+          status === "passed"
+            ? "border-valid bg-valid-soft text-valid-strong"
+            : status === "locked"
+              ? "border-border bg-muted text-muted-foreground"
+              : "border-primary/20 bg-secondary text-secondary-foreground",
+        )}
       >
-        {position}
+        {status === "passed" ? (
+          <Check className="size-5" strokeWidth={2.5} />
+        ) : status === "locked" ? (
+          <Lock className="size-4" />
+        ) : (
+          position
+        )}
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-2.5">
         <span className="flex items-start justify-between gap-3">
@@ -55,10 +75,8 @@ export function LessonCard({
             <Clock aria-hidden className="size-4" />
             {lesson.estimatedMinutes} min
           </span>
-          <Badge variant="outline" className="gap-1.5">
-            <Circle aria-hidden className="size-2.5!" />
-            Not started
-          </Badge>
+          {status ? <LessonStatusBadge status={status} /> : null}
+          {status === "locked" ? <span>Open in Preview</span> : null}
         </span>
       </span>
     </Link>

@@ -27,12 +27,15 @@ export function LessonTopBar({
   backHref,
   backLabel,
   title,
+  badge,
   toc,
   articleId,
 }: {
   backHref: string;
   backLabel: string;
   title: string;
+  /** Shown after the title, e.g. "Preview" for a locked lesson. */
+  badge?: React.ReactNode;
   toc: TocItem[];
   articleId: string;
 }) {
@@ -56,6 +59,7 @@ export function LessonTopBar({
           <p className="min-w-0 flex-1 truncate px-1 font-serif text-[0.9375rem] font-semibold text-heading">
             {title}
           </p>
+          {badge}
           {toc.length > 0 ? (
             <CollapsibleTrigger
               className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg px-3 text-sm font-medium transition-colors hover:bg-secondary hover:text-secondary-foreground data-[state=open]:bg-secondary data-[state=open]:text-secondary-foreground lg:hidden"

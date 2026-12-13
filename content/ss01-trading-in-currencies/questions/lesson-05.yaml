@@ -1,6 +1,14 @@
 standard: SS01
 lesson: 5
 status: in_review
+# Where each question's `section` is taught: the lesson heading id (the card
+# a student is sent back to after a wrong answer).
+sections:
+  promises: the-ruling-on-promises
+  parallel: parallel-purchase-and-sale-of-currencies
+  guarantees: guarantees-against-currency-risk-between-partners
+  basis: summary-table-and-shariah-basis
+
 questions:
   - id: SS01-L5-Q01
     type: true_false

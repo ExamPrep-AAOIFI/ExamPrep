@@ -71,6 +71,8 @@ Every lesson follows the AAOIFI standard's order: every section and clause, incl
 
 ## Question files (`questions/lesson-NN.yaml`)
 
+Each file starts with a `sections:` map: every `section` key used by its questions, mapped to the lesson heading id (the heading text in lower case, with spaces as hyphens and punctuation removed, e.g. `condition-1-both-countervalues-received-before-parting`). The app links wrong answers back to that card. Update it when a heading is renamed.
+
 Each question has: `id`, `type` (`true_false`, `mcq`, `which_clause`, `scenario`), `difficulty` (`easy`, `medium`, `hard`), `clause`, `section` (the lesson part to re-read), `prompt`, `explanation`.
 
 - `true_false` has `answer: true|false`.

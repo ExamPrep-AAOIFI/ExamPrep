@@ -61,13 +61,20 @@ export async function updateSession(request: NextRequest) {
   return supabaseResponse;
 }
 
-/** Pages that need a signed-in user (sub-paths included). */
-const PROTECTED_PATHS = ["/profile"];
+/**
+ * Pages that need a signed-in user: a path (sub-paths included) or a
+ * pattern. Lesson quizzes and their results are protected.
+ */
+const PROTECTED_PATHS: (string | RegExp)[] = [
+  "/profile",
+  /^\/standards\/[^/]+\/lessons\/[^/]+\/quiz(?:\/|$)/,
+];
 
 /** Pages only for signed-out visitors. */
 const GUEST_ONLY_PATHS = ["/login", "/signup"];
 
-function matches(pathname: string, path: string) {
+function matches(pathname: string, path: string | RegExp) {
+  if (path instanceof RegExp) return path.test(pathname);
   return pathname === path || pathname.startsWith(`${path}/`);
 }
 
