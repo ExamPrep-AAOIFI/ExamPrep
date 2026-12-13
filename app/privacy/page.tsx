@@ -1,0 +1,60 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+import { LegalPage } from "@/components/legal-page";
+import { CONTACT_EMAIL } from "@/lib/legal";
+
+export const metadata: Metadata = { title: "Privacy" };
+
+export default function PrivacyPage() {
+  return (
+    <LegalPage title="Privacy" updated="December 2026">
+      <p>
+        StudyHub is a study app made by students. We keep only what we need to
+        run it, and we never sell your data.
+      </p>
+
+      <h2>What we store</h2>
+      <ul>
+        <li>Your email address and password (the password is stored encrypted by our login provider, Supabase).</li>
+        <li>Your name, username and profile photo, if you add one.</li>
+        <li>Your goals: your study goal, exam date, daily goal and time zone.</li>
+        <li>Your progress: lessons passed, quiz answers and scores, and the minutes you spend on lessons and quizzes.</li>
+        <li>Your bookmarks and notes.</li>
+        <li>Problems you report to us, with where in the app you reported them.</li>
+      </ul>
+
+      <h2>Why</h2>
+      <ul>
+        <li>To let you log in and keep your progress across devices.</li>
+        <li>To show your streak, stats and learning path.</li>
+        <li>To fix mistakes you report.</li>
+      </ul>
+      <p>
+        Your profile, progress and notes are private: other students cannot see
+        them. Your username may be shown to others in future features, such as
+        challenges. Your theme and text size are saved only on your device.
+      </p>
+
+      <h2>Who we share it with</h2>
+      <p>
+        No one, except the services that run the app: Supabase (database,
+        login and file storage) and Vercel (hosting). We never sell your data
+        or use it for advertising.
+      </p>
+
+      <h2>Download or delete your data</h2>
+      <p>
+        In <Link href="/profile">Profile → My data</Link> you can download all
+        your data as a file, or delete your account. Deleting your account
+        removes your profile, photo, progress, notes, bookmarks and reports
+        straight away, and it cannot be undone.
+      </p>
+
+      <h2>Questions</h2>
+      <p>
+        Write to us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+      </p>
+    </LegalPage>
+  );
+}

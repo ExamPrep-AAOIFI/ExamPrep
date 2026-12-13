@@ -1,4 +1,8 @@
+import type { Heading } from "mdast";
+import { fromMarkdown } from "mdast-util-from-markdown";
 import { parse as parseYaml } from "yaml";
+
+import { headingIds } from "./markdown";
 
 /*
  * Lesson cards. See content/README.md, "Card format". Each card starts with
@@ -16,7 +20,16 @@ export const CARD_TYPES = [
 ] as const;
 export type CardType = (typeof CARD_TYPES)[number];
 
-export type CardMeta = { type: CardType; title: string };
+export type CardMeta = {
+  type: CardType;
+  title: string;
+  /**
+   * Stable name for the card, for bookmarks, notes and links: the id of its
+   * first heading, or "card-N" (1-based) when it has none. `#key` in a
+   * lesson URL opens the card.
+   */
+  key: string;
+};
 
 /** A practice question inside a lesson. Ungraded, so it may reach the browser. */
 export type CheckpointData = {
@@ -49,8 +62,27 @@ const DEFAULT_TITLES: Record<CardType, string> = {
  */
 export function splitCardMeta(markdown: string): CardMeta[] {
   const markers = [...markdown.matchAll(CARD_MARKER_LINE)];
+  // Heading ids for the whole lesson, the same way the renderer makes them.
+  const headings = fromMarkdown(markdown).children.filter(
+    (n): n is Heading => n.type === "heading",
+  );
+  const ids = headingIds(headings);
+  const keyFor = (start: number, end: number, i: number) => {
+    const h = headings.findIndex((node) => {
+      const at = node.position?.start.offset ?? -1;
+      return at >= start && at < end;
+    });
+    return h >= 0 ? ids[h] : `card-${i + 1}`;
+  };
+
   if (markers.length === 0) {
-    return [{ type: "content", title: firstHeading(markdown) ?? DEFAULT_TITLES.content }];
+    return [
+      {
+        type: "content",
+        title: firstHeading(markdown) ?? DEFAULT_TITLES.content,
+        key: keyFor(0, markdown.length, 0),
+      },
+    ];
   }
   return markers.map((m, i) => {
     const start = i === 0 ? 0 : (m.index ?? 0);
@@ -60,7 +92,7 @@ export function splitCardMeta(markdown: string): CardMeta[] {
       type === "checkpoint" || type === "overview"
         ? DEFAULT_TITLES[type]
         : (firstHeading(markdown.slice(start, end)) ?? DEFAULT_TITLES[type]);
-    return { type, title };
+    return { type, title, key: keyFor(start, end, i) };
   });
 }
 

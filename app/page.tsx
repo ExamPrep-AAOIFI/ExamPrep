@@ -5,6 +5,8 @@ import {
   ContinueLearning,
   ContinueLearningView,
 } from "@/components/learning/continue-learning";
+import { AccountDeletedNotice } from "@/components/account-deleted-notice";
+import { HomeExamCountdown } from "@/components/profile/home-exam-countdown";
 import { StandardCard } from "@/components/study/standard-card";
 import { Button } from "@/components/ui/button";
 import { getLessons, getStandards } from "@/lib/content/load";
@@ -16,6 +18,9 @@ export default function Home() {
 
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 animate-fade-in px-4 pt-12 pb-20 sm:px-6 md:pt-20">
+      <Suspense fallback={null}>
+        <AccountDeletedNotice />
+      </Suspense>
       <section className="space-y-5">
         <p className="text-sm font-semibold tracking-[0.14em] text-primary uppercase">
           AAOIFI CPSS exam prep
@@ -28,6 +33,10 @@ export default function Home() {
           examples and quick revision pages.
         </p>
       </section>
+
+      <Suspense fallback={null}>
+        <HomeExamCountdown />
+      </Suspense>
 
       {first ? (
         <div className="mt-10">

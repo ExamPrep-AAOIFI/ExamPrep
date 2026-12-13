@@ -1,6 +1,12 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
+import {
+  CHOOSE_USERNAME_PATH,
+  USERNAME_COOKIE,
+  USERNAME_EXEMPT_PATHS,
+} from "@/lib/auth/username-gate";
+
 import { getSupabaseEnv } from "./env";
 
 /**
@@ -56,6 +62,37 @@ export async function updateSession(request: NextRequest) {
     return redirectWithCookies(request, "/profile", supabaseResponse);
   }
 
+  // Signed-in users without a username choose one before using the app.
+  // A cookie holding their id skips the lookup once a username is known.
+  const userId = typeof data?.claims?.sub === "string" ? data.claims.sub : null;
+  if (
+    userId &&
+    request.method === "GET" &&
+    !USERNAME_EXEMPT_PATHS.some((path) => matches(pathname, path)) &&
+    request.cookies.get(USERNAME_COOKIE)?.value !== userId
+  ) {
+    const { data: profile, error } = await supabase
+      .from("profiles")
+      .select("username")
+      .eq("id", userId)
+      .maybeSingle();
+    // On an error (for example, the profile migration has not been run)
+    // there is no gate, rather than a locked-out app.
+    if (!error && profile && !profile.username) {
+      const target = `${CHOOSE_USERNAME_PATH}?next=${encodeURIComponent(pathname + request.nextUrl.search)}`;
+      return redirectWithCookies(request, target, supabaseResponse);
+    }
+    if (!error && profile?.username) {
+      supabaseResponse.cookies.set(USERNAME_COOKIE, userId, {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+        path: "/",
+        maxAge: 60 * 60 * 24 * 30,
+      });
+    }
+  }
+
   // Always return supabaseResponse as is, so the refreshed cookies reach the
   // browser.
   return supabaseResponse;
@@ -84,9 +121,7 @@ function redirectWithCookies(
   to: string,
   from: NextResponse,
 ) {
-  const url = request.nextUrl.clone();
-  url.pathname = to;
-  url.search = "";
+  const url = new URL(to, request.nextUrl.origin);
   const response = NextResponse.redirect(url);
   from.cookies.getAll().forEach((cookie) => response.cookies.set(cookie));
   from.headers.forEach((value, key) => {

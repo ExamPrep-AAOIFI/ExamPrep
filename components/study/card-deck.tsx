@@ -15,6 +15,8 @@ import {
 
 import { Button } from "@/components/ui/button";
 import type { CardMeta, CardType } from "@/lib/content/cards";
+
+import { CardTools } from "./lesson-marks";
 import { cn } from "@/lib/utils";
 
 /*
@@ -149,6 +151,8 @@ export function CardDeck({
   useEffect(() => {
     if (mode !== "cards") return;
     const cardOf = (id: string) => {
+      const n = /^card-(\d+)$/.exec(id);
+      if (n) return Number(n[1]) - 1 < cards.length ? Number(n[1]) - 1 : -1;
       const el = document.getElementById(id);
       const section = el?.closest<HTMLElement>("section[data-card]");
       return section ? Number(section.dataset.index) : -1;
@@ -167,7 +171,7 @@ export function CardDeck({
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
-  }, [mode]);
+  }, [mode, cards.length]);
 
   // Arrow keys move between cards, except in fields and sideways tables.
   useEffect(() => {
@@ -188,9 +192,13 @@ export function CardDeck({
   useEffect(() => {
     const id = decodeURIComponent(location.hash.slice(1));
     if (!id) return;
-    const section = document.getElementById(id)?.closest<HTMLElement>("section[data-card]");
+    // "#card-3" (a card without a heading, e.g. from a bookmark) or a heading id.
+    const n = /^card-(\d+)$/.exec(id);
+    const section = n
+      ? document.querySelector<HTMLElement>(`section[data-index="${Number(n[1]) - 1}"]`)
+      : document.getElementById(id)?.closest<HTMLElement>("section[data-card]");
     if (!section) return;
-    anchor.current = id;
+    anchor.current = n ? null : id;
     moved.current = true;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reads the URL once, after hydration
     setIndex(Number(section.dataset.index));
@@ -220,6 +228,7 @@ export function LessonCard({
   const active = index === current;
   const cardsMode = mode === "cards";
   const title = cards[index]?.title ?? "";
+  const key = cards[index]?.key ?? `card-${index + 1}`;
 
   return (
     <section
@@ -238,6 +247,7 @@ export function LessonCard({
     >
       {type === "overview" ? overview : null}
       {children}
+      <CardTools cardKey={key} title={title} />
       {type === "summary" ? quiz : null}
       {type === "summary" && cardsMode ? <NextLessonCard /> : null}
     </section>

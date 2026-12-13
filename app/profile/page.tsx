@@ -1,20 +1,22 @@
+import { LogOut } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
 import { logOut } from "@/app/auth/actions";
 import { AppearanceSettings } from "@/components/appearance/appearance-settings";
 import { FormMessage } from "@/components/auth/form-message";
+import { AboutSection } from "@/components/profile/about-section";
+import { DailyGoalSection } from "@/components/profile/daily-goal-section";
+import { DataSection } from "@/components/profile/data-section";
+import { GoalSection } from "@/components/profile/goal-section";
+import { MarksSection } from "@/components/profile/marks-section";
+import { ProfileHeader } from "@/components/profile/profile-header";
+import { ProfileSection } from "@/components/profile/profile-section";
+import { QuickStats } from "@/components/profile/quick-stats";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { getCurrentUser } from "@/lib/auth/profile";
+import { getProfileData } from "@/lib/profile/data";
 
 export const metadata: Metadata = {
   title: "Profile",
@@ -22,69 +24,38 @@ export const metadata: Metadata = {
 
 export default function ProfilePage() {
   return (
-    <main className="flex flex-1 flex-col items-center gap-6 px-4 py-12 sm:px-6 md:px-8">
-      <Card className="w-full max-w-md md:max-w-lg md:py-10">
-        <CardHeader className="gap-2 md:px-10">
-          <CardTitle className="text-2xl font-bold tracking-tight md:text-3xl">
-            Your profile
-          </CardTitle>
-          <CardDescription className="text-base">
-            Your account details.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="md:px-10">
-          <Suspense
-            fallback={
-              <p className="text-base text-muted-foreground" role="status">
-                Loading your profile…
-              </p>
-            }
-          >
-            <ProfileDetails />
-          </Suspense>
-        </CardContent>
-      </Card>
-
-      <Card
-        aria-labelledby="appearance-heading"
-        className="w-full max-w-md md:max-w-lg md:py-10"
-        role="region"
+    <main className="mx-auto w-full max-w-2xl flex-1 animate-fade-in px-4 pt-8 pb-20 sm:px-6 md:pt-12">
+      <Suspense
+        fallback={
+          <p className="text-base text-muted-foreground" role="status">
+            Loading your profile…
+          </p>
+        }
       >
-        <CardHeader className="gap-2 md:px-10">
-          <CardTitle
-            id="appearance-heading"
-            className="text-2xl font-bold tracking-tight"
-          >
-            Appearance
-          </CardTitle>
-          <CardDescription className="text-base">
-            Saved on this device.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="md:px-10">
-          <AppearanceSettings idPrefix="profile" />
-        </CardContent>
-      </Card>
+        <Profile />
+      </Suspense>
     </main>
   );
 }
 
-const ROLE_LABELS = {
-  student: "Student",
-  reviewer: "Reviewer",
-  admin: "Admin",
-} as const;
-
-async function ProfileDetails() {
+async function Profile() {
   // Reads the login cookies, so this runs on every request. proxy.ts already
   // redirects signed-out visitors; this check is a second line of defence.
   const user = await getCurrentUser();
-  if (!user) {
-    redirect("/login");
-  }
+  if (!user) redirect("/login");
+  const data = await getProfileData(user);
 
   return (
     <div className="grid gap-6">
+      <ProfileHeader
+        id={user.id}
+        name={user.displayName}
+        username={user.username}
+        avatarUrl={user.avatarUrl}
+        role={user.role}
+        email={user.email}
+      />
+
       {!user.hasProfile ? (
         <FormMessage type="info">
           Your profile hasn&apos;t been created yet, so some details are
@@ -92,33 +63,44 @@ async function ProfileDetails() {
         </FormMessage>
       ) : null}
 
-      <dl className="grid gap-4 text-base sm:grid-cols-[auto_1fr] sm:gap-x-6">
-        <dt className="text-muted-foreground">Name</dt>
-        <dd className="-mt-3 font-medium [overflow-wrap:anywhere] sm:mt-0">
-          {user.displayName}
-        </dd>
-        <dt className="text-muted-foreground">Email</dt>
-        <dd className="-mt-3 font-medium [overflow-wrap:anywhere] sm:mt-0">
-          {user.email}
-        </dd>
-        <dt className="text-muted-foreground">Role</dt>
-        <dd className="-mt-3 sm:mt-0">
-          <span className="inline-flex rounded-full bg-secondary px-3 py-1 text-sm font-medium">
-            {ROLE_LABELS[user.role]}
-          </span>
-        </dd>
-      </dl>
+      <ProfileSection id="goal" title="My goal">
+        <GoalSection goal={user.goal} examDate={user.examDate} today={data.today} />
+      </ProfileSection>
 
-      <div className="grid gap-3 sm:grid-cols-2">
-        <Button asChild variant="outline" size="lg" className="h-12 text-base">
-          <Link href="/">Home</Link>
+      <ProfileSection id="daily-goal" title="Daily goal and streak">
+        <DailyGoalSection goal={user.dailyGoalMinutes} streak={data.streak} />
+      </ProfileSection>
+
+      <ProfileSection id="stats" title="Quick stats">
+        <QuickStats stats={data.stats} />
+      </ProfileSection>
+
+      <ProfileSection id="bookmarks" title="Bookmarks and notes">
+        <MarksSection bookmarks={data.bookmarks} notes={data.notes} />
+      </ProfileSection>
+
+      <ProfileSection id="appearance" title="Appearance" description="Saved on this device.">
+        <AppearanceSettings idPrefix="profile" />
+      </ProfileSection>
+
+      <ProfileSection id="about" title="About">
+        <AboutSection />
+      </ProfileSection>
+
+      <ProfileSection
+        id="my-data"
+        title="My data"
+        description="Download everything we store about you, or delete your account."
+      >
+        <DataSection />
+      </ProfileSection>
+
+      <form action={logOut}>
+        <Button type="submit" variant="outline" size="lg" className="w-full">
+          <LogOut aria-hidden />
+          Sign out
         </Button>
-        <form action={logOut}>
-          <Button type="submit" size="lg" className="h-12 w-full text-base">
-            Log out
-          </Button>
-        </form>
-      </div>
+      </form>
     </div>
   );
 }

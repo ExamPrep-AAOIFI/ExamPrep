@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { AuthCard } from "@/components/auth/auth-card";
+import { DISCLAIMER_SHORT } from "@/lib/legal";
 
 import { SignupForm } from "./signup-form";
 
@@ -24,6 +25,12 @@ export default function SignupPage() {
       }
     >
       <SignupForm />
+      <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
+        {DISCLAIMER_SHORT}{" "}
+        <Link href="/disclaimer" className="font-medium text-primary underline underline-offset-4">
+          Read the disclaimer
+        </Link>
+      </p>
     </AuthCard>
   );
 }

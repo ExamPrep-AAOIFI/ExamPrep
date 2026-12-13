@@ -1,0 +1,49 @@
+import { NextResponse } from "next/server";
+
+import { getCurrentUser } from "@/lib/auth/profile";
+import { createClient } from "@/lib/supabase/server";
+
+/*
+ * "Download my data": everything we store about the signed-in user, as a
+ * JSON file. Read with the user's own session, so row-level security
+ * guarantees it holds only their rows.
+ */
+
+/** Tables to export, with the column that holds the user's id. */
+const TABLES = [
+  ["lesson_progress", "user_id"],
+  ["quiz_attempts", "user_id"],
+  ["daily_activity", "user_id"],
+  ["lesson_bookmarks", "user_id"],
+  ["lesson_notes", "user_id"],
+] as const;
+
+export async function GET() {
+  const user = await getCurrentUser();
+  if (!user) {
+    return NextResponse.json({ error: "Please log in first." }, { status: 401 });
+  }
+  const supabase = await createClient();
+  const { data: profile } = await supabase.from("profiles").select("*").eq("id", user.id).maybeSingle();
+
+  const tables: Record<string, unknown> = {};
+  for (const [table, column] of TABLES) {
+    const { data, error } = await supabase.from(table).select("*").eq(column, user.id);
+    tables[table] = error ? { error: "Not available" } : data;
+  }
+
+  const body = {
+    exported_at: new Date().toISOString(),
+    account: { id: user.id, email: user.email },
+    profile,
+    ...tables,
+  };
+  const date = new Date().toISOString().slice(0, 10);
+  return new NextResponse(JSON.stringify(body, null, 2), {
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Content-Disposition": `attachment; filename="studyhub-my-data-${date}.json"`,
+      "Cache-Control": "no-store",
+    },
+  });
+}
