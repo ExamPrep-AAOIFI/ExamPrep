@@ -14,4 +14,6 @@ export const profileRoutes = {
   messages: "/profile/messages",
   whatsNew: "/profile/whats-new",
   about: "/profile/about",
+  licences: "/profile/about/licences",
+  licence: (slug: string) => `/profile/about/licences/${slug}`,
 };

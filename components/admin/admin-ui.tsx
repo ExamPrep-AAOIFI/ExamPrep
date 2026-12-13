@@ -152,15 +152,21 @@ export function EmptyState({ icon, children }: { icon?: React.ReactNode; childre
 }
 
 /** A warning box (for "not set up yet" and load errors). */
-export function AdminNotice({ tone = "warning", children }: { tone?: "warning" | "info"; children: React.ReactNode }) {
+export function AdminNotice({
+  tone = "warning",
+  children,
+}: {
+  tone?: "warning" | "info" | "error";
+  children: React.ReactNode;
+}) {
   return (
     <p
-      role={tone === "warning" ? "alert" : "status"}
+      role={tone === "info" ? "status" : "alert"}
       className={cn(
         "rounded-xl border px-4 py-3 leading-relaxed",
-        tone === "warning"
-          ? "border-warning bg-warning-soft text-warning-strong"
-          : "border-info bg-info-soft text-info-strong",
+        tone === "warning" && "border-warning bg-warning-soft text-warning-strong",
+        tone === "info" && "border-info bg-info-soft text-info-strong",
+        tone === "error" && "border-invalid bg-invalid-soft text-invalid-strong",
       )}
     >
       {children}

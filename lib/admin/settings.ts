@@ -31,3 +31,8 @@ export const QUALITY_EASY_ABOVE = 0.95;
 
 /** Periods on the stats page, in days. */
 export const STATS_PERIODS = [7, 30, 90] as const;
+
+/** Warn admins when the content editor's GitHub token expires within this many days. */
+export const TOKEN_WARNING_DAYS = 14;
+/** Check the token's expiry again (one small GitHub call) after this many hours. */
+export const TOKEN_CHECK_HOURS = 12;
