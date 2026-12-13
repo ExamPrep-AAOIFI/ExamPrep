@@ -12,8 +12,15 @@ An exam prep web app for the AAOIFI CPSS (Shari'ah Standards) exam.
 
 ## Design
 
-- Mobile-first. The app must work well on phones; design for small screens
-  first, then scale up with `sm:` / `md:` / `lg:` breakpoints.
+- The app must work well on phones (iPhone and Android), tablets and
+  laptops/desktops.
+- Design mobile-first, then adapt layouts for tablet (`md:`, around 768px) and
+  laptop (`lg:`, 1024px and up) using Tailwind responsive classes.
+- Content must not stretch too wide on large screens: give it a max width
+  (for example `max-w-md`, `max-w-2xl`).
+- Tap targets must be large enough for touch: at least 44px tall.
+- Test every new screen at 375px, 768px and 1280px widths.
+- Support Safari (iOS), Chrome (Android) and current desktop browsers.
 - Use shadcn/ui components from `components/ui` where they fit.
 
 ## Exam rules
