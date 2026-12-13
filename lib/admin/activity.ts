@@ -19,6 +19,8 @@ export const ACTIVITY_ACTIONS = {
   message_reply: "Message replied to",
   message_status: "Message status changed",
   exam_settings: "Exam settings changed",
+  certificates_enabled: "Certificates turned on or off",
+  certificate_revoke: "Certificate revoked",
 } as const;
 
 export type ActivityAction = keyof typeof ACTIVITY_ACTIONS;
@@ -48,6 +50,10 @@ export function activityDetails(action: string, details: Record<string, unknown>
       return details.reply ? `“${s(details.reply)}”` : "";
     case "export":
       return `${s(details.kind)} · ${s(details.rows)} rows`;
+    case "certificates_enabled":
+      return details.to ? "Turned on" : "Turned off";
+    case "certificate_revoke":
+      return details.reason ? `Reason: ${s(details.reason)}` : "";
     case "exam_settings": {
       const before = (details.before ?? {}) as Record<string, unknown>;
       const after = (details.after ?? {}) as Record<string, unknown>;

@@ -39,6 +39,13 @@ export default function PrivacyPage() {
           name, username and photo.
         </li>
         <li>
+          Your standard tests (questions drawn, answers, score) and the
+          standards you completed. If you earn the completion certificate:
+          its ID, the name printed on it and the completion date. Anyone with
+          its link or ID can check whether it is valid and see that name and
+          date, nothing else.
+        </li>
+        <li>
           The weekly league: your points are worked out from your challenges.
           Other students see your name, username, photo and points on the
           leaderboard (and among last week&apos;s top 3), unless you choose

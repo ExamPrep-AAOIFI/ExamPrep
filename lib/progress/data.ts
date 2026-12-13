@@ -7,6 +7,7 @@ import { getLessons, getStandards } from "@/lib/content/load";
 import { routes } from "@/lib/content/routes";
 import { ATTEMPT_COLUMNS, buildResults, type AttemptRow } from "@/lib/learning/attempts";
 import { computeStatuses, type ProgressRow } from "@/lib/learning/progress";
+import { isStandardOpen, readStandardAccess, standardOrder } from "@/lib/learning/standard-access";
 import type { LessonStatus } from "@/lib/learning/types";
 import { buildPracticeResults, PRACTICE_COLUMNS, type PracticeAttemptRow } from "@/lib/practice/quiz";
 import { findQuestion } from "@/lib/practice/review";
@@ -128,11 +129,14 @@ export async function getProgress(db: Db, user: CurrentUser): Promise<ProgressDa
   const attempts = (quizzes.data ?? []) as AttemptRow[];
   const lessons: LessonLine[] = [];
   const passedSet = new Set<string>();
+  const access = await readStandardAccess(db, user.id);
+  const order = standardOrder();
   for (const standard of getStandards()) {
     const list = getLessons(standard.slug);
     const statuses = computeStatuses(
       list.length,
       rows.filter((r) => r.standard === standard.slug).map((r) => ({ ...r, lesson: Number(r.lesson) })),
+      isStandardOpen(standard.slug, order, access),
     );
     for (const s of statuses) {
       if (s.status === "passed") passedSet.add(`${standard.slug}:${s.position}`);

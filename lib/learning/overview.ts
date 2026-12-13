@@ -8,6 +8,7 @@ import { getSupabaseEnv } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 
 import { computeStatuses, nextLesson, type LessonProgress, type ProgressRow } from "./progress";
+import { getStandardAccess, isStandardOpen, standardOrder } from "./standard-access";
 import type { StandardStatus } from "./types";
 
 /*
@@ -25,11 +26,25 @@ export type StandardOverview = {
   status: StandardStatus;
   lessons: LessonProgress[];
   next: LessonProgress | undefined;
+  /** False until the previous standard's test is passed. */
+  open: boolean;
+  /** Every lesson passed, standard test not passed yet. */
+  testReady: boolean;
 };
 
-/** A standard's status from its lessons. Pure. */
-export function standardStatus(lessons: LessonProgress[], rows: ProgressRow[]): StandardStatus {
-  if (lessons.length > 0 && lessons.every((l) => l.status === "passed")) return "completed";
+/**
+ * A standard's status. Pure. Completed once its standard test is passed
+ * (`completed`); before that, In progress as soon as anything is stored.
+ * Without the completions table (`gated` false) all lessons passed counts.
+ */
+export function standardStatus(
+  lessons: LessonProgress[],
+  rows: ProgressRow[],
+  completed: boolean,
+  gated = true,
+): StandardStatus {
+  if (completed) return "completed";
+  if (!gated && lessons.length > 0 && lessons.every((l) => l.status === "passed")) return "completed";
   return rows.length > 0 ? "in_progress" : "not_started";
 }
 
@@ -46,19 +61,26 @@ export const getLearningOverview = cache(async (user: CurrentUser | null): Promi
     return null;
   }
   const rows = (data ?? []) as (ProgressRow & { standard: string })[];
+  const access = await getStandardAccess(user.id, db);
+  const order = standardOrder();
   return getStandards().map((s) => {
     const total = getLessons(s.slug).length;
     const mine = rows.filter((r) => r.standard === s.slug && r.lesson <= total);
-    const lessons = computeStatuses(total, mine);
+    const open = isStandardOpen(s.slug, order, access);
+    const lessons = computeStatuses(total, mine, open);
+    const completed = access.completions.has(s.slug);
+    const allPassed = total > 0 && lessons.every((l) => l.status === "passed");
     return {
       slug: s.slug,
       label: s.label,
       title: s.title,
       total,
       passed: lessons.filter((l) => l.status === "passed").length,
-      status: standardStatus(lessons, mine),
+      status: standardStatus(lessons, mine, completed, access.gated),
       lessons,
       next: nextLesson(lessons),
+      open,
+      testReady: access.gated && allPassed && !completed,
     };
   });
 });

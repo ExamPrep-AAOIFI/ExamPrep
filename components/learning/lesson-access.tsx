@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { LessonTabLink } from "@/components/study/lesson-tabs";
 import { routes } from "@/lib/content/routes";
 import { getPathProgress } from "@/lib/learning/progress";
+import { previousStandard } from "@/lib/learning/standard-access";
 import { PASS_MARK, QUESTIONS_PER_ATTEMPT } from "@/lib/learning/settings";
 
 /*
@@ -22,11 +23,14 @@ async function lessonStatus(slug: string, position: number) {
 
 /** On the opening card of a locked lesson: what Preview means. */
 export async function LessonPreviewNotice({ slug, position }: { slug: string; position: number }) {
-  const { lesson } = await lessonStatus(slug, position);
+  const { progress, lesson } = await lessonStatus(slug, position);
   if (lesson?.status !== "locked") return null;
+  const unlock = progress.open
+    ? `the Lesson ${position - 1} quiz`
+    : `the ${previousStandard(slug)?.label ?? "previous"} standard test`;
   return (
     <Notice className="mb-8" title="Preview">
-      This lesson unlocks when you pass the Lesson {position - 1} quiz. You can
+      This lesson unlocks when you pass {unlock}. You can
       read it now, but reading in Preview doesn&apos;t count towards your
       progress, and its quiz isn&apos;t available yet.
     </Notice>
@@ -44,7 +48,9 @@ export async function LessonQuizPanel({ slug, position }: { slug: string; positi
     body = (
       <p className="flex items-start gap-2 text-muted-foreground">
         <Lock aria-hidden className="mt-1 size-4 shrink-0" />
-        Pass the Lesson {position - 1} quiz to unlock this lesson and its quiz.
+        {progress.open
+          ? `Pass the Lesson ${position - 1} quiz to unlock this lesson and its quiz.`
+          : `Pass the ${previousStandard(slug)?.label ?? "previous"} standard test to unlock this standard's quizzes.`}
       </p>
     );
   } else if (!progress.user) {
