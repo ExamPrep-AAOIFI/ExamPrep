@@ -1,6 +1,6 @@
 import "server-only";
 
-import { getStandard } from "@/lib/content/load";
+import { getAnyStandard } from "@/lib/content/load";
 import { hasSupabaseAdmin } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { getSupabaseEnv } from "@/lib/supabase/env";
@@ -57,5 +57,5 @@ export async function editorContext(
 
 /** "SS 1" for a slug. */
 export function standardLabel(slug: string): string {
-  return getStandard(slug)?.label ?? slug;
+  return getAnyStandard(slug)?.label ?? slug;
 }

@@ -7,7 +7,7 @@ import { ListGroup, ListRow } from "@/components/ui/list-row";
 import { PageShell } from "@/components/ui/page";
 import { requireStaff } from "@/lib/admin/auth";
 import { adminRoutes } from "@/lib/admin/routes";
-import { getStandard, getTerms } from "@/lib/content/load";
+import { getAllTerms, getAnyStandard } from "@/lib/content/load";
 
 import { AdminLoading } from "../../../loading-text";
 
@@ -26,9 +26,9 @@ export default function ContentTermsPage({ params }: PageProps<"/admin/content/[
 async function Terms({ params }: Pick<PageProps<"/admin/content/[standard]/terms">, "params">) {
   await requireStaff();
   const { standard: slug } = await params;
-  const standard = getStandard(slug);
+  const standard = getAnyStandard(slug);
   if (!standard) notFound();
-  const terms = [...getTerms(slug)].sort((a, b) => a.term.localeCompare(b.term));
+  const terms = [...getAllTerms(slug)].sort((a, b) => a.term.localeCompare(b.term));
   return (
     <>
       <AdminHeader

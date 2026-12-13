@@ -21,7 +21,7 @@ import {
 import { formatDate } from "@/lib/admin/format";
 import { reportStandardLabel, reportTarget } from "@/lib/admin/reports";
 import { adminRoutes } from "@/lib/admin/routes";
-import { getStandards } from "@/lib/content/load";
+import { getAllStandards } from "@/lib/content/load";
 import { REPORT_STATUSES, REPORT_TYPES, reportTypeLabel } from "@/lib/reports";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
@@ -105,7 +105,7 @@ async function ReportsInbox({ searchParams }: Pick<PageProps<"/admin/reports">, 
           <Field id="filter-standard" label="Standard">
             <select id="filter-standard" name="standard" defaultValue={filters.standard ?? ""} className={selectClass}>
               <option value="">All standards</option>
-              {getStandards().map((s) => (
+              {getAllStandards().map((s) => (
                 <option key={s.slug} value={s.slug}>
                   {s.label}: {s.title}
                 </option>

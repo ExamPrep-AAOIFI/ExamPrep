@@ -1,4 +1,5 @@
 # One card per term. A term used by several standards keeps one card; add the new standard to `appears_in`.
+status: published
 terms:
   - id: sarf
     term: Ṣarf

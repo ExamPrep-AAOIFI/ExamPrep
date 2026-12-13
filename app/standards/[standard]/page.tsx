@@ -16,10 +16,14 @@ import {
   getStandards,
   getTerms,
 } from "@/lib/content/load";
+import { atLeastOne } from "@/lib/content/lesson-page";
 import { routes } from "@/lib/content/routes";
 
 export function generateStaticParams() {
-  return getStandards().map((s) => ({ standard: s.slug }));
+  return atLeastOne(
+    getStandards().map((s) => ({ standard: s.slug })),
+    { standard: "none" },
+  );
 }
 
 export async function generateMetadata({

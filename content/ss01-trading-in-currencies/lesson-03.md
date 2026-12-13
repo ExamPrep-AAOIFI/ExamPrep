@@ -4,7 +4,7 @@ standard: SS01
 order: 3
 title: Possession in currency exchange
 covers: ["2/6", "2/6/1", "2/6/2", "2/6/3", "2/6/4", "2/6/5"]
-status: in_review
+status: published
 estimated_minutes: 18
 goals:
   - Explain why possession of the whole amount is required, and the effect of partial possession

@@ -10,7 +10,7 @@ import { requireStaff } from "@/lib/admin/auth";
 import { splitKeyPoints } from "@/lib/admin/content-files";
 import { loadSource } from "@/lib/admin/content-source";
 import { adminRoutes } from "@/lib/admin/routes";
-import { getLessonMetas, getStandard, getTerms } from "@/lib/content/load";
+import { getAllLessons, getAllTerms, getAnyStandard } from "@/lib/content/load";
 
 import { AdminLoading } from "../../loading-text";
 
@@ -29,9 +29,9 @@ export default function ContentStandardPage({ params }: PageProps<"/admin/conten
 async function StandardContent({ params }: Pick<PageProps<"/admin/content/[standard]">, "params">) {
   await requireStaff();
   const { standard: slug } = await params;
-  const standard = getStandard(slug);
+  const standard = getAnyStandard(slug);
   if (!standard) notFound();
-  const lessons = getLessonMetas(slug);
+  const lessons = getAllLessons(slug);
   const keyPoints = standard.keyPointsFile
     ? await loadSource(`content/${standard.folder}/${standard.keyPointsFile}`)
     : null;
@@ -76,7 +76,7 @@ async function StandardContent({ params }: Pick<PageProps<"/admin/content/[stand
               href={adminRoutes.contentTerms(slug)}
               icon={<BookA />}
               title="Terms"
-              details={`${getTerms(slug).length} terms`}
+              details={`${getAllTerms(slug).length} terms`}
             />
           </ListGroup>
         </PageSection>

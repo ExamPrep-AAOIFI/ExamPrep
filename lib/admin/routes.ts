@@ -26,6 +26,16 @@ export const adminRoutes = {
     withQuery(`/admin/content/${standard}/lessons/${lesson}/questions/${encodeURIComponent(id)}`, { report }),
   edits: (query?: Record<string, string | undefined>) => withQuery("/admin/edits", query),
   edit: (id: string) => `/admin/edits/${id}`,
+  // Insights and publishing
+  stats: (query?: Record<string, string | undefined>) => withQuery("/admin/stats", query),
+  quality: (query?: Record<string, string | undefined>) => withQuery("/admin/quality", query),
+  exports: "/admin/exports",
+  exportFile: (kind: "users" | "reports" | "quiz-results") => `/admin/export/${kind}`,
+  publish: "/admin/publish",
+  preview: (standard: string) => `/admin/preview/${standard}`,
+  previewLesson: (standard: string, lesson: number) => `/admin/preview/${standard}/lessons/${lesson}`,
+  previewKeyPoints: (standard: string) => `/admin/preview/${standard}/key-points`,
+  previewTerms: (standard: string) => `/admin/preview/${standard}/terms`,
 };
 
 function withQuery(path: string, query?: Record<string, string | undefined>) {

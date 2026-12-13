@@ -8,7 +8,7 @@ import { AdminHeader, Pill } from "@/components/admin/admin-ui";
 import { PageShell } from "@/components/ui/page";
 import { requireStaff } from "@/lib/admin/auth";
 import { adminRoutes } from "@/lib/admin/routes";
-import { getLesson, getStandard } from "@/lib/content/load";
+import { getAllLessons, getAnyStandard } from "@/lib/content/load";
 import { getQuestions } from "@/lib/learning/questions";
 import { cn } from "@/lib/utils";
 
@@ -43,8 +43,8 @@ async function Questions({ params }: Pick<PageProps<"/admin/questions/[standard]
   await requireStaff();
   const { standard: slug, lesson } = await params;
   const position = Number(lesson);
-  const standard = getStandard(slug);
-  const found = standard && Number.isInteger(position) ? getLesson(slug, position) : undefined;
+  const standard = getAnyStandard(slug);
+  const found = standard && Number.isInteger(position) ? getAllLessons(slug)[position - 1] : undefined;
   if (!standard || !found) notFound();
   const questions = getQuestions(slug, position);
 
@@ -53,7 +53,7 @@ async function Questions({ params }: Pick<PageProps<"/admin/questions/[standard]
       <AdminHeader
         back={{ href: adminRoutes.home, label: "Admin" }}
         title={`${standard.label}, Lesson ${position} quiz`}
-        description={`${found.lesson.title} · ${questions.length} questions`}
+        description={`${found.title} · ${questions.length} questions`}
       />
       <ol className="mt-6 grid gap-4">
         {questions.map((q, i) => (

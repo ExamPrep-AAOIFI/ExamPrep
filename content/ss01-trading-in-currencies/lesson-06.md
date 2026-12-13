@@ -4,7 +4,7 @@ standard: SS01
 order: 6
 title: Exchanging debts, remittances and practices of institutions
 covers: ["2/10", "2/10/1", "2/10/2", "2/11", "2/12", "2/12/1", "2/12/2"]
-status: in_review
+status: published
 estimated_minutes: 16
 goals:
   - Explain when debts in different currencies may be settled against each other

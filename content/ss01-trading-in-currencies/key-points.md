@@ -2,7 +2,7 @@
 id: SS01-KP
 standard: SS01
 title: SS 1 key points
-status: in_review
+status: published
 ---
 
 ## Scope

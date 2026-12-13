@@ -299,22 +299,31 @@ export function replaceQuestion(source: string, id: string, q: QuestionFields): 
 
 // --- Status (publishing) -----------------------------------------------------
 
-/** Sets `status:` in a Markdown file's front matter or a YAML file's top level. */
-export function setStatus(source: string, path: string, status: string): string | null {
+export const PUBLISH_STATUSES = ["draft", "in_review", "published"] as const;
+export type PublishStatus = (typeof PUBLISH_STATUSES)[number];
+
+const STATUS_LINE = /^status:[ \t]*[^\s#]*/m;
+
+/**
+ * Sets `status:` in a Markdown file's front matter or at the top level of a
+ * YAML file, changing only that line (a comment after it stays). Adds the
+ * line when the file has none (terms.yaml).
+ */
+export function setStatus(source: string, path: string, status: PublishStatus): string | null {
+  if (!(PUBLISH_STATUSES as readonly string[]).includes(status)) return null;
   if (path.endsWith(".md")) {
     const fm = FRONT_MATTER.exec(source);
     if (!fm) return null;
-    const doc = yamlDoc(fm[1]);
-    doc.set("status", status);
-    return replaceFrontMatter(source, doc.toString(TO_STRING));
+    const yaml = STATUS_LINE.test(fm[1]) ? fm[1].replace(STATUS_LINE, `status: ${status}`) : `${fm[1]}\nstatus: ${status}`;
+    return source.slice(0, fm.index) + fm[0].replace(fm[1], yaml) + source.slice(fm.index + fm[0].length);
   }
-  const doc = yamlDoc(source);
-  if (!isMap(doc.contents)) return null;
-  if (doc.has("status")) {
-    doc.set("status", status);
-    return doc.toString(TO_STRING);
-  }
-  // terms.yaml has no status yet: add it as the first key, after any
-  // leading comment.
+  if (STATUS_LINE.test(source)) return source.replace(STATUS_LINE, `status: ${status}`);
+  // No status yet: add it as the first key, after any leading comments.
   return source.replace(/^((?:#.*\r?\n)*)/, `$1status: ${status}\n`);
+}
+
+/** The current `status:` of a file (as setStatus reads it), or "draft". */
+export function readStatus(source: string, path: string): string {
+  const text = path.endsWith(".md") ? (FRONT_MATTER.exec(source)?.[1] ?? "") : source;
+  return /^status:[ \t]*([^\s#]+)/m.exec(text)?.[1].replace(/^["']|["']$/g, "") ?? "draft";
 }

@@ -23,18 +23,23 @@ import type {
  *
  * The questions/ folders are deliberately never read here: question answers
  * must not reach the browser before a student has answered.
+ *
+ * Publishing: the plain loaders (getStandards, getLessons, getKeyPoints,
+ * getTerms, ...) return only what students may see, so student pages never
+ * prerender unpublished content. Staff pages use the getAll* / getAny*
+ * loaders, which return everything with its status.
+ *
+ * Lessons are published in order: students see lessons 1..n while each of
+ * them is published, and nothing after the first unpublished one. Lesson
+ * numbers, question files and saved progress are all keyed by position,
+ * so this keeps every number stable (lesson 3 is always lesson 3).
  */
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
-/**
- * Whether students may see content with this status. Everything is shown
- * while the app is in development (see content/README.md). Switch this to
- * `status === "published"` before launch.
- */
+/** Whether students may see content with this status: only Published. */
 export function isVisibleToStudents(status: ContentStatus): boolean {
-  void status;
-  return true;
+  return status === "published";
 }
 
 type Raw = Record<string, unknown>;
@@ -66,7 +71,8 @@ function read(...parts: string[]): string {
   return readFileSync(path.join(CONTENT_DIR, ...parts), "utf8");
 }
 
-export const getStandards = cache((): Standard[] => {
+/** Every standard, whatever its status (staff pages). */
+export const getAllStandards = cache((): Standard[] => {
   return readdirSync(CONTENT_DIR, { withFileTypes: true })
     .filter((d) => d.isDirectory() && /^[a-z]+\d+/.test(d.name))
     .map((d) => {
@@ -90,9 +96,18 @@ export const getStandards = cache((): Standard[] => {
         termsFile: raw.terms ? str(raw.terms) : undefined,
       } satisfies Standard;
     })
-    .filter((s) => isVisibleToStudents(s.status))
     .sort((a, b) => a.number - b.number);
 });
+
+/** A standard by slug, whatever its status (staff pages). */
+export const getAnyStandard = cache((slug: string): Standard | undefined =>
+  getAllStandards().find((s) => s.slug === slug),
+);
+
+/** The standards students may see. */
+export const getStandards = cache((): Standard[] =>
+  getAllStandards().filter((s) => isVisibleToStudents(s.status)),
+);
 
 export const getStandard = cache((slug: string): Standard | undefined =>
   getStandards().find((s) => s.slug === slug),
@@ -117,13 +132,22 @@ const loadLesson = cache((folder: string, file: string): Lesson => {
   };
 });
 
-/** Lessons in the order given by standard.yaml. */
-export const getLessons = cache((slug: string): Lesson[] => {
-  const standard = getStandard(slug);
+/** Every lesson of any standard, in the order given by standard.yaml (staff pages). */
+export const getAllLessons = cache((slug: string): Lesson[] => {
+  const standard = getAnyStandard(slug);
   if (!standard) return [];
-  return standard.lessonFiles
-    .map((file) => loadLesson(standard.folder, file))
-    .filter((l) => isVisibleToStudents(l.status));
+  return standard.lessonFiles.map((file) => loadLesson(standard.folder, file));
+});
+
+/**
+ * The lessons students may see, in order: the published lessons up to the
+ * first one that isn't (see the note at the top).
+ */
+export const getLessons = cache((slug: string): Lesson[] => {
+  if (!getStandard(slug)) return [];
+  const all = getAllLessons(slug);
+  const firstHidden = all.findIndex((l) => !isVisibleToStudents(l.status));
+  return firstHidden === -1 ? all : all.slice(0, firstHidden);
 });
 
 export function getLessonMetas(slug: string): LessonMeta[] {
@@ -150,8 +174,16 @@ export function getLesson(slug: string, position: number) {
   };
 }
 
+/** The key points students may see (published, in a published standard). */
 export const getKeyPoints = cache((slug: string): KeyPoints | undefined => {
-  const standard = getStandard(slug);
+  if (!getStandard(slug)) return undefined;
+  const keyPoints = getAnyKeyPoints(slug);
+  return keyPoints && isVisibleToStudents(keyPoints.status) ? keyPoints : undefined;
+});
+
+/** A standard's key points whatever their status (staff pages). */
+export const getAnyKeyPoints = cache((slug: string): KeyPoints | undefined => {
+  const standard = getAnyStandard(slug);
   if (!standard?.keyPointsFile) return undefined;
   const { data, body } = splitFrontMatter(
     read(standard.folder, standard.keyPointsFile),
@@ -168,12 +200,33 @@ export const getKeyPoints = cache((slug: string): KeyPoints | undefined => {
   return { title: str(data.title), status: status(data.status), sections };
 });
 
+/** The terms students may see (terms.yaml published, in a published standard). */
 export const getTerms = cache((slug: string): Term[] => {
-  const standard = getStandard(slug);
-  if (!standard?.termsFile) return [];
-  const raw = parseYaml(read(standard.folder, standard.termsFile)) as {
+  if (!getStandard(slug) || !isVisibleToStudents(getTermsStatus(slug))) return [];
+  return getAllTerms(slug);
+});
+
+const readTermsFile = cache((slug: string): { status: ContentStatus; terms: Raw[] } | undefined => {
+  const standard = getAnyStandard(slug);
+  if (!standard?.termsFile) return undefined;
+  const raw = (parseYaml(read(standard.folder, standard.termsFile)) ?? {}) as {
+    status?: unknown;
     terms?: Raw[];
   };
+  return { status: status(raw.status), terms: raw.terms ?? [] };
+});
+
+/** The status of a standard's terms.yaml (its top-level `status:`). */
+export function getTermsStatus(slug: string): ContentStatus {
+  return readTermsFile(slug)?.status ?? "draft";
+}
+
+/** A standard's terms whatever their status (staff pages). */
+export const getAllTerms = cache((slug: string): Term[] => {
+  const standard = getAnyStandard(slug);
+  const file = readTermsFile(slug);
+  if (!standard || !file) return [];
+  const raw = { terms: file.terms };
   const list = raw.terms ?? [];
   const names = new Map(list.map((t) => [str(t.id), str(t.term)]));
 

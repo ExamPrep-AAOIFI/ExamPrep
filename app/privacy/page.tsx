@@ -40,7 +40,11 @@ export default function PrivacyPage() {
         them. Reviewers and admins can read the reports you send (with your
         username), so they can check and fix them. Admins can see your email,
         username, role, sign-up date, last activity and how many lessons you
-        have passed, to run the app and keep it safe. Your username may be shown to others in future features, such as
+        have passed, to run the app and keep it safe. Admins also see totals
+        (such as how many people studied each day) and how often each quiz
+        question is answered correctly, without names, to improve the
+        content; they can download these details, including your quiz
+        results, as a file, and every download is logged. Your username may be shown to others in future features, such as
         challenges. Your theme and text size are saved only on your device.
       </p>
 

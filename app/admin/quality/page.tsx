@@ -1,0 +1,174 @@
+import { CircleHelp } from "lucide-react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
+
+import { AdminHeader, AdminNotice, Pill } from "@/components/admin/admin-ui";
+import { ListGroup, ListRow } from "@/components/ui/list-row";
+import { PageSection, PageShell } from "@/components/ui/page";
+import { requireStaff } from "@/lib/admin/auth";
+import { getQuality, type QuestionQuality } from "@/lib/admin/insights";
+import { adminRoutes } from "@/lib/admin/routes";
+import { QUALITY_EASY_ABOVE, QUALITY_HARD_BELOW, QUALITY_MIN_ANSWERS } from "@/lib/admin/settings";
+import { getAllStandards } from "@/lib/content/load";
+import { getSupabaseEnv } from "@/lib/supabase/env";
+import { createClient } from "@/lib/supabase/server";
+import { cn } from "@/lib/utils";
+
+import { AdminLoading } from "../loading-text";
+
+export const metadata: Metadata = { title: "Question quality" };
+
+export default function QualityPage({ searchParams }: PageProps<"/admin/quality">) {
+  return (
+    <PageShell>
+      <Suspense fallback={<AdminLoading />}>
+        <Quality searchParams={searchParams} />
+      </Suspense>
+    </PageShell>
+  );
+}
+
+const pct = (v: number | null) => (v == null ? "—" : `${Math.round(v * 100)}%`);
+const ORDER = { check: 0, easy: 1 } as const;
+
+function FlagPill({ q }: { q: QuestionQuality }) {
+  if (q.flag === "check") return <Pill tone="warning">Check this question</Pill>;
+  if (q.flag === "easy") return <Pill tone="info">Very easy</Pill>;
+  return null;
+}
+
+async function Quality({ searchParams }: Pick<PageProps<"/admin/quality">, "searchParams">) {
+  await requireStaff();
+  const standards = getAllStandards();
+  const asked = (await searchParams).standard;
+  const standard = standards.find((s) => s.slug === asked) ?? standards[0];
+
+  const header = (
+    <AdminHeader
+      back={{ href: adminRoutes.home, label: "Admin" }}
+      title="Question quality"
+      description={`From submitted quizzes. Flags need at least ${QUALITY_MIN_ANSWERS} answers: under ${Math.round(QUALITY_HARD_BELOW * 100)}% correct may mean a mistake in the question; over ${Math.round(QUALITY_EASY_ABOVE * 100)}% is very easy.`}
+    />
+  );
+  if (!standard || !getSupabaseEnv()) {
+    return (
+      <>
+        {header}
+        <div className="mt-6">
+          <AdminNotice>{standard ? "Supabase is not set up." : "There are no standards yet."}</AdminNotice>
+        </div>
+      </>
+    );
+  }
+  const lessons = await getQuality(await createClient(), standard.slug);
+  const flagged = (lessons ?? []).flatMap((l) => l.questions.filter((q) => q.flag === "check").map((q) => ({ q, lesson: l.lesson })));
+
+  return (
+    <>
+      {header}
+      {standards.length > 1 ? (
+        <nav aria-label="Standard" className="mt-6">
+          <ul className="flex flex-wrap gap-2">
+            {standards.map((s) => (
+              <li key={s.slug}>
+                <Link
+                  href={adminRoutes.quality({ standard: s.slug })}
+                  aria-current={s.slug === standard.slug ? "page" : undefined}
+                  className={cn(
+                    "inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium",
+                    s.slug === standard.slug
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border bg-card hover:border-primary/40",
+                  )}
+                >
+                  {s.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ) : null}
+
+      {!lessons ? (
+        <div className="mt-6">
+          <AdminNotice>
+            Could not load the numbers. Run the migration 20261219000000_insights.sql in the Supabase SQL Editor.
+          </AdminNotice>
+        </div>
+      ) : (
+        <>
+          <PageSection id="lessons" title={`${standard.label} lessons`}>
+            <ListGroup>
+              {lessons.map((l) => (
+                <ListRow
+                  key={l.lesson}
+                  href={`#lesson-${l.lesson}`}
+                  icon={l.lesson}
+                  title={l.title}
+                  details={
+                    l.attempts
+                      ? `${l.attempts} quiz${l.attempts === 1 ? "" : "zes"} · ${pct(l.passRate)} passed · ${pct(l.averageScore)} average`
+                      : "No quizzes yet"
+                  }
+                />
+              ))}
+            </ListGroup>
+          </PageSection>
+
+          <PageSection id="flagged" title="Check these questions">
+            {flagged.length ? (
+              <ListGroup>
+                {flagged.map(({ q, lesson }) => (
+                  <QuestionRow key={q.id} q={q} href={adminRoutes.editQuestion(standard.slug, lesson, q.id)} />
+                ))}
+              </ListGroup>
+            ) : (
+              <p className="text-muted-foreground">No question is flagged.</p>
+            )}
+          </PageSection>
+
+          {lessons.map((l) => (
+            <PageSection key={l.lesson} id={`lesson-${l.lesson}`} title={`Lesson ${l.lesson}: ${l.title}`}>
+              {l.questions.length ? (
+                <ListGroup>
+                  {[...l.questions]
+                    .sort((a, b) => (a.flag ? ORDER[a.flag] : 2) - (b.flag ? ORDER[b.flag] : 2))
+                    .map((q) => (
+                      <QuestionRow key={q.id} q={q} href={adminRoutes.editQuestion(standard.slug, l.lesson, q.id)} />
+                    ))}
+                </ListGroup>
+              ) : (
+                <p className="text-muted-foreground">No questions yet.</p>
+              )}
+            </PageSection>
+          ))}
+        </>
+      )}
+    </>
+  );
+}
+
+function QuestionRow({ q, href }: { q: QuestionQuality; href: string }) {
+  return (
+    <ListRow
+      href={href}
+      icon={<CircleHelp />}
+      tone={q.flag === "check" ? "gold" : "muted"}
+      title={<span className="line-clamp-2">{q.prompt}</span>}
+      details={`${pct(q.rate)} correct · ${q.answered} answer${q.answered === 1 ? "" : "s"} · ${q.id}`}
+      body={
+        q.flag || q.topWrong ? (
+          <span className="flex flex-col items-start gap-1.5">
+            <FlagPill q={q} />
+            {q.topWrong ? (
+              <span className="text-sm text-muted-foreground">
+                Most chosen wrong answer: <span className="text-foreground">{q.topWrong.label}</span> ({q.topWrong.times})
+              </span>
+            ) : null}
+          </span>
+        ) : undefined
+      }
+    />
+  );
+}

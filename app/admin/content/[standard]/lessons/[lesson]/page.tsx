@@ -11,7 +11,7 @@ import { requireStaff } from "@/lib/admin/auth";
 import { splitLesson } from "@/lib/admin/content-files";
 import { loadSource, targetPath } from "@/lib/admin/content-source";
 import { adminRoutes } from "@/lib/admin/routes";
-import { getStandard } from "@/lib/content/load";
+import { getAnyStandard } from "@/lib/content/load";
 
 import { AdminLoading } from "../../../../loading-text";
 
@@ -48,7 +48,7 @@ async function LessonContent({ params }: Pick<Props, "params">) {
   await requireStaff();
   const { standard: slug, lesson } = await params;
   const position = Number(lesson);
-  const standard = getStandard(slug);
+  const standard = getAnyStandard(slug);
   const lessonPath = standard ? targetPath({ kind: "details", standard: slug, lesson: position }) : null;
   if (!standard || !lessonPath) notFound();
   const questionsPath = targetPath({ kind: "question", standard: slug, lesson: position, id: "x" });

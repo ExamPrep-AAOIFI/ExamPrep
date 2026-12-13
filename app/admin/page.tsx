@@ -1,4 +1,4 @@
-import { Activity, Flag, GitPullRequest, Megaphone, PencilLine, Users } from "lucide-react";
+import { Activity, ChartColumn, CircleHelp, Download, Eye, Flag, GitPullRequest, Megaphone, PencilLine, Users } from "lucide-react";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
@@ -108,6 +108,13 @@ async function AdminHome() {
             title="Content edits"
             details="Waiting for review · history"
           />
+          <ListRow
+            href={adminRoutes.quality()}
+            icon={<CircleHelp />}
+            tone="soft"
+            title="Question quality"
+            details="Pass rates, hard and easy questions, common wrong answers"
+          />
           {admin ? (
             <>
               <ListRow
@@ -123,6 +130,27 @@ async function AdminHome() {
                 tone="gold"
                 title="Announcements"
                 details="Create, schedule and preview"
+              />
+              <ListRow
+                href={adminRoutes.stats()}
+                icon={<ChartColumn />}
+                tone="valid"
+                title="Stats"
+                details="Sign-ups, active users, quizzes · 7, 30, 90 days"
+              />
+              <ListRow
+                href={adminRoutes.publish}
+                icon={<Eye />}
+                tone="gold"
+                title="Publishing"
+                details="Draft, In review, Published · staff previews"
+              />
+              <ListRow
+                href={adminRoutes.exports}
+                icon={<Download />}
+                tone="muted"
+                title="Exports"
+                details="Users, reports and quiz results as CSV"
               />
               <ListRow
                 href={adminRoutes.activity()}

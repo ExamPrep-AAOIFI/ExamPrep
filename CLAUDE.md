@@ -225,6 +225,35 @@ Code:
   reports Fixed. Logged: `edit_submit`, `edit_approve`, `edit_reject`,
   `edit_merge`.
 
+## Insights, exports and publishing
+
+- Migration `20261219000000_insights.sql`: definer functions
+  `admin_stats(days)`, `admin_stats_totals(days)`, `admin_quiz_results`
+  (admins) and `lesson_quiz_stats(standard)`, `question_answer_stats(standard)`
+  (staff; counts only, no user ids). Data and helpers in
+  `lib/admin/insights.ts`; thresholds and periods in `lib/admin/settings.ts`.
+- `/admin/stats` (admins, 7/30/90 days, UTC): stat tiles and `BarChart`
+  (`components/admin/bar-chart.tsx`: one series in `primary`, hover labels,
+  "Show as table" for screen readers).
+- `/admin/quality` (staff): per lesson pass rate and average, per question
+  % correct (worked out on the server from the question files), flags
+  "Check this question" / "Very easy", the most chosen wrong answer, links
+  to the editor.
+- Exports (admins): `/admin/exports` page, files from
+  `app/admin/export/[kind]/route.ts` (`users`, `reports`, `quiz-results`).
+  `toCsv()` (`lib/admin/csv.ts`) prefixes cells starting with `= + - @`,
+  tab or CR with `'`. Every export is logged (`export`); it needs the
+  secret key for that.
+- `/admin/publish` (admins): each standard, lesson, key points and terms
+  file with its status and whether students see it. A change is a
+  `content_edits` row with kind `publish` (`requestStatusChange`, which edits
+  only the `status:` line with `setStatus()`), reviewed and merged like an
+  edit, logged as `publish_change`. Staff previews of any status:
+  `/admin/preview/[standard]` (+ `/lessons/[n]`, `/key-points`, `/terms`),
+  dynamic and role-checked, with a Draft / In review label.
+- `openEditPullRequest()` (`lib/admin/pull-request.ts`) is the shared
+  branch → commit → PR → row → log step for edits and publish changes.
+
 ## Legal
 
 - `lib/legal.ts` holds the disclaimer (exact wording), the short line, the
@@ -334,8 +363,15 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   `getKeyPoints()`, `getTerms()`. The URL slug is the folder name's first
   part (`ss01-trading-in-currencies` → `ss01`).
 - It never reads `questions/`. Don't pass question data to Client Components.
-- `isVisibleToStudents(status)` is the one place to hide unpublished content
-  (everything is shown during development).
+- Publishing: `isVisibleToStudents(status)` is `status === "published"`.
+  The plain loaders return only what students may see; staff pages use
+  `getAllStandards()`, `getAnyStandard()`, `getAllLessons()`,
+  `getAnyKeyPoints()`, `getAllTerms()` and `getTermsStatus()`. Lessons are
+  published in order (students see lessons 1..n while each is published),
+  so positions, question files and progress never shift. Student routes
+  prerender only published content; use `atLeastOne()`
+  (`lib/content/lesson-page.ts`) in any `generateStaticParams` that can be
+  empty (Cache Components refuses an empty list).
 - Lesson Markdown is rendered on the server by `LessonMarkdown`; the remark
   plugin `lib/content/remark-lesson.ts` turns `> [!type]` blocks into
   callouts, adds heading ids and wraps Arabic text.

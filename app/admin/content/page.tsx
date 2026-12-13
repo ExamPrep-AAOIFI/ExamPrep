@@ -9,7 +9,7 @@ import { PageSection, PageShell } from "@/components/ui/page";
 import { requireStaff } from "@/lib/admin/auth";
 import { hasGithubToken, MISSING_TOKEN_MESSAGE } from "@/lib/admin/github";
 import { adminRoutes } from "@/lib/admin/routes";
-import { getStandards } from "@/lib/content/load";
+import { getAllStandards } from "@/lib/content/load";
 
 import { AdminLoading } from "../loading-text";
 
@@ -27,7 +27,7 @@ export default function ContentPage() {
 
 async function Content() {
   await requireStaff();
-  const standards = getStandards();
+  const standards = getAllStandards();
   return (
     <>
       <AdminHeader
