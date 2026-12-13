@@ -94,6 +94,47 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
 - Support Safari (iOS), Chrome (Android) and current desktop browsers.
 - Use shadcn/ui components from `components/ui` where they fit.
 
+### Design system
+
+- All colours, radius, shadow and motion tokens live in `app/globals.css`
+  (`:root` for light, `.dark` for dark). Change the look there, not in
+  components. Colours are OKLCH.
+- Palette: warm off-white background, deep ink text, emerald-teal `primary`,
+  soft `gold` for progress and achievements. Content-box families, each with
+  `x` (border/icon), `x-soft` (background) and `x-strong` (text): `info`
+  (plain meaning), `valid`, `invalid`, `warning` (mistake), `gold` (Shari'ah
+  basis), `note` (example). Use them as Tailwind classes, e.g.
+  `bg-valid-soft text-valid-strong border-valid`.
+- Fonts (`app/layout.tsx`): Fraunces for headings (`font-serif`, applied to
+  h1–h4 by default), Inter for body (`font-sans`), Noto Naskh Arabic
+  (`font-arabic`). Show Arabic with `<Arabic>` or `<WithArabic>` from
+  `components/study/arabic.tsx` (RTL, slightly larger).
+- Dark mode: the `dark` class on `<html>`, set before first paint by
+  `lib/theme.ts` (saved choice, else system setting); `ThemeToggle` switches.
+- Lesson text: 17px on mobile, 18px from `md`, line height 1.7, about 65–70
+  characters per line.
+- Motion: `animate-fade-in` for page entry, `animate-grow-x` for bars. A
+  global `prefers-reduced-motion` rule turns animation off.
+- Icons: lucide-react only. Contrast: WCAG AA in both themes.
+- Reusable study components are in `components/study/` (page header,
+  progress meter, callout, clause chip, term chip, lesson card, etc.).
+
+## Study content
+
+- `lib/content/load.ts` (server-only) reads `content/` at build time:
+  `getStandards()`, `getStandard(slug)`, `getLessons()`, `getLesson()`,
+  `getKeyPoints()`, `getTerms()`. The URL slug is the folder name's first
+  part (`ss01-trading-in-currencies` → `ss01`).
+- It never reads `questions/`. Don't pass question data to Client Components.
+- `isVisibleToStudents(status)` is the one place to hide unpublished content
+  (everything is shown during development).
+- Lesson Markdown is rendered on the server by `LessonMarkdown`; the remark
+  plugin `lib/content/remark-lesson.ts` turns `> [!type]` blocks into
+  callouts, adds heading ids and wraps Arabic text.
+- Routes (see `lib/content/routes.ts`): `/standards/[standard]`,
+  `/standards/[standard]/lessons/[n]`, `/standards/[standard]/key-points`,
+  `/standards/[standard]/terms`. All prerendered via `generateStaticParams`.
+
 ## Exam rules
 
 - Never hard-code exam facts (question count, duration, pass mark). They will
