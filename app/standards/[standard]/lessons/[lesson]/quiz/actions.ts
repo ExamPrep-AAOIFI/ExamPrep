@@ -90,6 +90,8 @@ export async function submitQuiz(
     // The next lesson may have just unlocked.
     revalidatePath(routes.lesson(attempt.standard, attempt.lesson + 1));
     revalidatePath("/profile");
+    // Wrong answers join the daily review.
+    revalidatePath("/practice", "layout");
   } catch (error) {
     console.error("[quiz] submit failed", { attemptId, error });
     return { message: "Something went wrong while grading. Please try again." };

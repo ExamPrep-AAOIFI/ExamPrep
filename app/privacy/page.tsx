@@ -18,8 +18,13 @@ export default function PrivacyPage() {
       <ul>
         <li>Your email address and password (the password is stored encrypted by our login provider, Supabase).</li>
         <li>Your name, username and profile photo, if you add one.</li>
-        <li>Your goals: your study goal, exam date, daily goal and time zone.</li>
-        <li>Your progress: lessons passed, quiz answers and scores, and the minutes you spend on lessons and quizzes.</li>
+        <li>Your goals: your study goal, exam date, daily goal, daily review size and time zone.</li>
+        <li>Your progress: lessons passed, quiz answers and scores, and the minutes you spend on lessons, quizzes and practice.</li>
+        <li>
+          Your practice: your review schedule (which questions and flashcards
+          are due, and when), your daily review answers and flashcard
+          ratings, and your practice quiz answers and scores.
+        </li>
         <li>Your bookmarks and notes.</li>
         <li>Problems you report to us, with where in the app you reported them.</li>
         <li>
@@ -66,7 +71,7 @@ export default function PrivacyPage() {
       <p>
         In <Link href="/profile/account">Profile → Account → My data</Link> you can download all
         your data as a file, or delete your account. Deleting your account
-        removes your profile, photo, progress, notes, bookmarks, reports,
+        removes your profile, photo, progress, practice history, notes, bookmarks, reports,
         messages and screenshots straight away, and it cannot be undone.
       </p>
 

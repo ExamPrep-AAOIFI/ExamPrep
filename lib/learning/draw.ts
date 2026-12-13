@@ -22,7 +22,7 @@ export type DrawnAttempt = {
   optionOrder: number[][];
 };
 
-function shuffle<T>(items: T[]): T[] {
+export function shuffle<T>(items: T[]): T[] {
   const a = [...items];
   for (let i = a.length - 1; i > 0; i--) {
     const j = randomInt(i + 1);
@@ -88,4 +88,44 @@ export function drawAttempt(pool: Question[], previousIds: string[] = []): Drawn
       q.type === "true_false" ? [] : shuffle(q.options.map((_, i) => i)),
     ),
   };
+}
+
+/** Option display orders for drawn questions (empty for true/false). */
+export function optionOrders(questions: Question[]): number[][] {
+  return questions.map((q) => (q.type === "true_false" ? [] : shuffle(q.options.map((_, i) => i))));
+}
+
+/**
+ * A practice quiz: `size` questions from `pool` (the chosen lessons), of
+ * one difficulty or Mixed (close to the lesson-quiz difficulty target),
+ * questions not seen in `recentIds` first. Fewer if the pool is smaller.
+ */
+export function drawPractice(
+  pool: Question[],
+  size: number,
+  difficulty: Difficulty | "mixed",
+  recentIds: string[] = [],
+): DrawnAttempt {
+  const recent = new Set(recentIds);
+  const fresh = <T extends Question>(qs: T[]) => [
+    ...shuffle(qs.filter((q) => !recent.has(q.id))),
+    ...shuffle(qs.filter((q) => recent.has(q.id))),
+  ];
+  let picked: Question[];
+  if (difficulty !== "mixed") {
+    picked = fresh(pool.filter((q) => q.difficulty === difficulty)).slice(0, size);
+  } else {
+    const quotas = difficultyQuotas(size);
+    picked = [];
+    for (const d of Object.keys(quotas) as Difficulty[]) {
+      picked.push(...fresh(pool.filter((q) => q.difficulty === d)).slice(0, quotas[d]));
+    }
+    // Top up from any difficulty when one level runs short.
+    if (picked.length < size) {
+      const chosen = new Set(picked.map((q) => q.id));
+      picked.push(...fresh(pool.filter((q) => !chosen.has(q.id))).slice(0, size - picked.length));
+    }
+  }
+  const ordered = shuffle(picked);
+  return { questionIds: ordered.map((q) => q.id), optionOrder: optionOrders(ordered) };
 }

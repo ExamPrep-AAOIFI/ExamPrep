@@ -1,5 +1,6 @@
 import {
   Bookmark,
+  CalendarCheck,
   CircleHelp,
   Flag,
   Info,
@@ -109,6 +110,13 @@ async function Profile() {
             tone="gold"
             title="Daily goal"
             details={`${user.dailyGoalMinutes} min · ${streak.current}-day streak`}
+          />
+          <ListRow
+            href={profileRoutes.dailyReview}
+            icon={<CalendarCheck />}
+            tone="gold"
+            title="Daily review"
+            details={`${user.dailyReviewSize} items a day`}
           />
           <ListRow
             href={profileRoutes.bookmarks}

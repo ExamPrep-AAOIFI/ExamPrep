@@ -2,6 +2,8 @@ import "server-only";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 
+import { addToReview } from "@/lib/practice/review";
+
 import { drawAttempt } from "./draw";
 import { computeStatuses, type ProgressRow } from "./progress";
 import { getQuestions, type Question } from "./questions";
@@ -150,17 +152,7 @@ export function toQuestionViews(attempt: AttemptRow): QuizQuestionView[] {
   const pool = new Map(getQuestions(attempt.standard, attempt.lesson).map((q) => [q.id, q]));
   return attempt.question_ids.flatMap((id, i): QuizQuestionView[] => {
     const q = pool.get(id);
-    if (!q) return [];
-    return [
-      {
-        type: q.type,
-        prompt: q.prompt,
-        options:
-          q.type === "true_false"
-            ? ["True", "False"]
-            : (attempt.option_order[i] ?? []).map((o) => q.options[o]?.text ?? ""),
-      },
-    ];
+    return q ? [toView({ q, order: attempt.option_order[i] ?? [] })] : [];
   });
 }
 
@@ -196,19 +188,9 @@ export async function gradeAndSave(
     return { ok: false, message: "Please answer every question before submitting." };
   }
 
-  const stored: (number | boolean)[] = [];
-  let correct = 0;
-  items.forEach(({ q, order }, i) => {
-    if (q.type === "true_false") {
-      const chosen = displayAnswers[i] === 0; // "True" is shown first
-      stored.push(chosen);
-      if (chosen === q.answer) correct++;
-    } else {
-      const original = order[displayAnswers[i]];
-      stored.push(original);
-      if (q.options[original]?.correct) correct++;
-    }
-  });
+  const graded = items.map((item, i) => gradeOne(item, displayAnswers[i]));
+  const stored = graded.map((g) => g.stored);
+  const correct = graded.filter((g) => g.correct).length;
 
   const score = correct / items.length;
   const passed = score >= PASS_MARK;
@@ -253,11 +235,45 @@ export async function gradeAndSave(
     return { ok: false, message: "Your score was saved, but your progress could not be updated." };
   }
 
+  // Every wrong answer goes into the student's review schedule (box 1).
+  await addToReview(
+    db,
+    userId,
+    attempt.standard,
+    items.flatMap(({ q }, i) => (graded[i].correct ? [] : [{ lesson: attempt.lesson, id: q.id }])),
+  );
+
   return { ok: true, score, passed };
 }
 
-function optionCount({ q, order }: { q: Question; order: number[] }) {
+/** A question as shown: the question and its option display order. */
+export type ShownQuestion = { q: Question; order: number[] };
+
+export function optionCount({ q, order }: ShownQuestion) {
   return q.type === "true_false" ? 2 : order.length;
+}
+
+/**
+ * Grades one answer: `display` is the option index the student picked on
+ * screen. Returns what to store (the original option index, or true/false,
+ * as in quiz_attempts.answers) and whether it is correct.
+ */
+export function gradeOne({ q, order }: ShownQuestion, display: number): { stored: number | boolean; correct: boolean } {
+  if (q.type === "true_false") {
+    const chosen = display === 0; // "True" is shown first
+    return { stored: chosen, correct: chosen === q.answer };
+  }
+  const original = order[display];
+  return { stored: original, correct: q.options[original]?.correct === true };
+}
+
+/** The browser's view of a shown question: prompt and option texts only. */
+export function toView({ q, order }: ShownQuestion): QuizQuestionView {
+  return {
+    type: q.type,
+    prompt: q.prompt,
+    options: q.type === "true_false" ? ["True", "False"] : order.map((o) => q.options[o]?.text ?? ""),
+  };
 }
 
 // ---- Results ------------------------------------------------------------------
@@ -285,29 +301,14 @@ export type ResultItem = {
 /** A submitted attempt, question by question, in the order shown. */
 export function buildResults(attempt: AttemptRow): ResultItem[] {
   const answers = attempt.answers ?? [];
-  return attemptQuestions(attempt).map(({ q, order }, i) => {
-    const answer = answers[i];
-    if (q.type === "true_false") {
-      const chosen = typeof answer === "boolean" ? (answer ? 0 : 1) : null;
-      const correctIndex = q.answer ? 0 : 1;
-      return {
-        id: q.id,
-        prompt: q.prompt,
-        type: q.type,
-        difficulty: q.difficulty,
-        clause: q.clause,
-        explanation: q.explanation,
-        sectionHeading: q.sectionHeading,
-        options: ["True", "False"],
-        chosen,
-        correctIndex,
-        isCorrect: chosen === correctIndex,
-      };
-    }
-    const options = order.map((o) => q.options[o]?.text ?? "");
-    const chosen = typeof answer === "number" ? order.indexOf(answer) : -1;
-    const correctIndex = order.findIndex((o) => q.options[o]?.correct);
-    const isCorrect = chosen >= 0 && chosen === correctIndex;
+  return attemptQuestions(attempt).map((item, i) => resultItem(item, answers[i]));
+}
+
+/** One graded question for a results screen, from the stored answer. */
+export function resultItem({ q, order }: ShownQuestion, answer: number | boolean | null | undefined): ResultItem {
+  if (q.type === "true_false") {
+    const chosen = typeof answer === "boolean" ? (answer ? 0 : 1) : null;
+    const correctIndex = q.answer ? 0 : 1;
     return {
       id: q.id,
       prompt: q.prompt,
@@ -316,12 +317,29 @@ export function buildResults(attempt: AttemptRow): ResultItem[] {
       clause: q.clause,
       explanation: q.explanation,
       sectionHeading: q.sectionHeading,
-      options,
-      chosen: chosen >= 0 ? chosen : null,
+      options: ["True", "False"],
+      chosen,
       correctIndex,
-      isCorrect,
-      chosenWhy: chosen >= 0 ? q.options[order[chosen]]?.why : undefined,
-      correctWhy: isCorrect ? undefined : q.options[order[correctIndex]]?.why,
+      isCorrect: chosen === correctIndex,
     };
-  });
+  }
+  const options = order.map((o) => q.options[o]?.text ?? "");
+  const chosen = typeof answer === "number" ? order.indexOf(answer) : -1;
+  const correctIndex = order.findIndex((o) => q.options[o]?.correct);
+  const isCorrect = chosen >= 0 && chosen === correctIndex;
+  return {
+    id: q.id,
+    prompt: q.prompt,
+    type: q.type,
+    difficulty: q.difficulty,
+    clause: q.clause,
+    explanation: q.explanation,
+    sectionHeading: q.sectionHeading,
+    options,
+    chosen: chosen >= 0 ? chosen : null,
+    correctIndex,
+    isCorrect,
+    chosenWhy: chosen >= 0 ? q.options[order[chosen]]?.why : undefined,
+    correctWhy: isCorrect ? undefined : q.options[order[correctIndex]]?.why,
+  };
 }

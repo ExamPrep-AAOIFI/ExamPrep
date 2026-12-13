@@ -6,6 +6,8 @@ import { connection } from "next/server";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 
+import { DEFAULT_REVIEW_SIZE, REVIEW_SIZES, type ReviewSize } from "@/lib/practice/settings";
+
 import { DAILY_GOALS, ROLES, type DailyGoal, type Goal, type Role } from "./profile-types";
 
 export { DAILY_GOALS, GOALS, ROLES } from "./profile-types";
@@ -29,6 +31,8 @@ export type CurrentUser = {
   examDate: string | null;
   /** IANA time zone, e.g. "Asia/Tashkent"; saved from the browser on first activity. */
   timeZone: string | null;
+  /** Items in the daily review (5, 10, 20 or 30). */
+  dailyReviewSize: ReviewSize;
   /** False when the profile row is missing (for example, the migration has not been run). */
   hasProfile: boolean;
 };
@@ -94,6 +98,9 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
       : 10,
     examDate: typeof profile?.exam_date === "string" ? profile.exam_date : null,
     timeZone: typeof profile?.time_zone === "string" ? profile.time_zone : null,
+    dailyReviewSize: REVIEW_SIZES.includes(Number(profile?.daily_review_size) as ReviewSize)
+      ? (Number(profile?.daily_review_size) as ReviewSize)
+      : DEFAULT_REVIEW_SIZE,
     hasProfile: Boolean(profile),
   };
 }

@@ -4,6 +4,7 @@ export const profileRoutes = {
   edit: "/profile/edit",
   goal: "/profile/goal",
   dailyGoal: "/profile/daily-goal",
+  dailyReview: "/profile/daily-review",
   bookmarks: "/profile/bookmarks",
   reports: "/profile/reports",
   appearance: "/profile/appearance",

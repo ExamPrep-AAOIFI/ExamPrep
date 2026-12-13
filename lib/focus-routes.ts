@@ -6,15 +6,17 @@
  */
 const LESSON = /^\/standards\/[^/]+\/lessons\/[^/]+(?:\/(?:key-points|terms))?\/?$/;
 const QUIZ = /^\/standards\/[^/]+\/(?:lessons\/[^/]+\/)?quiz(?:\/|$)/;
+/** Practice sessions: the daily review, flashcards and a practice quiz (not its results). */
+const PRACTICE = /^\/practice\/(?:review|flashcards|quiz\/[^/]+)\/?$/;
 
 /** Lesson reading pages: they have their own top and bottom bars. */
 export function hidesBottomNav(pathname: string): boolean {
-  return LESSON.test(pathname) || QUIZ.test(pathname);
+  return LESSON.test(pathname) || QUIZ.test(pathname) || PRACTICE.test(pathname);
 }
 
-/** Quizzes: never interrupt them with notices. */
+/** Quizzes and practice sessions: never interrupt them with notices. */
 export function holdsUpdates(pathname: string): boolean {
-  return QUIZ.test(pathname);
+  return QUIZ.test(pathname) || PRACTICE.test(pathname);
 }
 
 /**

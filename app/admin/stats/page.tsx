@@ -4,6 +4,7 @@ import { Suspense } from "react";
 
 import { AdminHeader, AdminNotice, StatTile } from "@/components/admin/admin-ui";
 import { BarChart } from "@/components/admin/bar-chart";
+import { PracticeToggle } from "@/components/admin/practice-toggle";
 import { PageSection, PageShell } from "@/components/ui/page";
 import { requireAdmin } from "@/lib/admin/auth";
 import { getStats, type StatsDay } from "@/lib/admin/insights";
@@ -39,8 +40,12 @@ function series(days: StatsDay[], pick: (d: StatsDay) => number | null) {
 
 async function Stats({ searchParams }: Pick<PageProps<"/admin/stats">, "searchParams">) {
   await requireAdmin();
-  const asked = Number((await searchParams).days);
+  const query = await searchParams;
+  const asked = Number(query.days);
   const days = (STATS_PERIODS as readonly number[]).includes(asked) ? asked : 30;
+  const practice = query.practice === "1";
+  const link = (q: { days?: number; practice?: boolean }) =>
+    adminRoutes.stats({ days: String(q.days ?? days), practice: (q.practice ?? practice) ? "1" : undefined });
 
   const header = (
     <AdminHeader
@@ -59,7 +64,7 @@ async function Stats({ searchParams }: Pick<PageProps<"/admin/stats">, "searchPa
       </>
     );
   }
-  const stats = await getStats(await createClient(), days);
+  const stats = await getStats(await createClient(), days, practice);
 
   return (
     <>
@@ -69,7 +74,7 @@ async function Stats({ searchParams }: Pick<PageProps<"/admin/stats">, "searchPa
           {STATS_PERIODS.map((p) => (
             <li key={p}>
               <Link
-                href={adminRoutes.stats({ days: String(p) })}
+                href={link({ days: p })}
                 aria-current={p === days ? "page" : undefined}
                 className={cn(
                   "inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium transition-colors",
@@ -84,6 +89,7 @@ async function Stats({ searchParams }: Pick<PageProps<"/admin/stats">, "searchPa
           ))}
         </ul>
       </nav>
+      <PracticeToggle on={practice} href={(include) => link({ practice: include })} />
 
       {!stats ? (
         <div className="mt-6">
@@ -101,7 +107,20 @@ async function Stats({ searchParams }: Pick<PageProps<"/admin/stats">, "searchPa
               <StatTile value={stats.totals.quizzesTaken} label="Quizzes taken" />
               <StatTile value={pct(stats.totals.averageScore)} label="Average score" />
               <StatTile value={pct(stats.totals.passRate)} label="Quizzes passed" />
+              {stats.totals.practiceQuizzes !== undefined ? (
+                <>
+                  <StatTile value={stats.totals.practiceQuizzes} label="Practice quizzes" hint="Not in the numbers above" />
+                  <StatTile value={stats.totals.reviewAnswers ?? 0} label="Review questions answered" />
+                </>
+              ) : null}
             </div>
+            {stats.practiceMissing ? (
+              <div className="mt-4">
+                <AdminNotice>
+                  Practice numbers are not available. Run the migration 20261221000000_practice.sql in the Supabase SQL Editor.
+                </AdminNotice>
+              </div>
+            ) : null}
           </PageSection>
           <PageSection id="charts" title="Per day">
             <div className="grid gap-4 lg:grid-cols-2">
@@ -129,6 +148,20 @@ async function Stats({ searchParams }: Pick<PageProps<"/admin/stats">, "searchPa
                 format={(v) => `${Math.round(v * 100)}%`}
                 max={1}
               />
+              {stats.totals.practiceQuizzes !== undefined ? (
+                <>
+                  <BarChart
+                    title="Practice quizzes"
+                    description={`${stats.totals.practiceQuizzes} in total`}
+                    data={series(stats.days, (d) => d.practiceQuizzes ?? 0)}
+                  />
+                  <BarChart
+                    title="Review questions answered"
+                    description={`${stats.totals.reviewAnswers ?? 0} in total`}
+                    data={series(stats.days, (d) => d.reviewAnswers ?? 0)}
+                  />
+                </>
+              ) : null}
             </div>
           </PageSection>
         </>

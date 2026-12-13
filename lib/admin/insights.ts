@@ -22,6 +22,10 @@ export type StatsDay = {
   lessonsPassed: number;
   quizzesTaken: number;
   averageScore: number | null;
+  /** With "Include practice": practice quizzes, their average, review questions. */
+  practiceQuizzes?: number;
+  practiceAverage?: number | null;
+  reviewAnswers?: number;
 };
 
 export type StatsTotals = {
@@ -31,6 +35,8 @@ export type StatsTotals = {
   quizzesTaken: number;
   averageScore: number | null;
   passRate: number | null;
+  practiceQuizzes?: number;
+  reviewAnswers?: number;
 };
 
 const num = (v: unknown) => (v == null ? 0 : Number(v));
@@ -39,10 +45,12 @@ const maybe = (v: unknown) => (v == null ? null : Number(v));
 export async function getStats(
   db: Client,
   days: number,
-): Promise<{ days: StatsDay[]; totals: StatsTotals } | null> {
-  const [daily, totals] = await Promise.all([
+  includePractice = false,
+): Promise<{ days: StatsDay[]; totals: StatsTotals; practiceMissing?: boolean } | null> {
+  const [daily, totals, practice] = await Promise.all([
     db.rpc("admin_stats", { p_days: days }),
     db.rpc("admin_stats_totals", { p_days: days }),
+    includePractice ? db.rpc("admin_practice_stats", { p_days: days }) : null,
   ]);
   if (daily.error || totals.error) {
     const e = daily.error ?? totals.error;
@@ -50,8 +58,13 @@ export async function getStats(
     return null;
   }
   const t = ((totals.data ?? []) as Record<string, unknown>[])[0] ?? {};
-  return {
-    days: ((daily.data ?? []) as Record<string, unknown>[]).map((r) => ({
+  if (practice?.error) console.error("[admin] practice stats failed", { code: practice.error.code, message: practice.error.message });
+  const extra = new Map(
+    ((practice && !practice.error ? practice.data : []) as Record<string, unknown>[]).map((r) => [String(r.day), r]),
+  );
+  const withPractice = includePractice && practice !== null && !practice.error;
+  const result = {
+    days: ((daily.data ?? []) as Record<string, unknown>[]).map((r): StatsDay => ({
       day: String(r.day),
       signups: num(r.signups),
       activeUsers: num(r.active_users),
@@ -59,6 +72,13 @@ export async function getStats(
       lessonsPassed: num(r.lessons_passed),
       quizzesTaken: num(r.quizzes_taken),
       averageScore: maybe(r.average_score),
+      ...(withPractice
+        ? {
+            practiceQuizzes: num(extra.get(String(r.day))?.practice_quizzes),
+            practiceAverage: maybe(extra.get(String(r.day))?.practice_average),
+            reviewAnswers: num(extra.get(String(r.day))?.review_answers),
+          }
+        : {}),
     })),
     totals: {
       signups: num(t.signups),
@@ -67,8 +87,14 @@ export async function getStats(
       quizzesTaken: num(t.quizzes_taken),
       averageScore: maybe(t.average_score),
       passRate: maybe(t.pass_rate),
-    },
+    } as StatsTotals,
+    practiceMissing: includePractice && !withPractice,
   };
+  if (withPractice) {
+    result.totals.practiceQuizzes = result.days.reduce((n, d) => n + (d.practiceQuizzes ?? 0), 0);
+    result.totals.reviewAnswers = result.days.reduce((n, d) => n + (d.reviewAnswers ?? 0), 0);
+  }
+  return result;
 }
 
 // --- Question quality --------------------------------------------------------
@@ -118,11 +144,22 @@ export function flagFor(answered: number, rate: number | null): QuestionFlag {
   return null;
 }
 
-export async function getQuality(db: Client, slug: string): Promise<LessonQuality[] | null> {
-  const [lessons, answers] = await Promise.all([
+/**
+ * Per lesson and question. With `includePractice`, answers from practice
+ * quizzes and the daily review are added to the question numbers (the
+ * lesson pass rate and average stay lesson quizzes only).
+ */
+export async function getQuality(
+  db: Client,
+  slug: string,
+  includePractice = false,
+): Promise<LessonQuality[] | null> {
+  const [lessons, answers, practice] = await Promise.all([
     db.rpc("lesson_quiz_stats", { p_standard: slug }),
     db.rpc("question_answer_stats", { p_standard: slug }),
+    includePractice ? db.rpc("practice_answer_stats", { p_standard: slug }) : null,
   ]);
+  if (practice?.error) console.error("[admin] practice answers failed", { code: practice.error.code, message: practice.error.message });
   if (lessons.error || answers.error) {
     const e = lessons.error ?? answers.error;
     console.error("[admin] quality failed", { code: e?.code, message: e?.message });
@@ -133,10 +170,14 @@ export async function getQuality(db: Client, slug: string): Promise<LessonQualit
   );
   // lesson → question id → answer → times
   const counts = new Map<string, Map<string, number>>();
-  for (const r of (answers.data ?? []) as Record<string, unknown>[]) {
+  const rows = [
+    ...((answers.data ?? []) as Record<string, unknown>[]),
+    ...((practice && !practice.error ? (practice.data ?? []) : []) as Record<string, unknown>[]),
+  ];
+  for (const r of rows) {
     const key = `${r.lesson}:${r.question_id}`;
     const m = counts.get(key) ?? new Map<string, number>();
-    m.set(String(r.answer), Number(r.times));
+    m.set(String(r.answer), (m.get(String(r.answer)) ?? 0) + Number(r.times));
     counts.set(key, m);
   }
 

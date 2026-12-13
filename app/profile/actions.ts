@@ -7,6 +7,7 @@ import { redirect } from "next/navigation";
 import { updateUsername } from "@/app/auth/username-actions";
 import { friendlyAuthError } from "@/lib/auth/errors";
 import { DAILY_GOALS, getCurrentUser, type DailyGoal } from "@/lib/auth/profile";
+import { REVIEW_SIZES } from "@/lib/practice/settings";
 import { USERNAME_COOKIE } from "@/lib/auth/username-gate";
 import { FEEDBACK_BUCKET } from "@/lib/help/feedback";
 import { usernameProblem } from "@/lib/auth/username";
@@ -53,6 +54,14 @@ export async function setExamDate(date: string | null): Promise<string | null> {
 export async function setDailyGoal(minutes: number): Promise<string | null> {
   if (!DAILY_GOALS.includes(minutes as DailyGoal)) return "Please choose 5, 10, 15 or 20 minutes.";
   return updateProfile({ daily_goal_minutes: minutes });
+}
+
+/** Profile → Daily review: how many items a day (5, 10, 20 or 30). */
+export async function setDailyReviewSize(size: number): Promise<string | null> {
+  if (!(REVIEW_SIZES as readonly number[]).includes(size)) return "Please choose 5, 10, 20 or 30.";
+  const problem = await updateProfile({ daily_review_size: size });
+  if (!problem) revalidatePath("/practice", "layout");
+  return problem;
 }
 
 export type DetailsState = { error?: string; saved?: boolean };

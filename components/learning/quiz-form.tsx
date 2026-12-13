@@ -23,9 +23,12 @@ const TYPE_LABELS: Record<QuizQuestionView["type"], string> = {
 export function QuizForm({
   attemptId,
   questions,
+  submit: submitAnswers = submitQuiz,
 }: {
   attemptId: string;
   questions: QuizQuestionView[];
+  /** The Server Function that grades the answers (default: a lesson quiz). */
+  submit?: (attemptId: string, answers: number[]) => Promise<{ message: string } | undefined>;
 }) {
   const storageKey = `studyhub:quiz:${attemptId}`;
   const [answers, setAnswers] = useState<(number | null)[]>(() =>
@@ -75,7 +78,7 @@ export function QuizForm({
     }
     submitting.current = true;
     startTransition(async () => {
-      const result = await submitQuiz(attemptId, answers as number[]);
+      const result = await submitAnswers(attemptId, answers as number[]);
       // On success we leave the page (redirect); on an error, allow a retry.
       submitting.current = false;
       if (result?.message) setError(result.message);

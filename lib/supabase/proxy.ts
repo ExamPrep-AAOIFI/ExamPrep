@@ -107,6 +107,8 @@ const PROTECTED_PATHS: (string | RegExp)[] = [
   "/notifications",
   "/admin",
   /^\/standards\/[^/]+\/lessons\/[^/]+\/quiz(?:\/|$)/,
+  // Practice sessions (the Practice tab itself shows a sign-in prompt).
+  /^\/practice\/.+/,
 ];
 
 /** Pages only for signed-out visitors. */

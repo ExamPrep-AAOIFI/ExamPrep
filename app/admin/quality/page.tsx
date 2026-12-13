@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { AdminHeader, AdminNotice, Pill } from "@/components/admin/admin-ui";
+import { PracticeToggle } from "@/components/admin/practice-toggle";
 import { ListGroup, ListRow } from "@/components/ui/list-row";
 import { PageSection, PageShell } from "@/components/ui/page";
 import { requireStaff } from "@/lib/admin/auth";
@@ -41,14 +42,17 @@ function FlagPill({ q }: { q: QuestionQuality }) {
 async function Quality({ searchParams }: Pick<PageProps<"/admin/quality">, "searchParams">) {
   await requireStaff();
   const standards = getAllStandards();
-  const asked = (await searchParams).standard;
-  const standard = standards.find((s) => s.slug === asked) ?? standards[0];
+  const query = await searchParams;
+  const standard = standards.find((s) => s.slug === query.standard) ?? standards[0];
+  const practice = query.practice === "1";
+  const link = (slug: string, include = practice) =>
+    adminRoutes.quality({ standard: slug, practice: include ? "1" : undefined });
 
   const header = (
     <AdminHeader
       back={{ href: adminRoutes.home, label: "Admin" }}
       title="Question quality"
-      description={`From submitted quizzes. Flags need at least ${QUALITY_MIN_ANSWERS} answers: under ${Math.round(QUALITY_HARD_BELOW * 100)}% correct may mean a mistake in the question; over ${Math.round(QUALITY_EASY_ABOVE * 100)}% is very easy.`}
+      description={`From submitted lesson quizzes${practice ? ", practice quizzes and daily reviews" : ""}. Flags need at least ${QUALITY_MIN_ANSWERS} answers: under ${Math.round(QUALITY_HARD_BELOW * 100)}% correct may mean a mistake in the question; over ${Math.round(QUALITY_EASY_ABOVE * 100)}% is very easy.`}
     />
   );
   if (!standard || !getSupabaseEnv()) {
@@ -61,7 +65,7 @@ async function Quality({ searchParams }: Pick<PageProps<"/admin/quality">, "sear
       </>
     );
   }
-  const lessons = await getQuality(await createClient(), standard.slug);
+  const lessons = await getQuality(await createClient(), standard.slug, practice);
   const flagged = (lessons ?? []).flatMap((l) => l.questions.filter((q) => q.flag === "check").map((q) => ({ q, lesson: l.lesson })));
 
   return (
@@ -73,7 +77,7 @@ async function Quality({ searchParams }: Pick<PageProps<"/admin/quality">, "sear
             {standards.map((s) => (
               <li key={s.slug}>
                 <Link
-                  href={adminRoutes.quality({ standard: s.slug })}
+                  href={link(s.slug)}
                   aria-current={s.slug === standard.slug ? "page" : undefined}
                   className={cn(
                     "inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium",
@@ -89,6 +93,7 @@ async function Quality({ searchParams }: Pick<PageProps<"/admin/quality">, "sear
           </ul>
         </nav>
       ) : null}
+      <PracticeToggle on={practice} href={(include) => link(standard.slug, include)} />
 
       {!lessons ? (
         <div className="mt-6">
