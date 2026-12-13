@@ -13,6 +13,7 @@ import {
 } from "react";
 
 import { ReportButton } from "@/components/report/report-button";
+import { marksChanged } from "@/app/profile/actions";
 import { Button } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/client";
 import { getSupabaseEnv } from "@/lib/supabase/env";
@@ -102,7 +103,10 @@ export function LessonMarksProvider({
         : await supabase
             .from("lesson_bookmarks")
             .upsert({ user_id: userId, standard, lesson, card_key: key, card_title: title.slice(0, 200) });
-      if (error) {
+      if (!error) {
+        void marksChanged();
+      } else {
+        console.error("[marks] bookmark not saved", error.code, error.message);
         setBookmarks((prev) => {
           const next = new Set(prev);
           if (on) next.add(key);
@@ -130,7 +134,11 @@ export function LessonMarksProvider({
             updated_at: new Date().toISOString(),
           })
         : await supabase.from("lesson_notes").delete().match({ standard, lesson, card_key: key });
-      if (error) return false;
+      if (error) {
+        console.error("[marks] note not saved", error.code, error.message);
+        return false;
+      }
+      void marksChanged();
       setNotes((prev) => {
         const next = new Map(prev);
         if (text) next.set(key, text);
@@ -156,7 +164,7 @@ export function CardTools({ cardKey, title }: { cardKey: string; title: string }
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<string | null>(null);
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
-  if (!marks || !marks.ready) return <div className="mt-8 h-11" aria-hidden />;
+  if (!marks || !marks.ready) return <div className="mt-10 h-11" aria-hidden />;
 
   const saved = marks.notes.get(cardKey) ?? "";
   const text = draft ?? saved;
@@ -176,7 +184,7 @@ export function CardTools({ cardKey, title }: { cardKey: string; title: string }
 
   if (!marks.userId) {
     return (
-      <div className="mt-8 flex flex-wrap items-center gap-2 border-t border-border/70 pt-4">
+      <div className="mt-10 flex flex-wrap items-center gap-2">
         <Link
           href="/login"
           className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm text-muted-foreground hover:bg-secondary hover:text-secondary-foreground"
@@ -191,7 +199,7 @@ export function CardTools({ cardKey, title }: { cardKey: string; title: string }
   }
 
   return (
-    <div className="mt-8 border-t border-border/70 pt-3">
+    <div className="mt-10">
       <div className="flex flex-wrap items-center gap-1">
         <Button
           variant="ghost"

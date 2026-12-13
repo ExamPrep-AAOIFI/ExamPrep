@@ -1,5 +1,6 @@
 import { CalendarClock } from "lucide-react";
 
+import { IconTile } from "@/components/ui/list-row";
 import { countdownLabel, daysBetween } from "@/lib/profile/dates";
 import { cn } from "@/lib/utils";
 
@@ -21,15 +22,15 @@ export function ExamCountdown({
     timeZone: "UTC",
   }).format(new Date(`${examDate}T00:00:00Z`));
   return (
-    <div className={cn("flex items-center gap-4 rounded-xl border border-gold bg-gold-soft p-4", className)}>
-      <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-card text-gold-strong">
-        <CalendarClock aria-hidden className="size-6" />
-      </span>
+    <div className={cn("surface flex min-h-14 items-center gap-3 px-4 py-3", className)}>
+      <IconTile tone="gold">
+        <CalendarClock />
+      </IconTile>
       <div className="min-w-0">
-        <p className="text-sm font-semibold text-gold-strong">CPSS exam · {formatted}</p>
-        <p className="font-serif text-2xl leading-tight font-semibold text-heading tabular-nums">
+        <p className="font-serif text-xl leading-tight font-semibold text-heading tabular-nums">
           {countdownLabel(days)}
         </p>
+        <p className="mt-0.5 text-sm text-muted-foreground">CPSS exam · {formatted}</p>
       </div>
     </div>
   );

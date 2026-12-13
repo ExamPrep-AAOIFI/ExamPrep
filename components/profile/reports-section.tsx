@@ -1,5 +1,6 @@
-import { ChevronRight, Flag, MessageSquareText } from "lucide-react";
-import Link from "next/link";
+import { Flag, MessageSquareText } from "lucide-react";
+
+import { ListGroup, ListRow } from "@/components/ui/list-row";
 
 import { reportTypeLabel, type ReportStatus } from "@/lib/reports";
 import type { MyReport } from "@/lib/profile/data";
@@ -32,7 +33,7 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "sh
 export function ReportsSection({ reports }: { reports: MyReport[] }) {
   if (reports.length === 0) {
     return (
-      <p className="flex items-start gap-2 text-[0.9375rem] text-muted-foreground">
+      <p className="surface flex items-start gap-2 px-4 py-3 text-[0.9375rem] text-muted-foreground">
         <Flag aria-hidden className="mt-0.5 size-4 shrink-0" />
         Spotted a mistake? Tap Report on a lesson card, key point, term or quiz
         result. Your reports and our answers show here.
@@ -40,41 +41,34 @@ export function ReportsSection({ reports }: { reports: MyReport[] }) {
     );
   }
   return (
-    <ul className="grid gap-3">
+    <ListGroup>
       {reports.map((r) => (
-        <li key={r.id} className="min-w-0 rounded-xl border border-border p-4">
-          <div className="flex flex-wrap items-start justify-between gap-2">
-            <Link
-              href={r.href}
-              className="group -my-1 inline-flex min-h-11 min-w-0 flex-1 items-center gap-1 font-medium text-heading hover:underline"
-            >
-              <span className="min-w-0">
-                {r.where}
-                {r.detail ? (
-                  <span className="block truncate text-sm font-normal text-muted-foreground">
-                    {r.detail}
+        <ListRow
+          key={r.id}
+          href={r.href}
+          icon={<Flag />}
+          tone="soft"
+          title={r.where}
+          details={[r.detail, reportTypeLabel(r.type), dateFormat.format(new Date(r.createdAt))]
+            .filter(Boolean)
+            .join(" · ")}
+          trailing={<ReportStatusBadge status={r.status} />}
+          body={
+            <>
+              <span className="block whitespace-pre-line">{r.message}</span>
+              {r.adminNote ? (
+                <span className="mt-2 flex gap-2 border-l-2 border-note pl-3 text-[0.9375rem]">
+                  <MessageSquareText aria-hidden className="mt-0.5 size-4 shrink-0 text-note-strong" />
+                  <span>
+                    <span className="font-semibold text-note-strong">From the StudyHub team: </span>
+                    {r.adminNote}
                   </span>
-                ) : null}
-              </span>
-              <ChevronRight aria-hidden className="size-4 shrink-0 text-muted-foreground" />
-            </Link>
-            <ReportStatusBadge status={r.status} />
-          </div>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {reportTypeLabel(r.type)} · {dateFormat.format(new Date(r.createdAt))}
-          </p>
-          <p className="mt-2 text-[0.9375rem] leading-relaxed whitespace-pre-line">{r.message}</p>
-          {r.adminNote ? (
-            <div className="mt-3 flex gap-2 rounded-lg border border-note bg-note-soft px-3 py-2 text-[0.9375rem] leading-relaxed">
-              <MessageSquareText aria-hidden className="mt-0.5 size-4 shrink-0 text-note" />
-              <p>
-                <span className="font-semibold text-note-strong">From the StudyHub team: </span>
-                {r.adminNote}
-              </p>
-            </div>
-          ) : null}
-        </li>
+                </span>
+              ) : null}
+            </>
+          }
+        />
       ))}
-    </ul>
+    </ListGroup>
   );
 }

@@ -106,6 +106,14 @@ Code:
   notes, Appearance, About, My data, Sign out. Components are in
   `components/profile/`; data in `lib/profile/data.ts`; Server Functions in
   `app/profile/actions.ts`.
+- Saving: Server Functions write the profile through `updateOwnProfile()`
+  (`lib/profile/save.ts`), which treats "0 rows updated" as an error and
+  logs `[profile] update failed` with the real Postgres error, then
+  `revalidateProfilePages()`. With `cacheComponents`, every mutation must
+  `revalidatePath` the pages that show it (and `refresh()` when staying on
+  the page) before any `redirect`. Settings that save on tap use
+  `useSavedValue()` (`components/profile/use-saved-value.tsx`): the chosen
+  value stays, reverts only on an error, and shows "Saving…"/"Saved".
 - Photos: public Storage bucket `avatars` (created by the migration; 2 MB,
   JPEG/PNG/WebP). Users write only `avatars/<their id>/…`. The browser
   resizes to 256px (`avatar-upload.tsx`), then `saveAvatar` stores the URL.
@@ -218,7 +226,20 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   global `prefers-reduced-motion` rule turns animation off.
 - Icons: lucide-react only. Contrast: WCAG AA in both themes.
 - Reusable study components are in `components/study/` (page header,
-  progress meter, callout, clause chip, term chip, lesson card, etc.).
+  callout, clause chip, term chip, lesson row, etc.).
+- One card style: the `surface` utility (`app/globals.css`: `rounded-xl`,
+  a light border, `bg-card`, `shadow-soft`). Don't invent other card looks.
+- One spacing scale: pages use `PageShell` (`components/ui/page.tsx`:
+  `px-4 sm:px-6`, `pt-6 md:pt-10`, `pb-24`, `max-w-2xl` or `max-w-3xl`);
+  sections `PageSection` (`mt-10`, a small title above); inside a card
+  `p-4 md:p-5`; list rows `px-4 py-3`.
+- One list pattern: `ListGroup` + `ListRow` (`components/ui/list-row.tsx`):
+  an `IconTile`, a title, one grey details line ("6 lessons · 162
+  questions"), an optional trailing slot and a chevron; at least 56px tall.
+  Used on Learn, the standard page, Home and Profile.
+- Reading: lesson text is at most `65ch` wide. Callouts are a thin coloured
+  left border with a small label; only Case study and Checkpoint get a soft
+  tint. Clause chips are small and grey.
 
 ### Navigation and notices
 
@@ -256,12 +277,23 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   and turns ```` ```checkpoint ```` blocks into `<Checkpoint>`; `lib/content/cards.ts`
   holds the shared parsing. Each card has a stable `key` (its first heading
   id, or `card-N`), used in links (`lesson#key`) and for bookmarks and notes. `components/study/card-deck.tsx` shows one card at
-  a time (dots, Back/Next, swipe, arrow keys) or the whole lesson with "Read as
-  one page" (saved in `localStorage` as `studyhub:lesson-view`). Checkpoints
+  a time (a thin progress line, Back/Next, swipe, arrow keys) or the whole
+  lesson with "Read as one page" (in the top bar's "Aa" menu; saved in
+  `localStorage` as `studyhub:lesson-view`). Checkpoints
   are ungraded and checked in the browser; quizzes never are.
 - Routes (see `lib/content/routes.ts`): `/standards/[standard]`,
   `/standards/[standard]/lessons/[n]`, `/standards/[standard]/key-points`,
-  `/standards/[standard]/terms`. All prerendered via `generateStaticParams`.
+  `/standards/[standard]/terms`, and the lesson tabs
+  `/standards/[standard]/lessons/[n]/key-points` and `.../terms`. All
+  prerendered via `generateStaticParams` (`lib/content/lesson-page.ts` for
+  lesson routes).
+- Lesson pages share `LessonTabBar` (`components/study/lesson-tab-bar.tsx`):
+  back arrow, lesson title, a grey line ("SS 1 · Lesson 2 of 6"), the "Aa"
+  menu, and the tabs Learn · Key points · Terms · Quiz (Quiz only when the
+  lesson is unlocked: `LessonQuizTab`, inside `<Suspense>`). The lesson's
+  Key points and Terms tabs show the parts whose clauses overlap the
+  lesson's `covers` (`lib/content/lesson-scope.ts`). These routes are in
+  `lib/focus-routes.ts` (no bottom nav).
 
 ## Learning path and lesson quizzes
 
@@ -286,9 +318,14 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   rows; the server writes them with the admin client after grading.
 - Routes: `/standards/[s]/lessons/[n]/quiz` (Server Functions `startQuiz`,
   `submitQuiz` in `actions.ts`) and `.../quiz/results/[attempt]`. Both
-  check `getCurrentUser()`; the quiz refuses locked lessons.
-- Per-student parts of static pages (path statuses, quiz panel, Preview
-  badge, Home's "Continue learning") are server components in `<Suspense>`,
+  check `getCurrentUser()`; the quiz refuses locked lessons. `startQuiz`
+  redirects to `routes.quiz(slug, n, attemptId)` (`…/quiz?attempt=<id>`), a
+  URL that was never cached, after revalidating the lesson pages; the
+  attempt is still read from the database for the signed-in user.
+  "Start the quiz" and "Try again" use `StartQuizButton` (pending state,
+  no double taps).
+- Per-student parts of static pages (path statuses, quiz panel, Quiz tab,
+  Home's "Continue learning") are server components in `<Suspense>`,
   in `components/learning/`.
 
 ## Exam rules

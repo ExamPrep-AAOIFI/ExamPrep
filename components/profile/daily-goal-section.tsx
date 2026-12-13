@@ -2,12 +2,13 @@
 
 import { Flame, Trophy } from "lucide-react";
 import { RadioGroup } from "radix-ui";
-import { useOptimistic, useState, useTransition } from "react";
 
 import { setDailyGoal } from "@/app/profile/actions";
 import { Progress } from "@/components/ui/progress";
 import { DAILY_GOALS, type DailyGoal } from "@/lib/auth/profile-types";
 import type { StreakSummary } from "@/lib/profile/dates";
+
+import { SaveStatusText, useSavedValue } from "./use-saved-value";
 
 /** Daily goal (5–20 minutes), minutes today, current and best streak. */
 export function DailyGoalSection({
@@ -17,27 +18,23 @@ export function DailyGoalSection({
   goal: DailyGoal;
   streak: StreakSummary;
 }) {
-  const [optimistic, setOptimistic] = useOptimistic(goal);
-  const [error, setError] = useState<string | null>(null);
-  const [, startTransition] = useTransition();
+  const { value: optimistic, change, status, error } = useSavedValue<DailyGoal>(goal, setDailyGoal);
   const today = Math.min(streak.minutesToday, 999);
 
   return (
     <div className="grid gap-6">
       <div>
-        <p id="daily-goal-label" className="text-sm font-semibold text-heading">
-          Minutes a day
-        </p>
+        <div className="flex items-baseline justify-between gap-3">
+          <p id="daily-goal-label" className="text-sm font-semibold text-heading">
+            Minutes a day
+          </p>
+          <SaveStatusText status={status} className="text-sm text-muted-foreground" />
+        </div>
         <RadioGroup.Root
           aria-labelledby="daily-goal-label"
           value={String(optimistic)}
           orientation="horizontal"
-          onValueChange={(v) =>
-            startTransition(async () => {
-              setOptimistic(Number(v) as DailyGoal);
-              setError(await setDailyGoal(Number(v)));
-            })
-          }
+          onValueChange={(v) => change(Number(v) as DailyGoal)}
           className="mt-2.5 grid grid-cols-4 gap-1 rounded-xl border border-border bg-muted p-1"
         >
           {DAILY_GOALS.map((m) => (
@@ -85,7 +82,7 @@ export function DailyGoalSection({
 
 function Stat({ icon, label, value }: { icon: React.ReactNode; label: string; value: number }) {
   return (
-    <div className="rounded-xl border border-border bg-muted/50 p-4">
+    <div className="rounded-lg bg-muted/60 p-4">
       <dt className="flex items-center gap-1.5 text-sm font-medium text-gold-strong">
         {icon}
         {label}

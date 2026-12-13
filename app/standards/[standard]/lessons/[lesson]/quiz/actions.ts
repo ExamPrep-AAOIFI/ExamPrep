@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { getCurrentUser } from "@/lib/auth/profile";
@@ -24,6 +25,10 @@ function lessonInRange(slug: string, position: number) {
 /**
  * Starts the lesson quiz: reuses the open attempt, or draws a new set of
  * questions. "Try again" calls this too. Locked lessons have no quiz.
+ *
+ * It redirects to the quiz URL with the attempt id (`?attempt=`): a URL the
+ * browser has never cached, so the questions show straight away instead of
+ * a stale "Start the quiz" screen.
  */
 export async function startQuiz(slug: string, position: number): Promise<void> {
   const user = await getCurrentUser();
@@ -33,18 +38,30 @@ export async function startQuiz(slug: string, position: number): Promise<void> {
   const db = createAdminClient();
   if (!db) redirect(`${routes.quiz(slug, position)}?error=setup`);
 
-  let failed = false;
+  let target: string;
   try {
     if (!(await isLessonUnlocked(db, user.id, slug, position, total))) {
-      failed = true;
-    } else if (!(await getOpenAttempt(db, user.id, slug, position))) {
-      await createAttempt(db, user.id, slug, position);
+      target = routes.lesson(slug, position);
+    } else {
+      const attempt =
+        (await getOpenAttempt(db, user.id, slug, position)) ??
+        (await createAttempt(db, user.id, slug, position));
+      target = routes.quiz(slug, position, attempt.id);
     }
   } catch (error) {
-    console.error(error);
+    console.error("[quiz] start failed", { slug, position, error });
     redirect(`${routes.quiz(slug, position)}?error=start`);
   }
-  redirect(failed ? routes.lesson(slug, position) : routes.quiz(slug, position));
+  revalidateLesson(slug, position);
+  redirect(target);
+}
+
+/** Pages that show this lesson's quiz state: path, lesson, quiz and Home. */
+function revalidateLesson(slug: string, position: number) {
+  revalidatePath(routes.quiz(slug, position));
+  revalidatePath(routes.lesson(slug, position));
+  revalidatePath(routes.standard(slug));
+  revalidatePath("/");
 }
 
 export type SubmitState = { message: string } | undefined;
@@ -69,8 +86,12 @@ export async function submitQuiz(
     const result = await gradeAndSave(db, user.id, attempt, answers.map(Number));
     if (!result.ok) return { message: result.message };
     path = routes.quizResults(attempt.standard, attempt.lesson, attempt.id);
+    revalidateLesson(attempt.standard, attempt.lesson);
+    // The next lesson may have just unlocked.
+    revalidatePath(routes.lesson(attempt.standard, attempt.lesson + 1));
+    revalidatePath("/profile");
   } catch (error) {
-    console.error(error);
+    console.error("[quiz] submit failed", { attemptId, error });
     return { message: "Something went wrong while grading. Please try again." };
   }
   redirect(path);

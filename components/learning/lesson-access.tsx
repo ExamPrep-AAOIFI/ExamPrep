@@ -1,9 +1,10 @@
-import { ClipboardCheck, Eye, Lock } from "lucide-react";
+import { ClipboardCheck, Lock } from "lucide-react";
 import Link from "next/link";
 
 import { LessonStatusBadge } from "@/components/learning/lesson-status-badge";
 import { Notice } from "@/components/learning/notice";
 import { Button } from "@/components/ui/button";
+import { LessonTabLink } from "@/components/study/lesson-tabs";
 import { routes } from "@/lib/content/routes";
 import { getPathProgress } from "@/lib/learning/progress";
 import { PASS_MARK, QUESTIONS_PER_ATTEMPT } from "@/lib/learning/settings";
@@ -17,22 +18,6 @@ import { PASS_MARK, QUESTIONS_PER_ATTEMPT } from "@/lib/learning/settings";
 async function lessonStatus(slug: string, position: number) {
   const progress = await getPathProgress(slug);
   return { progress, lesson: progress.lessons[position - 1] };
-}
-
-/** "Preview" in the lesson top bar when the lesson is locked. */
-export async function LessonPreviewBadge({ slug, position }: { slug: string; position: number }) {
-  const { lesson } = await lessonStatus(slug, position);
-  if (lesson?.status !== "locked") return null;
-  return (
-    <span
-      title="Preview: this lesson is locked"
-      className="inline-flex shrink-0 items-center gap-1 rounded-full border border-gold bg-gold-soft px-1.5 py-0.5 text-xs font-semibold text-gold-strong sm:px-2"
-    >
-      <Eye aria-hidden className="size-3.5" />
-      {/* Icon only on phones, so the lesson title keeps its room. */}
-      <span className="sr-only sm:not-sr-only">Preview</span>
-    </span>
-  );
 }
 
 /** On the opening card of a locked lesson: what Preview means. */
@@ -112,5 +97,24 @@ export async function LessonQuizPanel({ slug, position }: { slug: string; positi
       </div>
       <div className="mt-2">{body}</div>
     </section>
+  );
+}
+
+/** The Quiz tab under the lesson top bar: only once the lesson is unlocked. */
+export async function LessonQuizTab({
+  slug,
+  position,
+  active = false,
+}: {
+  slug: string;
+  position: number;
+  active?: boolean;
+}) {
+  const { lesson } = await lessonStatus(slug, position);
+  if (!lesson || lesson.status === "locked") return null;
+  return (
+    <LessonTabLink href={routes.quiz(slug, position)} active={active}>
+      Quiz
+    </LessonTabLink>
   );
 }

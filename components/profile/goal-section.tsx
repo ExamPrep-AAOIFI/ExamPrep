@@ -2,7 +2,7 @@
 
 import { BookOpenText, GraduationCap } from "lucide-react";
 import { RadioGroup } from "radix-ui";
-import { useOptimistic, useState, useTransition } from "react";
+import { useState } from "react";
 
 import { setExamDate, setGoal } from "@/app/profile/actions";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import type { Goal } from "@/lib/auth/profile-types";
 
 import { ExamCountdown } from "./exam-countdown";
+import { SaveStatusText, useSavedValue } from "./use-saved-value";
 
 const OPTIONS: { value: Goal; label: string; description: string; icon: typeof BookOpenText }[] = [
   { value: "learn", label: "Learn Islamic finance", description: "Study at your own pace.", icon: BookOpenText },
@@ -27,22 +28,19 @@ export function GoalSection({
   examDate: string | null;
   today: string;
 }) {
-  const [optimisticGoal, setOptimisticGoal] = useOptimistic(goal);
+  const goalSetting = useSavedValue<Goal>(goal, setGoal);
+  const exam = useSavedValue<string | null>(examDate, setExamDate);
+  const optimisticGoal = goalSetting.value;
+  const savedDate = exam.value;
   const [date, setDate] = useState(examDate ?? "");
-  const [error, setError] = useState<string | null>(null);
-  const [pending, startTransition] = useTransition();
+  const error = goalSetting.error ?? exam.error;
 
   return (
     <div className="grid gap-5">
       <RadioGroup.Root
         aria-label="My goal"
         value={optimisticGoal}
-        onValueChange={(v) =>
-          startTransition(async () => {
-            setOptimisticGoal(v as Goal);
-            setError(await setGoal(v as Goal));
-          })
-        }
+        onValueChange={(v) => goalSetting.change(v as Goal)}
         className="grid gap-3 sm:grid-cols-2"
       >
         {OPTIONS.map(({ value, label, description, icon: Icon }) => (
@@ -66,7 +64,7 @@ export function GoalSection({
             className="flex flex-col gap-2 sm:flex-row sm:items-end"
             onSubmit={(e) => {
               e.preventDefault();
-              startTransition(async () => setError(await setExamDate(date || null)));
+              exam.change(date || null);
             }}
           >
             <div className="grid flex-1 gap-2">
@@ -82,11 +80,17 @@ export function GoalSection({
                 className="h-12 text-base md:text-base"
               />
             </div>
-            <Button type="submit" size="lg" variant="outline" disabled={pending || date === (examDate ?? "")}>
-              Save date
+            <Button
+              type="submit"
+              size="lg"
+              variant="outline"
+              disabled={exam.pending || date === (savedDate ?? "")}
+            >
+              {exam.pending ? "Saving…" : "Save date"}
             </Button>
           </form>
-          {examDate ? <ExamCountdown examDate={examDate} today={today} /> : null}
+          <SaveStatusText status={exam.status} className="text-sm text-muted-foreground empty:hidden" />
+          {savedDate ? <ExamCountdown examDate={savedDate} today={today} /> : null}
         </div>
       ) : null}
       {error ? (

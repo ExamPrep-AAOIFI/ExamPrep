@@ -13,7 +13,7 @@ export function QuickStats({ stats }: { stats: Stats }) {
   return (
     <dl className="grid grid-cols-3 gap-2 sm:gap-3">
       {items.map((item) => (
-        <div key={item.label} className="rounded-xl border border-border bg-muted/50 px-2 py-4 text-center sm:px-4">
+        <div key={item.label} className="rounded-lg bg-muted/60 px-2 py-4 text-center sm:px-4">
           <dd className="font-serif text-[1.75rem] leading-none font-semibold text-heading tabular-nums">
             {item.value}
           </dd>

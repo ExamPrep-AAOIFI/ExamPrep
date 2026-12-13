@@ -1,15 +1,10 @@
-import { Clock, Target } from "lucide-react";
+import { CircleCheck, Clock } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { ActivityTracker } from "@/components/learning/activity-tracker";
-import {
-  LessonPreviewBadge,
-  LessonPreviewNotice,
-  LessonQuizPanel,
-} from "@/components/learning/lesson-access";
-
+import { LessonPreviewNotice, LessonQuizPanel } from "@/components/learning/lesson-access";
 import {
   CardDeck,
   CardNav,
@@ -21,35 +16,21 @@ import { LessonMarkdown } from "@/components/study/lesson-markdown";
 import { LessonPager } from "@/components/study/lesson-pager";
 import { LessonToc } from "@/components/study/lesson-toc";
 import { LessonMarksProvider } from "@/components/study/lesson-marks";
-import { LessonTopBar } from "@/components/study/lesson-top-bar";
-import { StatusBadge } from "@/components/study/status-badge";
-import { getLesson, getLessons, getStandard, getStandards } from "@/lib/content/load";
+import { LessonTabBar } from "@/components/study/lesson-tab-bar";
+import { lessonParams, loadLessonPage } from "@/lib/content/lesson-page";
 import { routes } from "@/lib/content/routes";
 
 const ARTICLE_ID = "lesson-article";
 
 export function generateStaticParams() {
-  return getStandards().flatMap((s) =>
-    getLessons(s.slug).map((_, i) => ({
-      standard: s.slug,
-      lesson: String(i + 1),
-    })),
-  );
-}
-
-function load(slug: string, lessonParam: string) {
-  const standard = getStandard(slug);
-  const position = Number(lessonParam);
-  if (!standard || !Number.isInteger(position)) return undefined;
-  const found = getLesson(slug, position);
-  return found ? { standard, ...found } : undefined;
+  return lessonParams();
 }
 
 export async function generateMetadata({
   params,
 }: PageProps<"/standards/[standard]/lessons/[lesson]">): Promise<Metadata> {
   const { standard, lesson } = await params;
-  const data = load(standard, lesson);
+  const data = loadLessonPage(standard, lesson);
   return data
     ? { title: `Lesson ${data.position}: ${data.lesson.title} · ${data.standard.label}` }
     : {};
@@ -59,7 +40,7 @@ export default async function LessonPage({
   params,
 }: PageProps<"/standards/[standard]/lessons/[lesson]">) {
   const { standard: slug, lesson: lessonParam } = await params;
-  const data = load(slug, lessonParam);
+  const data = loadLessonPage(slug, lessonParam);
   if (!data) notFound();
   const { standard, lesson, position, total, previous, next } = data;
 
@@ -75,30 +56,31 @@ export default async function LessonPage({
         title: `${standard.label} key points`,
       };
 
-  // The opening card: title, goals and time come from the front matter;
-  // the lesson's own overview card (exam focus, links) follows.
+  // The opening card: title, a grey meta line, the clauses it covers and
+  // "Lesson objectives"; the lesson's own overview card (exam focus,
+  // links) follows.
   const overview = (
     <>
       {/* Per-student parts of this static page stream in. */}
       <Suspense fallback={null}>
         <LessonPreviewNotice slug={slug} position={position} />
       </Suspense>
-      <header className="space-y-4">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
-          <span className="font-semibold tracking-[0.12em] text-primary uppercase">
-            Lesson {position} of {total}
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <Clock aria-hidden className="size-4" />
-            About {lesson.estimatedMinutes} min
-          </span>
-          <StatusBadge status={lesson.status} />
-        </div>
-        <h1 className="text-[2rem] leading-[1.15] font-semibold tracking-tight md:text-[2.5rem]">
+      <header>
+        <h1 className="text-[1.875rem] leading-[1.15] font-semibold tracking-tight md:text-[2.25rem]">
           {lesson.title}
         </h1>
+        <p className="mt-3 flex flex-wrap items-center gap-x-1.5 text-[0.9375rem] text-muted-foreground">
+          <span>
+            Lesson {position} of {total}
+          </span>
+          <span aria-hidden>·</span>
+          <span className="inline-flex items-center gap-1">
+            <Clock aria-hidden className="size-3.5" />
+            About {lesson.estimatedMinutes} min
+          </span>
+        </p>
         {lesson.covers.length > 0 ? (
-          <div className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
+          <div className="mt-3 flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
             <span className="mr-1">Covers</span>
             {lesson.covers.map((c) => (
               <ClauseChip key={c} clause={c} />
@@ -108,27 +90,15 @@ export default async function LessonPage({
       </header>
 
       {lesson.goals.length > 0 ? (
-        <section
-          aria-labelledby="goals-heading"
-          className="mt-8 rounded-xl border border-border bg-card p-5 shadow-soft md:p-6"
-        >
-          <h2
-            id="goals-heading"
-            className="flex items-center gap-2 font-sans text-sm font-semibold tracking-[0.1em] text-gold-strong uppercase"
-          >
-            <Target aria-hidden className="size-4" />
-            By the end of this lesson you can
+        <section aria-labelledby="goals-heading" className="mt-10">
+          <h2 id="goals-heading" className="font-sans text-[0.9375rem] font-semibold text-heading">
+            Lesson objectives
           </h2>
-          <ul className="mt-4 space-y-2.5">
-            {lesson.goals.map((goal, i) => (
+          <ul className="mt-3 space-y-2.5">
+            {lesson.goals.map((goal) => (
               <li key={goal} className="flex gap-3 leading-snug">
-                <span
-                  aria-hidden
-                  className="mt-px grid size-6 shrink-0 place-items-center rounded-full bg-gold-soft text-xs font-semibold text-gold-strong tabular-nums"
-                >
-                  {i + 1}
-                </span>
-                <span className="pt-0.5">{goal}</span>
+                <CircleCheck aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />
+                <span>{goal}</span>
               </li>
             ))}
           </ul>
@@ -150,24 +120,22 @@ export default async function LessonPage({
     >
       <LessonMarksProvider standard={slug} lesson={position}>
       <ActivityTracker />
-      <LessonTopBar
-        backHref={routes.standard(slug)}
-        backLabel={standard.label}
+      <LessonTabBar
+        slug={slug}
+        standardLabel={standard.label}
+        position={position}
+        total={total}
         title={lesson.title}
-        badge={
-          <Suspense fallback={null}>
-            <LessonPreviewBadge slug={slug} position={position} />
-          </Suspense>
-        }
+        active="learn"
         toc={lesson.toc}
         articleId={ARTICLE_ID}
       />
 
       <main className="mx-auto w-full max-w-6xl flex-1 animate-fade-in px-4 sm:px-6">
-        <div className="lg:grid lg:grid-cols-[minmax(0,36rem)_15rem] lg:justify-center lg:gap-14 xl:gap-20">
+        <div className="lg:grid lg:grid-cols-[minmax(0,65ch)_14rem] lg:justify-center lg:gap-16 xl:gap-24">
           <article
             id={ARTICLE_ID}
-            className="mx-auto flex min-h-[calc(100dvh-5.25rem)] max-w-[36rem] min-w-0 flex-col pt-8 md:pt-12 lg:mx-0"
+            className="mx-auto flex min-h-[calc(100dvh-6.5rem)] max-w-[65ch] min-w-0 flex-col pt-8 md:pt-12 lg:mx-0"
           >
             <CardStage>
               <LessonMarkdown markdown={lesson.body} />

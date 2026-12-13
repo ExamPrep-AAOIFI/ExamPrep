@@ -12,10 +12,11 @@ import { DataSection } from "@/components/profile/data-section";
 import { GoalSection } from "@/components/profile/goal-section";
 import { MarksSection } from "@/components/profile/marks-section";
 import { ProfileHeader } from "@/components/profile/profile-header";
-import { ProfileSection } from "@/components/profile/profile-section";
+import { ProfileListSection, ProfileSection } from "@/components/profile/profile-section";
 import { ReportsSection } from "@/components/profile/reports-section";
 import { QuickStats } from "@/components/profile/quick-stats";
 import { Button } from "@/components/ui/button";
+import { PageShell } from "@/components/ui/page";
 import { getCurrentUser } from "@/lib/auth/profile";
 import { getProfileData } from "@/lib/profile/data";
 
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function ProfilePage() {
   return (
-    <main className="mx-auto w-full max-w-2xl flex-1 animate-fade-in px-4 pt-8 pb-20 sm:px-6 md:pt-12">
+    <PageShell width="narrow">
       <Suspense
         fallback={
           <p className="text-base text-muted-foreground" role="status">
@@ -35,7 +36,7 @@ export default function ProfilePage() {
       >
         <Profile />
       </Suspense>
-    </main>
+    </PageShell>
   );
 }
 
@@ -47,7 +48,7 @@ async function Profile() {
   const data = await getProfileData(user);
 
   return (
-    <div className="grid gap-6">
+    <div className="grid gap-8">
       <ProfileHeader
         id={user.id}
         name={user.displayName}
@@ -76,25 +77,25 @@ async function Profile() {
         <QuickStats stats={data.stats} />
       </ProfileSection>
 
-      <ProfileSection id="bookmarks" title="Bookmarks and notes">
+      <ProfileListSection id="bookmarks" title="Bookmarks and notes">
         <MarksSection bookmarks={data.bookmarks} notes={data.notes} />
-      </ProfileSection>
+      </ProfileListSection>
 
-      <ProfileSection
+      <ProfileListSection
         id="my-reports"
         title="My reports"
         description="Problems you reported, and what we did about them."
       >
         <ReportsSection reports={data.reports} />
-      </ProfileSection>
+      </ProfileListSection>
 
       <ProfileSection id="appearance" title="Appearance" description="Saved on this device.">
         <AppearanceSettings idPrefix="profile" />
       </ProfileSection>
 
-      <ProfileSection id="about" title="About">
+      <ProfileListSection id="about" title="About">
         <AboutSection />
-      </ProfileSection>
+      </ProfileListSection>
 
       <ProfileSection
         id="my-data"

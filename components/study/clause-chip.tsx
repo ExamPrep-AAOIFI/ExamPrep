@@ -12,7 +12,7 @@ export function ClauseChip({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full border border-primary/15 bg-secondary px-2 py-px font-sans align-[0.08em] text-[0.75rem] leading-5 font-medium whitespace-nowrap text-secondary-foreground tabular-nums",
+        "inline-flex items-center rounded-md bg-muted px-1.5 font-sans align-[0.08em] text-[0.6875rem] leading-[1.125rem] font-medium whitespace-nowrap text-muted-foreground tabular-nums",
         className,
       )}
       aria-label={isNumber ? `Clause ${clause}` : undefined}
@@ -32,7 +32,7 @@ export function ClauseChips({
 }) {
   if (clauses.length === 0) return null;
   return (
-    <span className={cn("inline-flex flex-wrap gap-1.5", className)}>
+    <span className={cn("inline-flex flex-wrap gap-1", className)}>
       {clauses.map((c) => (
         <ClauseChip key={c} clause={c} />
       ))}
