@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { ReportButton } from "@/components/report/report-button";
 import { Badge } from "@/components/ui/badge";
 import { BackLink } from "@/components/study/back-link";
 import { ClauseText } from "@/components/study/clause-text";
@@ -56,9 +57,10 @@ export default async function KeyPointsPage({
             aria-labelledby={`kp-${i}`}
             className="mb-5 break-inside-avoid rounded-xl border border-border bg-card p-5 shadow-soft md:p-6"
           >
+            <div className="flex items-start gap-2">
             <h2
               id={`kp-${i}`}
-              className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[1.25rem] leading-snug font-semibold"
+              className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2 gap-y-1 pt-1.5 text-[1.25rem] leading-snug font-semibold"
             >
               <span
                 aria-hidden
@@ -70,6 +72,13 @@ export default async function KeyPointsPage({
                 <ClauseText text={section.title} />
               </span>
             </h2>
+            <ReportButton
+              compact
+              className="-mt-1 -mr-2 shrink-0"
+              where={`Key points: ${section.title}`}
+              location={{ kind: "keyPoint", standard: slug, keyPoint: section.title }}
+            />
+            </div>
             <ul className="mt-4 space-y-3">
               {section.points.map((point) => (
                 <li

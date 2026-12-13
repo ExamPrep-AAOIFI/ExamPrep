@@ -13,6 +13,7 @@ import { GoalSection } from "@/components/profile/goal-section";
 import { MarksSection } from "@/components/profile/marks-section";
 import { ProfileHeader } from "@/components/profile/profile-header";
 import { ProfileSection } from "@/components/profile/profile-section";
+import { ReportsSection } from "@/components/profile/reports-section";
 import { QuickStats } from "@/components/profile/quick-stats";
 import { Button } from "@/components/ui/button";
 import { getCurrentUser } from "@/lib/auth/profile";
@@ -77,6 +78,14 @@ async function Profile() {
 
       <ProfileSection id="bookmarks" title="Bookmarks and notes">
         <MarksSection bookmarks={data.bookmarks} notes={data.notes} />
+      </ProfileSection>
+
+      <ProfileSection
+        id="my-reports"
+        title="My reports"
+        description="Problems you reported, and what we did about them."
+      >
+        <ReportsSection reports={data.reports} />
       </ProfileSection>
 
       <ProfileSection id="appearance" title="Appearance" description="Saved on this device.">

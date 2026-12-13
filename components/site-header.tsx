@@ -3,11 +3,13 @@ import { Suspense } from "react";
 
 import { BrandMark } from "@/components/brand-mark";
 import { HeaderNav } from "@/components/main-nav";
+import { NotificationBell } from "@/components/notification-bell";
 import type { NavItem } from "@/lib/navigation";
 
 /**
  * Slim app header: wordmark home link, the main links (laptop only; phones
- * and tablets use the bottom bar). Theme and text size are in Profile →
+ * and tablets use the bottom bar) and, for signed-in users, the
+ * notifications bell. Theme and text size are in Profile →
  * Appearance.
  */
 export function SiteHeader({ nav }: { nav: NavItem[] }) {
@@ -21,9 +23,15 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
           <BrandMark />
           StudyHub
         </Link>
-        <Suspense fallback={null}>
-          <HeaderNav items={nav} />
-        </Suspense>
+        <div className="flex items-center gap-1 lg:gap-3">
+          <Suspense fallback={null}>
+            <HeaderNav items={nav} />
+          </Suspense>
+          {/* Reads the URL and the login session: streams in. */}
+          <Suspense fallback={null}>
+            <NotificationBell />
+          </Suspense>
+        </div>
       </div>
     </header>
   );

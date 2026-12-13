@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import { holdsUpdates } from "@/lib/focus-routes";
+import { isHeld } from "@/lib/focus-routes";
 
 /*
  * "A new version of StudyHub is available." The build this tab was loaded
@@ -36,11 +36,6 @@ function markSeen(buildId: string) {
   } catch {
     // Private mode: it may show again after a reload, which is harmless.
   }
-}
-
-/** A quiz or an open checkpoint is on screen: don't interrupt. */
-function isHeld(pathname: string): boolean {
-  return holdsUpdates(pathname) || document.querySelector("[data-hold-updates]") !== null;
 }
 
 export function UpdateNotice() {

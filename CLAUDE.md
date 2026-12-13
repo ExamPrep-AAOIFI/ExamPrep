@@ -125,6 +125,31 @@ Code:
   (type DELETE) uses the admin client: it removes the user's photos, then the
   auth user; every table cascades.
 
+## Reports, notifications and announcements
+
+- Migration `20261216000000_reports_notifications.sql`. `is_staff()` and
+  `is_admin()` read `profiles.role` for policies.
+- Report a problem: `ReportButton` (`components/report/report-button.tsx`)
+  on lesson cards (in `CardTools`), key points, terms and quiz results. It
+  sends a `ReportLocation` (`lib/reports.ts`) and the build id; the Server
+  Function `submitReport` (`app/reports/actions.ts`) checks it against our
+  content, builds the label ("SS 1, Lesson 2") and inserts with the user's
+  client. `reports`: students insert and read their own (only location, type
+  and message columns); staff read all and change only `status` and
+  `admin_note`. A trigger allows 10 reports per user per 24 hours.
+  Profile → My reports lists them.
+- Notifications: `notifications` rows are added only by database triggers
+  (a report becoming `fixed` or `rejected`). Users read theirs and may set
+  only `read_at`. `components/notification-bell.tsx` in the header;
+  `/notifications` (protected) marks them read when opened and fires
+  `NOTIFICATIONS_EVENT`.
+- Announcements: `announcements` (admins write; users read live ones for
+  their audience: everyone, cpss/learn by `goal`, reviewers) and
+  `announcement_reads`. `components/announcements/announcement-sheet.tsx`
+  shows each one once, never while `isHeld()` (`lib/focus-routes.ts`: quiz
+  routes or `[data-hold-updates]`). No admin screen yet: insert rows in the
+  SQL Editor.
+
 ## Legal
 
 - `lib/legal.ts` holds the disclaimer (exact wording), the short line, the
@@ -212,7 +237,7 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   returns the server's. `components/update-notice.tsx` compares them on focus
   and every 10 minutes and shows the bar once per version. It waits while a
   quiz route is open or any element has `data-hold-updates` (an open
-  checkpoint card).
+  checkpoint card, the report form); see `isHeld()` in `lib/focus-routes.ts`.
 
 ## Study content
 

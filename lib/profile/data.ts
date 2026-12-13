@@ -3,6 +3,7 @@ import "server-only";
 import type { CurrentUser } from "@/lib/auth/profile";
 import { getLessons, getStandard } from "@/lib/content/load";
 import { routes } from "@/lib/content/routes";
+import { REPORT_STATUSES, type ReportStatus } from "@/lib/reports";
 import { createClient } from "@/lib/supabase/server";
 
 import { addDays, summariseStreaks, todayIn, type ActivityDay, type StreakSummary } from "./dates";
@@ -30,12 +31,26 @@ export type CardMark = {
   at: string;
 };
 
+export type MyReport = {
+  id: string;
+  where: string;
+  /** The card heading, term or key point, when there is one. */
+  detail: string | null;
+  href: string;
+  type: string;
+  message: string;
+  status: ReportStatus;
+  adminNote: string | null;
+  createdAt: string;
+};
+
 export type ProfileData = {
   today: string;
   streak: StreakSummary;
   stats: QuickStats;
   bookmarks: CardMark[];
   notes: CardMark[];
+  reports: MyReport[];
 };
 
 function markOf(row: Record<string, unknown>, at: string): CardMark {
@@ -56,7 +71,7 @@ export async function getProfileData(user: CurrentUser): Promise<ProfileData> {
   const supabase = await createClient();
   const today = todayIn(user.timeZone);
 
-  const [progress, attempts, activity, bookmarks, notes] = await Promise.all([
+  const [progress, attempts, activity, bookmarks, notes, reports] = await Promise.all([
     supabase.from("lesson_progress").select("status").eq("user_id", user.id),
     supabase
       .from("quiz_attempts")
@@ -81,6 +96,15 @@ export async function getProfileData(user: CurrentUser): Promise<ProfileData> {
       .eq("user_id", user.id)
       .order("updated_at", { ascending: false })
       .limit(100),
+    // Errors (e.g. the reports migration not run yet) just give no rows.
+    supabase
+      .from("reports")
+      .select(
+        "id, standard, card_title, term_id, key_point, question_id, location_label, page_path, type, message, status, admin_note, created_at",
+      )
+      .eq("user_id", user.id)
+      .order("created_at", { ascending: false })
+      .limit(50),
   ]);
 
   const scores = (attempts.data ?? []).map((a) => Number(a.score)).filter((n) => !Number.isNaN(n));
@@ -94,5 +118,21 @@ export async function getProfileData(user: CurrentUser): Promise<ProfileData> {
     },
     bookmarks: (bookmarks.data ?? []).map((r) => markOf(r, String(r.created_at))),
     notes: (notes.data ?? []).map((r) => markOf(r, String(r.updated_at))),
+    reports: (reports.data ?? []).map((r) => ({
+      id: String(r.id),
+      where: String(r.location_label),
+      detail:
+        (r.card_title as string | null) ??
+        (r.key_point as string | null) ??
+        (r.question_id ? "Quiz question" : null),
+      href: String(r.page_path),
+      type: String(r.type),
+      message: String(r.message),
+      status: (REPORT_STATUSES as readonly string[]).includes(String(r.status))
+        ? (r.status as ReportStatus)
+        : "new",
+      adminNote: (r.admin_note as string | null) || null,
+      createdAt: String(r.created_at),
+    })),
   };
 }

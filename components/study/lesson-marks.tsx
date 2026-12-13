@@ -12,6 +12,7 @@ import {
   useState,
 } from "react";
 
+import { ReportButton } from "@/components/report/report-button";
 import { Button } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/client";
 import { getSupabaseEnv } from "@/lib/supabase/env";
@@ -23,6 +24,8 @@ import { cn } from "@/lib/utils";
  */
 
 type Marks = {
+  standard: string;
+  lesson: number;
   /** null while loading or signed out. */
   userId: string | null;
   ready: boolean;
@@ -140,23 +143,14 @@ export function LessonMarksProvider({
   );
 
   const value = useMemo<Marks>(
-    () => ({ userId, ready, bookmarks, notes, toggleBookmark, saveNote }),
-    [userId, ready, bookmarks, notes, toggleBookmark, saveNote],
+    () => ({ standard, lesson, userId, ready, bookmarks, notes, toggleBookmark, saveNote }),
+    [standard, lesson, userId, ready, bookmarks, notes, toggleBookmark, saveNote],
   );
   return <MarksContext value={value}>{children}</MarksContext>;
 }
 
-/** The bar at the end of each lesson card: bookmark and "My note". */
-export function CardTools({
-  cardKey,
-  title,
-  extra,
-}: {
-  cardKey: string;
-  title: string;
-  /** More buttons for the bar (e.g. "Report a problem"). */
-  extra?: React.ReactNode;
-}) {
+/** The bar at the end of each lesson card: bookmark, "My note" and "Report". */
+export function CardTools({ cardKey, title }: { cardKey: string; title: string }) {
   const marks = use(MarksContext);
   const noteId = useId();
   const [open, setOpen] = useState(false);
@@ -167,6 +161,18 @@ export function CardTools({
   const saved = marks.notes.get(cardKey) ?? "";
   const text = draft ?? saved;
   const bookmarked = marks.bookmarks.has(cardKey);
+  const extra = (
+    <ReportButton
+      where={title}
+      location={{
+        kind: "card",
+        standard: marks.standard,
+        lesson: marks.lesson,
+        cardKey,
+        cardTitle: title,
+      }}
+    />
+  );
 
   if (!marks.userId) {
     return (
@@ -178,6 +184,7 @@ export function CardTools({
           <LogIn aria-hidden className="size-4" />
           Log in to bookmark and add notes
         </Link>
+        <span className="flex-1" />
         {extra}
       </div>
     );
