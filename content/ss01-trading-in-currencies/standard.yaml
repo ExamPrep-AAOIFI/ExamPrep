@@ -1,0 +1,21 @@
+id: SS01
+series: SS
+number: 1
+title: Trading in Currencies
+arabic_title: المتاجرة في العملات
+theme: 1
+theme_title: Exchange, possession, uncertainty
+issued: "27 Safar 1421 AH (31 May 2000)"
+source_edition: "AAOIFI Shari'ah Standards, English, 2015"
+status: in_review   # draft | in_review | approved | published
+lessons:
+  - lesson-01.md
+  - lesson-02.md
+  - lesson-03.md
+  - lesson-04.md
+  - lesson-05.md
+  - lesson-06.md
+key_points: key-points.md
+terms: terms.yaml
+notes: >
+  Drafted from the 2015 edition. Check against the latest edition before publishing.

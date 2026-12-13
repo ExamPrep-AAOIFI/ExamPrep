@@ -1,0 +1,198 @@
+standard: SS01
+lesson: 6
+status: in_review
+questions:
+  - id: SS01-L6-Q01
+    type: true_false
+    difficulty: easy
+    clause: "2/11"
+    section: remittance
+    prompt: An Islamic bank may charge a fee for a remittance sent in a currency different from the one the customer paid in.
+    answer: true
+    explanation: SS 1, clause 2/11 permits the Institution to charge a fee for the transfer.
+
+  - id: SS01-L6-Q02
+    type: true_false
+    difficulty: hard
+    clause: "2/10/2"
+    section: case-2
+    prompt: A debt in USD may be settled in RM at any rate both parties agree, as long as it is paid on the spot.
+    answer: false
+    explanation: SS 1, clause 2/10/2 requires the spot exchange rate on the day of settlement, not any agreed rate.
+
+  - id: SS01-L6-Q03
+    type: true_false
+    difficulty: medium
+    clause: "2/12/2"
+    section: conditional-loan
+    prompt: An Islamic bank may lend money to a customer who then chooses to trade currencies through that bank, provided the loan has no such condition.
+    answer: true
+    explanation: SS 1, clause 2/12/2 forbids only a loan conditional on trading with the lender.
+
+  - id: SS01-L6-Q04
+    type: mcq
+    difficulty: medium
+    clause: "2/10/1"
+    section: case-1
+    prompt: Company A owes Company B USD 10,000; Company B owes Company A RM 23,500. They agree USD 1 = RM 4.70 and set off the debts. What remains?
+    options:
+      - text: Nothing; both debts cancel completely
+        correct: false
+        why: RM 23,500 covers only USD 5,000.
+      - text: A still owes B USD 5,000
+        correct: true
+        why: RM 23,500 ÷ 4.70 = USD 5,000 set off.
+      - text: B still owes A RM 23,500
+        correct: false
+        why: B's debt is fully used in the set-off.
+      - text: The set-off is invalid because it is only partial
+        correct: false
+        why: Clause 2/10/1 allows wholly or partially.
+    explanation: SS 1, clause 2/10/1 allows debts to be extinguished wholly or partially at an agreed rate.
+
+  - id: SS01-L6-Q05
+    type: mcq
+    difficulty: hard
+    clause: "2/12/1"
+    section: margin
+    prompt: A customer has USD 1,000. The bank's platform lets him trade USD 100,000 of currency using the bank's credit. What is the ruling?
+    options:
+      - text: Permitted, as long as each trade is settled on the spot
+        correct: false
+        why: Trading beyond what he owns using the Institution's credit is forbidden.
+      - text: Not permitted, because he trades more than he owns using the Institution's credit facilities
+        correct: true
+        why: Clause 2/12/1.
+      - text: Permitted, if the bank charges no interest
+        correct: false
+        why: The prohibition is on the structure itself.
+      - text: Permitted, if he trades only major currencies
+        correct: false
+        why: The currency type does not matter.
+    explanation: SS 1, clause 2/12/1 forbids trading currencies beyond what the customer owns using the Institution's credit facilities.
+
+  - id: SS01-L6-Q06
+    type: mcq
+    difficulty: hard
+    clause: "2/12/2; Appendix B"
+    section: basis
+    prompt: Why is a loan conditional on trading currencies with the lender forbidden?
+    options:
+      - text: It combines a loan with an exchange contract, bringing a benefit to the lender
+        correct: true
+        why: SS 1, Appendix B.
+      - text: Banks may never lend to customers who trade currencies
+        correct: false
+        why: A loan without the condition is permitted.
+      - text: Currency trading is always forbidden
+        correct: false
+        why: It is permitted under its conditions.
+      - text: The loan amount is too large
+        correct: false
+        why: Size is not the reason.
+    explanation: The condition creates a benefit for the lender from the loan, which is not permitted (SS 1, Appendix B).
+
+  - id: SS01-L6-Q07
+    type: mcq
+    difficulty: medium
+    clause: "2/11"
+    section: remittance
+    prompt: In a remittance in another currency, what happens first, according to SS 1?
+    options:
+      - text: The transfer, then the currency exchange at the destination
+        correct: false
+        why: The exchange comes first.
+      - text: The currency exchange, completed by possession through a bank draft, then the transfer
+        correct: true
+        why: Clause 2/11 and IIFA Resolution No. 48 (1/9).
+      - text: A loan from the bank, repaid later in the new currency
+        correct: false
+        why: No loan is involved.
+      - text: Both happen a week later
+        correct: false
+        why: The exchange must be completed by possession.
+    explanation: The exchange takes place first, evidenced by a bank draft, then the amount is transferred (SS 1, clause 2/11).
+
+  - id: SS01-L6-Q08
+    type: mcq
+    difficulty: hard
+    clause: "2/10/2"
+    section: case-2
+    prompt: Ali owes Farid USD 2,000. On the settlement day the rate is USD 1 = RM 4.65. Which settlement is valid?
+    options:
+      - text: Ali pays RM 9,300 on the spot
+        correct: true
+        why: Spot settlement at the day's spot rate.
+      - text: Ali pays RM 4,000 now and the rest in RM next month
+        correct: false
+        why: The settlement must be a complete spot transaction.
+      - text: Ali pays RM 9,000, since Farid agrees to a discount on the rate
+        correct: false
+        why: It must be the spot rate on the day.
+      - text: Ali pays RM at the rate on the day the debt began
+        correct: false
+        why: It must be the rate on the day of settlement.
+    explanation: SS 1, clause 2/10/2 requires a spot settlement at the spot rate on the day of settlement.
+
+  - id: SS01-L6-Q09
+    type: mcq
+    difficulty: medium
+    clause: "2/10; Appendix B"
+    section: basis
+    prompt: Exchanging currencies that are debts owed by the parties is permitted mainly because
+    options:
+      - text: It settles the debts by discharging them, without any prohibited sale of debt
+        correct: true
+        why: SS 1, Appendix B.
+      - text: Debts are not ribawi items
+        correct: false
+        why: That is not the reason given.
+      - text: Banks always prefer set-off
+        correct: false
+        why: Preference is not the Shari'ah basis.
+      - text: Possession is not required for debts
+        correct: false
+        why: The settlement must still be immediate.
+    explanation: The exchange results in settling both debts, which is permitted (SS 1, Appendix B).
+
+  - id: SS01-L6-Q10
+    type: which_clause
+    difficulty: medium
+    clause: "2/12/2"
+    section: conditional-loan
+    prompt: A bank lends a customer USD 20,000 on condition that he exchanges currencies only through the bank. Which clause forbids this?
+    options:
+      - text: Clause 2/12/1
+        correct: false
+        why: That clause covers trading beyond one's own funds.
+      - text: Clause 2/12/2
+        correct: true
+        why: A loan conditional on trading with the lender.
+      - text: Clause 2/11
+        correct: false
+        why: That clause covers remittances.
+      - text: Clause 2/4/1
+        correct: false
+        why: That clause covers back-to-back loans for hedging.
+    explanation: SS 1, clause 2/12/2.
+
+  - id: SS01-L6-Q11
+    type: scenario
+    difficulty: hard
+    clause: "2/11"
+    section: remittance
+    prompt: Salmah pays her bank RM 4,700 plus a RM 20 fee to send USD 1,000 to her son abroad. The bank exchanges her RM for USD at the agreed rate, issues a receipt showing the rate and USD amount, then sends the USD. Is this permitted?
+    options:
+      - text: Yes; the exchange is completed through the draft or receipt, then transferred, and the fee is allowed
+        correct: true
+        why: Clause 2/11.
+      - text: No, because a fee makes the exchange unequal
+        correct: false
+        why: The fee is for the transfer service, and the currencies differ.
+      - text: No, because her son receives the USD later
+        correct: false
+        why: The exchange is completed first; the transfer follows.
+      - text: Yes, but only without the fee
+        correct: false
+        why: A transfer fee is allowed.
+    explanation: SS 1, clause 2/11 permits a remittance in another currency, with the exchange completed first and a fee for the transfer.

@@ -1,0 +1,198 @@
+standard: SS01
+lesson: 2
+status: in_review
+questions:
+  - id: SS01-L2-Q01
+    type: true_false
+    difficulty: easy
+    clause: "2/4"
+    section: hedging
+    prompt: Islamic banks are not allowed to hedge against currency risk at all.
+    answer: false
+    explanation: Hedging is allowed through the permitted methods in SS 1, clause 2/4. Only certain tools, such as forwards, are forbidden.
+
+  - id: SS01-L2-Q02
+    type: true_false
+    difficulty: medium
+    clause: "2/3"
+    section: forward-for-hedging
+    prompt: A forward currency contract becomes permissible if its only purpose is to protect against a fall in the currency.
+    answer: false
+    explanation: SS 1, clause 2/3 forbids dealing in the forward currency market even when the purpose is hedging.
+
+  - id: SS01-L2-Q03
+    type: true_false
+    difficulty: hard
+    clause: "2/2"
+    section: forward-ruling
+    prompt: Two parties who agree that each will owe the other a different currency on a future date, to be settled then, have avoided the forward prohibition because no contract of sale was signed today.
+    answer: false
+    explanation: SS 1, clause 2/2 extends the prohibition to exchanges of deferred debts and to any deferred contract in which both sides are not received together.
+
+  - id: SS01-L2-Q04
+    type: mcq
+    difficulty: hard
+    clause: "2/4/1"
+    section: method-a
+    prompt: Bank A lends Bank B USD 1 million, and Bank B lends Bank A RM 4.7 million, both as interest-free loans. Which detail would make this hedge impermissible?
+    options:
+      - text: The loans are in different currencies
+        correct: false
+        why: Different currencies are exactly what the method requires.
+      - text: Each bank repays exactly what it borrowed
+        correct: false
+        why: That is required, not a problem.
+      - text: The contract states that Bank B's loan is given only because Bank A gives its loan
+        correct: true
+        why: The two loans must not be contractually connected.
+      - text: The loans are made to protect against currency risk
+        correct: false
+        why: Hedging is the permitted purpose of this method.
+    explanation: SS 1, clause 2/4/1 allows back-to-back interest-free loans only if there is no extra benefit and the loans are not contractually connected.
+
+  - id: SS01-L2-Q05
+    type: mcq
+    difficulty: medium
+    clause: "2/4/2"
+    section: method-b
+    prompt: A bank must pay USD 500,000 in 6 months. Which step is a permitted hedge under SS 1?
+    options:
+      - text: A forward contract to buy USD 500,000 in 6 months at today's rate
+        correct: false
+        why: Forwards are forbidden (clause 2/2).
+      - text: Selling goods by Murabahah for USD 500,000, payable in 6 months
+        correct: true
+        why: Clause 2/4/2 allows credit or Murabahah sales in the currency of the exposure.
+      - text: Buying USD futures on an exchange
+        correct: false
+        why: Futures dealing is forbidden (clause 2/1/5).
+      - text: A binding promise from both bank and supplier to exchange RM for USD in 6 months
+        correct: false
+        why: A binding bilateral promise is forbidden (clause 2/9/1).
+    explanation: Where the exposure is an account payable, a credit or Murabahah sale in the same currency is permitted (SS 1, clause 2/4/2).
+
+  - id: SS01-L2-Q06
+    type: mcq
+    difficulty: hard
+    clause: "2/5"
+    section: instalments
+    prompt: A customer owes USD 1,000 per month under a Murabahah. Which arrangement is permitted?
+    options:
+      - text: At signing, fixing RM 4,700 as the payment for every USD 1,000 instalment
+        correct: false
+        why: Fixing a rate in advance for future payments brings back the forward problem.
+      - text: On each payment day, agreeing to pay in RM at that day's spot rate, paid immediately
+        correct: true
+        why: Clause 2/5.
+      - text: Paying in RM at the average rate of the past month
+        correct: false
+        why: It must be the spot rate on the day of payment.
+      - text: Paying in RM at the rate on the day the Murabahah was signed
+        correct: false
+        why: That is a rate fixed in advance, not the rate on the day of payment.
+    explanation: SS 1, clause 2/5 allows payment in another currency at the spot rate on the day of payment.
+
+  - id: SS01-L2-Q07
+    type: mcq
+    difficulty: medium
+    clause: "2/2; Appendix B"
+    section: basis
+    prompt: Which hadith is the main basis for forbidding forward currency contracts?
+    options:
+      - text: "\"…do not sell what is deferred for what is present\" (Abū Sa'īd al-Khudrī, Ṣaḥīḥ al-Bukhārī)"
+        correct: true
+        why: It forbids exchanging a deferred amount for a present one.
+      - text: The hadith of 'Abdullāh ibn 'Umar about taking dirhams for dinars at the price of the day
+        correct: false
+        why: That is the basis for settling in another currency at the day's rate.
+      - text: A hadith about the permissibility of agency
+        correct: false
+        why: Agency is not the issue here.
+      - text: A hadith about earnest money
+        correct: false
+        why: Earnest money is covered in SS 53.
+    explanation: The hadith of Abū Sa'īd al-Khudrī forbids selling what is deferred for what is present (SS 1, Appendix B).
+
+  - id: SS01-L2-Q08
+    type: mcq
+    difficulty: hard
+    clause: "2/4/1"
+    section: method-a
+    prompt: In a back-to-back loan hedge, Bank B repays USD 1 million plus a "thank you" gift of USD 5,000 agreed at the start. What is the ruling?
+    options:
+      - text: Permitted, since the gift is small
+        correct: false
+        why: Size does not matter; any agreed extra benefit is not allowed.
+      - text: Permitted, since gifts between banks are normal
+        correct: false
+        why: An agreed extra on a loan is riba, whatever it is called.
+      - text: Not permitted, because no extra benefit may be given or received on the loans
+        correct: true
+        why: Clause 2/4/1 requires no extra benefit.
+      - text: Not permitted, because the loans are in different currencies
+        correct: false
+        why: Different currencies are required by the method.
+    explanation: SS 1, clause 2/4/1 requires the loans to carry no extra benefit; an agreed extra makes the loan riba.
+
+  - id: SS01-L2-Q09
+    type: mcq
+    difficulty: easy
+    clause: "2/2"
+    section: forward
+    prompt: What makes a forward currency contract different from a spot exchange?
+    options:
+      - text: The rate is agreed today, but both sides are delivered on a later date
+        correct: true
+        why: That is the definition of a forward.
+      - text: It always involves more than two currencies
+        correct: false
+        why: A forward usually involves two currencies.
+      - text: It can only be made by central banks
+        correct: false
+        why: Companies and banks commonly make forwards.
+      - text: It is always made on a public exchange
+        correct: false
+        why: That describes futures; forwards are private deals.
+    explanation: A forward fixes the rate today with delivery later, so neither side is received at the contract (SS 1, clause 2/2).
+
+  - id: SS01-L2-Q10
+    type: which_clause
+    difficulty: medium
+    clause: "2/4/2"
+    section: method-b
+    prompt: A bank owes USD in 9 months, so it sells goods by Murabahah priced in USD, payable in 9 months. Which clause permits this?
+    options:
+      - text: Clause 2/4/1
+        correct: false
+        why: That clause covers back-to-back interest-free loans.
+      - text: Clause 2/4/2
+        correct: true
+        why: Credit or Murabahah sales in the currency of the exposure.
+      - text: Clause 2/5
+        correct: false
+        why: That clause covers paying instalments in another currency.
+      - text: Clause 2/3
+        correct: false
+        why: That clause forbids forwards used for hedging.
+    explanation: SS 1, clause 2/4/2 permits selling on credit or by Murabahah in the currency of an account payable.
+
+  - id: SS01-L2-Q11
+    type: scenario
+    difficulty: hard
+    clause: "2/3, 2/4/2"
+    section: hedging
+    prompt: A Malaysian exporter will receive USD 200,000 in 3 months and fears the dollar will fall. Its manager suggests a forward to sell the USD at today's rate, "only for protection". Which advice follows SS 1?
+    options:
+      - text: Go ahead, because hedging is a valid purpose
+        correct: false
+        why: The forward is forbidden even for hedging (clause 2/3).
+      - text: Use the forward, but only for half the amount
+        correct: false
+        why: A partial forward is still a forward.
+      - text: Do not use the forward; look at permitted methods, such as matching the USD with USD obligations or back-to-back interest-free loans
+        correct: true
+        why: Clauses 2/3 and 2/4.
+      - text: Use the forward, provided it is with an Islamic bank
+        correct: false
+        why: The counterparty does not change the ruling.
+    explanation: Forwards are forbidden even for hedging (SS 1, clause 2/3). The exporter should use a permitted method under clause 2/4 instead.

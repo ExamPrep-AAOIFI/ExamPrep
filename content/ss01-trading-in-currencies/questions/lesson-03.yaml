@@ -1,0 +1,198 @@
+standard: SS01
+lesson: 3
+status: in_review
+questions:
+  - id: SS01-L3-Q01
+    type: true_false
+    difficulty: medium
+    clause: "2/6/2"
+    section: partial
+    prompt: If only part of the agreed amount is received, the whole currency exchange becomes invalid, including the part received.
+    answer: false
+    explanation: SS 1, clause 2/6/2 says possession of part is valid for that part only; the remaining part is invalid.
+
+  - id: SS01-L3-Q02
+    type: true_false
+    difficulty: hard
+    clause: "2/6/5 (a)"
+    section: form-a
+    prompt: During a bank transfer that the market treats as a normal delay, the receiver may already spend the money because constructive possession has taken place.
+    answer: false
+    explanation: The delay is tolerated, but the payee may not dispose of the currency until the transfer has taken effect (SS 1, clause 2/6/5 (a)).
+
+  - id: SS01-L3-Q03
+    type: true_false
+    difficulty: easy
+    clause: "2/6/4"
+    section: actual
+    prompt: Actual possession means delivery by hand at the same time.
+    answer: true
+    explanation: SS 1, clause 2/6/4 defines physical possession as simultaneous delivery by hand.
+
+  - id: SS01-L3-Q04
+    type: mcq
+    difficulty: hard
+    clause: "2/6/2"
+    section: partial
+    prompt: Khalid exchanges RM 4,700 for USD 1,000 (USD 1 = RM 4.70), but receives only USD 600 before leaving. What is the correct outcome?
+    options:
+      - text: The whole exchange is valid; he collects USD 400 tomorrow
+        correct: false
+        why: The unreceived part cannot be left owed.
+      - text: The whole exchange is invalid, including the USD 600
+        correct: false
+        why: The part received is valid.
+      - text: Valid for USD 600 (RM 2,820); invalid for the rest, so RM 1,880 should be returned
+        correct: true
+        why: Clause 2/6/2.
+      - text: Valid, as long as the remaining USD 400 is paid within the week
+        correct: false
+        why: That is deferment, which is not allowed.
+    explanation: Possession of part is valid only for that part (SS 1, clause 2/6/2).
+
+  - id: SS01-L3-Q05
+    type: mcq
+    difficulty: medium
+    clause: "2/6/5 (b)"
+    section: form-b
+    prompt: When does receiving a cheque count as constructive possession?
+    options:
+      - text: Whenever the cheque is signed
+        correct: false
+        why: A signature alone is not enough.
+      - text: When the funds are available in the issuer's account in the cheque's currency and the Institution has blocked them
+        correct: true
+        why: Clause 2/6/5 (b).
+      - text: When the cheque is dated today
+        correct: false
+        why: The date does not prove the funds are available and reserved.
+      - text: When the cheque is from a well-known company
+        correct: false
+        why: Reputation is not a condition.
+    explanation: "SS 1, clause 2/6/5 (b) sets two conditions: available funds in the cheque's currency, blocked for payment."
+
+  - id: SS01-L3-Q06
+    type: mcq
+    difficulty: hard
+    clause: "2/6/5; Appendix B"
+    section: basis
+    prompt: According to SS 1's Shari'ah basis, why is constructive possession on an equal footing with actual possession?
+    options:
+      - text: Because the Shari'ah did not set one method of possession, so it follows business custom that gives the ability to use the currency and transfers its risk
+        correct: true
+        why: SS 1, Appendix B.
+      - text: Because modern banks no longer use cash
+        correct: false
+        why: The reason is principled, not practical convenience.
+      - text: Because central banks require it
+        correct: false
+        why: Regulation is not the Shari'ah basis.
+      - text: Because possession is not needed in currency exchange
+        correct: false
+        why: Possession is required (clause 2/1/1).
+    explanation: Possession is defined by custom; what counts is ability to dispose and transfer of risk (SS 1, Appendix B).
+
+  - id: SS01-L3-Q07
+    type: mcq
+    difficulty: medium
+    clause: "2/6/5 (c)"
+    section: form-c
+    prompt: A merchant receives a payment slip signed by a credit card holder. When is this constructive possession?
+    options:
+      - text: Always, once the slip is signed
+        correct: false
+        why: There is a condition about the issuer's payment.
+      - text: Provided the card-issuing Institution pays the merchant without deferment
+        correct: true
+        why: Clause 2/6/5 (c).
+      - text: Only if the cardholder pays the bill within 30 days
+        correct: false
+        why: The condition concerns the issuer paying the merchant.
+      - text: Only for amounts below a set limit
+        correct: false
+        why: No amount limit is set.
+    explanation: "SS 1, clause 2/6/5 (c): the signed slip is constructive possession if the issuer pays the merchant without deferment."
+
+  - id: SS01-L3-Q08
+    type: mcq
+    difficulty: medium
+    clause: "2/6/5 (a)"
+    section: form-a
+    prompt: Mariam buys USD 500 with RM already in her account, in a spot contract in her bank's app. Both entries happen at once and she can use the USD. This is
+    options:
+      - text: Actual possession
+        correct: false
+        why: No physical handover took place.
+      - text: Constructive possession through crediting the account
+        correct: true
+        why: Clause 2/6/5 (a) 2.
+      - text: Not possession, since no cash moved
+        correct: false
+        why: Constructive possession counts.
+      - text: Possession only after she withdraws the USD as cash
+        correct: false
+        why: Usable credit is already possession.
+    explanation: A spot exchange against currency already in the customer's account is a recognised form of constructive possession (SS 1, clause 2/6/5 (a)).
+
+  - id: SS01-L3-Q09
+    type: mcq
+    difficulty: hard
+    clause: "2/6/2"
+    section: one-side
+    prompt: A customer hands over RM 4,700 in cash. The bank says it has credited USD 1,000 to his account, but the credit shows as "pending" for two days and cannot be used. Before he leaves, what is the position?
+    options:
+      - text: Valid, because one side was fully received
+        correct: false
+        why: Receiving one side only is not enough.
+      - text: Valid, because the bank has recorded the USD
+        correct: false
+        why: A pending credit he cannot use is not possession.
+      - text: Not valid yet, because only one side has been received
+        correct: true
+        why: Clause 2/6/2.
+      - text: Valid, but only for half the amount
+        correct: false
+        why: No part of the USD has been received.
+    explanation: Possession of one countervalue without the other does not make the exchange permissible (SS 1, clause 2/6/2).
+
+  - id: SS01-L3-Q10
+    type: which_clause
+    difficulty: medium
+    clause: "2/6/3"
+    section: actual-constructive
+    prompt: Which clause states that the form of possession depends on the nature of the asset and customary business practice?
+    options:
+      - text: Clause 2/6/1
+        correct: false
+        why: That clause requires possession of the whole amount.
+      - text: Clause 2/6/3
+        correct: true
+        why: Possession may be physical or constructive, depending on nature and custom.
+      - text: Clause 2/6/4
+        correct: false
+        why: That clause defines physical possession.
+      - text: Clause 2/7/1
+        correct: false
+        why: That clause covers agency.
+    explanation: SS 1, clause 2/6/3.
+
+  - id: SS01-L3-Q11
+    type: scenario
+    difficulty: hard
+    clause: "2/6/5 (b)"
+    section: form-b
+    prompt: A trader accepts a USD cheque from a buyer in exchange for RM cash he hands over. The buyer's account has enough USD, but the bank has not blocked the amount. What is the ruling, and what would fix it?
+    options:
+      - text: Valid, because the funds are available
+        correct: false
+        why: Availability alone is not enough.
+      - text: Not yet constructive possession; it becomes so once the bank blocks the amount for the cheque
+        correct: true
+        why: Clause 2/6/5 (b) requires both conditions.
+      - text: Never valid, because cheques cannot be used in currency exchange
+        correct: false
+        why: Cheques can count, if the conditions are met.
+      - text: Valid, if the cheque is cashed within a week
+        correct: false
+        why: A later cashing is deferment.
+    explanation: "SS 1, clause 2/6/5 (b): the balance must be available in the cheque's currency and blocked by the Institution."
