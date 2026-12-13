@@ -14,7 +14,8 @@ An exam prep web app for the AAOIFI CPSS (Shari'ah Standards) exam.
 
 Env vars (set in Vercel; copy `.env.example` to `.env.local` for local work):
 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and the
-server-only `SUPABASE_SECRET_KEY` (never with a `NEXT_PUBLIC_` prefix).
+server-only `SUPABASE_SECRET_KEY` (never with a `NEXT_PUBLIC_` prefix). The content
+editor also needs the server-only `GITHUB_CONTENT_TOKEN` (see Content editor).
 
 Helpers live in `lib/supabase/`:
 
@@ -189,6 +190,40 @@ Code:
   session). Triggers log report status/note/assignment, announcement
   changes, role and suspension changes (actor = `auth.uid()`, null from the
   SQL Editor). Labels in `lib/admin/activity.ts`. Log every new admin action.
+  Server-side actions without a trigger use `logActivity()` (`lib/admin/log.ts`).
+
+## Content editor
+
+- Migration `20261218000000_content_edits.sql`: `content_edits` (staff read;
+  only the server writes it with the admin client, after the role checks).
+  A trigger notifies the author when an edit is approved (not by
+  themselves), merged, rejected or in conflict.
+- Every edit is a GitHub pull request on `ExamPrep-AAOIFI/ExamPrep`, made
+  with the server-only `GITHUB_CONTENT_TOKEN` (`lib/admin/github.ts`;
+  `hasGithubToken()` / `MISSING_TOKEN_MESSAGE`). Without it the editor is
+  read-only and the build still passes. Repo, branch, merge method,
+  `ALLOW_ADMIN_SELF_APPROVAL` and the copyright reminder live in
+  `lib/admin/settings.ts`.
+- Pages: `/admin/content` → standard → lesson (details, cards, questions),
+  key-point sections, terms; each part has its own editor page
+  (`app/admin/content/editor-page.tsx`, URLs in `lib/admin/routes.ts`).
+  Editors (`components/admin/editor/`) show a live preview with the student
+  components (`LessonMarkdown`, `TermCard`, `KeyPointSectionCard`, each with
+  a `preview` prop). "Fix this" on a report opens the editor at that place
+  with the report linked (`reportEditHref`).
+- Files are read from GitHub `main` (`lib/admin/content-source.ts`), edited
+  with minimal diffs (`lib/admin/content-files.ts`: only the edited card,
+  section or YAML list item changes) and checked by `lib/admin/validate.ts`
+  in the browser and again on the server. Submit refuses if the file changed
+  on `main` since the editor opened it. Question data stays on staff pages.
+- Review (`/admin/edits`, `app/admin/edits/actions.ts`): only admins approve
+  or reject (checked on the server); an admin's own edit needs another admin
+  unless `ALLOW_ADMIN_SELF_APPROVAL` ("Self-approved" in the history).
+  `syncEdit()` (`lib/admin/edits.ts`) runs when an edit page opens and on
+  "Check again": it reads checks, the Vercel preview link and conflicts, and
+  merges an approved edit once the checks pass; then it marks the linked
+  reports Fixed. Logged: `edit_submit`, `edit_approve`, `edit_reject`,
+  `edit_merge`.
 
 ## Legal
 

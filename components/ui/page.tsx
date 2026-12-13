@@ -8,6 +8,8 @@ import { cn } from "@/lib/utils";
 const WIDTHS = {
   narrow: "max-w-2xl",
   default: "max-w-3xl",
+  // The content editor: form and live preview side by side from `lg`.
+  wide: "max-w-6xl",
 } as const;
 
 export function PageShell({

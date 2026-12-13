@@ -1,5 +1,6 @@
-import { CircleCheck, CircleX } from "lucide-react";
+import { CircleCheck, CircleX, PencilLine } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
@@ -65,6 +66,13 @@ async function Questions({ params }: Pick<PageProps<"/admin/questions/[standard]
                 {q.difficulty}
               </Pill>
               <span>Clause {q.clause}</span>
+              <Link
+                href={adminRoutes.editQuestion(slug, position, q.id)}
+                className="ml-auto inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 font-medium text-primary hover:bg-secondary/40"
+              >
+                <PencilLine aria-hidden className="size-4" />
+                Edit
+              </Link>
             </div>
             <p className="mt-3 text-[1.0625rem] leading-relaxed font-medium text-heading">{q.prompt}</p>
             {q.type === "true_false" ? (

@@ -1,4 +1,4 @@
-import { Activity, Flag, Megaphone, Users } from "lucide-react";
+import { Activity, Flag, GitPullRequest, Megaphone, PencilLine, Users } from "lucide-react";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
@@ -66,9 +66,11 @@ async function AdminHome() {
             highlight={Boolean(overview?.assignedToMe)}
           />
           <StatTile
+            href={adminRoutes.edits()}
             value={n(overview?.editsWaiting)}
             label="Edits waiting for review"
-            hint={overview && overview.editsWaiting == null ? "Comes with the content editor" : undefined}
+            hint={overview && overview.editsWaiting == null ? "Run the content edits migration" : undefined}
+            highlight={Boolean(overview?.editsWaiting)}
           />
           {admin ? (
             <StatTile href={adminRoutes.users()} value={n(overview?.users)} label="Users" />
@@ -91,6 +93,20 @@ async function AdminHome() {
             tone="primary"
             title="Reports"
             details="Problems students reported · filter, assign, resolve"
+          />
+          <ListRow
+            href={adminRoutes.content}
+            icon={<PencilLine />}
+            tone="soft"
+            title="Edit content"
+            details="Lessons, key points, terms and quiz questions"
+          />
+          <ListRow
+            href={adminRoutes.edits()}
+            icon={<GitPullRequest />}
+            tone="soft"
+            title="Content edits"
+            details="Waiting for review · history"
           />
           {admin ? (
             <>

@@ -10,6 +10,22 @@ export const adminRoutes = {
   newAnnouncement: "/admin/announcements/new",
   announcement: (id: string) => `/admin/announcements/${id}`,
   questions: (standard: string, lesson: number) => `/admin/questions/${standard}/${lesson}`,
+  // Content editor
+  content: "/admin/content",
+  contentStandard: (standard: string) => `/admin/content/${standard}`,
+  contentLesson: (standard: string, lesson: number) => `/admin/content/${standard}/lessons/${lesson}`,
+  editCard: (standard: string, lesson: number, key: string, report?: string) =>
+    withQuery(`/admin/content/${standard}/lessons/${lesson}/cards/${encodeURIComponent(key)}`, { report }),
+  editDetails: (standard: string, lesson: number) => `/admin/content/${standard}/lessons/${lesson}/details`,
+  editKeyPoint: (standard: string, index: number, report?: string) =>
+    withQuery(`/admin/content/${standard}/key-points/${index + 1}`, { report }),
+  contentTerms: (standard: string) => `/admin/content/${standard}/terms`,
+  editTerm: (standard: string, id: string, report?: string) =>
+    withQuery(`/admin/content/${standard}/terms/${encodeURIComponent(id)}`, { report }),
+  editQuestion: (standard: string, lesson: number, id: string, report?: string) =>
+    withQuery(`/admin/content/${standard}/lessons/${lesson}/questions/${encodeURIComponent(id)}`, { report }),
+  edits: (query?: Record<string, string | undefined>) => withQuery("/admin/edits", query),
+  edit: (id: string) => `/admin/edits/${id}`,
 };
 
 function withQuery(path: string, query?: Record<string, string | undefined>) {

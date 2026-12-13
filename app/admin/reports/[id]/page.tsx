@@ -1,4 +1,4 @@
-import { ExternalLink, MapPin } from "lucide-react";
+import { ExternalLink, MapPin, PencilLine } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -11,7 +11,7 @@ import { PageSection, PageShell } from "@/components/ui/page";
 import { requireStaff } from "@/lib/admin/auth";
 import { getPeople, getReport, getStaffMembers, personName } from "@/lib/admin/data";
 import { formatDateTime } from "@/lib/admin/format";
-import { reportTarget } from "@/lib/admin/reports";
+import { reportEditHref, reportTarget } from "@/lib/admin/reports";
 import { isAdminRole } from "@/lib/admin/roles";
 import { adminRoutes } from "@/lib/admin/routes";
 import { ROLE_LABELS } from "@/lib/admin/roles";
@@ -48,13 +48,19 @@ async function ReportDetail({ params }: Pick<PageProps<"/admin/reports/[id]">, "
     admin ? getStaffMembers(db) : Promise.resolve([]),
   ]);
   const target = reportTarget(report);
+  const editHref = reportEditHref(report);
 
   const facts: [string, React.ReactNode][] = [
     ["Type", reportTypeLabel(report.type)],
     ["Sent by", personName(people.get(report.userId))],
     ["Sent", formatDateTime(report.createdAt, user.timeZone)],
     ["Last change", formatDateTime(report.updatedAt, user.timeZone)],
-    ["Build", <code key="b" className="text-sm break-all">{report.buildId ?? "—"}</code>],
+    [
+      "Build",
+      <code key="b" className="text-sm break-all">
+        {report.buildId ?? "—"}
+      </code>,
+    ],
     [
       "Assigned to",
       report.assignedTo
@@ -78,15 +84,26 @@ async function ReportDetail({ params }: Pick<PageProps<"/admin/reports/[id]">, "
         <p className="text-[1.0625rem] leading-relaxed whitespace-pre-line [overflow-wrap:anywhere]">
           {report.message}
         </p>
-        <Link
-          href={target.href}
-          target="_blank"
-          className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg border border-border px-3.5 text-sm font-medium text-primary transition-colors hover:border-primary/40 hover:bg-secondary/40"
-        >
-          <MapPin aria-hidden className="size-4" />
-          Open the exact place
-          <ExternalLink aria-hidden className="size-3.5" />
-        </Link>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Link
+            href={target.href}
+            target="_blank"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border px-3.5 text-sm font-medium text-primary transition-colors hover:border-primary/40 hover:bg-secondary/40"
+          >
+            <MapPin aria-hidden className="size-4" />
+            Open the exact place
+            <ExternalLink aria-hidden className="size-3.5" />
+          </Link>
+          {editHref ? (
+            <Link
+              href={editHref}
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-3.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+            >
+              <PencilLine aria-hidden className="size-4" />
+              Fix this
+            </Link>
+          ) : null}
+        </div>
         <dl className="mt-5 grid gap-x-6 gap-y-3 border-t border-border/70 pt-4 text-[0.9375rem] sm:grid-cols-2">
           {facts.map(([label, value]) => (
             <div key={label} className="min-w-0">
@@ -109,7 +126,11 @@ async function ReportDetail({ params }: Pick<PageProps<"/admin/reports/[id]">, "
             <AssignForm
               id={report.id}
               assignedTo={report.assignedTo}
-              staff={staff.map((p) => ({ id: p.id, name: personName(p), role: ROLE_LABELS[p.role] }))}
+              staff={staff.map((p) => ({
+                id: p.id,
+                name: personName(p),
+                role: ROLE_LABELS[p.role],
+              }))}
             />
           </div>
         </PageSection>
