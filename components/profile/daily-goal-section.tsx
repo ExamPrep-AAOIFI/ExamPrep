@@ -68,7 +68,7 @@ export function DailyGoalSection({
         </div>
         <Progress value={(today / optimistic) * 100} tone="gold" aria-labelledby="today-label" />
         <p className="text-sm text-muted-foreground">
-          Time on lessons and quizzes counts while the page is open on screen.
+          Time on lessons, quizzes and practice counts while the page is open on screen.
         </p>
       </div>
 

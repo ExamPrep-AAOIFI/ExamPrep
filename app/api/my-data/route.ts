@@ -20,6 +20,9 @@ const TABLES = [
   ["notifications", "user_id"],
   ["announcement_reads", "user_id"],
   ["feedback_messages", "user_id"],
+  ["review_items", "user_id"],
+  ["review_answers", "user_id"],
+  ["practice_attempts", "user_id"],
 ] as const;
 
 export async function GET() {

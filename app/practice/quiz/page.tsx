@@ -1,0 +1,60 @@
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { Suspense } from "react";
+
+import { Notice } from "@/components/learning/notice";
+import { PracticeSetup } from "@/components/practice/practice-setup";
+import { BackLink } from "@/components/study/back-link";
+import { PageShell } from "@/components/ui/page";
+import { getCurrentUser } from "@/lib/auth/profile";
+import { getPracticeChoices } from "@/lib/practice/data";
+import { practiceRoutes } from "@/lib/practice/routes";
+import { createClient } from "@/lib/supabase/server";
+
+export const metadata: Metadata = { title: "Practice quiz" };
+
+type Props = PageProps<"/practice/quiz">;
+
+export default function PracticeQuizSetupPage({ searchParams }: Props) {
+  return (
+    <PageShell width="narrow">
+      <BackLink href={practiceRoutes.home}>Practice</BackLink>
+      <h1 className="mt-3 text-[1.75rem] leading-tight font-semibold tracking-tight md:text-[2rem]">Practice quiz</h1>
+      <p className="mt-1.5 text-[0.9375rem] text-muted-foreground">
+        Questions drawn and graded like a lesson quiz. Your lesson progress stays as it is.
+      </p>
+      <div className="mt-6">
+        <Suspense fallback={<p className="text-muted-foreground" role="status">Loading…</p>}>
+          <Setup searchParams={searchParams} />
+        </Suspense>
+      </div>
+    </PageShell>
+  );
+}
+
+async function Setup({ searchParams }: Pick<Props, "searchParams">) {
+  const user = await getCurrentUser();
+  if (!user) redirect("/login");
+  const query = await searchParams;
+  const supabase = await createClient();
+  let standards;
+  try {
+    standards = await getPracticeChoices(supabase, user.id);
+  } catch (error) {
+    console.error("[practice] choices failed", { error });
+    return <Notice tone="warning" title="Practice could not be loaded">Please try again in a moment.</Notice>;
+  }
+  if (standards.length === 0) {
+    return <Notice title="Pass a lesson quiz first">Practice quizzes use the lessons you have passed.</Notice>;
+  }
+  const lessons = String(query.lessons ?? "")
+    .split(",")
+    .map(Number)
+    .filter((n) => Number.isInteger(n) && n > 0);
+  return (
+    <PracticeSetup
+      standards={standards}
+      initial={{ standard: typeof query.standard === "string" ? query.standard : undefined, lessons }}
+    />
+  );
+}

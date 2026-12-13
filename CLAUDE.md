@@ -105,8 +105,8 @@ Code:
 - `/profile` is a short settings hub: header (photo, name, @username, role
   badge, Edit profile; no email), the stats row (`QuickStats`), then
   `PageSection`s of `ListRow`s whose grey line shows the current value: My
-  learning (Goal and exam date, Daily goal, Bookmarks and notes, My
-  reports), Admin (staff only), Settings (Appearance, Account), Help and
+  learning (Goal and exam date, Daily goal, Daily review, Bookmarks and
+  notes, My reports), Admin (staff only), Settings (Appearance, Account), Help and
   support (Help and FAQ, Contact us, Request a feature, My messages, What's
   new, Share StudyHub), About (About StudyHub with the disclaimer, Privacy,
   Terms), Sign out, and "Version 1.0.0 · 13 Dec 2026".
@@ -383,7 +383,8 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
 - Main nav: Home · Learn · Practice · Challenge · Profile, from
   `getMainNav()` in `lib/navigation.ts`. Learn (`/learn`) lists the
   standards; each standard's page holds its lessons, key points and terms.
-  Practice and Challenge are "Coming soon" screens (`components/coming-soon.tsx`).
+  Practice is described in "Practice" below; Challenge is a "Coming soon"
+  screen (`components/coming-soon.tsx`).
   `components/main-nav.tsx` shows them as a bottom tab bar below `lg` and
   inline in the header from `lg` up. The bottom bar is hidden on lesson and
   quiz pages (`lib/focus-routes.ts`).
@@ -471,6 +472,38 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
 - Per-student parts of static pages (path statuses, quiz panel, Quiz tab,
   Home's "Continue learning") are server components in `<Suspense>`,
   in `components/learning/`.
+
+## Practice
+
+- Migration `20261221000000_practice.sql`: `profiles.daily_review_size`
+  (5, 10, 20, 30; default 10), `review_items` (user, kind `question` |
+  `term`, standard, item id, lesson, box 1–5, `due_on`, `last_result`,
+  `pending_order`), `practice_attempts` (kept apart from `quiz_attempts`)
+  and `review_answers` (one row per graded review answer or card rating).
+  Students only read their own rows; the server writes with the admin
+  client after `getCurrentUser()`.
+- Rules in `lib/practice/settings.ts` (box intervals 1/3/7/14/30 days, review
+  sizes, practice sizes and difficulties, flashcard session size);
+  `lib/practice/schedule.ts` moves boxes (right +1, Easy +2, wrong/Again → 1;
+  a new card is box 0).
+- `lib/practice/review.ts`: `addToReview` (called by `gradeAndSave` for every
+  wrong lesson-quiz answer, and by practice quizzes), `startDailyReview`
+  (due items, questions and cards alternated, each question's option order
+  saved as `pending_order`), `gradeReviewQuestion` (graded on the server,
+  then returns the explanation, why notes, clause and the lesson card link),
+  `rateTerm`. `lib/practice/flashcards.ts`: terms of started lessons (via
+  `termsForLesson`). `lib/practice/quiz.ts`: practice quizzes drawn with
+  `drawPractice` and graded with the lesson quiz helpers; they never write
+  `lesson_progress`.
+- Pages (`lib/practice/routes.ts`): `/practice` (three sections),
+  `/practice/review`, `/practice/flashcards` (`?mode=browse`: no scheduling),
+  `/practice/quiz` (setup; `?standard=&lessons=1,2` preselects),
+  `/practice/quiz/[attempt]` and `.../results`. Server Functions in
+  `app/practice/actions.ts`; components in `components/practice/`. Practice
+  sessions are focus routes and protected; each has an `ActivityTracker`.
+- Profile → My learning → Daily review (`/profile/daily-review`) sets the size.
+- Admin: `/admin/stats` and `/admin/quality` take `?practice=1` ("Include
+  practice") and add `admin_practice_stats` / `practice_answer_stats`.
 
 ## Exam rules
 

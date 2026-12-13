@@ -40,11 +40,28 @@ const FAQ: { group: string; items: { q: string; a: React.ReactNode }[] }[] = [
     ],
   },
   {
+    group: "Practice",
+    items: [
+      {
+        q: "What is the daily review?",
+        a: "A short set each day of questions you got wrong in a quiz and flashcards that are due. Each right answer moves an item to a later box (1, 3, 7, 14, then 30 days); a wrong one brings it back tomorrow. Choose how many items a day in Profile → Daily review.",
+      },
+      {
+        q: "Which flashcards do I see?",
+        a: "The terms from lessons you have started. Rate each card Again, Good or Easy; Easy skips a box. Browse all lets you flip through every card without changing the schedule.",
+      },
+      {
+        q: "Do practice quizzes count towards my lessons?",
+        a: "No. Practice quizzes use lessons you have passed and never change your lesson progress, though the time you spend counts towards your daily goal.",
+      },
+    ],
+  },
+  {
     group: "Goals and streaks",
     items: [
       {
         q: "What counts towards my daily goal?",
-        a: "Time on lessons and quizzes while the page is open on your screen. A day counts towards your streak once you reach that day's goal.",
+        a: "Time on lessons, quizzes and practice while the page is open on your screen. A day counts towards your streak once you reach that day's goal.",
       },
       {
         q: "Which time zone is used?",
