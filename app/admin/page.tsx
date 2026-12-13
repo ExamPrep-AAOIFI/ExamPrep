@@ -7,6 +7,9 @@ import { ListGroup, ListRow } from "@/components/ui/list-row";
 import { PageSection, PageShell } from "@/components/ui/page";
 import { requireStaff } from "@/lib/admin/auth";
 import { getOverview } from "@/lib/admin/data";
+import { githubTokenWarning } from "@/lib/admin/github";
+import type { TokenWarning } from "@/lib/admin/github-token";
+import { readAppStatus } from "@/lib/app-status";
 import { isAdminRole } from "@/lib/admin/roles";
 import { adminRoutes } from "@/lib/admin/routes";
 import { APP_VERSION, BUILD_DATE, BUILD_ID } from "@/lib/legal";
@@ -32,6 +35,10 @@ async function AdminHome() {
   const admin = isAdminRole(user.role);
   const overview = getSupabaseEnv() ? await getOverview(await createClient()) : null;
   const n = (v: number | null | undefined) => (v == null ? "—" : v);
+  // Token expiry and the keep-awake job matter to admins only.
+  const [tokenWarning, keepalive] = admin
+    ? await Promise.all([githubTokenWarning(), readAppStatus<{ at: string }>("keepalive")])
+    : [null, null];
 
   return (
     <>
@@ -48,6 +55,12 @@ async function AdminHome() {
             (supabase/migrations/20261217000000_admin.sql) in the Supabase SQL
             Editor, then reload.
           </AdminNotice>
+        </div>
+      ) : null}
+
+      {tokenWarning ? (
+        <div className="mt-6">
+          <TokenNotice warning={tokenWarning} />
         </div>
       ) : null}
 
@@ -185,7 +198,39 @@ async function AdminHome() {
         {BUILD_DATE ? ` · built ${new Date(BUILD_DATE).toISOString().slice(0, 16).replace("T", " ")} UTC` : ""}
         <br />
         Build <code className="break-all">{BUILD_ID}</code>
+        {admin ? (
+          <>
+            <br />
+            {keepalive ? `Keep-awake last ran ${formatDay(keepalive.value.at)}` : "Keep-awake hasn't run yet"}
+          </>
+        ) : null}
       </p>
     </>
+  );
+}
+
+const formatDay = (iso: string) =>
+  new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
+    new Date(iso),
+  );
+
+/** Calm warning before the content editor's token expires; an error after. */
+function TokenNotice({ warning }: { warning: TokenWarning }) {
+  if (warning.kind === "expiring") {
+    return (
+      <AdminNotice tone="info">
+        The GitHub token for the content editor expires on {formatDay(warning.expiresAt)}. Regenerate it and
+        update GITHUB_CONTENT_TOKEN in Vercel.
+      </AdminNotice>
+    );
+  }
+  return (
+    <AdminNotice tone="error">
+      {warning.expiresAt
+        ? `The GitHub token for the content editor expired on ${formatDay(warning.expiresAt)}.`
+        : "GitHub no longer accepts the token for the content editor (it has expired or been revoked)."}{" "}
+      Submitting and merging edits won&apos;t work until you regenerate it and update GITHUB_CONTENT_TOKEN in
+      Vercel, then redeploy.
+    </AdminNotice>
   );
 }

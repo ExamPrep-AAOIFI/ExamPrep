@@ -1,4 +1,4 @@
-import { Mail } from "lucide-react";
+import { Mail, Scale } from "lucide-react";
 import type { Metadata } from "next";
 
 import { ProfileSubPage } from "@/components/profile/sub-page";
@@ -22,6 +22,12 @@ export default function AboutPage() {
       <p className="surface border-l-2 border-l-gold p-4 text-[0.9375rem] leading-relaxed md:p-5">{DISCLAIMER}</p>
       <ListGroup className="mt-8">
         <ListRow href={profileRoutes.contact()} icon={<Mail />} title="Contact us" details={CONTACT_EMAIL} />
+        <ListRow
+          href={profileRoutes.licences}
+          icon={<Scale />}
+          title="Open-source licences"
+          details="The free software StudyHub is built on"
+        />
       </ListGroup>
       <p className="mt-6 text-center text-sm text-muted-foreground">{versionLine()}</p>
     </ProfileSubPage>

@@ -1,5 +1,6 @@
 import "server-only";
 
+import { getTokenWarning, noteTokenResponse, type TokenWarning } from "./github-token";
 import { BASE_BRANCH, CONTENT_REPO, MERGE_METHOD } from "./settings";
 
 /*
@@ -43,6 +44,8 @@ async function gh<T>(method: string, path: string, body?: unknown): Promise<T> {
     body: body ? JSON.stringify(body) : undefined,
     cache: "no-store",
   });
+  // Saves the token's expiry date (from GitHub's response header).
+  await noteTokenResponse(res, token);
   if (!res.ok) {
     let message = res.statusText;
     try {
@@ -225,4 +228,18 @@ export async function deleteBranch(branch: string): Promise<void> {
     // Already gone (for example deleted on merge): fine.
     if (!(e instanceof GithubError) || (e.status !== 404 && e.status !== 422)) throw e;
   }
+}
+
+/** The repository itself: the smallest call, used to re-check the token. */
+async function pingRepository(): Promise<void> {
+  try {
+    await gh("GET", "");
+  } catch {
+    // A refused token is recorded by noteTokenResponse.
+  }
+}
+
+/** Expiry warning for the admin home (null when all is well). */
+export function githubTokenWarning(): Promise<TokenWarning | null> {
+  return getTokenWarning(pingRepository);
 }

@@ -15,7 +15,8 @@ An exam prep web app for the AAOIFI CPSS (Shari'ah Standards) exam.
 Env vars (set in Vercel; copy `.env.example` to `.env.local` for local work):
 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and the
 server-only `SUPABASE_SECRET_KEY` (never with a `NEXT_PUBLIC_` prefix). The content
-editor also needs the server-only `GITHUB_CONTENT_TOKEN` (see Content editor).
+editor also needs the server-only `GITHUB_CONTENT_TOKEN` (see Content editor), and
+the keep-awake job the server-only `CRON_SECRET` (see Keep-awake).
 
 Helpers live in `lib/supabase/`:
 
@@ -46,6 +47,19 @@ Rules:
   call `await connection()` or `cookies()` first (see `app/status/page.tsx`).
 - Never use the secret (service role) key in client code or give it a
   `NEXT_PUBLIC_` prefix.
+
+## Keep-awake and app status
+
+- `vercel.json` runs a Vercel Cron job once a day: `GET /api/cron/keepalive`
+  (`app/api/cron/keepalive/route.ts`) runs one tiny read on Supabase so the
+  project never pauses for inactivity. Vercel sends `CRON_SECRET` as
+  `Authorization: Bearer …`; `isCronRequest()` (`lib/cron/auth.ts`) checks
+  it, and the route answers 401 without it (or when `CRON_SECRET` is unset).
+  Put every new cron route behind `isCronRequest()`.
+- Migration `20261222000000_app_status.sql`: `app_status` (key, value
+  jsonb), RLS on with no policies; read and written only by the server
+  through `lib/app-status.ts` (`readAppStatus`, `writeAppStatus`). Keys:
+  `keepalive` (last run, shown on `/admin` to admins) and `github_token`.
 
 ## Auth and roles
 
@@ -245,6 +259,13 @@ Code:
   read-only and the build still passes. Repo, branch, merge method,
   `ALLOW_ADMIN_SELF_APPROVAL` and the copyright reminder live in
   `lib/admin/settings.ts`.
+- Token expiry: every GitHub response carries
+  `github-authentication-token-expiration`; `noteTokenResponse()`
+  (`lib/admin/github-token.ts`) saves it in `app_status` (`github_token`,
+  with a fingerprint of the token, never the token). The admin home re-checks
+  it when stale (`TOKEN_CHECK_HOURS`) and warns admins calmly within
+  `TOKEN_WARNING_DAYS`, or shows an error once it has expired or GitHub
+  refuses it.
 - Pages: `/admin/content` → standard → lesson (details, cards, questions),
   key-point sections, terms; each part has its own editor page
   (`app/admin/content/editor-page.tsx`, URLs in `lib/admin/routes.ts`).
@@ -303,6 +324,13 @@ Code:
   About StudyHub (`/profile/about`, once), as one line on sign-up, and in `components/site-footer.tsx` (from
   `lg`, not on lesson or quiz pages). Update Privacy when we store something
   new.
+
+- Open-source licences: `scripts/generate-licences.mjs` (run by `predev` and
+  `prebuild`) lists every production dependency with
+  `license-checker-rseidelsohn` into `lib/licences/generated.json` (not
+  committed). `lib/licences/load.ts` reads it; Profile → About →
+  Open-source licences (`/profile/about/licences`, one page per package
+  with its licence text) shows it grouped by licence.
 
 Supabase dashboard settings (Authentication → URL Configuration): Site URL is
 the production URL; Redirect URLs must include `<site>/auth/callback` for
@@ -540,8 +568,22 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   prefixed `NEXT_PUBLIC_` reach the browser, so never give a secret that prefix.
 - Never commit `.env` files.
 
+## Dependencies
+
+- Before adding any package, check:
+  - its licence: prefer MIT, Apache-2.0, BSD or ISC; never GPL or AGPL
+    (and ask before any other copyleft licence, such as LGPL or MPL);
+  - that it is well maintained (recent releases, open issues answered);
+  - that it is really needed: prefer the platform, a few lines of our own
+    code, or a package we already have.
+- The licences page updates itself at build time; mention new packages and
+  their licences in the PR description.
+
 ## Content
 
+- Lesson and question content must never come from copyrighted sources or
+  other people's question banks (books, courses, past papers, other apps).
+  Always write it ourselves, in our own words.
 - Never copy AAOIFI standard text. Write all content in our own words, with
   clause references (for example "SS 8, clause 3/1").
 
