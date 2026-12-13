@@ -1,4 +1,4 @@
-# CPSS Prep: project rules
+# StudyHub: project rules
 
 An exam prep web app for the AAOIFI CPSS (Shari'ah Standards) exam.
 
@@ -99,12 +99,19 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
 - All colours, radius, shadow and motion tokens live in `app/globals.css`
   (`:root` for light, `.dark` for dark). Change the look there, not in
   components. Colours are OKLCH.
-- Palette: warm off-white background, deep ink text, emerald-teal `primary`,
-  soft `gold` for progress and achievements. Content-box families, each with
+- Palette: from `public/brand/BRAND.md` (ivory / deep green-black
+  backgrounds, emerald `primary`, `gold` highlight, deep-green `heading`
+  text). If the brand changes, update BRAND.md and the tokens together.
+  Brand gold is too light for text on ivory: use `gold` for bars, borders and
+  icons, `gold-strong` for gold text.
+- Content-box families, each with
   `x` (border/icon), `x-soft` (background) and `x-strong` (text): `info`
   (plain meaning), `valid`, `invalid`, `warning` (mistake), `gold` (Shari'ah
   basis), `note` (example). Use them as Tailwind classes, e.g.
   `bg-valid-soft text-valid-strong border-valid`.
+- Brand: the app is called StudyHub. `components/brand-mark.tsx` draws the
+  logo with theme colours; app icons are in `public/icons/` and listed in
+  `app/manifest.ts`.
 - Fonts (`app/layout.tsx`): Fraunces for headings (`font-serif`, applied to
   h1–h4 by default), Inter for body (`font-sans`), Noto Naskh Arabic
   (`font-arabic`). Show Arabic with `<Arabic>` or `<WithArabic>` from

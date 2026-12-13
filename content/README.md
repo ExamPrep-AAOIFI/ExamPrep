@@ -1,4 +1,4 @@
-# CPSS Prep content
+# StudyHub content
 
 Content for the app, one folder per standard. Written by the team (with AI help), checked before publishing.
 

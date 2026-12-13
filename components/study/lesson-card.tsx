@@ -29,7 +29,7 @@ export function LessonCard({
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-2.5">
         <span className="flex items-start justify-between gap-3">
-          <span className="font-serif text-[1.1875rem] leading-snug font-semibold text-foreground">
+          <span className="font-serif text-[1.1875rem] leading-snug font-semibold text-heading">
             <span className="sr-only">Lesson {position}: </span>
             {lesson.title}
           </span>

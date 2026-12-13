@@ -155,7 +155,7 @@ export function TermsBrowser({
       ) : (
         <div className="flex flex-col items-center gap-3 rounded-lg border border-dashed border-border px-6 py-14 text-center">
           <SearchX aria-hidden className="size-8 text-muted-foreground" />
-          <p className="font-serif text-lg font-semibold">No terms match</p>
+          <p className="font-serif text-lg font-semibold text-heading">No terms match</p>
           <p className="max-w-sm text-sm text-muted-foreground">
             Try a plain spelling without accents, for example “qabd” or “riba”.
           </p>

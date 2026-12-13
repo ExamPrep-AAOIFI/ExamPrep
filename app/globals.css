@@ -19,94 +19,100 @@
  */
 
 :root {
+  /* Palette: public/brand/BRAND.md (light mode) */
+
   /* Shape and depth */
   --radius: 0.875rem; /* 14px cards */
   --shadow-soft:
-    0 1px 2px oklch(0.3 0.02 80 / 0.05), 0 4px 16px -4px oklch(0.3 0.02 80 / 0.08);
+    0 1px 2px oklch(0.33 0.05 170 / 0.05), 0 4px 16px -4px oklch(0.33 0.05 170 / 0.09);
 
-  /* Surfaces: warm parchment, deep ink text */
-  --background: oklch(0.982 0.008 85);
-  --foreground: oklch(0.24 0.02 250);
-  --card: oklch(0.995 0.004 85);
+  /* Surfaces: ivory, deep green text */
+  --background: oklch(0.959 0.014 84.6); /* Ivory #F6F1E7 */
+  --foreground: oklch(0.27 0.03 170); /* body: green-ink */
+  --heading: oklch(0.325 0.055 170.5); /* Deep green #0F3D30 */
+  --card: oklch(0.983 0.008 85);
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
-  --muted: oklch(0.955 0.01 85);
-  --muted-foreground: oklch(0.47 0.02 250);
-  --border: oklch(0.9 0.012 85);
-  --input: oklch(0.86 0.014 85);
+  --muted: oklch(0.935 0.017 84);
+  --muted-foreground: oklch(0.515 0.019 162.2); /* #5E6B64 */
+  --border: oklch(0.857 0.028 83.5); /* #D9CFBC */
+  --input: oklch(0.8 0.03 83);
 
-  /* Main accent: deep emerald-teal */
-  --primary: oklch(0.43 0.08 180);
-  --primary-foreground: oklch(0.985 0.008 85);
-  --secondary: oklch(0.95 0.022 175);
-  --secondary-foreground: oklch(0.34 0.06 180);
+  /* Main accent: emerald */
+  --primary: oklch(0.481 0.091 170.1); /* Emerald #0F6E56 */
+  --primary-foreground: oklch(0.975 0.01 85);
+  --secondary: oklch(0.935 0.03 168);
+  --secondary-foreground: oklch(0.38 0.075 170);
   --accent: var(--secondary);
   --accent-foreground: var(--secondary-foreground);
-  --ring: oklch(0.55 0.09 180);
+  --ring: oklch(0.481 0.091 170.1);
   --destructive: oklch(0.52 0.19 27);
 
-  /* Highlight: soft gold for progress and achievements */
-  --gold: oklch(0.63 0.12 75);
-  --gold-soft: oklch(0.96 0.035 85);
-  --gold-strong: oklch(0.45 0.09 65);
+  /* Highlight: gold. --gold is for bars, borders and icons; text uses
+     --gold-strong, because brand gold is too light for text on ivory. */
+  --gold: oklch(0.704 0.13 80.8); /* Gold #C9962E */
+  --gold-soft: oklch(0.94 0.04 85);
+  --gold-strong: oklch(0.46 0.095 70);
 
   /* Content boxes */
-  --info: oklch(0.58 0.12 250); /* plain meaning: blue */
-  --info-soft: oklch(0.965 0.018 250);
-  --info-strong: oklch(0.43 0.12 255);
-  --valid: oklch(0.58 0.13 150); /* valid: green */
-  --valid-soft: oklch(0.965 0.025 150);
-  --valid-strong: oklch(0.42 0.11 150);
-  --invalid: oklch(0.58 0.17 25); /* invalid: red */
-  --invalid-soft: oklch(0.965 0.018 25);
-  --invalid-strong: oklch(0.46 0.16 25);
-  --warning: oklch(0.65 0.14 65); /* mistake: amber */
-  --warning-soft: oklch(0.97 0.03 80);
-  --warning-strong: oklch(0.47 0.11 60);
+  --info: oklch(0.56 0.12 250); /* plain meaning: blue */
+  --info-soft: oklch(0.95 0.022 245);
+  --info-strong: oklch(0.42 0.12 255);
+  --valid: oklch(0.56 0.12 150); /* valid: green */
+  --valid-soft: oklch(0.948 0.03 150);
+  --valid-strong: oklch(0.41 0.1 150);
+  --invalid: oklch(0.57 0.17 25); /* invalid: red */
+  --invalid-soft: oklch(0.95 0.022 25);
+  --invalid-strong: oklch(0.45 0.16 25);
+  --warning: oklch(0.63 0.14 63); /* mistake: amber */
+  --warning-soft: oklch(0.95 0.04 78);
+  --warning-strong: oklch(0.46 0.11 60);
   --note: oklch(0.6 0.02 80); /* example: neutral stone */
-  --note-soft: oklch(0.96 0.008 80);
+  --note-soft: oklch(0.93 0.014 82);
   --note-strong: oklch(0.42 0.02 70);
 }
 
 .dark {
-  --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.3), 0 8px 24px -8px oklch(0 0 0 / 0.4);
+  /* Palette: public/brand/BRAND.md (dark mode) */
+  --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.3), 0 8px 24px -8px oklch(0 0 0 / 0.45);
 
-  /* Deep warm ink, never pure black */
-  --background: oklch(0.19 0.012 240);
-  --foreground: oklch(0.92 0.012 85);
-  --card: oklch(0.225 0.013 238);
-  --muted: oklch(0.26 0.013 238);
-  --muted-foreground: oklch(0.74 0.015 85);
-  --border: oklch(0.92 0.012 85 / 0.1);
-  --input: oklch(0.92 0.012 85 / 0.18);
+  /* Deep green-black, ivory text */
+  --background: oklch(0.242 0.027 170.8); /* #12241E */
+  --foreground: oklch(0.91 0.014 85); /* body: soft ivory */
+  --heading: oklch(0.959 0.014 84.6); /* Ivory #F6F1E7 */
+  --card: oklch(0.275 0.03 170);
+  --muted: oklch(0.305 0.03 170);
+  --muted-foreground: oklch(0.8 0.02 162.8); /* #B3C2BA */
+  --border: oklch(0.37 0.032 168); /* matching dark border */
+  --input: oklch(0.44 0.035 168);
 
-  --primary: oklch(0.77 0.1 178);
-  --primary-foreground: oklch(0.2 0.03 200);
-  --secondary: oklch(0.29 0.035 185);
-  --secondary-foreground: oklch(0.88 0.05 178);
-  --ring: oklch(0.7 0.1 178);
+  --primary: oklch(0.765 0.115 168.3); /* Light emerald #5DCAA5 */
+  --primary-foreground: oklch(0.22 0.04 170);
+  --secondary: oklch(0.33 0.05 168);
+  --secondary-foreground: oklch(0.89 0.06 168);
+  --ring: oklch(0.765 0.115 168.3);
   --destructive: oklch(0.7 0.17 25);
 
-  --gold: oklch(0.8 0.12 82);
-  --gold-soft: oklch(0.26 0.035 80);
-  --gold-strong: oklch(0.86 0.1 85);
+  --gold: oklch(0.791 0.134 79.5); /* Light gold #E8B04A */
+  --gold-soft: oklch(0.31 0.045 85);
+  --gold-strong: oklch(0.86 0.11 83);
 
-  --info: oklch(0.7 0.11 250);
-  --info-soft: oklch(0.245 0.03 250);
-  --info-strong: oklch(0.84 0.08 250);
-  --valid: oklch(0.72 0.13 150);
-  --valid-soft: oklch(0.245 0.03 155);
-  --valid-strong: oklch(0.85 0.1 150);
-  --invalid: oklch(0.7 0.15 25);
-  --invalid-soft: oklch(0.25 0.035 20);
-  --invalid-strong: oklch(0.85 0.08 25);
+  --info: oklch(0.72 0.11 250);
+  --info-soft: oklch(0.3 0.04 235);
+  --info-strong: oklch(0.86 0.07 250);
+  --valid: oklch(0.74 0.13 150);
+  --valid-soft: oklch(0.3 0.045 155);
+  --valid-strong: oklch(0.87 0.1 150);
+  --invalid: oklch(0.72 0.15 25);
+  --invalid-soft: oklch(0.3 0.045 25);
+  --invalid-strong: oklch(0.87 0.07 25);
   --warning: oklch(0.8 0.13 75);
-  --warning-soft: oklch(0.255 0.035 70);
-  --warning-strong: oklch(0.87 0.1 80);
-  --note: oklch(0.6 0.015 80);
-  --note-soft: oklch(0.245 0.01 240);
-  --note-strong: oklch(0.85 0.015 85);
+  --warning-soft: oklch(0.31 0.045 75);
+  --warning-strong: oklch(0.88 0.1 80);
+  --note: oklch(0.62 0.02 120);
+  --note-soft: oklch(0.29 0.02 170);
+  --note-strong: oklch(0.86 0.015 85);
 }
 
 @theme inline {
@@ -117,6 +123,7 @@
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-heading: var(--heading);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
@@ -201,6 +208,7 @@
   h3,
   h4 {
     font-family: var(--font-serif);
+    color: var(--heading);
     text-wrap: balance;
   }
   p {

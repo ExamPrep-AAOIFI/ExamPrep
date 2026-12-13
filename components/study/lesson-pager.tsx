@@ -48,7 +48,7 @@ function PagerCard({
         {link.label}
         {isNext ? <Icon aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" /> : null}
       </span>
-      <span className="font-serif text-[1.0625rem] leading-snug font-semibold text-foreground">
+      <span className="font-serif text-[1.0625rem] leading-snug font-semibold text-heading">
         {link.title}
       </span>
     </Link>

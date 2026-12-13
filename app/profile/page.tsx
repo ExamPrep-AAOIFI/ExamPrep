@@ -16,7 +16,7 @@ import {
 import { getCurrentUser } from "@/lib/auth/profile";
 
 export const metadata: Metadata = {
-  title: "Profile · CPSS Prep",
+  title: "Profile",
 };
 
 export default function ProfilePage() {

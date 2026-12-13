@@ -94,7 +94,7 @@ export function Callout({
         {label}
       </p>
       {title ? (
-        <p className="mt-1.5 font-serif text-[1.125em] leading-snug font-semibold text-foreground">
+        <p className="mt-1.5 font-serif text-[1.125em] leading-snug font-semibold text-heading">
           <WithArabic text={title} />
         </p>
       ) : null}

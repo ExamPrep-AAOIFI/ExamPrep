@@ -23,16 +23,24 @@ const naskh = Noto_Naskh_Arabic({
 });
 
 export const metadata: Metadata = {
-  title: { default: "CPSS Prep", template: "%s · CPSS Prep" },
-  description: "Revise the AAOIFI Shari'ah Standards for the CPSS exam.",
+  title: { default: "StudyHub", template: "%s · StudyHub" },
+  description:
+    "Shari'ah Standards, made clear. Revise the AAOIFI Shari'ah Standards for the CPSS exam.",
+  applicationName: "StudyHub",
+  appleWebApp: { title: "StudyHub", statusBarStyle: "default" },
+  icons: {
+    // app/favicon.ico is picked up automatically.
+    icon: [{ url: "/brand/icon.svg", type: "image/svg+xml" }],
+    apple: "/icons/apple-touch-icon.png",
+  },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf8f3" },
-    { media: "(prefers-color-scheme: dark)", color: "#12171c" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f1e7" },
+    { media: "(prefers-color-scheme: dark)", color: "#12241e" },
   ],
 };
 

@@ -18,7 +18,7 @@ export default function Home() {
           AAOIFI CPSS exam prep
         </p>
         <h1 className="text-[2.25rem] leading-[1.1] font-semibold tracking-tight md:text-5xl">
-          Shari&apos;ah Standards, made calm and clear.
+          Shari&apos;ah Standards, made clear.
         </h1>
         <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
           Short lessons in plain English, with clause references, worked
@@ -41,7 +41,7 @@ export default function Home() {
                   {s.label}
                 </span>
                 <span className="min-w-0 flex-1 space-y-1">
-                  <span className="block font-serif text-xl leading-snug font-semibold">
+                  <span className="block font-serif text-xl leading-snug font-semibold text-heading">
                     {s.title}
                   </span>
                   {s.arabicTitle ? (

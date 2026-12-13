@@ -49,7 +49,7 @@ export function LessonTopBar({
             <span className="sr-only sm:not-sr-only">{backLabel}</span>
           </Link>
           <span aria-hidden className="hidden h-5 w-px bg-border sm:block" />
-          <p className="min-w-0 flex-1 truncate px-1 font-serif text-[0.9375rem] font-semibold">
+          <p className="min-w-0 flex-1 truncate px-1 font-serif text-[0.9375rem] font-semibold text-heading">
             {title}
           </p>
           {toc.length > 0 ? (

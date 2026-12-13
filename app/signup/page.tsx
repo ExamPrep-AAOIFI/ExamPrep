@@ -6,7 +6,7 @@ import { AuthCard } from "@/components/auth/auth-card";
 import { SignupForm } from "./signup-form";
 
 export const metadata: Metadata = {
-  title: "Sign up · CPSS Prep",
+  title: "Sign up",
 };
 
 export default function SignupPage() {

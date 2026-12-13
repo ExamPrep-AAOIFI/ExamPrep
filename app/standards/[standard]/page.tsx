@@ -169,7 +169,7 @@ function ReviseCard({
         {icon}
       </span>
       <span className="min-w-0 flex-1 space-y-1">
-        <span className="flex items-center gap-1.5 font-serif text-lg font-semibold">
+        <span className="flex items-center gap-1.5 font-serif text-lg font-semibold text-heading">
           {title}
           <ArrowRight
             aria-hidden
