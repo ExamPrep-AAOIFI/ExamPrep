@@ -7,8 +7,38 @@ An exam prep web app for the AAOIFI CPSS (Shari'ah Standards) exam.
 ## Stack
 
 - Next.js (App Router) + TypeScript + Tailwind CSS + shadcn/ui.
-- Supabase (Postgres + Auth) will be added later.
+- Supabase (Postgres + Auth) via `@supabase/supabase-js` and `@supabase/ssr`.
 - Hosted on Vercel.
+
+## Supabase
+
+Env vars (set in Vercel; copy `.env.example` to `.env.local` for local work):
+`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+
+Helpers live in `lib/supabase/`:
+
+- `client.ts`: `createClient()` for Client Components (browser).
+- `server.ts`: `await createClient()` for Server Components, Server Functions
+  and Route Handlers. Create a new client per request; never store it globally.
+- `proxy.ts`: `updateSession()`, called from the root `proxy.ts` (Next.js's
+  renamed middleware) to refresh login sessions on every request.
+- `env.ts`: `getSupabaseEnv()` returns the settings, or `null` if missing.
+- `check-connection.ts`: `checkSupabaseConnection()`, used by `/status`.
+
+Rules:
+
+- Import the server or browser helper, never `createClient` from
+  `@supabase/supabase-js` directly.
+- On the server, check who the user is with `supabase.auth.getClaims()` (or
+  `getUser()`), never trust `getSession()`.
+- If env vars are missing, the app must still build and show a helpful
+  message: check `getSupabaseEnv()` before calling a helper, since the helpers
+  throw when unconfigured.
+- Pages that read Supabase data per request must be dynamic: with
+  `cacheComponents` on, put the work in a component inside `<Suspense>` and
+  call `await connection()` or `cookies()` first (see `app/status/page.tsx`).
+- Never use the secret (service role) key in client code or give it a
+  `NEXT_PUBLIC_` prefix.
 
 ## Design
 
