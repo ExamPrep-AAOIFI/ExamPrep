@@ -4,7 +4,7 @@ standard: SS01
 order: 4
 title: Agency and modern means of communication
 covers: ["2/7", "2/7/1", "2/7/2", "2/7/3", "2/8", "2/8/1", "2/8/2"]
-status: in_review
+status: published
 estimated_minutes: 14
 goals:
   - Explain the three ways an agent may be used in currency exchange

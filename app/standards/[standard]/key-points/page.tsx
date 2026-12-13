@@ -7,12 +7,16 @@ import { KeyPointSectionCard } from "@/components/study/key-point-section";
 import { PageHeader } from "@/components/study/page-header";
 import { StatusBadge } from "@/components/study/status-badge";
 import { getKeyPoints, getStandard, getStandards } from "@/lib/content/load";
+import { atLeastOne } from "@/lib/content/lesson-page";
 import { routes } from "@/lib/content/routes";
 
 export function generateStaticParams() {
-  return getStandards()
-    .filter((s) => s.keyPointsFile)
-    .map((s) => ({ standard: s.slug }));
+  return atLeastOne(
+    getStandards()
+      .filter((s) => getKeyPoints(s.slug))
+      .map((s) => ({ standard: s.slug })),
+    { standard: "none" },
+  );
 }
 
 export async function generateMetadata({

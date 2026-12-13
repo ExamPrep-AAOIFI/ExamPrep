@@ -7,7 +7,7 @@ theme: 1
 theme_title: Exchange, possession, uncertainty
 issued: "27 Safar 1421 AH (31 May 2000)"
 source_edition: "AAOIFI Shari'ah Standards, English, 2015"
-status: in_review   # draft | in_review | approved | published
+status: published   # draft | in_review | approved | published
 lessons:
   - lesson-01.md
   - lesson-02.md

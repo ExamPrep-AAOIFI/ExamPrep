@@ -4,7 +4,7 @@ standard: SS01
 order: 2
 title: Forwards, futures and permitted hedging
 covers: ["2/2", "2/3", "2/4", "2/4/1", "2/4/2", "2/5"]
-status: in_review
+status: published
 estimated_minutes: 18
 goals:
   - Explain what forwards and futures are, and why they are prohibited for currencies

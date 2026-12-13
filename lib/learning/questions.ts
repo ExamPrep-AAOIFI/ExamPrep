@@ -5,7 +5,7 @@ import path from "node:path";
 import { cache } from "react";
 import { parse as parseYaml } from "yaml";
 
-import { getLessons, getStandard } from "@/lib/content/load";
+import { getAnyStandard, getLessons } from "@/lib/content/load";
 
 import type { Difficulty, QuestionType } from "./types";
 
@@ -40,9 +40,13 @@ const LEVELS: Difficulty[] = ["easy", "medium", "hard"];
 type Raw = Record<string, unknown>;
 const str = (v: unknown) => (typeof v === "string" ? v : v == null ? "" : String(v));
 
-/** The pool for lesson `position` (1-based) of a standard, or [] if none. */
+/**
+ * The pool for lesson `position` (1-based) of a standard, or [] if none.
+ * Reads unpublished standards too (staff pages); student routes check the
+ * lesson is visible before they call this.
+ */
 export const getQuestions = cache((slug: string, position: number): Question[] => {
-  const standard = getStandard(slug);
+  const standard = getAnyStandard(slug);
   if (!standard || !Number.isInteger(position) || position < 1) return [];
   const file = path.join(
     process.cwd(),

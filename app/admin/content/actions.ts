@@ -1,7 +1,5 @@
 "use server";
 
-import { randomUUID } from "node:crypto";
-
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
@@ -10,18 +8,9 @@ import { questionSections, type QuestionFields, type TermFields } from "@/lib/ad
 import { applyEdit, parseTarget, readTarget, targetLabel, targetPath } from "@/lib/admin/content-source";
 import { UUID } from "@/lib/admin/data";
 import type { SubmitEditInput, SubmitEditResult } from "@/lib/admin/edit-types";
-import {
-  baseHead,
-  commitOnNewBranch,
-  GithubError,
-  hasGithubToken,
-  MISSING_TOKEN_MESSAGE,
-  openPullRequest,
-  readFile,
-} from "@/lib/admin/github";
-import { logActivity } from "@/lib/admin/log";
+import { GithubError, hasGithubToken, MISSING_TOKEN_MESSAGE, readFile } from "@/lib/admin/github";
+import { openEditPullRequest } from "@/lib/admin/pull-request";
 import { adminRoutes } from "@/lib/admin/routes";
-import { COPYRIGHT_REMINDER } from "@/lib/admin/settings";
 import {
   validateCard,
   validateFrontMatter,
@@ -146,7 +135,7 @@ export async function submitEdit(input: SubmitEditInput): Promise<SubmitEditResu
     if (fileErrors.length) return { ok: false, error: fileErrors.join(" ") };
     if (after === file.text) return { ok: false, error: "There are no changes to submit." };
 
-    // 3. Branch, commit and pull request.
+    // 3. Branch, commit, pull request, record and log.
     const partTitle =
       target.kind === "term"
         ? (value as TermFields).term
@@ -154,71 +143,20 @@ export async function submitEdit(input: SubmitEditInput): Promise<SubmitEditResu
           ? (/^##\s+(.+?)\s*$/m.exec(value as string)?.[1] ??
             cardTypeLabel(/<!--\s*card:\s*([\w-]+)/.exec(value as string)?.[1]))
           : undefined;
-    const title = targetLabel(target, partTitle).slice(0, 200);
-    const id = randomUUID();
-    const branch = `content/edit-${id.slice(0, 8)}`;
-    const head = await baseHead();
-    const author = user.username ? `@${user.username}` : user.displayName;
-    const commitSha = await commitOnNewBranch({
-      branch,
-      fromSha: head,
-      message: `Content: ${title}\n\nSubmitted in the StudyHub editor by ${author}.`,
-      files: [{ path: repoPath, text: after }],
-    });
-    const pr = await openPullRequest({
-      branch,
-      title: `Content: ${title}`,
-      body: [
-        `Submitted in the StudyHub editor by **${author}** (${user.role}).`,
-        "",
-        summary ? `> ${summary.replace(/\n/g, "\n> ")}\n` : "",
-        `File: \`${repoPath}\``,
-        reportIds.length ? `Linked reports: ${reportIds.length} (marked Fixed when this is merged).` : "",
-        "",
-        `_${COPYRIGHT_REMINDER}_`,
-        "",
-        "Review and approve it in StudyHub → Admin → Content edits. The app merges it once an admin approves and the checks pass.",
-      ]
-        .filter((l) => l !== "")
-        .join("\n"),
-    });
-
-    // 4. Record it.
-    const { error } = await db.from("content_edits").insert({
-      id,
-      author_id: user.id,
+    const title = targetLabel(target, partTitle);
+    const result = await openEditPullRequest(db, {
+      user,
       kind: "content",
       title,
       location: target,
       files: [{ path: repoPath, before: file.text, after }],
-      summary: summary || null,
-      report_ids: reportIds,
-      branch,
-      base_sha: head,
-      head_sha: commitSha,
-      pr_number: pr.number,
-      pr_url: pr.url,
-      checks: "pending",
-      status: "waiting",
+      summary,
+      reportIds,
     });
-    if (error) {
-      console.error("[admin] saving edit failed", { code: error.code, message: error.message });
-      return {
-        ok: false,
-        error: `The pull request was opened (#${pr.number}) but could not be saved in StudyHub. Has the content_edits migration been run?`,
-      };
-    }
-    await logActivity(db, {
-      actorId: user.id,
-      action: "edit_submit",
-      targetType: "edit",
-      targetId: id,
-      targetLabel: title,
-      details: { pr: pr.number, file: repoPath, reports: reportIds.length },
-    });
+    if (!result.ok) return result;
     revalidatePath(adminRoutes.home);
     revalidatePath("/admin/edits");
-    redirect(adminRoutes.edit(id));
+    redirect(adminRoutes.edit(result.id));
   } catch (e) {
     if (e instanceof GithubError) {
       return {

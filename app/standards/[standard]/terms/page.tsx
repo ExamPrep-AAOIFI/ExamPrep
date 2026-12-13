@@ -6,12 +6,16 @@ import { BackLink } from "@/components/study/back-link";
 import { PageHeader } from "@/components/study/page-header";
 import { TermsBrowser } from "@/components/study/terms-browser";
 import { getStandard, getStandards, getTerms } from "@/lib/content/load";
+import { atLeastOne } from "@/lib/content/lesson-page";
 import { routes } from "@/lib/content/routes";
 
 export function generateStaticParams() {
-  return getStandards()
-    .filter((s) => s.termsFile)
-    .map((s) => ({ standard: s.slug }));
+  return atLeastOne(
+    getStandards()
+      .filter((s) => getTerms(s.slug).length > 0)
+      .map((s) => ({ standard: s.slug })),
+    { standard: "none" },
+  );
 }
 
 export async function generateMetadata({

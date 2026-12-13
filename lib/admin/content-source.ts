@@ -3,7 +3,7 @@ import "server-only";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-import { getStandard } from "@/lib/content/load";
+import { getAnyStandard } from "@/lib/content/load";
 
 import {
   readQuestion,
@@ -31,7 +31,7 @@ import { adminRoutes } from "./routes";
 
 /** Repository path of the file a target lives in, or null if unknown. */
 export function targetPath(target: EditTarget): string | null {
-  const standard = getStandard(target.standard);
+  const standard = getAnyStandard(target.standard);
   if (!standard) return null;
   const dir = `content/${standard.folder}`;
   switch (target.kind) {
@@ -106,7 +106,7 @@ export function applyEdit(target: EditTarget, value: EditValue, text: string): s
 
 /** A short human label, e.g. "SS 1, Lesson 2: Possession". */
 export function targetLabel(target: EditTarget, partTitle?: string): string {
-  const label = getStandard(target.standard)?.label ?? target.standard;
+  const label = getAnyStandard(target.standard)?.label ?? target.standard;
   switch (target.kind) {
     case "card":
       return `${label}, Lesson ${target.lesson}: ${partTitle || target.key}`;
@@ -142,7 +142,7 @@ export function parseTarget(raw: unknown): EditTarget | null {
   if (!raw || typeof raw !== "object") return null;
   const t = raw as Record<string, unknown>;
   const standard = typeof t.standard === "string" && /^[a-z]+\d+$/.test(t.standard) ? t.standard : null;
-  if (!standard || !getStandard(standard)) return null;
+  if (!standard || !getAnyStandard(standard)) return null;
   const lesson = Number(t.lesson);
   const id = typeof t.id === "string" && /^[\w.-]{1,120}$/.test(t.id) ? t.id : null;
   switch (t.kind) {

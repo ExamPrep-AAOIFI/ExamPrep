@@ -21,3 +21,13 @@ export const MERGE_METHOD = "squash" as const;
 /** Editor reminder, shown above every form and in each pull request. */
 export const COPYRIGHT_REMINDER =
   "Write in your own words; never copy AAOIFI text. Include the clause reference.";
+
+/** Question quality (/admin/quality): flag only questions answered at least this often. */
+export const QUALITY_MIN_ANSWERS = 10;
+/** Under this share correct: "Check this question" (it may contain a mistake). */
+export const QUALITY_HARD_BELOW = 0.3;
+/** Over this share correct: "Very easy". */
+export const QUALITY_EASY_ABOVE = 0.95;
+
+/** Periods on the stats page, in days. */
+export const STATS_PERIODS = [7, 30, 90] as const;

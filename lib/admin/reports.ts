@@ -1,6 +1,6 @@
 import "server-only";
 
-import { getKeyPoints, getStandard } from "@/lib/content/load";
+import { getAnyKeyPoints, getAnyStandard } from "@/lib/content/load";
 import { routes } from "@/lib/content/routes";
 import { REPORT_STATUSES, REPORT_TYPES, type ReportStatus, type ReportType } from "@/lib/reports";
 
@@ -74,7 +74,7 @@ export function reportTarget(r: AdminReport): { what: string; href: string } {
     return { what: `Term ${r.termId}`, href: `${routes.terms(r.standard)}#term-${r.termId}` };
   }
   if (r.keyPoint) {
-    const index = getKeyPoints(r.standard)?.sections.findIndex((s) => s.title === r.keyPoint) ?? -1;
+    const index = getAnyKeyPoints(r.standard)?.sections.findIndex((s) => s.title === r.keyPoint) ?? -1;
     return {
       what: r.keyPoint,
       href: index >= 0 ? `${routes.keyPoints(r.standard)}#kp-${index + 1}` : routes.keyPoints(r.standard),
@@ -91,7 +91,7 @@ export function reportTarget(r: AdminReport): { what: string; href: string } {
 
 /** Standards that reports can point to, for the filter. */
 export function reportStandardLabel(slug: string): string {
-  return getStandard(slug)?.label ?? slug;
+  return getAnyStandard(slug)?.label ?? slug;
 }
 
 /** The editor page for the reported place ("Fix this"), with the report preselected. */
@@ -99,10 +99,10 @@ export function reportEditHref(r: AdminReport): string | null {
   if (r.questionId && r.lesson) return adminRoutes.editQuestion(r.standard, r.lesson, r.questionId, r.id);
   if (r.termId) return adminRoutes.editTerm(r.standard, r.termId, r.id);
   if (r.keyPoint) {
-    const index = getKeyPoints(r.standard)?.sections.findIndex((s) => s.title === r.keyPoint) ?? -1;
+    const index = getAnyKeyPoints(r.standard)?.sections.findIndex((s) => s.title === r.keyPoint) ?? -1;
     return index >= 0 ? adminRoutes.editKeyPoint(r.standard, index, r.id) : adminRoutes.contentStandard(r.standard);
   }
   if (r.cardKey && r.lesson) return adminRoutes.editCard(r.standard, r.lesson, r.cardKey, r.id);
   if (r.lesson) return adminRoutes.contentLesson(r.standard, r.lesson);
-  return getStandard(r.standard) ? adminRoutes.contentStandard(r.standard) : null;
+  return getAnyStandard(r.standard) ? adminRoutes.contentStandard(r.standard) : null;
 }

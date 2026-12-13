@@ -4,7 +4,7 @@ standard: SS01
 order: 5
 title: Promises, parallel deals and guarantees
 covers: ["2/9", "2/9/1", "2/9/2", "2/9/3"]
-status: in_review
+status: published
 estimated_minutes: 14
 goals:
   - Distinguish a unilateral promise from a bilateral promise, and state their rulings

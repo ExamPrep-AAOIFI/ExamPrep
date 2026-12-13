@@ -4,7 +4,7 @@ standard: SS01
 order: 1
 title: Introduction and basic conditions of currency exchange
 covers: ["Preface", "Section 1 (Scope)", "Section 3 (Date of issuance)", "Adoption", "Appendix A", "2/1", "2/1/1", "2/1/2", "2/1/3", "2/1/4", "2/1/5"]
-status: in_review
+status: published
 estimated_minutes: 15
 goals:
   - Explain the purpose of SS 1 and what it does and does not cover

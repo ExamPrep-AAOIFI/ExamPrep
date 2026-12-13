@@ -8,7 +8,7 @@ import { loadSource, readTarget, targetPath } from "@/lib/admin/content-source";
 import type { EditTarget } from "@/lib/admin/edit-types";
 import { editorContext } from "@/lib/admin/editor-context";
 import { adminRoutes } from "@/lib/admin/routes";
-import { getStandard, getTerms } from "@/lib/content/load";
+import { getAllTerms, getAnyStandard } from "@/lib/content/load";
 
 /*
  * One editor page for any part (card, lesson details, key-points section,
@@ -22,7 +22,7 @@ export async function EditorPage({
   target: EditTarget;
   report: string | string[] | undefined;
 }) {
-  const standard = getStandard(target.standard);
+  const standard = getAnyStandard(target.standard);
   const repoPath = targetPath(target);
   if (!standard || !repoPath) notFound();
   const source = await loadSource(repoPath);
@@ -78,7 +78,7 @@ export async function EditorPage({
     }
     case "term": {
       const fields = initial as TermFields & { id: string };
-      const term = getTerms(target.standard).find((t) => t.id === target.id);
+      const term = getAllTerms(target.standard).find((t) => t.id === target.id);
       title = fields.term || target.id;
       back = { href: adminRoutes.contentTerms(target.standard), label: "Terms" };
       editor = (

@@ -90,7 +90,11 @@ One card per term: `term`, `search` (plain spellings for search), `arabic`, `cat
 
 ## Status
 
-`draft` → `in_review` → `approved` → `published`. Only `published` content is shown to students; in development, show everything.
+`draft` → `in_review` → `published` (`approved` is still read, and treated like `in_review`). Only `published` content is shown to students; reviewers and admins can open the rest from the admin area, labelled "Draft" or "In review".
+
+- `standard.yaml`, each lesson, `key-points.md` and `terms.yaml` (a top-level `status:` line) each have a status. A standard that isn't published hides everything in it.
+- Lessons are published in order: students see lessons 1 to n while each is published, and nothing after the first unpublished lesson, so lesson numbers and saved progress never shift.
+- Change a status in the admin area (Admin → Publishing). It goes through the same pull request and approval as an edit; the change is live after the merge and the next deployment.
 
 ## Copyright
 
