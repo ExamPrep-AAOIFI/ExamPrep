@@ -17,6 +17,7 @@ import {
   FileText,
   BellRing,
   Trophy,
+  Award,
 } from "lucide-react";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
@@ -35,6 +36,8 @@ import { isAdminRole, isStaffRole } from "@/lib/admin/roles";
 import { getCurrentUser } from "@/lib/auth/profile";
 import { versionLine } from "@/lib/legal";
 import { getProfileSummary } from "@/lib/profile/data";
+import { certificateRoutes } from "@/lib/certificates/routes";
+import { getStandards } from "@/lib/content/load";
 import { countdownLabel, daysBetween } from "@/lib/profile/dates";
 import { profileRoutes } from "@/lib/profile/routes";
 import { PUSH_SWITCHES, type PushPrefs } from "@/lib/push/settings";
@@ -66,7 +69,8 @@ async function Profile() {
   // redirects signed-out visitors; this check is a second line of defence.
   const user = await getCurrentUser();
   if (!user) redirect("/login");
-  const { today, streak, stats, counts } = await getProfileSummary(user);
+  const { today, streak, stats, counts, certificate } = await getProfileSummary(user);
+  const standardCount = getStandards().length;
 
   const goalDetail =
     user.goal === "cpss"
@@ -120,6 +124,17 @@ async function Profile() {
             tone="gold"
             title="Daily review"
             details={`${user.dailyReviewSize} items a day`}
+          />
+          <ListRow
+            href={certificateRoutes.mine}
+            icon={<Award />}
+            tone="gold"
+            title="Certificate"
+            details={
+              certificate && !certificate.revoked
+                ? `Earned · ${certificate.id}`
+                : `${counts.completed} of ${standardCount} standards completed`
+            }
           />
           <ListRow
             href={profileRoutes.bookmarks}

@@ -19,6 +19,7 @@ import {
   toQuestionViews,
 } from "@/lib/learning/attempts";
 import { computeStatuses } from "@/lib/learning/progress";
+import { previousStandard, standardOpenFor } from "@/lib/learning/standard-access";
 import { PASS_MARK, QUESTIONS_PER_ATTEMPT } from "@/lib/learning/settings";
 import {
   createAdminClient,
@@ -114,8 +115,10 @@ async function Quiz({
     return shell(
       <>
         <Notice title="This quiz is locked">
-          Pass the Lesson {position - 1} quiz to unlock it. You can still read
-          Lesson {position} in Preview.
+          {state.open
+            ? `Pass the Lesson ${position - 1} quiz to unlock it.`
+            : `Pass the ${previousStandard(slug)?.label ?? "previous"} standard test to unlock this standard.`}{" "}
+          You can still read Lesson {position} in Preview.
         </Notice>
         <Button asChild size="lg" className="mt-6 self-start">
           <Link href={routes.standard(slug)}>Back to the learning path</Link>
@@ -187,11 +190,14 @@ async function load(
   position: number,
   total: number,
 ) {
-  const rows = await readProgressRows(db, userId, slug);
-  const { status, bestScore } = computeStatuses(total, rows)[position - 1];
+  const [rows, open] = await Promise.all([
+    readProgressRows(db, userId, slug),
+    standardOpenFor(db, userId, slug),
+  ]);
+  const { status, bestScore } = computeStatuses(total, rows, open)[position - 1];
   const attempt =
     status === "locked"
       ? null
       : await getOpenAttempt(db, userId, slug, position);
-  return { status, bestScore, attempt };
+  return { status, bestScore, attempt, open };
 }

@@ -677,6 +677,46 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   and `/api/cron/streak-reminder` (20:07 Malaysia time: students below
   today's goal in their own time zone). Both in `lib/push/reminders.ts`.
 
+## Standard tests and the certificate
+
+- Migration `20261226000000_standard_tests.sql`: `standard_test_attempts`
+  (questions `[{lesson,id}]` with their option order, answers, score),
+  `standard_completions` (one row per standard passed: best score, first
+  completion), `certificate_settings` (one row, `enabled` off by default;
+  written only by `admin_set_certificates_enabled`, logged
+  `certificates_enabled`), `certificates` (`SH-XXXX-XXXX` id, one per
+  student, name snapshot, `completed_on`, `revoked_*`). Students read their
+  own rows; the server writes with the admin client. `verify_certificate(id)`
+  (anon too) returns only valid, name and date; `admin_certificates()` and
+  `admin_revoke_certificate(id, reason)` (admins, logged
+  `certificate_revoke`).
+- Standard order and locking: `lib/learning/standard-access.ts`. The first
+  published standard is open; each later one opens when the previous one is
+  Completed, or once the student has progress in it. A closed standard's
+  lessons are Locked (Preview reading only): `computeStatuses(total, rows,
+  open)`, used by `getPathProgress`, `isLessonUnlocked`, the quiz page,
+  `getLearningOverview` and `/progress`. Without the table nothing is gated.
+- The test (`lib/learning/standard-test.ts`): opens when every published
+  lesson is passed; drawn from all the lesson pools with `drawMixed` and
+  `scaledMix(STANDARD_TEST_QUESTIONS)` (the lesson mix scaled, the same
+  difficulty target, topped up when a type runs short); pass mark
+  `STANDARD_TEST_PASS_MARK` (`lib/learning/settings.ts`). Graded like a
+  lesson quiz; wrong answers join the daily review. A standard is Completed
+  only by its test (`standardStatus`). Routes `/standards/[s]/test`
+  (`?attempt=`, focus route, protected) and `.../test/results/[attempt]`;
+  Server Functions in `app/standards/[standard]/test/actions.ts`; the card
+  on the standard page is `StandardTestSection`.
+- Certificate (`lib/certificates/`): only for completing every published
+  standard, only while enabled (`issueCertificateIfEligible`, after a passed
+  test, or "Get my certificate" for those who finished earlier). Wording,
+  course name and id format in `settings.ts`. Profile → My learning →
+  Certificate (`/profile/certificate`): the certificate, "Download PDF"
+  (`/profile/certificate/pdf`, our own one-page PDF writer in `pdf.ts`:
+  standard fonts, Latin-1 only, so other scripts fall back to @username) and
+  "Share" (the public link). Public check `/certificates/[id]`. Admin →
+  Certificates (`/admin/certificates`): the switch, the list, Revoke with a
+  reason (a revoked certificate is never reissued).
+
 ## Progress
 
 - `/progress` (protected; linked from Home's "Your progress" row and the

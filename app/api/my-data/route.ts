@@ -34,6 +34,9 @@ const TABLES = [
   ["team_members", "user_id"],
   ["league_winners", "user_id"],
   ["push_subscriptions", "user_id"],
+  ["standard_test_attempts", "user_id"],
+  ["standard_completions", "user_id"],
+  ["certificates", "user_id"],
 ] as const;
 
 export async function GET() {

@@ -6,6 +6,7 @@ import { addToReview } from "@/lib/practice/review";
 
 import { drawAttempt } from "./draw";
 import { computeStatuses, type ProgressRow } from "./progress";
+import { standardOpenFor } from "./standard-access";
 import { getQuestions, type Question } from "./questions";
 import { PASS_MARK } from "./settings";
 import type { QuizQuestionView } from "./types";
@@ -56,8 +57,11 @@ export async function isLessonUnlocked(
   position: number,
   total: number,
 ): Promise<boolean> {
-  const rows = await readProgressRows(db, userId, slug);
-  return computeStatuses(total, rows)[position - 1]?.status !== "locked";
+  const [rows, open] = await Promise.all([
+    readProgressRows(db, userId, slug),
+    standardOpenFor(db, userId, slug),
+  ]);
+  return computeStatuses(total, rows, open)[position - 1]?.status !== "locked";
 }
 
 /** The user's latest unsubmitted attempt for a lesson, if any. */

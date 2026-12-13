@@ -26,3 +26,8 @@ export const DIFFICULTY_TARGET = {
   medium: 0.45,
   hard: 0.35,
 } as const;
+
+/** Standard test: questions per attempt, drawn from all the standard's lessons with the same type mix (scaled) and difficulty target. */
+export const STANDARD_TEST_QUESTIONS = 25;
+/** Share of correct answers needed to pass a standard test (0–1). */
+export const STANDARD_TEST_PASS_MARK = 0.8;

@@ -5,6 +5,7 @@ import { Suspense } from "react";
 
 import { ContentsView, ContentsWithProgress } from "@/components/learn/standard-contents";
 import { StandardPath, StandardPathView } from "@/components/learning/standard-path";
+import { StandardTestSection, StandardTestView } from "@/components/learning/standard-test-section";
 import { Arabic } from "@/components/study/arabic";
 import { BackLink } from "@/components/study/back-link";
 import { standardDetails } from "@/components/study/standard-card";
@@ -77,6 +78,10 @@ export default async function StandardPage({
           <StandardPath slug={slug} lessons={lessons} header={header} />
         </Suspense>
       </div>
+
+      <Suspense fallback={<StandardTestView slug={slug} total={lessons.length} />}>
+        <StandardTestSection slug={slug} total={lessons.length} />
+      </Suspense>
 
       <Suspense fallback={<ContentsView slug={slug} contents={contents} />}>
         <ContentsWithProgress slug={slug} contents={contents} />

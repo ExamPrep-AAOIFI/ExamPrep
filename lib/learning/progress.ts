@@ -4,6 +4,7 @@ import { cache } from "react";
 
 import { getCurrentUser, type CurrentUser } from "@/lib/auth/profile";
 import { getLessons } from "@/lib/content/load";
+import { getStandardAccess, isStandardOpen, standardOrder, type Completion } from "./standard-access";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 
@@ -35,15 +36,23 @@ export type PathProgress = {
   passed: number;
   /** False when progress could not be read (e.g. the migration hasn't run). */
   available: boolean;
+  /** False while the previous standard's test isn't passed (lessons Locked, Preview only). */
+  open: boolean;
+  /** Set once this standard's test is passed. */
+  completion: Completion | null;
 };
 
-/** Statuses for `total` lessons from the stored rows. Pure. */
-export function computeStatuses(total: number, rows: ProgressRow[]): LessonProgress[] {
+/**
+ * Statuses for `total` lessons from the stored rows. Pure. When the
+ * standard isn't open yet (`open` false), every lesson not already passed
+ * is Locked.
+ */
+export function computeStatuses(total: number, rows: ProgressRow[], open = true): LessonProgress[] {
   const byLesson = new Map(rows.map((r) => [r.lesson, r]));
   const result: LessonProgress[] = [];
   for (let position = 1; position <= total; position++) {
     const row = byLesson.get(position);
-    const unlocked = position === 1 || byLesson.get(position - 1)?.status === "passed";
+    const unlocked = open && (position === 1 || byLesson.get(position - 1)?.status === "passed");
     const status: LessonStatus =
       row?.status === "passed"
         ? "passed"
@@ -72,9 +81,14 @@ export const getPathProgress = cache(async (slug: string): Promise<PathProgress>
   const user = await getCurrentUser();
   let rows: ProgressRow[] = [];
   let available = Boolean(getSupabaseEnv());
+  let open = true;
+  let completion: Completion | null = null;
 
   if (user) {
     const supabase = await createClient();
+    const access = await getStandardAccess(user.id, supabase);
+    open = isStandardOpen(slug, standardOrder(), access);
+    completion = access.completions.get(slug) ?? null;
     const { data, error } = await supabase
       .from("lesson_progress")
       .select("lesson, status, best_score")
@@ -84,12 +98,14 @@ export const getPathProgress = cache(async (slug: string): Promise<PathProgress>
     else rows = (data ?? []) as ProgressRow[];
   }
 
-  const lessons = computeStatuses(total, rows);
+  const lessons = computeStatuses(total, rows, open);
   return {
     user,
     lessons,
     passed: lessons.filter((l) => l.status === "passed").length,
     available,
+    open,
+    completion,
   };
 });
 

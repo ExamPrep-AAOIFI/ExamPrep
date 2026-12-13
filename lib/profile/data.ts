@@ -79,7 +79,11 @@ export type ProfileSummary = {
     messages: number | null;
     /** Messages with a reply. */
     replies: number;
+    /** Standards whose test is passed. */
+    completed: number;
   };
+  /** The student's certificate, if issued. */
+  certificate: { id: string; revoked: boolean } | null;
 };
 
 function markOf(row: Record<string, unknown>, at: string): CardMark {
@@ -106,7 +110,7 @@ export async function getProfileSummary(user: CurrentUser): Promise<ProfileSumma
   const today = todayIn(user.timeZone);
   const head = { count: "exact" as const, head: true };
 
-  const [progress, attempts, activity, bookmarks, notes, reports, messages, replies] = await Promise.all([
+  const [progress, attempts, activity, bookmarks, notes, reports, messages, replies, completed, certificate] = await Promise.all([
     supabase.from("lesson_progress").select("status").eq("user_id", user.id),
     supabase
       .from("quiz_attempts")
@@ -125,6 +129,8 @@ export async function getProfileSummary(user: CurrentUser): Promise<ProfileSumma
     supabase.from("reports").select("id", head).eq("user_id", user.id),
     supabase.from("feedback_messages").select("id", head).eq("user_id", user.id),
     supabase.from("feedback_messages").select("id", head).eq("user_id", user.id).not("reply", "is", null),
+    supabase.from("standard_completions").select("standard", head).eq("user_id", user.id),
+    supabase.from("certificates").select("id, revoked_at").eq("user_id", user.id).maybeSingle(),
   ]);
 
   const scores = (attempts.data ?? []).map((a) => Number(a.score)).filter((n) => !Number.isNaN(n));
@@ -142,7 +148,11 @@ export async function getProfileSummary(user: CurrentUser): Promise<ProfileSumma
       reports: countOf(reports),
       messages: messages.error ? null : (messages.count ?? 0),
       replies: countOf(replies),
+      completed: countOf(completed),
     },
+    certificate: certificate.data
+      ? { id: certificate.data.id as string, revoked: certificate.data.revoked_at != null }
+      : null,
   };
 }
 
