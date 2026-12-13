@@ -1,7 +1,7 @@
 standard: SS01
 lesson: 1
 status: in_review
-# One quiz attempt's worth. The full pool will add more per lesson.
+# Question pool for this lesson. Each quiz attempt draws 15 (see content/README.md).
 questions:
   - id: SS01-L1-Q01
     type: true_false
@@ -218,3 +218,282 @@ questions:
         correct: false
         why: Modern means of communication are allowed (Lesson 4).
     explanation: Only one side was received; the RM is deferred (SS 1, clauses 2/1/1 and 2/1/3). Debiting the RM at the same time, for example from the company's account at the same bank, would make it valid.
+
+  - id: SS01-L1-Q13
+    type: true_false
+    difficulty: easy
+    clause: Section 1 (Scope)
+    section: scope-not-covered
+    prompt: Whether the craftsmanship in gold jewellery affects the ruling on its sale is covered by SS 1.
+    answer: false
+    explanation: The effect of goldsmithery on the sale of gold and silver is expressly excluded from SS 1 (Section 1, Scope).
+
+  - id: SS01-L1-Q14
+    type: true_false
+    difficulty: medium
+    clause: 2/1
+    section: basis
+    prompt: The conditions in SS 1, clause 2/1 are cumulative, so if any one of them is missing, the currency exchange is invalid.
+    answer: true
+    explanation: Trading in currencies is permitted only when all the conditions in clause 2/1 are met. Missing any one of them makes the exchange invalid.
+
+  - id: SS01-L1-Q15
+    type: true_false
+    difficulty: hard
+    clause: 2/1/2
+    section: condition-2
+    prompt: Exchanging an RM 100 note for RM 100 in coins is invalid, because notes and coins are different kinds of money.
+    answer: false
+    explanation: Notes and coins of the same country are the same currency. The exchange is valid as long as the amounts are equal and both are received before parting (SS 1, clauses 2/1/1 and 2/1/2).
+
+  - id: SS01-L1-Q16
+    type: mcq
+    difficulty: easy
+    clause: 2/1/1
+    section: condition-1
+    prompt: What does the condition "possession before parting" require?
+    options:
+    - text: Each party receives the amount due to it before the contract session ends
+      correct: true
+      why: This is the meaning of qabḍ before tafarruq in clause 2/1/1.
+    - text: Only the buyer of the foreign currency must receive his amount before parting
+      correct: false
+      why: Both countervalues must be received, not just one.
+    - text: Both amounts must be paid within three working days
+      correct: false
+      why: A delay of days is a deferment, which is prohibited.
+    - text: The parties must sign a written contract before they leave
+      correct: false
+      why: Writing is not the condition; possession of both amounts is.
+    explanation: SS 1, clause 2/1/1 requires each party to take possession of its countervalue, actually or constructively, before the parties separate.
+
+  - id: SS01-L1-Q17
+    type: mcq
+    difficulty: medium
+    clause: 2/1/4
+    section: condition-4
+    prompt: Which of these breaches the condition on monopoly and harm?
+    options:
+    - text: A trader buying up large amounts of USD with the aim of controlling its market price
+      correct: true
+      why: Dealing aimed at monopoly (iḥtikār) is prohibited by clause 2/1/4.
+    - text: A licensed money changer earning a margin between its buying and selling rates on spot exchanges
+      correct: false
+      why: Earning a margin on valid spot exchanges is not monopoly.
+    - text: A tourist buying USD 2,000 for a holiday
+      correct: false
+      why: An ordinary spot purchase causes no harm to the market.
+    - text: An exporter exchanging its USD revenue for RM at the market rate
+      correct: false
+      why: This is normal trade, not an attempt to control the market.
+    explanation: Clause 2/1/4 prohibits currency dealing that aims at monopoly or causes harm to individuals or society.
+
+  - id: SS01-L1-Q18
+    type: mcq
+    difficulty: medium
+    clause: Section 1 (Scope)
+    section: scope-covered
+    prompt: Which topic is listed within the scope of SS 1?
+    options:
+    - text: Bilateral promises to buy and sell currencies
+      correct: true
+      why: Promises are covered in Section 1 and treated in clause 2/9.
+    - text: Discounting of bills of exchange
+      correct: false
+      why: This is expressly excluded from SS 1.
+    - text: The effect of goldsmithery on the sale of gold and silver
+      correct: false
+      why: This is expressly excluded from SS 1.
+    - text: Transfers of debt that involve no currency exchange
+      correct: false
+      why: These are excluded; they belong to the rules on hawalah (SS 7).
+    explanation: Section 1 lists what SS 1 covers, including bilateral promises, and what it excludes, including bills of exchange, goldsmithery and debt transfers without exchange.
+
+  - id: SS01-L1-Q19
+    type: mcq
+    difficulty: hard
+    clause: Appendix B
+    section: basis
+    prompt: According to SS 1, Appendix B, what is the original ruling on trading in currencies?
+    options:
+    - text: It is permissible as part of the general permission of trade, unless a specific reason makes it prohibited
+      correct: true
+      why: Appendix B treats permissibility as the original ruling.
+    - text: It is prohibited unless there is a necessity
+      correct: false
+      why: The default is permission, not prohibition.
+    - text: It is permitted only for Islamic financial institutions
+      correct: false
+      why: The ruling applies to everyone, subject to the conditions.
+    - text: It is permitted only when the currencies are of equal value
+      correct: false
+      why: Different currencies may be exchanged at any agreed rate.
+    explanation: The original ruling is permissibility. Whenever one of the conditions in clause 2/1 is not met, the dealing becomes impermissible (SS 1, Appendix B).
+
+  - id: SS01-L1-Q20
+    type: which_clause
+    difficulty: easy
+    clause: 2/1/2
+    section: condition-2
+    prompt: A money changer gives a customer RM 48 in coins for an RM 50 note and keeps RM 2 as a "fee". Which clause is breached?
+    options:
+    - text: Clause 2/1/2
+      correct: true
+      why: A same-currency exchange must be in equal amounts.
+    - text: Clause 2/1/4
+      correct: false
+      why: There is no monopoly or harm to the market here.
+    - text: Clause 2/1/5
+      correct: false
+      why: This is not a forward or futures market.
+    - text: Section 1 (Scope)
+      correct: false
+      why: The exchange is within the scope of SS 1.
+    explanation: SS 1, clause 2/1/2 requires equality when both countervalues are in the same currency. A fee must be for a separate, genuine service.
+
+  - id: SS01-L1-Q21
+    type: which_clause
+    difficulty: medium
+    clause: 2/1/3
+    section: condition-3
+    prompt: 'A currency exchange contract states: "The customer may cancel this exchange within three days." Which clause does this breach?'
+    options:
+    - text: Clause 2/1/3
+      correct: true
+      why: A conditional option (khiyār al-sharṭ) is not permitted.
+    - text: Clause 2/1/2
+      correct: false
+      why: Equality concerns same-currency exchanges, not options.
+    - text: Clause 2/1/4
+      correct: false
+      why: The clause on monopoly and harm is not relevant.
+    - text: Clause 2/1/5
+      correct: false
+      why: This is a cancellation right, not a forward or futures market.
+    explanation: SS 1, clause 2/1/3 prohibits any option or deferment clause in a currency exchange. The exchange must be final when concluded.
+
+  - id: SS01-L1-Q22
+    type: which_clause
+    difficulty: medium
+    clause: 2/1/5
+    section: condition-5
+    prompt: A company buys currency futures on an exchange, for settlement in three months. Which clause covered in Lesson 1 prohibits this?
+    options:
+    - text: Clause 2/1/5
+      correct: true
+      why: Currency transactions may not be carried out in forward or futures markets.
+    - text: Clause 2/1/2
+      correct: false
+      why: Equality is about same-currency exchanges.
+    - text: Clause 2/1/4
+      correct: false
+      why: The clause on monopoly concerns market control and harm.
+    - text: Section 1 (Scope)
+      correct: false
+      why: Futures are within the subject matter of SS 1, not excluded from it.
+    explanation: SS 1, clause 2/1/5 prohibits dealing in currencies in forward or futures markets. Lesson 2 explains this in detail (clause 2/2).
+
+  - id: SS01-L1-Q23
+    type: scenario
+    difficulty: easy
+    clause: 2/1/1, 2/1/2
+    section: same-vs-different
+    prompt: Aisha hands a money changer RM 940 and immediately receives USD 200. The contract has no other terms. What is the ruling?
+    options:
+    - text: 'Valid: the currencies differ, both amounts were received on the spot, and there is no option or deferment'
+      correct: true
+      why: All the conditions in clause 2/1 are met.
+    - text: Invalid, because the amounts are not equal
+      correct: false
+      why: Equality is required only for the same currency.
+    - text: Invalid, because there is no written contract
+      correct: false
+      why: Writing is not a condition of a valid exchange.
+    - text: Valid only if the rate is the central bank's official rate
+      correct: false
+      why: The parties may agree any rate for different currencies.
+    explanation: Different currencies may be exchanged at any agreed rate, provided both are received before parting (SS 1, clauses 2/1/1 and 2/1/2).
+
+  - id: SS01-L1-Q24
+    type: scenario
+    difficulty: hard
+    clause: 2/1/1, 2/1/3
+    section: condition-1
+    prompt: A bank exchanges a customer's RM 4,700 for USD 1,000. Both entries are made at once, but the contract says the USD can only be withdrawn or used after seven days. What is the ruling?
+    options:
+    - text: 'Invalid: the customer cannot dispose of the USD, so possession has not taken place, and the restriction works as a deferment'
+      correct: true
+      why: Constructive possession requires the ability to use the amount now.
+    - text: Valid, because the USD was credited at the same time as the RM was debited
+      correct: false
+      why: A credit the customer cannot use is not constructive possession.
+    - text: Valid, because the delay is short
+      correct: false
+      why: Any deferment of a countervalue invalidates the exchange.
+    - text: Valid, because the amounts match the agreed rate
+      correct: false
+      why: The rate is correct, but possession has not occurred.
+    explanation: Possession must be completed before parting (SS 1, clause 2/1/1), and deferment is prohibited (clause 2/1/3). An entry that cannot be used for seven days does not give the customer control.
+
+  - id: SS01-L1-Q25
+    type: scenario
+    difficulty: medium
+    clause: 2/1/1, 2/1/2
+    section: condition-2
+    prompt: A shop gives a customer RM 100 in coins now, in exchange for an RM 100 note that the customer will bring tomorrow. What is the ruling?
+    options:
+    - text: 'Invalid: the amounts are equal, but both must also be received before parting'
+      correct: true
+      why: Same-currency exchanges need equality and possession on the spot.
+    - text: Valid, because the amounts are equal
+      correct: false
+      why: Equality alone is not enough.
+    - text: Valid, because it is the same currency, so no exchange really happens
+      correct: false
+      why: It is still an exchange of money for money, subject to clause 2/1.
+    - text: Valid if the customer signs a promise to pay
+      correct: false
+      why: A promise does not replace possession before parting.
+    explanation: For the same currency, the amounts must be equal (clause 2/1/2) and both must be received before the parties part (clause 2/1/1). Here one side is deferred.
+
+  - id: SS01-L1-Q26
+    type: scenario
+    difficulty: hard
+    clause: 2/1/3
+    section: condition-3
+    prompt: A dealer offers a better rate if the customer agrees that the dealer may deliver the USD "at any time within two days". The customer pays the RM now and receives the USD one hour later, before leaving. What is the ruling?
+    options:
+    - text: 'Invalid: the contract contains a deferment clause, which is prohibited even if delivery happens sooner'
+      correct: true
+      why: The clause itself makes the exchange defective.
+    - text: Valid, because the USD was delivered before the customer left
+      correct: false
+      why: The deferment term in the contract still invalidates it.
+    - text: Valid, because two days is within normal market practice
+      correct: false
+      why: The tolerance for transfer delays does not permit a contractual deferment term.
+    - text: Valid, because the customer agreed to the term
+      correct: false
+      why: Consent does not cure a prohibited condition.
+    explanation: SS 1, clause 2/1/3 prohibits any deferment clause in a currency exchange. Like an option clause, it invalidates the exchange regardless of when delivery actually takes place.
+
+  - id: SS01-L1-Q27
+    type: scenario
+    difficulty: medium
+    clause: Section 1 (Scope)
+    section: scope-not-covered
+    prompt: A jeweller asks whether the craftsmanship of a gold necklace may raise its price above the value of its gold. Does SS 1 answer this?
+    options:
+    - text: No. The effect of goldsmithery on the sale of gold and silver is outside the scope of SS 1
+      correct: true
+      why: Section 1 expressly excludes this topic.
+    - text: Yes, under clause 2/1/2 on equal amounts
+      correct: false
+      why: Clause 2/1/2 is about exchanging the same currency.
+    - text: Yes, under clause 2/1/1 on possession
+      correct: false
+      why: SS 1 does not rule on goldsmithery.
+    - text: Yes, SS 1 allows any price for gold
+      correct: false
+      why: SS 1 does not address the question at all.
+    explanation: Section 1 (Scope) of SS 1 excludes the effect of goldsmithery on the sale of gold and silver.

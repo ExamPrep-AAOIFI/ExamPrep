@@ -79,7 +79,8 @@ Each question has: `id`, `type` (`true_false`, `mcq`, `which_clause`, `scenario`
 Rules for the app:
 
 - Never send `answer`, `correct`, `why` or `explanation` to the browser before the student answers.
-- A lesson quiz needs 80% to unlock the next lesson. Shuffle options. Show the difficulty only after answering.
+- A lesson quiz needs 80% to unlock the next lesson. Shuffle options (in the files the correct option is often written first). Show the difficulty only after answering.
+- Pool: each lesson has 25–30 questions (SS 1: 27 each, 162 in total). Each attempt draws 15: 3 `true_false`, 7 `mcq`, 2 `which_clause`, 3 `scenario`, aiming for about 20% easy, 45% medium and 35% hard. A retry draws questions the student has not just seen, where possible.
 
 ## Terms (`terms.yaml`)
 
