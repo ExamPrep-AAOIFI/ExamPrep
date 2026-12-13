@@ -1,4 +1,4 @@
-import { LogOut } from "lucide-react";
+import { LogOut, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -16,7 +16,9 @@ import { ProfileListSection, ProfileSection } from "@/components/profile/profile
 import { ReportsSection } from "@/components/profile/reports-section";
 import { QuickStats } from "@/components/profile/quick-stats";
 import { Button } from "@/components/ui/button";
+import { ListGroup, ListRow } from "@/components/ui/list-row";
 import { PageShell } from "@/components/ui/page";
+import { isAdminRole, isStaffRole } from "@/lib/admin/roles";
 import { getCurrentUser } from "@/lib/auth/profile";
 import { getProfileData } from "@/lib/profile/data";
 
@@ -57,6 +59,23 @@ async function Profile() {
         role={user.role}
         email={user.email}
       />
+
+      {/* Reviewers and admins only (each admin page checks the role again). */}
+      {isStaffRole(user.role) ? (
+        <ListGroup label="Admin">
+          <ListRow
+            href="/admin"
+            icon={<ShieldCheck />}
+            tone="primary"
+            title="Admin"
+            details={
+              isAdminRole(user.role)
+                ? "Reports, users, announcements and activity log"
+                : "Reports from students"
+            }
+          />
+        </ListGroup>
+      ) : null}
 
       {!user.hasProfile ? (
         <FormMessage type="info">

@@ -17,4 +17,5 @@ export const USERNAME_EXEMPT_PATHS = [
   "/privacy",
   "/terms",
   "/status",
+  "/suspended",
 ];

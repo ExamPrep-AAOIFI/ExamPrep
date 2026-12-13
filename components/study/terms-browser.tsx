@@ -151,7 +151,7 @@ export function TermsBrowser({
       {results.length > 0 ? (
         <ul className="grid gap-4 md:grid-cols-2">
           {results.map((term) => (
-            <li key={term.id} className="flex">
+            <li key={term.id} id={`term-${term.id}`} className="flex scroll-mt-24">
               <TermCard
                 term={term}
                 standard={standard}

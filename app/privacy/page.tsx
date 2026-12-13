@@ -23,6 +23,10 @@ export default function PrivacyPage() {
         <li>Your bookmarks and notes.</li>
         <li>Problems you report to us, with where in the app you reported them.</li>
         <li>Your notifications, and which announcements you have already seen.</li>
+        <li>
+          If an admin suspends your account: when and why. For reviewers and
+          admins: a log of the actions they take in the admin area.
+        </li>
       </ul>
 
       <h2>Why</h2>
@@ -33,8 +37,10 @@ export default function PrivacyPage() {
       </ul>
       <p>
         Your profile, progress and notes are private: other students cannot see
-        them. Reviewers and admins can read the reports you send, so they can
-        check and fix them. Your username may be shown to others in future features, such as
+        them. Reviewers and admins can read the reports you send (with your
+        username), so they can check and fix them. Admins can see your email,
+        username, role, sign-up date, last activity and how many lessons you
+        have passed, to run the app and keep it safe. Your username may be shown to others in future features, such as
         challenges. Your theme and text size are saved only on your device.
       </p>
 
