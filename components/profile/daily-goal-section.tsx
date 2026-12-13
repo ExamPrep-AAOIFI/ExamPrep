@@ -82,7 +82,7 @@ export function DailyGoalSection({
 
 function Stat({ icon, label, value }: { icon: React.ReactNode; label: string; value: number }) {
   return (
-    <div className="rounded-xl border border-border bg-muted/50 p-4">
+    <div className="rounded-lg bg-muted/60 p-4">
       <dt className="flex items-center gap-1.5 text-sm font-medium text-gold-strong">
         {icon}
         {label}

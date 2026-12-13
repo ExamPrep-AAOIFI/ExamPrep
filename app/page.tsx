@@ -7,7 +7,9 @@ import {
 } from "@/components/learning/continue-learning";
 import { AccountDeletedNotice } from "@/components/account-deleted-notice";
 import { HomeExamCountdown } from "@/components/profile/home-exam-countdown";
-import { StandardCard } from "@/components/study/standard-card";
+import { StandardRow } from "@/components/study/standard-card";
+import { ListGroup } from "@/components/ui/list-row";
+import { PageSection, PageShell } from "@/components/ui/page";
 import { Button } from "@/components/ui/button";
 import { getLessons, getStandards } from "@/lib/content/load";
 import { getCurrentUser } from "@/lib/auth/profile";
@@ -17,15 +19,15 @@ export default function Home() {
   const first = standards[0];
 
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 animate-fade-in px-4 pt-12 pb-20 sm:px-6 md:pt-20">
+    <PageShell className="md:pt-16">
       <Suspense fallback={null}>
         <AccountDeletedNotice />
       </Suspense>
-      <section className="space-y-5">
+      <section className="space-y-3">
         <p className="text-sm font-semibold tracking-[0.14em] text-primary uppercase">
           AAOIFI CPSS exam prep
         </p>
-        <h1 className="text-[2.25rem] leading-[1.1] font-semibold tracking-tight md:text-5xl">
+        <h1 className="text-[2.25rem] leading-[1.1] font-semibold tracking-tight md:text-[2.75rem]">
           Shari&apos;ah Standards, made clear.
         </h1>
         <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
@@ -39,7 +41,7 @@ export default function Home() {
       </Suspense>
 
       {first ? (
-        <div className="mt-10">
+        <div>
           {/* Progress is per student, so it streams in. */}
           <Suspense
             fallback={
@@ -57,26 +59,21 @@ export default function Home() {
         </div>
       ) : null}
 
-      <section aria-labelledby="standards-heading" className="mt-12">
-        <h2 id="standards-heading" className="sr-only">
-          Standards
-        </h2>
-        <ul className="grid gap-4">
+      <PageSection id="standards" title="Standards">
+        <ListGroup>
           {standards.map((s) => (
-            <li key={s.slug}>
-              <StandardCard standard={s} lessonCount={getLessons(s.slug).length} />
-            </li>
+            <StandardRow key={s.slug} standard={s} />
           ))}
-        </ul>
-      </section>
+        </ListGroup>
+      </PageSection>
 
-      <section aria-label="Your account" className="mt-12 border-t border-border pt-8">
+      <section aria-label="Your account" className="mt-10 border-t border-border/70 pt-6">
         {/* Who is signed in is only known per request, so it streams in. */}
         <Suspense fallback={<div className="h-12" aria-hidden />}>
           <AccountActions />
         </Suspense>
       </section>
-    </main>
+    </PageShell>
   );
 }
 

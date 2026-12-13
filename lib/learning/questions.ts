@@ -5,7 +5,7 @@ import path from "node:path";
 import { cache } from "react";
 import { parse as parseYaml } from "yaml";
 
-import { getStandard } from "@/lib/content/load";
+import { getLessons, getStandard } from "@/lib/content/load";
 
 import type { Difficulty, QuestionType } from "./types";
 
@@ -94,3 +94,11 @@ export const getQuestions = cache((slug: string, position: number): Question[] =
     ];
   });
 });
+
+/**
+ * How many questions a standard's lesson quizzes hold in total (a number
+ * only, safe for any page: no question data leaves the server).
+ */
+export const getQuestionCount = cache((slug: string): number =>
+  getLessons(slug).reduce((sum, _, i) => sum + getQuestions(slug, i + 1).length, 0),
+);

@@ -29,7 +29,7 @@ const components: Components = {
       return (
         <h2
           {...props}
-          className="mt-16 mb-6 scroll-mt-24 border-t border-border pt-10 text-[1.625rem] leading-tight font-semibold tracking-tight first:mt-4 first:border-t-0 first:pt-0 md:text-[1.875rem]"
+          className="mt-16 mb-5 scroll-mt-32 text-[1.625rem] leading-tight font-semibold tracking-tight first:mt-4 md:text-[1.875rem]"
         >
           <span className="mb-2 block font-sans text-xs font-semibold tracking-[0.14em] text-primary uppercase">
             {part[1]}
@@ -41,7 +41,7 @@ const components: Components = {
     return (
       <h2
         {...props}
-        className="mt-14 mb-4 scroll-mt-24 text-[1.5rem] leading-tight font-semibold tracking-tight first:mt-4 md:text-[1.75rem]"
+        className="mt-14 mb-4 scroll-mt-32 text-[1.5rem] leading-tight font-semibold tracking-tight first:mt-4 md:text-[1.75rem]"
       >
         {children}
       </h2>
@@ -52,7 +52,7 @@ const components: Components = {
     return (
       <h3
         {...props}
-        className="mt-12 mb-3 scroll-mt-24 text-[1.25rem] leading-snug font-semibold tracking-tight md:text-[1.375rem]"
+        className="mt-12 mb-3 scroll-mt-32 text-[1.25rem] leading-snug font-semibold tracking-tight md:text-[1.375rem]"
       />
     );
   },
@@ -61,7 +61,7 @@ const components: Components = {
     return (
       <h4
         {...props}
-        className="mt-8 mb-2 scroll-mt-24 text-[1.125rem] leading-snug font-semibold"
+        className="mt-10 mb-2 scroll-mt-32 text-[1.125rem] leading-snug font-semibold"
       />
     );
   },
@@ -112,7 +112,7 @@ const components: Components = {
         role="region"
         aria-label="Table (scrolls sideways)"
         tabIndex={0}
-        className="my-7 overflow-x-auto rounded-lg border border-border bg-card shadow-soft"
+        className="my-7 overflow-x-auto rounded-lg border border-border/70"
       >
         <table
           {...props}

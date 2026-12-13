@@ -15,11 +15,11 @@ export function PageHeader({
   className?: string;
 }) {
   return (
-    <header className={cn("space-y-4", className)}>
+    <header className={cn("space-y-2", className)}>
       {eyebrow ? (
         <div className="flex flex-wrap items-center gap-2">{eyebrow}</div>
       ) : null}
-      <h1 className="text-[2rem] leading-[1.15] font-semibold tracking-tight md:text-[2.5rem] lg:text-[2.75rem]">
+      <h1 className="text-[2rem] leading-[1.15] font-semibold tracking-tight md:text-[2.25rem]">
         {title}
       </h1>
       {subtitle ? <div className="text-muted-foreground">{subtitle}</div> : null}

@@ -32,7 +32,7 @@ export function Checkpoint({ data }: { data: CheckpointData | null }) {
     <div
       role="group"
       aria-labelledby={`${id}-q`}
-      className="my-6 rounded-xl border border-border bg-card p-5 shadow-soft md:p-6"
+      className="my-8 rounded-xl bg-secondary/50 p-5 md:p-6"
     >
       <p className="flex items-center gap-2 text-[0.8125rem] font-semibold tracking-wide text-primary uppercase">
         <CircleHelp aria-hidden className="size-4" strokeWidth={2.25} />

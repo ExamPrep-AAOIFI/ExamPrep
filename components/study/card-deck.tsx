@@ -74,6 +74,11 @@ type Deck = {
 
 const DeckContext = createContext<Deck | null>(null);
 
+/** The deck, or null outside a lesson's <CardDeck> (e.g. the Terms tab). */
+export function useOptionalCardDeck(): Deck | null {
+  return use(DeckContext);
+}
+
 export function useCardDeck(): Deck {
   const deck = use(DeckContext);
   if (!deck) throw new Error("useCardDeck must be used inside <CardDeck>");
@@ -241,7 +246,7 @@ export function LessonCard({
       tabIndex={-1}
       aria-label={`Card ${index + 1} of ${cards.length}: ${title}`}
       className={cn(
-        "scroll-mt-28 outline-none",
+        "scroll-mt-32 outline-none",
         cardsMode ? "animate-fade-in" : "[&+section]:mt-14",
       )}
     >
@@ -259,7 +264,7 @@ function NextLessonCard() {
   return (
     <Link
       href={next.href}
-      className="group mt-10 flex min-h-20 items-center gap-4 rounded-xl border border-primary/30 bg-secondary/50 px-5 py-4 shadow-soft transition-[border-color,transform] duration-200 hover:border-primary/60 active:scale-[0.99]"
+      className="surface group mt-10 flex min-h-20 items-center gap-4 px-5 py-4 transition-transform duration-200 active:scale-[0.99]"
     >
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-semibold tracking-[0.08em] text-primary uppercase">
@@ -321,9 +326,10 @@ export function PageModeOnly({ children }: { children: React.ReactNode }) {
 
 // ---- Progress dots, view switch and Back / Next -------------------------
 
-/** Dots for each card: done (gold), current (emerald, wide), still to come. */
+/** One thin line under the top bar: how far through the cards you are. */
 export function CardProgress({ className }: { className?: string }) {
   const { cards, index } = useCardDeck();
+  const done = cards.length ? (index + 1) / cards.length : 0;
   return (
     <div
       role="progressbar"
@@ -332,29 +338,17 @@ export function CardProgress({ className }: { className?: string }) {
       aria-valuemax={cards.length}
       aria-valuenow={index + 1}
       aria-valuetext={`Card ${index + 1} of ${cards.length}: ${cards[index]?.title ?? ""}`}
-      className={cn("flex items-center gap-3", className)}
+      className={cn("absolute inset-x-0 bottom-0 h-[3px]", className)}
     >
-      <ol aria-hidden className="flex min-w-0 flex-1 items-center justify-center gap-1.5">
-        {cards.map((card, i) => (
-          <li
-            key={i}
-            className={cn(
-              "h-1.5 rounded-full transition-[width,background-color] duration-300",
-              i === index ? "w-5 bg-primary" : "w-1.5",
-              i < index && "bg-gold",
-              i > index && (card.type === "checkpoint" ? "bg-primary/35" : "bg-border"),
-            )}
-          />
-        ))}
-      </ol>
-      <span aria-hidden className="shrink-0 text-xs font-medium text-muted-foreground tabular-nums">
-        {index + 1} / {cards.length}
-      </span>
+      <div
+        className="h-full origin-left bg-primary transition-transform duration-300 ease-out"
+        style={{ transform: `scaleX(${done})` }}
+      />
     </div>
   );
 }
 
-/** The "Read as one page" switch. */
+/** The "Read as one page" switch (in the lesson's "Aa" menu). */
 export function ViewSwitch() {
   const { mode, setMode } = useCardDeck();
   const on = mode === "page";
@@ -363,12 +357,11 @@ export function ViewSwitch() {
       type="button"
       role="switch"
       aria-checked={on}
-      aria-label="Read as one page"
       onClick={() => setMode(on ? "cards" : "page")}
-      className="flex min-h-11 shrink-0 items-center gap-2 rounded-lg px-2.5 text-sm font-medium transition-colors hover:bg-secondary hover:text-secondary-foreground"
+      className="flex min-h-11 w-full items-center gap-3 rounded-lg px-1 text-left text-sm font-medium transition-colors hover:text-primary"
     >
-      <ScrollText aria-hidden className="size-4 sm:hidden" />
-      <span className="hidden sm:inline">One page</span>
+      <ScrollText aria-hidden className="size-4 text-muted-foreground" />
+      <span className="flex-1">Read as one page</span>
       <span
         aria-hidden
         className={cn(
@@ -399,7 +392,7 @@ export function CardNav() {
       aria-label="Cards"
       // Keeps notices (e.g. "new version available") above this bar.
       data-bottom-bar=""
-      className="sticky bottom-0 z-20 -mx-4 mt-10 border-t border-border/70 bg-background/90 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:-mx-6 sm:px-6 lg:mx-0 lg:rounded-t-xl lg:border-x lg:px-4"
+      className="sticky bottom-0 z-20 -mx-4 mt-10 border-t border-border/70 bg-background px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:-mx-6 sm:px-6 lg:mx-0 lg:rounded-t-xl lg:border-x lg:px-4"
     >
       <div className="flex items-center gap-3">
         <Button

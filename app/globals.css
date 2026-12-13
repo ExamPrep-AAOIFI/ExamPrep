@@ -24,7 +24,7 @@
   /* Shape and depth */
   --radius: 0.875rem; /* 14px cards */
   --shadow-soft:
-    0 1px 2px oklch(0.33 0.05 170 / 0.05), 0 4px 16px -4px oklch(0.33 0.05 170 / 0.09);
+    0 1px 2px oklch(0.33 0.05 170 / 0.04), 0 2px 10px -4px oklch(0.33 0.05 170 / 0.07);
 
   /* Surfaces: ivory, deep green text */
   --background: oklch(0.959 0.014 84.6); /* Ivory #F6F1E7 */
@@ -80,7 +80,7 @@
  */
 .theme-white {
   --shadow-soft:
-    0 1px 2px oklch(0.33 0.05 170 / 0.06), 0 4px 16px -4px oklch(0.33 0.05 170 / 0.1);
+    0 1px 2px oklch(0.33 0.05 170 / 0.05), 0 2px 10px -4px oklch(0.33 0.05 170 / 0.08);
 
   --background: oklch(1 0 0); /* #FFFFFF */
   --card: oklch(1 0 0);
@@ -102,7 +102,7 @@
 
 .dark {
   /* Palette: public/brand/BRAND.md (dark mode) */
-  --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.3), 0 8px 24px -8px oklch(0 0 0 / 0.45);
+  --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.25), 0 4px 14px -6px oklch(0 0 0 / 0.35);
 
   /* Deep green-black, ivory text */
   --background: oklch(0.242 0.027 170.8); /* #12241E */
@@ -222,6 +222,21 @@
       transform: scaleX(1);
     }
   }
+}
+
+/*
+ * One card style and one spacing scale, used everywhere:
+ * - surface: the card (radius, border, shadow). Inner padding p-4 md:p-5.
+ * - page: width-limited page padding (px-4 sm:px-6, pt-6 md:pt-10, pb-24).
+ * - Between sections: mt-10 (or gap-10); a section title sits mb-3 above
+ *   its list; list rows are px-4 py-3. See components/ui/page.tsx and
+ *   components/ui/list-row.tsx.
+ */
+@utility surface {
+  border-radius: var(--radius-xl);
+  border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
+  background-color: var(--card);
+  box-shadow: var(--shadow-soft);
 }
 
 @layer base {

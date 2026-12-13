@@ -47,7 +47,7 @@ export function ReadingProgress({ targetId }: { targetId: string }) {
     >
       <div
         ref={bar}
-        className="h-full origin-left bg-gold transition-transform duration-150 ease-out"
+        className="h-full origin-left bg-primary transition-transform duration-150 ease-out"
         style={{ transform: "scaleX(0)" }}
       />
     </div>

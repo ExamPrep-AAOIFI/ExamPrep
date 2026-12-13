@@ -1,84 +1,53 @@
-import { Check, ChevronRight, Clock, Lock } from "lucide-react";
-import Link from "next/link";
+import { Check, Lock } from "lucide-react";
 
-import { LessonStatusBadge } from "@/components/learning/lesson-status-badge";
+import { ListRow, type TileTone } from "@/components/ui/list-row";
 import type { LessonMeta } from "@/lib/content/types";
-import type { LessonStatus } from "@/lib/learning/types";
-import { cn } from "@/lib/utils";
+import { LESSON_STATUS_LABELS, type LessonStatus } from "@/lib/learning/types";
+
+const TILE: Record<LessonStatus, TileTone> = {
+  ready: "primary",
+  in_progress: "gold",
+  passed: "valid",
+  locked: "muted",
+};
 
 /**
- * A lesson on the learning path. The whole card is a link. `status` is the
- * student's (left out while it loads); Locked lessons open in Preview.
+ * A lesson in the standard's "All lessons" list: number tile (a check when
+ * passed, a lock when locked), title, minutes and status. `status` is the
+ * student's (left out while it loads). Locked lessons open in Preview.
  */
-export function LessonCard({
+export function LessonRow({
   href,
   position,
   lesson,
   status,
+  bestScore,
 }: {
   href: string;
   position: number;
   lesson: LessonMeta;
   status?: LessonStatus;
+  bestScore?: number | null;
 }) {
-  const preview = lesson.goals.slice(0, 2);
-  const more = lesson.goals.length - preview.length;
+  const details = [
+    `Lesson ${position}`,
+    `${lesson.estimatedMinutes} min`,
+    status === "locked"
+      ? "Locked, open in Preview"
+      : status
+        ? LESSON_STATUS_LABELS[status]
+        : null,
+    status && status !== "passed" && bestScore != null ? `best ${Math.round(bestScore * 100)}%` : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
   return (
-    <Link
+    <ListRow
       href={href}
-      className="group flex gap-4 rounded-lg border border-border bg-card p-4 shadow-soft transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-px hover:border-primary/35 hover:shadow-md active:translate-y-0 sm:gap-5 sm:p-5"
-    >
-      <span
-        aria-hidden
-        className={cn(
-          "grid size-10 shrink-0 place-items-center rounded-full border font-serif text-lg font-semibold tabular-nums",
-          status === "passed"
-            ? "border-valid bg-valid-soft text-valid-strong"
-            : status === "locked"
-              ? "border-border bg-muted text-muted-foreground"
-              : "border-primary/20 bg-secondary text-secondary-foreground",
-        )}
-      >
-        {status === "passed" ? (
-          <Check className="size-5" strokeWidth={2.5} />
-        ) : status === "locked" ? (
-          <Lock className="size-4" />
-        ) : (
-          position
-        )}
-      </span>
-      <span className="flex min-w-0 flex-1 flex-col gap-2.5">
-        <span className="flex items-start justify-between gap-3">
-          <span className="font-serif text-[1.1875rem] leading-snug font-semibold text-heading">
-            <span className="sr-only">Lesson {position}: </span>
-            {lesson.title}
-          </span>
-          <ChevronRight
-            aria-hidden
-            className="mt-1 size-5 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-primary"
-          />
-        </span>
-        <span className="sr-only">Goals:</span>
-        <ul className="space-y-1 text-[0.9375rem] leading-snug text-muted-foreground">
-          {preview.map((goal) => (
-            <li key={goal} className="flex gap-2">
-              <span aria-hidden className="mt-[0.55em] size-1 shrink-0 rounded-full bg-gold" />
-              {goal}
-            </li>
-          ))}
-          {more > 0 ? (
-            <li className="pl-3 text-sm">+ {more} more goal{more === 1 ? "" : "s"}</li>
-          ) : null}
-        </ul>
-        <span className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
-          <span className="inline-flex items-center gap-1.5">
-            <Clock aria-hidden className="size-4" />
-            {lesson.estimatedMinutes} min
-          </span>
-          {status ? <LessonStatusBadge status={status} /> : null}
-          {status === "locked" ? <span>Open in Preview</span> : null}
-        </span>
-      </span>
-    </Link>
+      tone={status ? TILE[status] : "soft"}
+      icon={status === "passed" ? <Check /> : status === "locked" ? <Lock /> : position}
+      title={lesson.title}
+      details={details}
+    />
   );
 }

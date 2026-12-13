@@ -4,7 +4,7 @@
  * can also mark a focus moment with the `data-hold-updates` attribute (an
  * open checkpoint, the report form).
  */
-const LESSON = /^\/standards\/[^/]+\/lessons\/[^/]+\/?$/;
+const LESSON = /^\/standards\/[^/]+\/lessons\/[^/]+(?:\/(?:key-points|terms))?\/?$/;
 const QUIZ = /^\/standards\/[^/]+\/(?:lessons\/[^/]+\/)?quiz(?:\/|$)/;
 
 /** Lesson reading pages: they have their own top and bottom bars. */

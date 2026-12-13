@@ -1,43 +1,34 @@
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import "server-only";
 
-import { Arabic } from "@/components/study/arabic";
-import type { Standard } from "@/lib/content/types";
+import { ListRow } from "@/components/ui/list-row";
+import { getLessonMetas } from "@/lib/content/load";
 import { routes } from "@/lib/content/routes";
+import type { Standard } from "@/lib/content/types";
+import { getQuestionCount } from "@/lib/learning/questions";
 
-/** A standard in a list: label tile, title, Arabic title and lesson count. */
-export function StandardCard({
-  standard,
-  lessonCount,
-}: {
-  standard: Standard;
-  lessonCount: number;
-}) {
+/** "6 lessons · 162 questions" for a standard (numbers only). */
+export function standardDetails(slug: string, withMinutes = false): string {
+  const lessons = getLessonMetas(slug);
+  const questions = getQuestionCount(slug);
+  const minutes = lessons.reduce((sum, l) => sum + l.estimatedMinutes, 0);
+  return [
+    `${lessons.length} ${lessons.length === 1 ? "lesson" : "lessons"}`,
+    questions ? `${questions} questions` : null,
+    withMinutes && minutes ? `about ${minutes} min` : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+}
+
+/** A standard in a list (Learn, Home): label tile, title, counts, chevron. */
+export function StandardRow({ standard }: { standard: Standard }) {
   return (
-    <Link
+    <ListRow
       href={routes.standard(standard.slug)}
-      className="group flex items-center gap-5 rounded-xl border border-border bg-card p-5 shadow-soft transition-[border-color,transform] duration-200 hover:-translate-y-px hover:border-primary/35 active:translate-y-0 md:p-6"
-    >
-      <span className="grid size-14 shrink-0 place-items-center rounded-xl bg-primary font-serif text-lg font-semibold text-primary-foreground">
-        {standard.label}
-      </span>
-      <span className="min-w-0 flex-1 space-y-1">
-        <span className="block font-serif text-xl leading-snug font-semibold text-heading">
-          {standard.title}
-        </span>
-        {standard.arabicTitle ? (
-          <Arabic className="block text-lg text-muted-foreground">
-            {standard.arabicTitle}
-          </Arabic>
-        ) : null}
-        <span className="block text-sm text-muted-foreground">
-          {lessonCount} lessons
-        </span>
-      </span>
-      <ArrowRight
-        aria-hidden
-        className="size-5 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-primary"
-      />
-    </Link>
+      icon={standard.label.replace(/\s+/g, " ")}
+      tone="primary"
+      title={standard.title}
+      details={standardDetails(standard.slug)}
+    />
   );
 }

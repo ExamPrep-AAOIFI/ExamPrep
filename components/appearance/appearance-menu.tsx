@@ -4,8 +4,8 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 
 import { AppearanceSettings } from "./appearance-settings";
 
-/** The "Aa" button in the lesson top bar: text size and theme. */
-export function AppearanceMenu() {
+/** The "Aa" button in the lesson top bar: text size, theme and `extra` (the one-page switch). */
+export function AppearanceMenu({ extra }: { extra?: React.ReactNode }) {
   return (
     <Popover>
       <PopoverTrigger
@@ -16,6 +16,7 @@ export function AppearanceMenu() {
         <span aria-hidden>Aa</span>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-[22rem]">
+        {extra ? <div className="mb-4 border-b border-border/70 pb-3">{extra}</div> : null}
         <AppearanceSettings idPrefix="lesson" />
       </PopoverContent>
     </Popover>

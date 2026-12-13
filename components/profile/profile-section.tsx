@@ -20,11 +20,11 @@ export function ProfileSection({
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className={cn("scroll-mt-20 rounded-xl border border-border bg-card p-5 shadow-soft md:p-6", className)}
+      className={cn("surface scroll-mt-20 p-4 md:p-5", className)}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h2 id={`${id}-heading`} className="text-xl font-semibold tracking-tight">
+          <h2 id={`${id}-heading`} className="text-lg font-semibold tracking-tight">
             {title}
           </h2>
           {description ? (
@@ -33,7 +33,32 @@ export function ProfileSection({
         </div>
         {action}
       </div>
-      <div className="mt-5">{children}</div>
+      <div className="mt-4">{children}</div>
+    </section>
+  );
+}
+
+/** A list section of the Profile screen: a title over its own list card. */
+export function ProfileListSection({
+  id,
+  title,
+  description,
+  children,
+}: {
+  id: string;
+  title: string;
+  description?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-20">
+      <div className="mb-3 px-1">
+        <h2 id={`${id}-heading`} className="text-lg font-semibold tracking-tight">
+          {title}
+        </h2>
+        {description ? <p className="mt-0.5 text-[0.9375rem] text-muted-foreground">{description}</p> : null}
+      </div>
+      {children}
     </section>
   );
 }
