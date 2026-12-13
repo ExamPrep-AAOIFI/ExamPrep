@@ -505,6 +505,28 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
 - Admin: `/admin/stats` and `/admin/quality` take `?practice=1` ("Include
   practice") and add `admin_practice_stats` / `practice_answer_stats`.
 
+## Progress
+
+- `/progress` (protected; linked from Home's "Your progress" row and the
+  Profile stats tiles): Summary (lessons passed of all published lessons,
+  and the CPSS countdown), This week (`WeekChart`: minutes for the last 7
+  days against the goal line, `animate-grow-y`, a screen-reader table),
+  Streak (`StreakCard`: current, best, freezes, a 4-week calendar), Lessons
+  (status, best score, attempts) and Weak areas. Components in
+  `components/progress/`; data in `lib/progress/data.ts` (`getProgress`).
+- Weak areas: every graded answer (lesson quizzes, practice quizzes, daily
+  review) is graded again on the server and grouped by lesson part
+  (`sectionHeading`); the parts with the highest share wrong, with their
+  clauses, a re-read link and "Practise this" (a practice quiz of that part:
+  `/practice/quiz?standard=&lessons=n&section=<id>`; passed lessons only,
+  else "Retake the quiz").
+- Streak freezes: worked out in `summariseStreaks()` (`lib/profile/dates.ts`)
+  from `daily_activity`, so nothing extra is stored: every
+  `FREEZE_EVERY_DAYS` active days in a row earn one (at most `MAX_FREEZES`,
+  both in `lib/progress/settings.ts`); a missed day inside a streak uses one
+  and the streak goes on (frozen days are not counted). Today is never a
+  missed day. Every streak in the app uses this.
+
 ## Exam rules
 
 - Never hard-code exam facts (question count, duration, pass mark). They will

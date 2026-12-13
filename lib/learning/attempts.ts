@@ -31,7 +31,7 @@ export type AttemptRow = {
   submitted_at: string | null;
 };
 
-const ATTEMPT_COLUMNS =
+export const ATTEMPT_COLUMNS =
   "id, user_id, standard, lesson, question_ids, option_order, answers, score, passed, started_at, submitted_at";
 
 export async function readProgressRows(

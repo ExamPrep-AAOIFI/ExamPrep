@@ -89,7 +89,7 @@ async function Profile() {
       />
 
       <div className="mt-6">
-        <QuickStats stats={stats} streak={streak.current} />
+        <QuickStats stats={stats} streak={streak.current} href="/progress" />
       </div>
 
       {!user.hasProfile ? (

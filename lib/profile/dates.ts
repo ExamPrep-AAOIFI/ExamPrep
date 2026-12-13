@@ -3,6 +3,8 @@
  * functions (no database), so they are easy to test.
  */
 
+import { FREEZE_EVERY_DAYS, MAX_FREEZES } from "@/lib/progress/settings";
+
 /** Whether `tz` is a time zone this runtime knows, e.g. "Asia/Tashkent". */
 export function isValidTimeZone(tz: unknown): tz is string {
   if (typeof tz !== "string" || !tz || tz.length > 64) return false;
@@ -51,32 +53,76 @@ export type ActivityDay = { day: string; minutes: number; goal_minutes: number }
 
 export type StreakSummary = {
   minutesToday: number;
-  /** Days in a row with the goal met, ending today (or yesterday, if today isn't met yet). */
+  /**
+   * Active days in the current streak, ending today (or yesterday, if
+   * today isn't met yet). Days saved by a freeze keep the streak going but
+   * are not counted.
+   */
   current: number;
   best: number;
   metToday: boolean;
+  /** Freezes held now (0 to MAX_FREEZES). */
+  freezes: number;
+  /** Days a freeze was used, newest first. */
+  freezesUsed: string[];
+  /** Days a freeze was earned, newest first. */
+  freezesEarned: string[];
+  /** Days that met their goal (for the calendar). */
+  activeDays: string[];
 };
 
-/** A day counts when its minutes reach that day's goal. */
-export function summariseStreaks(days: ActivityDay[], today: string): StreakSummary {
-  const met = new Set(days.filter((d) => d.minutes >= d.goal_minutes).map((d) => d.day));
+/**
+ * Streaks with freezes. A day counts when its minutes reach that day's
+ * goal. Every `every` active days in a row earn a freeze (at most `max`
+ * held). A missed day inside a streak uses a freeze if one is held, and
+ * the streak goes on; otherwise the streak ends. Today never counts as
+ * missed. Pure: worked out the same way from the stored days each time.
+ */
+export function summariseStreaks(
+  days: ActivityDay[],
+  today: string,
+  rules: { every: number; max: number } = { every: FREEZE_EVERY_DAYS, max: MAX_FREEZES },
+): StreakSummary {
+  const met = new Set(days.filter((d) => d.minutes >= d.goal_minutes && d.day <= today).map((d) => d.day));
   const minutesToday = days.find((d) => d.day === today)?.minutes ?? 0;
   const metToday = met.has(today);
+  const sorted = [...met].sort();
 
-  let current = 0;
-  let cursor = metToday ? today : addDays(today, -1);
-  while (met.has(cursor)) {
-    current++;
-    cursor = addDays(cursor, -1);
-  }
-
+  let streak = 0;
   let best = 0;
-  let run = 0;
-  let previous: string | null = null;
-  for (const day of [...met].sort()) {
-    run = previous && addDays(previous, 1) === day ? run + 1 : 1;
-    best = Math.max(best, run);
-    previous = day;
+  let inRow = 0; // active days in a row, for earning
+  let freezes = 0;
+  const used: string[] = [];
+  const earned: string[] = [];
+  if (sorted.length) {
+    for (let day = sorted[0]; day <= today; day = addDays(day, 1)) {
+      if (met.has(day)) {
+        streak++;
+        inRow++;
+        best = Math.max(best, streak);
+        if (inRow % rules.every === 0 && freezes < rules.max) {
+          freezes++;
+          earned.push(day);
+        }
+      } else if (day !== today) {
+        inRow = 0;
+        if (streak > 0 && freezes > 0) {
+          freezes--;
+          used.push(day);
+        } else {
+          streak = 0;
+        }
+      }
+    }
   }
-  return { minutesToday, current, best: Math.max(best, current), metToday };
+  return {
+    minutesToday,
+    current: streak,
+    best,
+    metToday,
+    freezes,
+    freezesUsed: used.reverse(),
+    freezesEarned: earned.reverse(),
+    activeDays: sorted,
+  };
 }

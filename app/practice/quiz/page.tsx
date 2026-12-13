@@ -7,6 +7,7 @@ import { PracticeSetup } from "@/components/practice/practice-setup";
 import { BackLink } from "@/components/study/back-link";
 import { PageShell } from "@/components/ui/page";
 import { getCurrentUser } from "@/lib/auth/profile";
+import { getLessons } from "@/lib/content/load";
 import { getPracticeChoices } from "@/lib/practice/data";
 import { practiceRoutes } from "@/lib/practice/routes";
 import { createClient } from "@/lib/supabase/server";
@@ -51,10 +52,18 @@ async function Setup({ searchParams }: Pick<Props, "searchParams">) {
     .split(",")
     .map(Number)
     .filter((n) => Number.isInteger(n) && n > 0);
-  return (
-    <PracticeSetup
-      standards={standards}
-      initial={{ standard: typeof query.standard === "string" ? query.standard : undefined, lessons }}
-    />
-  );
+  const slug = typeof query.standard === "string" ? query.standard : undefined;
+  // "Practise this" from Progress: one part of one passed lesson.
+  let section;
+  if (slug && lessons.length === 1 && typeof query.section === "string") {
+    const heading = getLessons(slug)[lessons[0] - 1]?.toc.find((t) => t.id === query.section);
+    if (heading) {
+      section = {
+        id: heading.id,
+        title: heading.text,
+        href: practiceRoutes.setup({ standard: slug, lessons: String(lessons[0]) }),
+      };
+    }
+  }
+  return <PracticeSetup key={section?.id ?? "all"} standards={standards} initial={{ standard: slug, lessons, section }} />;
 }

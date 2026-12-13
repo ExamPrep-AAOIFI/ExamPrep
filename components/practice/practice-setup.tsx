@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { RadioGroup } from "radix-ui";
 import { useActionState, useState } from "react";
 
@@ -23,8 +24,9 @@ export function PracticeSetup({
   initial,
 }: {
   standards: SetupStandard[];
-  initial?: { standard?: string; lessons?: number[] };
+  initial?: { standard?: string; lessons?: number[]; section?: { id: string; title: string; href: string } };
 }) {
+  const section = initial?.section;
   const [state, action] = useActionState<PracticeFormState, FormData>(startPractice, {});
   const first = standards.find((s) => s.slug === initial?.standard) ?? standards[0];
   const [slug, setSlug] = useState(first.slug);
@@ -51,6 +53,15 @@ export function PracticeSetup({
 
   return (
     <form action={action} className="grid gap-8">
+      {section ? (
+        <div className="rounded-xl border border-info bg-info-soft px-4 py-3 text-info-strong">
+          <input type="hidden" name="section" value={section.id} />
+          <p className="font-semibold">Only questions on: {section.title}</p>
+          <Link href={section.href} className="mt-1 inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-2">
+            Use the whole lessons instead
+          </Link>
+        </div>
+      ) : null}
       <fieldset>
         <legend className="text-sm font-semibold text-heading">Standard</legend>
         <RadioGroup.Root name="standard" value={slug} onValueChange={chooseStandard} className="surface mt-2.5 divide-y divide-border/70 overflow-hidden">
