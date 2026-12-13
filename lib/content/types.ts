@@ -1,5 +1,7 @@
 /** Shapes of the study content in content/<standard>/. See content/README.md. */
 
+import type { CardMeta } from "./cards";
+
 export type ContentStatus = "draft" | "in_review" | "approved" | "published";
 
 export type Standard = {
@@ -36,12 +38,16 @@ export type LessonMeta = {
   status: ContentStatus;
   goals: string[];
   readingMinutes: number;
+  /** Suggested study time: `estimated_minutes`, else the reading time. */
+  estimatedMinutes: number;
 };
 
 export type Lesson = LessonMeta & {
   /** Markdown body, front matter removed. */
   body: string;
   toc: TocItem[];
+  /** The lesson's cards, in order (see content/README.md, "Card format"). */
+  cards: CardMeta[];
 };
 
 export type KeyPointSection = {

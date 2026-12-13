@@ -1,0 +1,418 @@
+"use client";
+
+import { ArrowLeft, ArrowRight, ScrollText } from "lucide-react";
+import Link from "next/link";
+import {
+  createContext,
+  use,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+
+import { Button } from "@/components/ui/button";
+import type { CardMeta, CardType } from "@/lib/content/cards";
+import { cn } from "@/lib/utils";
+
+/*
+ * The card-based lesson viewer. The lesson Markdown is rendered once on the
+ * server, grouped into <section data-card> elements (see remark-lesson.ts);
+ * this file decides which card is shown, and offers "Read as one page".
+ */
+
+export type ViewMode = "cards" | "page";
+export type NextLink = { href: string; label: string; title: string };
+
+// ---- "Read as one page", remembered per device -------------------------
+
+const VIEW_KEY = "studyhub:lesson-view";
+const VIEW_EVENT = "studyhub:lesson-view";
+
+function readView(): ViewMode {
+  try {
+    return localStorage.getItem(VIEW_KEY) === "page" ? "page" : "cards";
+  } catch {
+    return "cards";
+  }
+}
+
+function subscribeView(onChange: () => void) {
+  window.addEventListener(VIEW_EVENT, onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    window.removeEventListener(VIEW_EVENT, onChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
+
+function saveView(mode: ViewMode) {
+  try {
+    localStorage.setItem(VIEW_KEY, mode);
+  } catch {
+    // Private mode: the choice lasts for this page only.
+  }
+  window.dispatchEvent(new Event(VIEW_EVENT));
+}
+
+// ---- Context ------------------------------------------------------------
+
+type Deck = {
+  cards: CardMeta[];
+  index: number;
+  mode: ViewMode;
+  overview: React.ReactNode;
+  next: NextLink;
+  go: (index: number) => void;
+  setMode: (mode: ViewMode) => void;
+};
+
+const DeckContext = createContext<Deck | null>(null);
+
+export function useCardDeck(): Deck {
+  const deck = use(DeckContext);
+  if (!deck) throw new Error("useCardDeck must be used inside <CardDeck>");
+  return deck;
+}
+
+/** Holds the current card and view mode for one lesson page. */
+export function CardDeck({
+  cards,
+  overview,
+  next,
+  children,
+}: {
+  cards: CardMeta[];
+  overview: React.ReactNode;
+  next: NextLink;
+  children: React.ReactNode;
+}) {
+  const [index, setIndex] = useState(0);
+  // The server and first paint use card mode; a saved "page" choice is
+  // applied right after hydration.
+  const mode = useSyncExternalStore<ViewMode>(subscribeView, readView, () => "cards");
+  const moved = useRef(false);
+  const anchor = useRef<string | null>(null);
+  const last = cards.length - 1;
+
+  const go = useCallback(
+    (i: number) => {
+      const target = Math.max(0, Math.min(last, i));
+      moved.current = true;
+      setIndex(target);
+    },
+    [last],
+  );
+
+  const setMode = useCallback((m: ViewMode) => {
+    if (m === "cards") {
+      // Open the card the reader had scrolled to.
+      const sections = document.querySelectorAll<HTMLElement>("section[data-card]");
+      let current = 0;
+      sections.forEach((s, i) => {
+        if (s.getBoundingClientRect().top <= 120) current = i;
+      });
+      setIndex(current);
+    }
+    moved.current = true;
+    saveView(m);
+  }, []);
+
+  // After a change of card or mode: start at the top of the card (or at the
+  // heading a contents link pointed to) and move focus there for screen
+  // readers. Skipped on first load.
+  useEffect(() => {
+    if (!moved.current) return;
+    moved.current = false;
+    const section = document.querySelector<HTMLElement>(
+      `section[data-index="${index}"]`,
+    );
+    const target = anchor.current ? document.getElementById(anchor.current) : null;
+    anchor.current = null;
+    if (target) {
+      target.scrollIntoView({ block: "start", behavior: "instant" });
+    } else if (mode === "cards") {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } else {
+      section?.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+    section?.focus({ preventScroll: true });
+  }, [index, mode]);
+
+  // Links to a heading (the contents menu, deep links) open its card first.
+  useEffect(() => {
+    if (mode !== "cards") return;
+    const cardOf = (id: string) => {
+      const el = document.getElementById(id);
+      const section = el?.closest<HTMLElement>("section[data-card]");
+      return section ? Number(section.dataset.index) : -1;
+    };
+    const onClick = (e: MouseEvent) => {
+      const link = (e.target as Element | null)?.closest?.("a[href^='#']");
+      if (!link || e.defaultPrevented) return;
+      const id = decodeURIComponent(link.getAttribute("href")!.slice(1));
+      const i = cardOf(id);
+      if (i < 0) return;
+      e.preventDefault();
+      history.replaceState(null, "", `#${id}`);
+      anchor.current = id;
+      moved.current = true;
+      setIndex(i);
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, [mode]);
+
+  // Arrow keys move between cards, except in fields and sideways tables.
+  useEffect(() => {
+    if (mode !== "cards") return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.defaultPrevented) return;
+      const t = e.target as HTMLElement | null;
+      if (t?.closest("input, textarea, select, [contenteditable], [role='region']")) return;
+      e.preventDefault();
+      go(index + (e.key === "ArrowRight" ? 1 : -1));
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mode, index, go]);
+
+  // A link to a heading on first load (e.g. /lessons/1#scope) opens its card.
+  useEffect(() => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    const section = document.getElementById(id)?.closest<HTMLElement>("section[data-card]");
+    if (!section) return;
+    anchor.current = id;
+    moved.current = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reads the URL once, after hydration
+    setIndex(Number(section.dataset.index));
+  }, []);
+
+  const value = useMemo<Deck>(
+    () => ({ cards, index, mode, overview, next, go, setMode }),
+    [cards, index, mode, overview, next, go, setMode],
+  );
+
+  return <DeckContext value={value}>{children}</DeckContext>;
+}
+
+// ---- One card -------------------------------------------------------------
+
+/** A card section; rendered by LessonMarkdown for each <section data-card>. */
+export function LessonCard({
+  type,
+  index,
+  children,
+}: {
+  type: CardType;
+  index: number;
+  children: React.ReactNode;
+}) {
+  const { cards, index: current, mode, overview } = useCardDeck();
+  const active = index === current;
+  const cardsMode = mode === "cards";
+  const title = cards[index]?.title ?? "";
+
+  return (
+    <section
+      data-card={type}
+      data-index={index}
+      // An open checkpoint is a moment of focus: the "new version" notice
+      // waits until the student moves on.
+      data-hold-updates={cardsMode && active && type === "checkpoint" ? "" : undefined}
+      hidden={cardsMode && !active}
+      tabIndex={-1}
+      aria-label={`Card ${index + 1} of ${cards.length}: ${title}`}
+      className={cn(
+        "scroll-mt-28 outline-none",
+        cardsMode ? "animate-fade-in" : "[&+section]:mt-14",
+      )}
+    >
+      {type === "overview" ? overview : null}
+      {children}
+      {type === "summary" && cardsMode ? <NextLessonCard /> : null}
+    </section>
+  );
+}
+
+function NextLessonCard() {
+  const { next } = useCardDeck();
+  return (
+    <Link
+      href={next.href}
+      className="group mt-10 flex min-h-20 items-center gap-4 rounded-xl border border-primary/30 bg-secondary/50 px-5 py-4 shadow-soft transition-[border-color,transform] duration-200 hover:border-primary/60 active:scale-[0.99]"
+    >
+      <span className="min-w-0 flex-1">
+        <span className="block text-sm font-semibold tracking-[0.08em] text-primary uppercase">
+          {next.label}
+        </span>
+        <span className="mt-0.5 block font-serif text-[1.0625rem] leading-snug font-semibold text-heading">
+          {next.title}
+        </span>
+      </span>
+      <ArrowRight
+        aria-hidden
+        className="size-5 shrink-0 text-primary transition-transform group-hover:translate-x-0.5"
+      />
+    </Link>
+  );
+}
+
+// ---- Swipe area -------------------------------------------------------------
+
+const SWIPE_MIN = 60;
+
+/** Wraps the cards; a sideways swipe on a touch screen changes card. */
+export function CardStage({ children }: { children: React.ReactNode }) {
+  const { mode, index, go } = useCardDeck();
+  const start = useRef<{ x: number; y: number } | null>(null);
+  const cardsMode = mode === "cards";
+
+  return (
+    <div
+      className={cn(cardsMode && "touch-pan-y")}
+      onPointerDown={(e) => {
+        if (!cardsMode || e.pointerType === "mouse") return;
+        // Tables scroll sideways on their own.
+        if ((e.target as Element).closest("[role='region']")) return;
+        start.current = { x: e.clientX, y: e.clientY };
+      }}
+      onPointerCancel={() => {
+        start.current = null;
+      }}
+      onPointerUp={(e) => {
+        const s = start.current;
+        start.current = null;
+        if (!s) return;
+        const dx = e.clientX - s.x;
+        const dy = e.clientY - s.y;
+        if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        go(index + (dx < 0 ? 1 : -1));
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+/** Shows its children only in "Read as one page" mode. */
+export function PageModeOnly({ children }: { children: React.ReactNode }) {
+  return useCardDeck().mode === "page" ? children : null;
+}
+
+// ---- Progress dots, view switch and Back / Next -------------------------
+
+/** Dots for each card: done (gold), current (emerald, wide), still to come. */
+export function CardProgress({ className }: { className?: string }) {
+  const { cards, index } = useCardDeck();
+  return (
+    <div
+      role="progressbar"
+      aria-label="Lesson progress"
+      aria-valuemin={1}
+      aria-valuemax={cards.length}
+      aria-valuenow={index + 1}
+      aria-valuetext={`Card ${index + 1} of ${cards.length}: ${cards[index]?.title ?? ""}`}
+      className={cn("flex items-center gap-3", className)}
+    >
+      <ol aria-hidden className="flex min-w-0 flex-1 items-center justify-center gap-1.5">
+        {cards.map((card, i) => (
+          <li
+            key={i}
+            className={cn(
+              "h-1.5 rounded-full transition-[width,background-color] duration-300",
+              i === index ? "w-5 bg-primary" : "w-1.5",
+              i < index && "bg-gold",
+              i > index && (card.type === "checkpoint" ? "bg-primary/35" : "bg-border"),
+            )}
+          />
+        ))}
+      </ol>
+      <span aria-hidden className="shrink-0 text-xs font-medium text-muted-foreground tabular-nums">
+        {index + 1} / {cards.length}
+      </span>
+    </div>
+  );
+}
+
+/** The "Read as one page" switch. */
+export function ViewSwitch() {
+  const { mode, setMode } = useCardDeck();
+  const on = mode === "page";
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      aria-label="Read as one page"
+      onClick={() => setMode(on ? "cards" : "page")}
+      className="flex min-h-11 shrink-0 items-center gap-2 rounded-lg px-2.5 text-sm font-medium transition-colors hover:bg-secondary hover:text-secondary-foreground"
+    >
+      <ScrollText aria-hidden className="size-4 sm:hidden" />
+      <span className="hidden sm:inline">One page</span>
+      <span
+        aria-hidden
+        className={cn(
+          "relative h-6 w-10 shrink-0 rounded-full border transition-colors duration-200",
+          on ? "border-primary bg-primary" : "border-input bg-muted",
+        )}
+      >
+        <span
+          className={cn(
+            "absolute top-0.5 left-0.5 size-[1.125rem] rounded-full bg-card shadow-sm transition-transform duration-200",
+            on && "translate-x-4",
+          )}
+        />
+      </span>
+    </button>
+  );
+}
+
+/** Back / Next under the card. On the last card, Next opens the next lesson. */
+export function CardNav() {
+  const { cards, index, mode, next, go } = useCardDeck();
+  if (mode !== "cards") return null;
+  const first = index === 0;
+  const last = index === cards.length - 1;
+
+  return (
+    <nav
+      aria-label="Cards"
+      className="sticky bottom-0 z-20 -mx-4 mt-10 border-t border-border/70 bg-background/90 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:-mx-6 sm:px-6 lg:mx-0 lg:rounded-t-xl lg:border-x lg:px-4"
+    >
+      <div className="flex items-center gap-3">
+        <Button
+          variant="outline"
+          size="lg"
+          disabled={first}
+          onClick={() => go(index - 1)}
+          className="min-w-28"
+        >
+          <ArrowLeft aria-hidden />
+          Back
+        </Button>
+        <span className="min-w-0 flex-1 truncate text-center text-sm text-muted-foreground">
+          <span className="sr-only">Card </span>
+          {index + 1} of {cards.length}
+        </span>
+        {last ? (
+          <Button asChild size="lg" className="min-w-28">
+            <Link href={next.href}>
+              {next.label}
+              <ArrowRight aria-hidden />
+            </Link>
+          </Button>
+        ) : (
+          <Button size="lg" onClick={() => go(index + 1)} className="min-w-28">
+            Next
+            <ArrowRight aria-hidden />
+          </Button>
+        )}
+      </div>
+    </nav>
+  );
+}

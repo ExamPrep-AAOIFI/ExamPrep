@@ -1,5 +1,6 @@
 import type {
   Blockquote,
+  Code,
   Emphasis,
   Heading,
   Paragraph,
@@ -9,6 +10,7 @@ import type {
   Text,
 } from "mdast";
 
+import { CARD_MARKER, parseCheckpoint, toCardType } from "./cards";
 import { headingIds, headingShift } from "./markdown";
 
 export const CALLOUT_TYPES = [
@@ -19,6 +21,9 @@ export const CALLOUT_TYPES = [
   "basis",
   "mistake",
   "link",
+  "exam",
+  "case",
+  "deeper",
 ] as const;
 export type CalloutType = (typeof CALLOUT_TYPES)[number];
 
@@ -32,7 +37,9 @@ function isCalloutType(value: string): value is CalloutType {
  * Turns `> [!type] Optional title` blockquotes into <aside data-callout>
  * elements, and gives headings ids and a shifted level, so the page title is
  * the only <h1>. Unknown types stay ordinary blockquotes. Arabic words get
- * lang="ar", dir="rtl" and the Arabic font.
+ * lang="ar", dir="rtl" and the Arabic font. ```checkpoint blocks become
+ * <div data-checkpoint="{json}">, and `<!-- card: type -->` markers group
+ * the lesson into <section data-card data-index> elements.
  */
 export function remarkLesson() {
   return (tree: Root) => {
@@ -42,6 +49,9 @@ export function remarkLesson() {
     for (const node of tree.children) {
       if (node.type === "heading") headings.push(node);
       if (node.type === "blockquote") transformCallout(node);
+      if (node.type === "code" && node.lang === "checkpoint") {
+        transformCheckpoint(node);
+      }
     }
 
     wrapArabic(tree);
@@ -51,6 +61,54 @@ export function remarkLesson() {
       h.depth = Math.min(6, h.depth + shift) as Heading["depth"];
       h.data = { ...h.data, hProperties: { id: ids[i] } };
     });
+
+    groupCards(tree);
+  };
+}
+
+/**
+ * Wraps the root's children in one <section> per card. Content before the
+ * first marker joins the first card; no markers means one content card.
+ */
+function groupCards(tree: Root) {
+  const cards: { type: string; children: RootContent[] }[] = [];
+  const before: RootContent[] = [];
+  for (const node of tree.children) {
+    const marker =
+      node.type === "html" ? CARD_MARKER.exec(node.value.trim()) : null;
+    if (marker) {
+      cards.push({ type: toCardType(marker[1]), children: [] });
+      if (cards.length === 1) cards[0].children.push(...before);
+    } else if (cards.length === 0) {
+      before.push(node);
+    } else {
+      cards[cards.length - 1].children.push(node);
+    }
+  }
+  if (cards.length === 0) cards.push({ type: "content", children: before });
+
+  tree.children = cards.map(
+    (card, index) =>
+      ({
+        // Any parent node works here: hName decides the element.
+        type: "blockquote",
+        children: card.children,
+        data: {
+          hName: "section",
+          hProperties: { dataCard: card.type, dataIndex: String(index) },
+        },
+      }) as Blockquote,
+  );
+}
+
+function transformCheckpoint(node: Code) {
+  const data = parseCheckpoint(node.value);
+  const replacement = node as unknown as Blockquote;
+  replacement.type = "blockquote";
+  replacement.children = [];
+  replacement.data = {
+    hName: "div",
+    hProperties: { dataCheckpoint: data ? JSON.stringify(data) : "invalid" },
   };
 }
 

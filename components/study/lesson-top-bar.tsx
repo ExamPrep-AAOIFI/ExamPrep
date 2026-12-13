@@ -12,12 +12,14 @@ import {
 import type { TocItem } from "@/lib/content/types";
 import { cn } from "@/lib/utils";
 
+import { CardProgress, useCardDeck, ViewSwitch } from "./card-deck";
 import { ReadingProgress } from "./reading-progress";
 import { TocList } from "./toc-list";
 import { useActiveHeading } from "./use-active-heading";
 
 /**
- * Sticky bar on lesson pages: back link, title, reading progress and, on
+ * Sticky bar on lesson pages: back link, title, the "Read as one page"
+ * switch, progress (card dots, or a scroll bar in one-page mode) and, on
  * phones and tablets, a "Contents" menu for jumping between sections.
  */
 export function LessonTopBar({
@@ -36,6 +38,7 @@ export function LessonTopBar({
   const [open, setOpen] = useState(false);
   const ids = useMemo(() => toc.map((i) => i.id), [toc]);
   const active = useActiveHeading(ids);
+  const { mode } = useCardDeck();
 
   return (
     <Collapsible open={open} onOpenChange={setOpen} asChild>
@@ -68,8 +71,15 @@ export function LessonTopBar({
               />
             </CollapsibleTrigger>
           ) : null}
-          <ReadingProgress targetId={articleId} />
+          <ViewSwitch />
+          {mode === "page" ? <ReadingProgress targetId={articleId} /> : null}
         </div>
+        {mode === "cards" ? (
+          // Same columns as the page, so the dots sit over the lesson text.
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:grid lg:grid-cols-[minmax(0,36rem)_15rem] lg:justify-center lg:gap-14 xl:gap-20">
+            <CardProgress className="mx-auto h-7 max-w-[36rem] pb-1 lg:mx-0" />
+          </div>
+        ) : null}
         <CollapsibleContent className="absolute inset-x-0 top-full overflow-hidden border-b border-border/70 bg-background shadow-soft data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 lg:hidden">
           <nav
             aria-label="Lesson contents"
