@@ -54,14 +54,23 @@ Email + password login with Supabase Auth (no social login yet).
   by hand in the Supabase SQL Editor, in filename order. Never edit a
   migration that has already been run: add a new one.
 - `public.profiles` has one row per user: `id` (= `auth.users.id`),
-  `display_name`, `role`, `time_zone`, `exam_date`, `created_at`. A trigger
-  (`on_auth_user_created`) creates it on sign-up, copying `display_name` from
-  the sign-up form.
+  `display_name`, `role`, `time_zone`, `exam_date`, `created_at`, and (from
+  migration `20261215000000`) `username`, `avatar_url`, `goal` (`learn` |
+  `cpss`) and `daily_goal_minutes` (5, 10, 15, 20). A trigger
+  (`on_auth_user_created`) creates it on sign-up, copying `display_name` and
+  `username` from the sign-up form (a missing or taken username becomes null;
+  sign-up never fails over it).
 - Roles: `student` (default), `reviewer`, `admin`. Every new user is a
   student; the trigger never reads the role from sign-up data.
 - Row-level security: users can read and update only their own profile.
-  Column grants let them update only `display_name`, `time_zone` and
-  `exam_date`, so they can never change their own role.
+  Column grants let them update only `display_name`, `time_zone`,
+  `exam_date`, `username`, `avatar_url`, `goal` and `daily_goal_minutes`, so
+  they can never change their own role.
+- Usernames: 3–20 letters, numbers or `_`, unique ignoring case, not a
+  reserved name. `lib/auth/username.ts` holds the pattern (client and
+  server); `public.username_available(name)` checks it in the database.
+  `app/auth/username-actions.ts` has `checkUsername` (the live check),
+  `saveUsername` and `updateUsername`.
 - To change a role, run in the SQL Editor:
   `update public.profiles set role = 'admin' where id = (select id from auth.users where email = 'person@example.com');`
 - Always read the role from `profiles` (via `getCurrentUser()`), never from
@@ -73,16 +82,57 @@ Code:
   validate input and return friendly messages from `lib/auth/errors.ts`.
 - `app/auth/callback/route.ts`: handles the email confirmation link (both the
   `?code=` and the `?token_hash=&type=` styles).
-- `lib/auth/profile.ts`: `getCurrentUser()` returns
-  `{ id, email, displayName, role, hasProfile }` or `null`. Call it from a
-  component inside `<Suspense>`.
+- `lib/auth/profile.ts`: `getCurrentUser()` returns `{ id, email,
+  displayName, username, avatarUrl, role, goal, dailyGoalMinutes, examDate,
+  timeZone, hasProfile }` or `null`. Call it from a component inside
+  `<Suspense>`. Client Components import the role/goal types and lists from
+  `lib/auth/profile-types.ts` (profile.ts is server-only).
 - `lib/supabase/proxy.ts`: sends signed-out visitors from protected pages
   (`PROTECTED_PATHS`: `/profile`, and a pattern for lesson quizzes and their
   results) to `/login`, and signed-in users
   from `/login` and `/signup` to `/profile`. Pages still check
   `getCurrentUser()` themselves; the proxy is not the only guard.
-- Pages: `/signup`, `/login`, `/profile` (account details and Appearance). Add new protected pages to
+  It also sends signed-in users without a username to `/choose-username`
+  (except `USERNAME_EXEMPT_PATHS` in `lib/auth/username-gate.ts`); once they
+  have one, the `sh-un` cookie skips the check.
+- Pages: `/signup`, `/login`, `/choose-username`, `/profile`,
+  `/profile/edit` (photo, name, username). Add new protected pages to
   `PROTECTED_PATHS` and check the user in the page.
+
+## Profile
+
+- `/profile` sections, in order: header, My goal (CPSS exam date and
+  countdown, also on Home), Daily goal and streak, Quick stats, Bookmarks and
+  notes, Appearance, About, My data, Sign out. Components are in
+  `components/profile/`; data in `lib/profile/data.ts`; Server Functions in
+  `app/profile/actions.ts`.
+- Photos: public Storage bucket `avatars` (created by the migration; 2 MB,
+  JPEG/PNG/WebP). Users write only `avatars/<their id>/…`. The browser
+  resizes to 256px (`avatar-upload.tsx`), then `saveAvatar` stores the URL.
+  No photo: initials in a coloured circle (`avatar.tsx`).
+- Activity and streaks: `components/learning/activity-tracker.tsx` (lesson
+  and quiz pages) counts seconds while the tab is visible and calls
+  `recordActivity` every 60. It writes `daily_activity` with the admin client
+  through `record_activity_minute`, which adds at most 1 minute per 55
+  seconds. The day is in the user's `time_zone`. A day counts towards the
+  streak when its minutes reach that day's goal. Date and streak helpers are
+  in `lib/profile/dates.ts`.
+- Bookmarks and notes: `lesson_bookmarks` and `lesson_notes` (one note per
+  card), keyed by standard, lesson and the card's `key` (see Study content).
+  RLS: own rows only; written from the browser by `LessonMarksProvider` and
+  `CardTools` in `components/study/lesson-marks.tsx`.
+- `/api/my-data` downloads everything we store as JSON. `deleteAccount`
+  (type DELETE) uses the admin client: it removes the user's photos, then the
+  auth user; every table cascades.
+
+## Legal
+
+- `lib/legal.ts` holds the disclaimer (exact wording), the short line, the
+  contact email and the app version. Pages `/disclaimer`, `/privacy`,
+  `/terms` (`components/legal-page.tsx`). The disclaimer is in Profile →
+  About, as one line on sign-up, and in `components/site-footer.tsx` (from
+  `lg`, not on lesson or quiz pages). Update Privacy when we store something
+  new.
 
 Supabase dashboard settings (Authentication → URL Configuration): Site URL is
 the production URL; Redirect URLs must include `<site>/auth/callback` for
@@ -179,7 +229,8 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
 - Lessons are split into cards (`<!-- card: type -->`, see content/README.md).
   `remark-lesson.ts` groups the Markdown into `<section data-card>` elements
   and turns ```` ```checkpoint ```` blocks into `<Checkpoint>`; `lib/content/cards.ts`
-  holds the shared parsing. `components/study/card-deck.tsx` shows one card at
+  holds the shared parsing. Each card has a stable `key` (its first heading
+  id, or `card-N`), used in links (`lesson#key`) and for bookmarks and notes. `components/study/card-deck.tsx` shows one card at
   a time (dots, Back/Next, swipe, arrow keys) or the whole lesson with "Read as
   one page" (saved in `localStorage` as `studyhub:lesson-view`). Checkpoints
   are ungraded and checked in the browser; quizzes never are.

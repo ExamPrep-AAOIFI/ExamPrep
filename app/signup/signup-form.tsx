@@ -6,6 +6,7 @@ import { useActionState } from "react";
 import { signUp, type AuthFormState } from "@/app/auth/actions";
 import { Field } from "@/components/auth/field";
 import { FormMessage } from "@/components/auth/form-message";
+import { UsernameField } from "@/components/auth/username-field";
 import { Button } from "@/components/ui/button";
 
 export function SignupForm() {
@@ -43,6 +44,7 @@ export function SignupForm() {
         maxLength={80}
         defaultValue={state.values?.name}
       />
+      <UsernameField defaultValue={state.values?.username} />
       <Field
         id="email"
         name="email"

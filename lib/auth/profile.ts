@@ -5,14 +5,26 @@ import { connection } from "next/server";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 
-export const ROLES = ["student", "reviewer", "admin"] as const;
-export type Role = (typeof ROLES)[number];
+import { DAILY_GOALS, ROLES, type DailyGoal, type Goal, type Role } from "./profile-types";
+
+export { DAILY_GOALS, GOALS, ROLES } from "./profile-types";
+export type { DailyGoal, Goal, Role } from "./profile-types";
+
 
 export type CurrentUser = {
   id: string;
   email: string;
   displayName: string;
+  /** Null until chosen (the proxy then sends the user to /choose-username). */
+  username: string | null;
+  avatarUrl: string | null;
   role: Role;
+  goal: Goal;
+  dailyGoalMinutes: DailyGoal;
+  /** "YYYY-MM-DD", for the CPSS goal. */
+  examDate: string | null;
+  /** IANA time zone, e.g. "Asia/Tashkent"; saved from the browser on first activity. */
+  timeZone: string | null;
   /** False when the profile row is missing (for example, the migration has not been run). */
   hasProfile: boolean;
 };
@@ -44,11 +56,9 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
   const id = claims.sub;
   const email = typeof claims.email === "string" ? claims.email : "";
 
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("display_name, role")
-    .eq("id", id)
-    .maybeSingle();
+  // "*" so this still works before newer profile columns exist.
+  const { data: row } = await supabase.from("profiles").select("*").eq("id", id).maybeSingle();
+  const profile = row as Record<string, unknown> | null;
 
   const metadataName =
     typeof claims.user_metadata?.display_name === "string"
@@ -59,8 +69,19 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
     id,
     email,
     displayName:
-      profile?.display_name || metadataName || email.split("@")[0] || "there",
+      (typeof profile?.display_name === "string" && profile.display_name) ||
+      metadataName ||
+      email.split("@")[0] ||
+      "there",
+    username: typeof profile?.username === "string" ? profile.username : null,
+    avatarUrl: typeof profile?.avatar_url === "string" ? profile.avatar_url : null,
     role: isRole(profile?.role) ? profile.role : "student",
+    goal: profile?.goal === "cpss" ? "cpss" : "learn",
+    dailyGoalMinutes: DAILY_GOALS.includes(Number(profile?.daily_goal_minutes) as DailyGoal)
+      ? (Number(profile?.daily_goal_minutes) as DailyGoal)
+      : 10,
+    examDate: typeof profile?.exam_date === "string" ? profile.exam_date : null,
+    timeZone: typeof profile?.time_zone === "string" ? profile.time_zone : null,
     hasProfile: Boolean(profile),
   };
 }

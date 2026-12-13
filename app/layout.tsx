@@ -3,6 +3,7 @@ import { Fraunces, Inter, Noto_Naskh_Arabic } from "next/font/google";
 import { Suspense } from "react";
 
 import { BottomNav } from "@/components/main-nav";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { UpdateNotice } from "@/components/update-notice";
 import { getMainNav } from "@/lib/navigation";
@@ -68,6 +69,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-dvh flex-col">
         <SiteHeader nav={nav} />
         {children}
+        <Suspense fallback={null}>
+          <SiteFooter />
+        </Suspense>
         {/* They read the URL: on pages whose path is only known per request
             (quiz results), it streams in. */}
         <Suspense fallback={null}>

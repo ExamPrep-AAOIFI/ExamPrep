@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 
+import { ActivityTracker } from "@/components/learning/activity-tracker";
 import { Notice } from "@/components/learning/notice";
 import { QuizForm } from "@/components/learning/quiz-form";
 import { BackLink } from "@/components/study/back-link";
@@ -37,6 +38,7 @@ export default function QuizPage({
 }: PageProps<"/standards/[standard]/lessons/[lesson]/quiz">) {
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col px-4 pt-6 sm:px-6 md:pt-10">
+      <ActivityTracker />
       <Suspense
         fallback={
           <p className="text-muted-foreground" role="status">

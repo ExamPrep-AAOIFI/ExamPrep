@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { ActivityTracker } from "@/components/learning/activity-tracker";
 import {
   LessonPreviewBadge,
   LessonPreviewNotice,
@@ -19,6 +20,7 @@ import { ClauseChip } from "@/components/study/clause-chip";
 import { LessonMarkdown } from "@/components/study/lesson-markdown";
 import { LessonPager } from "@/components/study/lesson-pager";
 import { LessonToc } from "@/components/study/lesson-toc";
+import { LessonMarksProvider } from "@/components/study/lesson-marks";
 import { LessonTopBar } from "@/components/study/lesson-top-bar";
 import { StatusBadge } from "@/components/study/status-badge";
 import { getLesson, getLessons, getStandard, getStandards } from "@/lib/content/load";
@@ -146,6 +148,8 @@ export default async function LessonPage({
       }
       next={nextLink}
     >
+      <LessonMarksProvider standard={slug} lesson={position}>
+      <ActivityTracker />
       <LessonTopBar
         backHref={routes.standard(slug)}
         backLabel={standard.label}
@@ -204,6 +208,7 @@ export default async function LessonPage({
           ) : null}
         </div>
       </main>
+      </LessonMarksProvider>
     </CardDeck>
   );
 }

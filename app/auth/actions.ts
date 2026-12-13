@@ -1,9 +1,11 @@
 "use server";
 
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 import { friendlyAuthError, NOT_CONFIGURED_ERROR } from "@/lib/auth/errors";
+import { usernameProblem } from "@/lib/auth/username";
+import { USERNAME_COOKIE } from "@/lib/auth/username-gate";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 
@@ -11,7 +13,7 @@ export type AuthFormState = {
   error?: string;
   success?: string;
   /** Values to put back in the form after an error (never the password). */
-  values?: { name?: string; email?: string };
+  values?: { name?: string; username?: string; email?: string };
 };
 
 const MIN_PASSWORD_LENGTH = 8;
@@ -28,15 +30,20 @@ export async function signUp(
   formData: FormData,
 ): Promise<AuthFormState> {
   const name = text(formData, "name");
+  const username = text(formData, "username");
   const email = text(formData, "email").toLowerCase();
   const password = formData.get("password");
-  const values = { name, email };
+  const values = { name, username, email };
 
   if (!name) {
     return { error: "Please enter your name.", values };
   }
   if (name.length > MAX_NAME_LENGTH) {
     return { error: `Please keep your name under ${MAX_NAME_LENGTH} characters.`, values };
+  }
+  const usernameError = usernameProblem(username);
+  if (usernameError) {
+    return { error: `Username: ${usernameError}`, values };
   }
   if (!EMAIL_PATTERN.test(email)) {
     return { error: "Please enter a valid email address.", values };
@@ -52,12 +59,21 @@ export async function signUp(
   }
 
   const supabase = await createClient();
+  // Checked again here; the sign-up trigger also refuses a taken name
+  // (storing none, so the app asks for one after the first login).
+  const { data: available, error: checkError } = await supabase.rpc("username_available", {
+    name: username,
+  });
+  if (!checkError && available === false) {
+    return { error: "That username is taken or not allowed. Try another one.", values };
+  }
+
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
       // Read by the database trigger that creates the profile.
-      data: { display_name: name },
+      data: { display_name: name, username },
       emailRedirectTo: `${await siteOrigin()}/auth/callback`,
     },
   });
@@ -111,6 +127,7 @@ export async function logOut() {
     const supabase = await createClient();
     await supabase.auth.signOut();
   }
+  (await cookies()).delete(USERNAME_COOKIE);
   redirect("/");
 }
 
