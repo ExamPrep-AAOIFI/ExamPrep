@@ -12,7 +12,7 @@ import { PageSection, PageShell } from "@/components/ui/page";
 import { getCurrentUser } from "@/lib/auth/profile";
 import { challengeRoutes } from "@/lib/challenge/routes";
 import { CHALLENGE_TIME_ZONE_LABEL } from "@/lib/challenge/settings";
-import { getRun, runResults } from "@/lib/challenge/solo";
+import { challengeDay, getRun, runResults } from "@/lib/challenge/solo";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Challenge results" };
@@ -48,7 +48,7 @@ async function Results({ params }: Pick<Props, "params">) {
     <div>
       <BackLink href={challengeRoutes.home}>Challenge</BackLink>
       <section aria-labelledby="score-heading" className="surface mt-4 p-6 md:p-8">
-        <p className="text-sm font-semibold tracking-[0.12em] text-primary uppercase">{daily ? "Daily challenge" : "Speed round"}</p>
+        <p className="text-sm font-semibold tracking-[0.12em] text-primary uppercase">{daily ? (run.day === challengeDay() ? "Today's results" : "Daily challenge") : "Speed round"}</p>
         <h1 id="score-heading" className="mt-2 flex flex-wrap items-baseline gap-x-3 text-[2rem] leading-tight font-semibold tracking-tight">
           <span className="font-serif text-5xl text-heading tabular-nums">{run.points}</span>
           <span className="font-sans text-lg font-normal text-foreground/80">

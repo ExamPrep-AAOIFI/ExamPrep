@@ -1,5 +1,5 @@
--- Challenges: the daily challenge and speed round (solo runs), and live
--- duels and team challenges (matches).
+-- Challenges: the daily challenge and speed round (solo runs), teams, and
+-- live duels and team-vs-team challenges (matches).
 --
 -- Students read only rows they take part in; only the server writes these
 -- tables (with the secret key), after checking the user, the question and
@@ -76,14 +76,110 @@ grant execute on function public.daily_challenge_count(date) to authenticated;
 
 -- ---- Live matches ------------------------------------------------------------
 
+-- ---- Teams --------------------------------------------------------------------
+
+create table if not exists public.teams (
+  id uuid primary key default gen_random_uuid(),
+  name text not null check (char_length(btrim(name)) between 3 and 30),
+  creator_id uuid not null references auth.users (id) on delete cascade,
+  -- The secret part of the invite link.
+  invite_code text not null unique,
+  created_at timestamptz not null default now()
+);
+
+create unique index if not exists teams_name_idx on public.teams (lower(btrim(name)));
+
+create table if not exists public.team_members (
+  team_id uuid not null references public.teams (id) on delete cascade,
+  user_id uuid not null references auth.users (id) on delete cascade,
+  status text not null check (status in ('invited', 'member', 'declined', 'left', 'removed')),
+  invited_by uuid references auth.users (id) on delete set null,
+  created_at timestamptz not null default now(),
+  joined_at timestamptz,
+  primary key (team_id, user_id)
+);
+
+create index if not exists team_members_user_idx on public.team_members (user_id);
+
+-- True when the signed-in user is a member of (or invited to) the team.
+create or replace function public.is_team_member(p_team uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1 from public.team_members
+     where team_id = p_team and user_id = auth.uid() and status in ('invited', 'member')
+  );
+$$;
+revoke execute on function public.is_team_member(uuid) from public, anon;
+grant execute on function public.is_team_member(uuid) to authenticated;
+
+alter table public.teams enable row level security;
+alter table public.team_members enable row level security;
+
+create policy "Members read their teams"
+  on public.teams for select to authenticated
+  using (public.is_team_member(id));
+create policy "Members read their team's members"
+  on public.team_members for select to authenticated
+  using (user_id = (select auth.uid()) or public.is_team_member(team_id));
+
+revoke all on table public.teams, public.team_members from anon, authenticated;
+grant select on table public.teams, public.team_members to authenticated;
+grant all on table public.teams, public.team_members to service_role;
+
+create or replace function public.team_members_notify()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  inviter text;
+  team_name text;
+begin
+  if new.status = 'invited' and (tg_op = 'INSERT' or old.status is distinct from 'invited') then
+    select coalesce(nullif(btrim(p.display_name), ''), '@' || p.username, 'Someone') into inviter
+      from public.profiles p where p.id = new.invited_by;
+    select t.name into team_name from public.teams t where t.id = new.team_id;
+    insert into public.notifications (user_id, type, title, body, link)
+    values (
+      new.user_id, 'team_invite',
+      coalesce(inviter, 'Someone') || ' invited you to join ' || coalesce(team_name, 'a team'),
+      null,
+      '/challenge/teams/' || new.team_id
+    );
+    perform public.challenge_broadcast('user:' || new.user_id, 'invite', jsonb_build_object('team', new.team_id));
+  end if;
+  return new;
+end;
+$$;
+
+-- ---- Live matches ------------------------------------------------------------
+
 create table if not exists public.matches (
   id uuid primary key default gen_random_uuid(),
   kind text not null check (kind in ('duel', 'team')),
   host_id uuid not null references auth.users (id) on delete cascade,
-  -- Team challenges: the code players join with.
-  code text unique,
+  -- What is played: one standard, the lessons chosen (duel) or the lessons
+  -- every joined player passed (team, fixed at the start), and how many.
+  standard text not null,
+  lessons integer[],
+  question_count integer not null check (question_count between 1 and 50),
+  -- Team challenges: the challenging team ('a') and the challenged ('b').
+  -- The names are kept too, so the history still reads well once a team
+  -- has closed (its id becomes null).
+  home_team_id uuid references public.teams (id) on delete set null,
+  away_team_id uuid references public.teams (id) on delete set null,
+  home_team_name text,
+  away_team_name text,
+  rematch_of uuid references public.matches (id) on delete set null,
   status text not null default 'lobby' check (status in ('lobby', 'live', 'finished', 'cancelled', 'expired')),
-  questions jsonb not null,
+  -- Drawn when the match is created (duel) or started (team).
+  questions jsonb not null default '[]'::jsonb,
   question_seconds integer not null check (question_seconds between 5 and 120),
   current_index integer not null default 0,
   -- When the current question opens (after the countdown or the pause).
@@ -91,10 +187,11 @@ create table if not exists public.matches (
   lobby_expires_at timestamptz not null,
   created_at timestamptz not null default now(),
   started_at timestamptz,
-  finished_at timestamptz
+  finished_at timestamptz,
+  check (kind = 'duel' or (home_team_name is not null and away_team_name is not null))
 );
 
-create index if not exists matches_open_code_idx on public.matches (code) where status = 'lobby';
+create index if not exists matches_host_idx on public.matches (host_id, created_at desc);
 
 create table if not exists public.match_players (
   match_id uuid not null references public.matches (id) on delete cascade,
@@ -247,21 +344,30 @@ security definer
 set search_path = ''
 as $$
 declare
+  match_kind text;
   host_name text;
+  home_name text;
+  away_name text;
 begin
   perform public.challenge_broadcast('match:' || new.match_id, 'players', '{}'::jsonb);
-  -- A duel invite: tell the invited player (live and in notifications).
+  -- An invite: tell the invited player (live and in notifications).
   if tg_op = 'INSERT' and new.status = 'invited' then
-    select coalesce(nullif(btrim(p.display_name), ''), '@' || p.username, 'Someone')
-      into host_name
-      from public.matches m join public.profiles p on p.id = m.host_id
+    select m.kind,
+           coalesce(nullif(btrim(p.display_name), ''), '@' || p.username, 'Someone'),
+           m.home_team_name, m.away_team_name
+      into match_kind, host_name, home_name, away_name
+      from public.matches m
+      join public.profiles p on p.id = m.host_id
      where m.id = new.match_id;
     insert into public.notifications (user_id, type, title, body, link)
     values (
       new.user_id,
-      'duel_invite',
-      coalesce(host_name, 'Someone') || ' challenged you to a duel',
-      'Accept within 2 minutes to play.',
+      case match_kind when 'team' then 'team_challenge' else 'duel_invite' end,
+      case match_kind
+        when 'team' then coalesce(home_name, 'A team') || ' challenged ' || coalesce(away_name, 'your team') || ': join the lobby'
+        else coalesce(host_name, 'Someone') || ' challenged you to a duel'
+      end,
+      case match_kind when 'team' then null else 'Open it to accept before the invite expires.' end,
       '/challenge/match/' || new.match_id
     );
     perform public.challenge_broadcast('user:' || new.user_id, 'invite', jsonb_build_object('match', new.match_id));
@@ -293,3 +399,7 @@ $$;
 drop trigger if exists match_answers_broadcast on public.match_answers;
 create trigger match_answers_broadcast after insert on public.match_answers
   for each row execute function public.match_answers_broadcast();
+
+drop trigger if exists team_members_notify on public.team_members;
+create trigger team_members_notify after insert or update on public.team_members
+  for each row execute function public.team_members_notify();

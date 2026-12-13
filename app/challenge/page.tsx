@@ -14,12 +14,13 @@ import { challengeRoutes } from "@/lib/challenge/routes";
 import {
   CHALLENGE_TIME_ZONE_LABEL,
   DAILY_QUESTIONS,
-  LIVE_QUESTIONS,
+  LIVE_QUESTION_COUNTS,
   SPEED_ROUND_SECONDS,
-  TEAM_MAX_PLAYERS,
-  TEAM_MIN_PLAYERS,
+  TEAM_MAX_MEMBERS,
+  TEAM_MIN_MEMBERS,
 } from "@/lib/challenge/settings";
 import { bestSpeed, getTodayRun } from "@/lib/challenge/solo";
+import { listMyTeams } from "@/lib/challenge/teams";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
@@ -67,32 +68,45 @@ async function ChallengeHome() {
 
   const supabase = await createClient();
   const admin = createAdminClient();
-  let today, best, invites;
+  let today, best, invites, teams;
   try {
-    [today, best, invites] = await Promise.all([
+    [today, best, invites, teams] = await Promise.all([
       getTodayRun(supabase, user.id),
       bestSpeed(supabase, user.id),
       admin ? pendingInvites(admin, user.id) : Promise.resolve([]),
+      admin ? listMyTeams(admin, user.id) : Promise.resolve([]),
     ]);
   } catch (error) {
     console.error("[challenge] home failed", { error });
     return <Notice className="mt-10" tone="warning" title="Challenges could not be loaded">Please try again in a moment.</Notice>;
   }
 
+  const teamInvites = teams.filter((t) => t.myStatus === "invited");
+  const myTeams = teams.filter((t) => t.myStatus === "member");
   return (
     <>
       <InviteListener userId={user.id} />
-      {invites.length > 0 ? (
+      {invites.length > 0 || teamInvites.length > 0 ? (
         <PageSection id="invites" title="Waiting for you">
           <ListGroup>
             {invites.map((i) => (
               <ListRow
                 key={i.matchId}
                 href={challengeRoutes.match(i.matchId)}
-                icon={<Swords />}
+                icon={i.kind === "duel" ? <Swords /> : <Users />}
                 tone="gold"
-                title={`${i.hostName} challenged you`}
-                details="Duel · tap to accept or decline"
+                title={i.title}
+                details={i.kind === "duel" ? "Duel · tap to accept or decline" : "Team challenge · tap to join the lobby"}
+              />
+            ))}
+            {teamInvites.map((t) => (
+              <ListRow
+                key={t.id}
+                href={challengeRoutes.team(t.id)}
+                icon={<Users />}
+                tone="gold"
+                title={`Join ${t.name}?`}
+                details={`Team invite · ${t.memberCount} ${t.memberCount === 1 ? "member" : "members"}`}
               />
             ))}
           </ListGroup>
@@ -129,14 +143,18 @@ async function ChallengeHome() {
             icon={<Swords />}
             tone="soft"
             title="Challenge a friend"
-            details={`Live duel · ${LIVE_QUESTIONS} questions`}
+            details={`Live duel · ${LIVE_QUESTION_COUNTS.join(", ")} questions`}
           />
           <ListRow
-            href={challengeRoutes.team}
+            href={challengeRoutes.teams}
             icon={<Users />}
             tone="soft"
             title="Team challenge"
-            details={`${TEAM_MIN_PLAYERS}–${TEAM_MAX_PLAYERS} players · join with a code`}
+            details={
+              myTeams.length > 0
+                ? `${myTeams.length === 1 ? myTeams[0].name : `${myTeams.length} teams`} · team vs team, live`
+                : `Make a team of ${TEAM_MIN_MEMBERS}–${TEAM_MAX_MEMBERS} · team vs team, live`
+            }
           />
         </ListGroup>
       </PageSection>

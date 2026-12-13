@@ -11,7 +11,7 @@ import { getCurrentUser } from "@/lib/auth/profile";
 import { listMatches } from "@/lib/challenge/live";
 import { challengeRoutes } from "@/lib/challenge/routes";
 import { teamScores } from "@/lib/challenge/scores";
-import { MY_CHALLENGES_LIMIT, TEAM_NAMES } from "@/lib/challenge/settings";
+import { MY_CHALLENGES_LIMIT } from "@/lib/challenge/settings";
 import { listRuns } from "@/lib/challenge/solo";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
@@ -52,14 +52,15 @@ async function Mine() {
       <PageSection id="live" title="Duels and team challenges">
         {matches.length ? (
           <ListGroup>
-            {matches.map(({ match, me, players }) => {
+            {matches.map(({ match, me, players, names }) => {
               const others = players.filter((p) => p.user_id !== user.id && (p.status === "joined" || p.status === "left"));
               let outcome: string;
               if (match.status === "finished") {
                 if (match.kind === "team") {
                   const t = teamScores(players);
                   const win = t.a.average === t.b.average ? null : t.a.average > t.b.average ? "a" : "b";
-                  outcome = win ? (win === me.team ? "Your team won" : `${TEAM_NAMES[win]} won`) : "Draw";
+                  const winName = win === "a" ? match.home_team_name : match.away_team_name;
+                  outcome = win ? (win === me.team ? "Your team won" : `${winName ?? "The other team"} won`) : "Draw";
                 } else {
                   const best = Math.max(...others.map((o) => o.score), 0);
                   outcome = me.score > best ? "Won" : me.score === best ? "Draw" : "Lost";
@@ -68,14 +69,18 @@ async function Mine() {
               } else if (match.status === "live") outcome = "Playing now";
               else if (match.status === "lobby") outcome = me.status === "invited" ? "Invite waiting" : "Waiting to start";
               else outcome = match.status === "expired" ? "Expired" : "Cancelled";
-              const count = players.filter((p) => p.status === "joined" || p.status === "left").length;
+              const opponent = players.find((p) => p.user_id !== user.id);
+              const title =
+                match.kind === "duel"
+                  ? `Duel with ${opponent ? (names[opponent.user_id] ?? "a player") : "a player"}`
+                  : `${match.home_team_name ?? "Team"} vs ${match.away_team_name ?? "Team"}`;
               return (
                 <ListRow
                   key={match.id}
                   href={challengeRoutes.match(match.id)}
                   icon={match.kind === "duel" ? <Swords /> : <Users />}
                   tone={match.status === "finished" ? "soft" : match.status === "live" || match.status === "lobby" ? "primary" : "muted"}
-                  title={match.kind === "duel" ? "Duel" : `Team challenge · ${count} player${count === 1 ? "" : "s"}`}
+                  title={title}
                   details={`${date(match.created_at)} · ${outcome}`}
                 />
               );

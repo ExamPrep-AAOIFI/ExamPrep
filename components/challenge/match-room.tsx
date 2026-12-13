@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Copy, Crown, LogOut, Repeat, Timer, Users, X } from "lucide-react";
+import { Check, Crown, LogOut, Repeat, Timer, Users, X } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 
@@ -8,19 +8,23 @@ import {
   answerLiveQuestion,
   getMatchState,
   leaveMatchAction,
-  respondToDuelAction,
+  rematchAction,
+  respondToMatchAction,
   startTeamAction,
-  switchTeamAction,
 } from "@/app/challenge/actions";
+import { ResultCard } from "@/components/learning/result-card";
+import { ClauseChip } from "@/components/study/clause-chip";
 import { Avatar } from "@/components/profile/avatar";
 import { Button } from "@/components/ui/button";
 import type { MatchView, PlayerView } from "@/lib/challenge/live";
 import { challengeRoutes } from "@/lib/challenge/routes";
 import { teamScores } from "@/lib/challenge/scores";
-import { LIVE_GRACE_MS, LIVE_POLL_MS, TEAM_MIN_PLAYERS, TEAM_NAMES, type TeamKey } from "@/lib/challenge/settings";
+import { LIVE_GRACE_MS, LIVE_POLL_MS, TEAM_MIN_PLAYERS_PER_SIDE, type TeamKey } from "@/lib/challenge/settings";
 import { cn } from "@/lib/utils";
 
 import { useLiveChannel } from "./use-live-channel";
+
+type Runner = (fn: () => Promise<{ ok: boolean; message?: string } | void>) => void;
 
 const clock = (ms: number) => {
   const s = Math.max(0, Math.ceil(ms / 1000));
@@ -110,7 +114,7 @@ export function MatchRoom({ initial, userId }: { initial: MatchView; userId: str
       ) : view.status === "live" ? (
         <Live view={view} now={now} answering={answering} onAnswer={answer} />
       ) : view.status === "finished" ? (
-        <Finished view={view} />
+        <Finished view={view} pending={pending} run={run} />
       ) : (
         <Closed view={view} />
       )}
@@ -125,7 +129,7 @@ export function MatchRoom({ initial, userId }: { initial: MatchView; userId: str
         <form action={leaveMatchAction.bind(null, view.id)} className="mt-10">
           <Button type="submit" variant="ghost" className="min-h-11 text-muted-foreground">
             <LogOut aria-hidden />
-            {view.status === "lobby" && view.myStatus === "invited" ? "Not now" : "Leave"}
+            {view.status === "lobby" ? (view.myStatus === "invited" ? "Not now" : "Leave the lobby") : "Leave (you can come back)"}
           </Button>
         </form>
       ) : null}
@@ -147,7 +151,7 @@ function Lobby({
   /** Who is here (presence), or null without Realtime. */
   online: Set<string> | null;
   pending: boolean;
-  run: (fn: () => Promise<{ ok: boolean; message?: string } | void>) => void;
+  run: Runner;
 }) {
   const left = view.lobbyExpiresAt - now;
   const host = view.players.find((p) => p.isHost);
@@ -162,14 +166,17 @@ function Lobby({
           <>
             <h1 className="mt-2 text-2xl font-semibold">{host?.name ?? "Someone"} challenged you</h1>
             <p className="mt-1 text-muted-foreground">
-              {view.total} questions · {view.questionSeconds} seconds each · expires in {clock(left)}
+              {view.standardLabel} · {lessonLine(view.lessons)} · {view.total} questions · {view.questionSeconds} seconds each
+            </p>
+            <p className="mt-1 text-sm text-muted-foreground" role="timer">
+              The invite expires in {clock(left)}.
             </p>
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-              <Button size="lg" disabled={pending} onClick={() => run(() => respondToDuelAction(view.id, true))}>
+              <Button size="lg" disabled={pending} onClick={() => run(() => respondToMatchAction(view.id, true))}>
                 <Check aria-hidden />
                 Accept and play
               </Button>
-              <Button size="lg" variant="outline" disabled={pending} onClick={() => run(() => respondToDuelAction(view.id, false))}>
+              <Button size="lg" variant="outline" disabled={pending} onClick={() => run(() => respondToMatchAction(view.id, false))}>
                 <X aria-hidden />
                 Decline
               </Button>
@@ -178,7 +185,10 @@ function Lobby({
         ) : (
           <>
             <h1 className="mt-2 text-2xl font-semibold">Waiting for {opponent?.name ?? "your opponent"}</h1>
-            <p className="mt-1 text-muted-foreground" role="timer">
+            <p className="mt-1 text-muted-foreground">
+              {view.standardLabel} · {lessonLine(view.lessons)} · {view.total} questions
+            </p>
+            <p className="mt-1 text-sm text-muted-foreground" role="timer">
               The invite expires in {clock(left)}.
             </p>
           </>
@@ -192,79 +202,84 @@ function Lobby({
     );
   }
 
-  const enough = joinedPlayers.length >= TEAM_MIN_PLAYERS;
-  const bothTeams = joinedPlayers.some((p) => p.team === "a") && joinedPlayers.some((p) => p.team === "b");
+  const names = view.teamNames ?? { a: "Challengers", b: "Challenged" };
+  const short = (["a", "b"] as const).filter(
+    (t) => joinedPlayers.filter((p) => p.team === t).length < TEAM_MIN_PLAYERS_PER_SIDE,
+  );
   return (
     <section className="surface p-4 md:p-6">
       <p className="text-sm font-semibold tracking-[0.12em] text-primary uppercase">Team challenge</p>
-      <h1 className="mt-2 text-2xl font-semibold">Share the code</h1>
-      <div className="mt-3 flex flex-wrap items-center gap-3">
-        <span className="rounded-xl border border-gold bg-gold-soft px-4 py-2 font-mono text-3xl font-semibold tracking-[0.2em] text-gold-strong">
-          {view.code}
-        </span>
-        <CopyButton text={view.code ?? ""} />
-      </div>
-      <p className="mt-2 text-sm text-muted-foreground">
-        Others open Challenge → Team challenge and type this code. {view.total} questions, {view.questionSeconds} seconds each. The
-        lobby closes in {clock(left)}.
+      <h1 className="mt-2 text-2xl font-semibold">
+        {names.a} vs {names.b}
+      </h1>
+      <p className="mt-1 text-muted-foreground">
+        {view.standardLabel} · {view.total} questions · {view.questionSeconds} seconds each
+      </p>
+      <p className="mt-1 text-sm text-muted-foreground" role="timer">
+        Lessons: those every player in the lobby has passed. The lobby closes in {clock(left)}.
       </p>
 
+      {view.myStatus === "invited" ? (
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+          <Button size="lg" disabled={pending} onClick={() => run(() => respondToMatchAction(view.id, true))}>
+            <Check aria-hidden />
+            Join the lobby
+          </Button>
+          <Button size="lg" variant="outline" disabled={pending} onClick={() => run(() => respondToMatchAction(view.id, false))}>
+            <X aria-hidden />
+            Decline
+          </Button>
+        </div>
+      ) : null}
+
       <div className="mt-5 grid gap-4 md:grid-cols-2">
-        {(["a", "b"] as const).map((team) => (
-          <div key={team}>
-            <h2 className={cn("font-sans text-[0.9375rem] font-semibold", team === "a" ? "text-primary" : "text-gold-strong")}>
-              {TEAM_NAMES[team]}
-            </h2>
-            <ul className="mt-2 grid gap-2">
-              {joinedPlayers.filter((p) => p.team === team).map((p) => (
-                <PlayerLine key={p.userId} player={p} online={online?.has(p.userId)} />
-              ))}
-              {joinedPlayers.every((p) => p.team !== team) ? <li className="text-sm text-muted-foreground">No one yet</li> : null}
-            </ul>
-          </div>
-        ))}
+        {(["a", "b"] as const).map((team) => {
+          const side = view.players.filter((p) => p.team === team && (p.status === "joined" || p.status === "invited"));
+          return (
+            <div key={team}>
+              <h2 className={cn("font-sans text-[0.9375rem] font-semibold", team === "a" ? "text-primary" : "text-gold-strong")}>
+                {names[team]}
+                <span className="ml-2 font-normal text-muted-foreground">
+                  {side.filter((p) => p.status === "joined").length} in the lobby
+                </span>
+              </h2>
+              <ul className="mt-2 grid gap-2">
+                {side.map((p) => (
+                  <PlayerLine
+                    key={p.userId}
+                    player={p}
+                    online={p.status === "joined" ? online?.has(p.userId) : undefined}
+                    detail={p.status === "invited" ? "Invited" : "In the lobby"}
+                  />
+                ))}
+              </ul>
+            </div>
+          );
+        })}
       </div>
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <Button variant="outline" size="lg" disabled={pending} onClick={() => run(() => switchTeamAction(view.id))}>
-          <Repeat aria-hidden />
-          Switch to {TEAM_NAMES[view.myTeam === "a" ? "b" : "a"]}
-        </Button>
         {view.isHost ? (
-          <Button size="lg" disabled={pending || !enough || !bothTeams} onClick={() => run(() => startTeamAction(view.id))}>
+          <Button size="lg" disabled={pending || short.length > 0} onClick={() => run(() => startTeamAction(view.id))}>
             <Users aria-hidden />
             Start the challenge
           </Button>
-        ) : (
+        ) : view.myStatus === "joined" ? (
           <p className="text-sm text-muted-foreground">Waiting for {host?.name ?? "the host"} to start…</p>
-        )}
+        ) : null}
       </div>
-      {view.isHost && (!enough || !bothTeams) ? (
+      {view.isHost && short.length > 0 ? (
         <p className="mt-2 text-sm text-muted-foreground">
-          {!enough ? `At least ${TEAM_MIN_PLAYERS} players are needed.` : "Each team needs at least one player."}
+          Each team needs at least {TEAM_MIN_PLAYERS_PER_SIDE} players in the lobby ({short.map((t) => names[t]).join(" and ")} not yet).
         </p>
       ) : null}
     </section>
   );
 }
 
-function CopyButton({ text }: { text: string }) {
-  const [copied, setCopied] = useState(false);
-  return (
-    <Button
-      variant="outline"
-      size="lg"
-      onClick={() => {
-        void navigator.clipboard?.writeText(text).then(() => {
-          setCopied(true);
-          window.setTimeout(() => setCopied(false), 1500);
-        });
-      }}
-    >
-      {copied ? <Check aria-hidden /> : <Copy aria-hidden />}
-      {copied ? "Copied" : "Copy"}
-    </Button>
-  );
+function lessonLine(lessons: number[] | null): string {
+  if (!lessons || lessons.length === 0) return "Lessons passed by everyone";
+  return lessons.length === 1 ? `Lesson ${lessons[0]}` : `Lessons ${lessons.join(", ")}`;
 }
 
 function PlayerLine({ player, online, detail, right }: { player: PlayerView; online?: boolean; detail?: string; right?: React.ReactNode }) {
@@ -307,7 +322,7 @@ function Scoreboard({ view, showAnswered }: { view: MatchView; showAnswered: boo
         <div className="mb-3 grid grid-cols-2 gap-3">
           {(["a", "b"] as const).map((t) => (
             <div key={t} className={cn("rounded-lg border px-3 py-2", t === "a" ? "border-primary/40" : "border-gold")}>
-              <p className={cn("text-sm font-semibold", t === "a" ? "text-primary" : "text-gold-strong")}>{TEAM_NAMES[t]}</p>
+              <p className={cn("truncate text-sm font-semibold", t === "a" ? "text-primary" : "text-gold-strong")}>{view.teamNames?.[t]}</p>
               <p className="text-lg font-semibold tabular-nums">{teams[t].average} <span className="text-sm font-normal text-muted-foreground">avg</span></p>
             </div>
           ))}
@@ -318,7 +333,7 @@ function Scoreboard({ view, showAnswered }: { view: MatchView; showAnswered: boo
           <PlayerLine
             key={p.userId}
             player={p}
-            detail={[view.kind === "team" && p.team ? TEAM_NAMES[p.team] : null, p.status === "left" ? "Left" : null].filter(Boolean).join(" · ") || undefined}
+            detail={[view.kind === "team" && p.team ? view.teamNames?.[p.team] : null, p.status === "left" ? "Left" : null].filter(Boolean).join(" · ") || undefined}
             right={
               <span className="flex items-center gap-2">
                 {showAnswered ? (
@@ -356,23 +371,7 @@ function Live({
     return (
       <div>
         <section className="surface p-4 text-center md:p-6" aria-live="polite">
-          {view.previous ? (
-            <div className="mb-4 text-left">
-              <p className="text-sm font-semibold text-muted-foreground">Question {view.previous.index + 1}</p>
-              <p className="mt-1 font-serif text-lg leading-snug font-semibold">{view.previous.prompt}</p>
-              <p className="mt-2 rounded-lg border border-valid bg-valid-soft px-3 py-2 text-valid-strong">
-                <Check aria-hidden className="mr-1 inline size-4" />
-                {view.previous.correctText}
-              </p>
-              <p className="mt-2 text-sm">
-                {view.previous.mine
-                  ? view.previous.mine.correct
-                    ? `You were right · +${view.previous.mine.points}`
-                    : "You missed this one"
-                  : "You didn't answer in time"}
-              </p>
-            </div>
-          ) : null}
+          {view.previous ? <RoundSummary view={view} /> : null}
           <p className="text-sm font-semibold tracking-[0.12em] text-primary uppercase">
             Question {view.index + 1} of {view.total}
           </p>
@@ -457,14 +456,69 @@ function Live({
 
 // ---- The end --------------------------------------------------------------------------
 
-function Finished({ view }: { view: MatchView }) {
+function RoundSummary({ view }: { view: MatchView }) {
+  const prev = view.previous!;
+  const byId = new Map(view.players.map((p) => [p.userId, p]));
+  return (
+    <div className="mb-5 text-left">
+      <p className="text-sm font-semibold text-muted-foreground">Question {prev.index + 1}</p>
+      <p className="mt-1 font-serif text-lg leading-snug font-semibold">{prev.prompt}</p>
+      <p className="mt-2 rounded-lg border border-valid bg-valid-soft px-3 py-2 text-valid-strong">
+        <Check aria-hidden className="mr-1 inline size-4" />
+        <span className="sr-only">Correct answer: </span>
+        {prev.correctText}
+      </p>
+      {prev.explanation ? (
+        <div className="mt-2 rounded-lg border border-gold bg-gold-soft px-3 py-2 text-[0.9375rem] leading-relaxed">
+          <p>{prev.explanation}</p>
+          {prev.clause ? (
+            <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-sm text-gold-strong">
+              <span className="font-semibold">Clause</span>
+              {prev.clause
+                .split(/[,;]/)
+                .map((c) => c.trim())
+                .filter(Boolean)
+                .map((c) => (
+                  <ClauseChip key={c} clause={c} />
+                ))}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+      <ul className="mt-3 grid gap-1.5 sm:grid-cols-2" aria-label="This round">
+        {prev.results.map((r) => {
+          const p = byId.get(r.userId);
+          return (
+            <li key={r.userId} className="flex min-h-9 items-center gap-2 rounded-lg border border-border px-3 py-1.5 text-sm">
+              {r.correct ? (
+                <Check aria-hidden className="size-4 text-valid-strong" />
+              ) : (
+                <X aria-hidden className="size-4 text-invalid-strong" />
+              )}
+              <span className="min-w-0 flex-1 truncate">
+                {p?.name ?? "Player"}
+                {p?.isMe ? " (you)" : ""}
+              </span>
+              <span className="text-muted-foreground">
+                {r.correct === null ? "No answer" : r.correct ? `+${r.points}` : "Wrong"}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+function Finished({ view, pending, run }: { view: MatchView; pending: boolean; run: Runner }) {
   const players = view.players.filter((p) => p.status === "joined" || p.status === "left");
   const ranked = [...players].sort((a, b) => b.score - a.score);
+  const me = view.players.find((p) => p.isMe);
   let headline: string;
   if (view.kind === "team") {
     const t = teamScores(view.players);
     const winner: TeamKey | null = t.a.average === t.b.average ? null : t.a.average > t.b.average ? "a" : "b";
-    headline = winner ? `${TEAM_NAMES[winner]} wins${winner === view.myTeam ? ": your team!" : ""}` : "It's a draw";
+    headline = winner ? `${view.teamNames?.[winner]} wins${winner === view.myTeam ? ": your team!" : ""}` : "It's a draw";
   } else {
     const [first, second] = ranked;
     headline = !first || (second && first.score === second.score) ? "It's a draw" : first.isMe ? "You won!" : `${first.name} won`;
@@ -472,18 +526,42 @@ function Finished({ view }: { view: MatchView }) {
   return (
     <div>
       <section className="surface p-4 text-center md:p-6">
-        <p className="text-sm font-semibold tracking-[0.12em] text-primary uppercase">{view.kind === "team" ? "Team challenge" : "Duel"} · Final</p>
+        <p className="text-sm font-semibold tracking-[0.12em] text-primary uppercase">
+          {view.kind === "team" ? "Team challenge" : "Duel"} · Final
+        </p>
         <h1 className="mt-2 text-3xl font-semibold">{headline}</h1>
+        {me && (me.status === "joined" || me.status === "left") ? (
+          <p className="mt-1 text-muted-foreground">
+            You: {me.score} points · {me.correct} of {view.total} correct
+          </p>
+        ) : null}
         <div className="mt-5 flex flex-col justify-center gap-3 sm:flex-row">
-          <Button asChild size="lg">
-            <Link href={view.kind === "team" ? challengeRoutes.team : challengeRoutes.duel}>Play again</Link>
-          </Button>
+          {view.canRematch ? (
+            <Button size="lg" disabled={pending} onClick={() => run(() => rematchAction(view.id))}>
+              <Repeat aria-hidden />
+              Rematch
+            </Button>
+          ) : null}
           <Button asChild size="lg" variant="outline">
             <Link href={challengeRoutes.mine}>My challenges</Link>
           </Button>
         </div>
       </section>
       <Scoreboard view={view} showAnswered={false} />
+      {view.review && view.review.length > 0 ? (
+        <section aria-labelledby="review-heading" className="mt-10">
+          <h2 id="review-heading" className="font-sans text-sm font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+            Your answers
+          </h2>
+          <ol className="mt-3 grid gap-4">
+            {view.review.map((item, i) => (
+              <li key={i}>
+                <ResultCard item={item} number={i + 1} standard={item.standard} lesson={item.lesson} letters />
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
     </div>
   );
 }
@@ -503,7 +581,7 @@ function Closed({ view }: { view: MatchView }) {
       <p className="mt-1 text-muted-foreground">{message}</p>
       <div className="mt-5 flex flex-col gap-3 sm:flex-row">
         <Button asChild size="lg">
-          <Link href={view.kind === "team" ? challengeRoutes.team : challengeRoutes.duel}>Start a new one</Link>
+          <Link href={view.kind === "team" ? challengeRoutes.teams : challengeRoutes.duel}>Start a new one</Link>
         </Button>
         <Button asChild size="lg" variant="outline">
           <Link href={challengeRoutes.home}>Back to Challenge</Link>

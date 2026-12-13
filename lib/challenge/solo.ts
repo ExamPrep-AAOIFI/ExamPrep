@@ -5,20 +5,32 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { todayIn } from "@/lib/profile/dates";
 import type { QuizQuestionView } from "@/lib/learning/types";
 
-import { correctDisplay, drawChallenge, grade, resultOf, viewOf, type ChallengeResultItem, type QuestionRef } from "./pool";
+import {
+  correctDisplay,
+  drawChallenge,
+  drawDaily,
+  grade,
+  passedLessonKeys,
+  resultOf,
+  viewOf,
+  type ChallengeResultItem,
+  type QuestionRef,
+} from "./pool";
 import {
   CHALLENGE_TIME_ZONE,
+  DAILY_POINTS_PER_CORRECT,
   DAILY_QUESTIONS,
   LIVE_GRACE_MS,
-  POINTS_PER_CORRECT,
+  SPEED_POINTS_PER_CORRECT,
   SPEED_POOL_SIZE,
   SPEED_ROUND_SECONDS,
 } from "./settings";
 
 /*
- * Solo challenges: the daily challenge (the same questions for everyone,
- * once per Malaysia-time day) and the speed round (as many as you can in
- * SPEED_ROUND_SECONDS). One question at a time; each answer is graded on
+ * Solo challenges, from lessons the student passed: the daily challenge
+ * (the same questions for everyone with those lessons, once per
+ * Malaysia-time day) and the speed round (as many as you can in
+ * SPEED_ROUND_SECONDS, personal best). One question at a time; each answer is graded on
  * the server, then its feedback is returned. The admin client is used only
  * after the caller checked the user; every query is scoped to that user.
  */
@@ -41,6 +53,13 @@ export type RunRow = {
 };
 
 const COLUMNS = "id, user_id, kind, day, questions, started_at, deadline_at, submitted_at, answered, correct, points";
+
+export const NEED_A_PASSED_LESSON = "Pass Lesson 1 of a standard first: challenges use the lessons you have passed.";
+
+/** Does the user have at least one passed lesson to play with? */
+export async function hasPassedLesson(db: Db, userId: string): Promise<boolean> {
+  return ((await passedLessonKeys(db, [userId])).get(userId)?.size ?? 0) > 0;
+}
 
 export function challengeDay(now = new Date()): string {
   return todayIn(CHALLENGE_TIME_ZONE, now);
@@ -124,9 +143,11 @@ export async function startRun(
     const existing = await getTodayRun(db, userId, day);
     if (existing) return { ok: true, run: existing };
   }
-  // The daily draw is seeded by the day: everyone gets the same questions.
-  const questions = kind === "daily" ? drawChallenge(DAILY_QUESTIONS, `daily:${day}`) : drawChallenge(SPEED_POOL_SIZE);
-  if (questions.length === 0) return { ok: false, message: "There are no questions yet." };
+  const passed = (await passedLessonKeys(db, [userId])).get(userId) ?? new Set<string>();
+  if (passed.size === 0) return { ok: false, message: NEED_A_PASSED_LESSON };
+  // The daily draw depends only on the day and the lessons passed.
+  const questions = kind === "daily" ? drawDaily(day, passed, DAILY_QUESTIONS) : drawChallenge(SPEED_POOL_SIZE, passed);
+  if (questions.length === 0) return { ok: false, message: NEED_A_PASSED_LESSON };
   const now = new Date();
   const { data, error } = await db
     .from("challenge_runs")
@@ -183,7 +204,7 @@ export async function answerRun(
   const ref = run.questions[position];
   const graded = ref ? grade(ref, display) : null;
   if (!ref || !graded) return { ok: false, message: "That option isn't valid." };
-  const points = graded.correct ? POINTS_PER_CORRECT : 0;
+  const points = graded.correct ? (run.kind === "daily" ? DAILY_POINTS_PER_CORRECT : SPEED_POINTS_PER_CORRECT) : 0;
 
   const { error } = await db.from("challenge_answers").insert({
     run_id: run.id,

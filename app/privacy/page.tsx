@@ -34,7 +34,9 @@ export default function PrivacyPage() {
           answers, points), and the duels and team challenges you host, join
           or are invited to, with your answers and score. The other players
           in a duel or team challenge see your name, username, photo and
-          score in that challenge.
+          score in that challenge. The teams you create or join (name,
+          members, who invited whom); team members see each other&apos;s
+          name, username and photo.
         </li>
         <li>Your bookmarks and notes.</li>
         <li>Problems you report to us, with where in the app you reported them.</li>

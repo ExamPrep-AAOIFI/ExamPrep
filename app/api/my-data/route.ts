@@ -30,6 +30,8 @@ const TABLES = [
   ["matches", "host_id"],
   ["match_players", "user_id"],
   ["match_answers", "user_id"],
+  ["teams", "creator_id"],
+  ["team_members", "user_id"],
 ] as const;
 
 export async function GET() {
