@@ -7,6 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: "StudyHub",
     description: "Shari'ah Standards, made clear.",
     start_url: "/",
+    scope: "/",
     display: "standalone",
     background_color: "#F6F1E7",
     theme_color: "#0F6E56",
