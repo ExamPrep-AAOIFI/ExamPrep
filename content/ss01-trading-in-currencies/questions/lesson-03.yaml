@@ -196,3 +196,303 @@ questions:
         correct: false
         why: A later cashing is deferment.
     explanation: "SS 1, clause 2/6/5 (b): the balance must be available in the cheque's currency and blocked by the Institution."
+
+  - id: SS01-L3-Q12
+    type: true_false
+    difficulty: easy
+    clause: 2/6/2
+    section: one-side
+    prompt: If only one party receives its countervalue before parting, the exchange is still valid for that party.
+    answer: false
+    explanation: One-sided possession is not enough. The transaction is not permissible if only one party takes possession (SS 1, clause 2/6/2).
+
+  - id: SS01-L3-Q13
+    type: true_false
+    difficulty: medium
+    clause: 2/6/5 (b)
+    section: form-b
+    prompt: Receiving a cheque counts as constructive possession only if the amount is available in the cheque's currency and blocked for its payment.
+    answer: true
+    explanation: 'SS 1, clause 2/6/5 (b) sets both conditions: the funds must be available in the currency of the cheque, and the Institution must have blocked them.'
+
+  - id: SS01-L3-Q14
+    type: true_false
+    difficulty: medium
+    clause: 2/6/5 (a)
+    section: transfer-delay
+    prompt: A delay in completing a bank transfer that is in line with normal market practice does not by itself invalidate the exchange.
+    answer: true
+    explanation: SS 1, clause 2/6/5 (a) tolerates the customary delay for a transfer. The payee may not dispose of the currency until the transfer takes effect.
+
+  - id: SS01-L3-Q15
+    type: mcq
+    difficulty: easy
+    clause: 2/6/4
+    section: actual
+    prompt: Which is an example of actual possession (qabḍ ḥaqīqī)?
+    options:
+    - text: Both parties hand over cash at the counter at the same time
+      correct: true
+      why: Actual possession is simultaneous delivery by hand (clause 2/6/4).
+    - text: An instant credit to the customer's account
+      correct: false
+      why: That is constructive possession.
+    - text: Receiving a cheque with blocked funds
+      correct: false
+      why: That is constructive possession.
+    - text: A merchant receiving a signed card slip
+      correct: false
+      why: That is constructive possession.
+    explanation: SS 1, clause 2/6/4 defines actual possession as simultaneous delivery by hand. The other options are forms of constructive possession (clause 2/6/5).
+
+  - id: SS01-L3-Q16
+    type: mcq
+    difficulty: medium
+    clause: 2/6/5
+    section: constructive
+    prompt: What is the test for constructive possession in clause 2/6/5?
+    options:
+    - text: The receiver is enabled to take delivery of the amount and dispose of it
+      correct: true
+      why: Control and the ability to use it now are the test.
+    - text: The receiver holds a written promise of payment
+      correct: false
+      why: A promise does not give control.
+    - text: The bank has received the payment instruction
+      correct: false
+      why: An instruction alone does not enable disposal.
+    - text: The amount will appear on next month's statement
+      correct: false
+      why: Possession must exist at the closing of the transaction.
+    explanation: SS 1, clause 2/6/5 deems constructive possession to occur when the other party is enabled to take delivery and dispose of the asset, even without physical handover.
+
+  - id: SS01-L3-Q17
+    type: mcq
+    difficulty: medium
+    clause: 2/6/5 (a)
+    section: form-a
+    prompt: Which of these is NOT one of the three account-credit situations in clause 2/6/5 (a)?
+    options:
+    - text: A credit that the bank says will become usable after 30 days
+      correct: true
+      why: A credit that cannot be used does not give control.
+    - text: A deposit or transfer into the customer's account
+      correct: false
+      why: This is the first situation.
+    - text: A spot exchange against a balance already in the customer's account
+      correct: false
+      why: This is the second situation.
+    - text: A transfer, on the customer's order, to an account in another currency
+      correct: false
+      why: This is the third situation.
+    explanation: Clause 2/6/5 (a) lists a deposit or transfer to the account, a spot exchange against a balance in the account, and a transfer to an account in another currency.
+
+  - id: SS01-L3-Q18
+    type: mcq
+    difficulty: hard
+    clause: 2/6/5 (c)
+    section: form-c
+    prompt: A merchant accepts a card payment slip signed by the cardholder. When does this NOT amount to constructive possession?
+    options:
+    - text: When the card-issuing Institution pays the merchant on a deferred basis
+      correct: true
+      why: Clause 2/6/5 (c) requires payment without deferment.
+    - text: When the cardholder has signed the slip
+      correct: false
+      why: A signed slip is required, so this is not the problem.
+    - text: When the slip shows the amount of the payment
+      correct: false
+      why: That is normal and does not prevent possession.
+    - text: When the issuing Institution pays the merchant immediately
+      correct: false
+      why: That is the condition for possession, not its absence.
+    explanation: 'SS 1, clause 2/6/5 (c): a signed card slip is constructive possession provided the issuing Institution pays the merchant without deferment.'
+
+  - id: SS01-L3-Q19
+    type: mcq
+    difficulty: medium
+    clause: 2/6/1
+    section: whole-amount
+    prompt: What does clause 2/6/1 require?
+    options:
+    - text: Possession of the whole contracted amount at the closing of the transaction
+      correct: true
+      why: The whole amount must be received at closing.
+    - text: Possession of at least half the amount at closing, and the rest the same day
+      correct: false
+      why: Partial possession is not enough for the whole exchange.
+    - text: Possession of the whole amount by the end of the day
+      correct: false
+      why: Possession is required at the closing of the transaction.
+    - text: Possession of the whole amount by the next working day
+      correct: false
+      why: That would be a deferment.
+    explanation: 'SS 1, clause 2/6/1: possession must be taken of the whole amount that is the subject of the contract at the closing of the transaction.'
+
+  - id: SS01-L3-Q20
+    type: which_clause
+    difficulty: easy
+    clause: 2/6/2
+    section: partial
+    prompt: Which clause says that where only part of a countervalue is received, the exchange is valid for that part only?
+    options:
+    - text: Clause 2/6/2
+      correct: true
+      why: It deals with one-sided and partial possession.
+    - text: Clause 2/6/1
+      correct: false
+      why: That clause requires possession of the whole amount.
+    - text: Clause 2/6/4
+      correct: false
+      why: That clause defines actual possession.
+    - text: Clause 2/6/5 (b)
+      correct: false
+      why: That clause concerns cheques.
+    explanation: 'SS 1, clause 2/6/2: partial possession makes the exchange valid only for the part received; the remainder is invalid.'
+
+  - id: SS01-L3-Q21
+    type: which_clause
+    difficulty: medium
+    clause: 2/6/5 (b)
+    section: form-b
+    prompt: Which clause sets the conditions for receiving a cheque to count as possession?
+    options:
+    - text: Clause 2/6/5 (b)
+      correct: true
+      why: It requires available and blocked funds in the cheque's currency.
+    - text: Clause 2/6/5 (a)
+      correct: false
+      why: That clause concerns account credits.
+    - text: Clause 2/6/5 (c)
+      correct: false
+      why: That clause concerns card payment slips.
+    - text: Clause 2/6/4
+      correct: false
+      why: That clause defines actual possession.
+    explanation: SS 1, clause 2/6/5 (b) covers cheques.
+
+  - id: SS01-L3-Q22
+    type: which_clause
+    difficulty: medium
+    clause: 2/6/4
+    section: actual
+    prompt: Which clause defines actual possession as simultaneous delivery by hand?
+    options:
+    - text: Clause 2/6/4
+      correct: true
+      why: This is the definition of actual possession.
+    - text: Clause 2/6/3
+      correct: false
+      why: That clause says the form of possession depends on the asset and custom.
+    - text: Clause 2/6/5
+      correct: false
+      why: That clause defines constructive possession.
+    - text: Clause 2/6/1
+      correct: false
+      why: That clause requires possession of the whole amount.
+    explanation: SS 1, clause 2/6/4 defines actual possession.
+
+  - id: SS01-L3-Q23
+    type: scenario
+    difficulty: medium
+    clause: 2/6/2
+    section: partial
+    prompt: Nurul agrees to exchange RM 2,350 for USD 500 (USD 1 = RM 4.70) and hands over the RM. The counter has only USD 300 and gives her that. What should happen?
+    options:
+    - text: The exchange is valid for USD 300 against RM 1,410, and RM 940 is returned to her now
+      correct: true
+      why: 300 × 4.70 = 1,410; the rest is invalid and the RM returned.
+    - text: The whole exchange is void, including the USD 300
+      correct: false
+      why: The part received is valid.
+    - text: The whole exchange is valid, and she collects USD 200 later
+      correct: false
+      why: The deferred part is invalid.
+    - text: The counter keeps RM 940 as a deposit until the USD 200 is available
+      correct: false
+      why: That leaves part of the exchange deferred.
+    explanation: Under SS 1, clause 2/6/2, partial possession makes the exchange valid for the part received only; the remaining part is invalid.
+
+  - id: SS01-L3-Q24
+    type: scenario
+    difficulty: hard
+    clause: 2/6/5 (a)
+    section: transfer-delay
+    prompt: A payee is told that the currency from an exchange will arrive by bank transfer within the normal market period. During that period, may he dispose of the currency?
+    options:
+    - text: No. He may dispose of it only once the transfer has taken effect
+      correct: true
+      why: The delay is tolerated, but disposal must wait.
+    - text: Yes, because constructive possession took place when the transfer was ordered
+      correct: false
+      why: He cannot dispose of it during the transfer period.
+    - text: Yes, if the amount is small
+      correct: false
+      why: The amount does not change the rule.
+    - text: Yes, if the bank confirms the transfer in writing
+      correct: false
+      why: A confirmation does not mean the transfer has taken effect.
+    explanation: SS 1, clause 2/6/5 (a) tolerates the customary delay in a transfer, but the payee may not dispose of the currency during the transfer period.
+
+  - id: SS01-L3-Q25
+    type: scenario
+    difficulty: hard
+    clause: 2/6/5 (b)
+    section: form-b
+    prompt: A customer pays for RM with a USD cheque. The issuer's account holds enough money, but only in RM, and the bank has blocked the RM equivalent. Is this constructive possession?
+    options:
+    - text: No. The funds must be available in the currency of the cheque
+      correct: true
+      why: Clause 2/6/5 (b) requires the cheque's currency.
+    - text: Yes, because an equivalent amount is blocked
+      correct: false
+      why: The currency must be that of the cheque.
+    - text: Yes, because custom accepts cheques
+      correct: false
+      why: Custom is subject to the stated conditions.
+    - text: Yes, if converted at the day's rate
+      correct: false
+      why: Conversion would be a separate exchange.
+    explanation: 'SS 1, clause 2/6/5 (b): a cheque is constructive possession only if the amount is available in the issuer''s account in the currency of the cheque and is blocked.'
+
+  - id: SS01-L3-Q26
+    type: scenario
+    difficulty: easy
+    clause: 2/6/5 (a)
+    section: form-a
+    prompt: Hafiz holds USD in his account. In a spot contract, he buys RM from his bank against that balance. Both entries happen at once and he can use the RM immediately. Has possession taken place?
+    options:
+    - text: Yes, constructive possession through crediting his account
+      correct: true
+      why: This is the second account-credit situation in clause 2/6/5 (a).
+    - text: No, because no cash was handed over
+      correct: false
+      why: Constructive possession does not need cash.
+    - text: No, because the bank is both party and account holder
+      correct: false
+      why: The standard expressly covers spot exchanges with the Institution.
+    - text: Only after he withdraws the RM
+      correct: false
+      why: He already has control and can use it.
+    explanation: SS 1, clause 2/6/5 (a) treats a spot exchange against a balance already in the customer's account as constructive possession.
+
+  - id: SS01-L3-Q27
+    type: scenario
+    difficulty: easy
+    clause: 2/6/2
+    section: one-side
+    prompt: A customer hands a money changer RM for USD. The money changer says he will hand over the USD after the customer comes back from lunch. What is the ruling?
+    options:
+    - text: 'Not permissible: only one party has taken possession'
+      correct: true
+      why: One-sided possession is not enough (clause 2/6/2).
+    - text: Valid, because the customer has paid in full
+      correct: false
+      why: The other countervalue is deferred.
+    - text: Valid if the customer returns within an hour
+      correct: false
+      why: Any deferment invalidates the exchange.
+    - text: Valid if the rate is fixed now
+      correct: false
+      why: Fixing the rate does not cure the deferment.
+    explanation: 'SS 1, clause 2/6/2: if one party takes possession and the other does not, the transaction is not permissible.'

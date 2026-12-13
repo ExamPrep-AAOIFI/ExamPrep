@@ -196,3 +196,303 @@ questions:
         correct: false
         why: Anyone authorised can act as an agent.
     explanation: Possession by agents must be completed before the principal parties part (SS 1, clause 2/7/3).
+
+  - id: SS01-L4-Q12
+    type: true_false
+    difficulty: easy
+    clause: 2/7/1
+    section: way-1
+    prompt: A person may appoint an agent to carry out a currency exchange, including handing over and receiving the money.
+    answer: true
+    explanation: SS 1, clause 2/7/1 permits an agent who contracts and takes possession of and delivers the countervalues.
+
+  - id: SS01-L4-Q13
+    type: true_false
+    difficulty: medium
+    clause: 2/8/2
+    section: offer-period
+    prompt: If an offer by email says it is open until 5 pm, the offeror may still withdraw it at any time before it is accepted.
+    answer: false
+    explanation: An offer made for a stated period remains binding on the offeror during that period (SS 1, clause 2/8/2).
+
+  - id: SS01-L4-Q14
+    type: true_false
+    difficulty: hard
+    clause: 2/7/3; Appendix B
+    section: whose-parting
+    prompt: When an agent is appointed only to receive the money, the exchange becomes invalid as soon as that agent leaves, even if the principals are still together.
+    answer: false
+    explanation: Where the agency is only for possession, what matters is whether the principals part before possession is completed, not whether the agent leaves (SS 1, clauses 2/7/2 and 2/7/3; Appendix B).
+
+  - id: SS01-L4-Q15
+    type: mcq
+    difficulty: easy
+    clause: 2/7
+    section: agency
+    prompt: In agency (wakālah), who is the muwakkil?
+    options:
+    - text: The principal, on whose behalf the agent acts
+      correct: true
+      why: The muwakkil appoints the agent.
+    - text: The agent
+      correct: false
+      why: The agent is the wakīl.
+    - text: The money changer
+      correct: false
+      why: The money changer is the other party, not the principal.
+    - text: A guarantor of the agent
+      correct: false
+      why: Guarantee is a different concept.
+    explanation: In wakālah, the principal (muwakkil) authorises the agent (wakīl) to act on his behalf (SS 1, clause 2/7).
+
+  - id: SS01-L4-Q16
+    type: mcq
+    difficulty: medium
+    clause: 2/8/1
+    section: distance
+    prompt: For a currency exchange agreed in a live phone call, what is the contract session (majlis al-'aqd)?
+    options:
+    - text: The call itself
+      correct: true
+      why: For a call or live online exchange, the session is the call or exchange.
+    - text: The whole day of the call
+      correct: false
+      why: The session is not a calendar day.
+    - text: The period until the funds are credited
+      correct: false
+      why: That would allow deferment.
+    - text: There is no contract session for phone calls
+      correct: false
+      why: Contracts by phone have the same effect as face to face.
+    explanation: Under SS 1, clause 2/8/1, contracts concluded by modern means have the same effect as face-to-face contracts; the session is the call itself.
+
+  - id: SS01-L4-Q17
+    type: mcq
+    difficulty: medium
+    clause: 2/8/2
+    section: offer-period
+    prompt: Under clause 2/8/2, when is a currency exchange concluded by email complete?
+    options:
+    - text: When the offer is accepted and both parties have taken possession of the countervalues
+      correct: true
+      why: Acceptance alone is not enough.
+    - text: When the acceptance is sent
+      correct: false
+      why: Possession by both parties is still required.
+    - text: When the offeror reads the acceptance
+      correct: false
+      why: Possession by both parties is still required.
+    - text: When the period of the offer ends
+      correct: false
+      why: The end of the period is not what completes the contract.
+    explanation: 'SS 1, clause 2/8/2: the contract is not complete until the other party accepts and both parties take possession, actually or constructively.'
+
+  - id: SS01-L4-Q18
+    type: mcq
+    difficulty: hard
+    clause: 2/7/2
+    section: way-2
+    prompt: Under clause 2/7/2, an agent may contract to sell currency without authority to receive the amount sold, provided that
+    options:
+    - text: The principal or another agent takes possession at the closing of the transaction, before the principal parties part
+      correct: true
+      why: Possession must still be completed in time.
+    - text: The agent receives the amount within 24 hours
+      correct: false
+      why: A delay of hours after parting is a deferment.
+    - text: The principal confirms the deal in writing later
+      correct: false
+      why: Written confirmation does not replace possession.
+    - text: The amount is below a set limit
+      correct: false
+      why: The amount is not relevant.
+    explanation: SS 1, clause 2/7/2 allows a contracting-only agent if the principal, or another agent, takes possession at the closing of the transaction, before the principals part.
+
+  - id: SS01-L4-Q19
+    type: mcq
+    difficulty: medium
+    clause: 2/7; Appendix B
+    section: basis
+    prompt: Why must possession still be completed on time when agents are used?
+    options:
+    - text: Because possession immediately after the contract is a condition of the exchange, whether done by the parties or their agents
+      correct: true
+      why: Agency does not remove the possession rule.
+    - text: Because agents cannot be trusted with money
+      correct: false
+      why: Agency is permitted; trust is not the reason.
+    - text: Because SS 1 forbids agency for large amounts
+      correct: false
+      why: There is no such limit.
+    - text: Because agents must be paid a fee
+      correct: false
+      why: Fees are not the reason.
+    explanation: Agency is permitted in any act the principal could do personally, but possession immediately after the contract remains a condition (SS 1, Appendix B).
+
+  - id: SS01-L4-Q20
+    type: which_clause
+    difficulty: easy
+    clause: 2/8/1
+    section: distance
+    prompt: Which clause gives a currency exchange concluded by phone, email or online platform the same legal effect as one concluded face to face?
+    options:
+    - text: Clause 2/8/1
+      correct: true
+      why: It covers contracts between parties in different places.
+    - text: Clause 2/8/2
+      correct: false
+      why: That clause concerns offers for a stated period.
+    - text: Clause 2/7/1
+      correct: false
+      why: That clause concerns agents.
+    - text: Clause 2/6/5 (a)
+      correct: false
+      why: That clause concerns account credits.
+    explanation: SS 1, clause 2/8/1.
+
+  - id: SS01-L4-Q21
+    type: which_clause
+    difficulty: medium
+    clause: 2/8/2
+    section: offer-period
+    prompt: Which clause makes an offer sent for a stated period binding on the offeror during that period?
+    options:
+    - text: Clause 2/8/2
+      correct: true
+      why: It also says when the contract is complete.
+    - text: Clause 2/8/1
+      correct: false
+      why: That clause gives distance contracts the same effect.
+    - text: Clause 2/7/3
+      correct: false
+      why: That clause concerns agents appointed after the contract.
+    - text: Clause 2/9/1
+      correct: false
+      why: That clause concerns promises.
+    explanation: SS 1, clause 2/8/2.
+
+  - id: SS01-L4-Q22
+    type: which_clause
+    difficulty: medium
+    clause: 2/7/1
+    section: way-1
+    prompt: A company authorises its treasurer to agree a currency exchange with the bank and to pay and receive the funds on the spot. Which clause covers this?
+    options:
+    - text: Clause 2/7/1
+      correct: true
+      why: An agent who contracts, receives and delivers.
+    - text: Clause 2/7/2
+      correct: false
+      why: That clause is for an agent who contracts without authority to receive.
+    - text: Clause 2/7/3
+      correct: false
+      why: That clause is for agents appointed after the contract.
+    - text: Clause 2/8/1
+      correct: false
+      why: That clause concerns contracting at a distance.
+    explanation: SS 1, clause 2/7/1 permits an agent to execute the exchange with authority to take possession of and deliver the countervalues.
+
+  - id: SS01-L4-Q23
+    type: scenario
+    difficulty: medium
+    clause: 2/8/1
+    section: distance
+    prompt: A bank in Kuala Lumpur and a client in Penang agree by live video call to exchange RM 940,000 for USD 200,000. During the call, the bank debits the client's RM account and credits its USD account at once. What is the ruling?
+    options:
+    - text: 'Valid: a distance contract has the same effect as face to face, and possession took place on the spot'
+      correct: true
+      why: Clauses 2/8/1 and 2/6/5 (a) are both met.
+    - text: Invalid, because the parties are in different cities
+      correct: false
+      why: Distance does not affect validity.
+    - text: Valid only once a paper contract is signed
+      correct: false
+      why: Paper is not required.
+    - text: Invalid, because video calls are not listed in SS 1
+      correct: false
+      why: SS 1 covers modern means of communication generally.
+    explanation: SS 1, clause 2/8/1 gives distance contracts the same effect, and simultaneous account entries are constructive possession (clause 2/6/5 (a)).
+
+  - id: SS01-L4-Q24
+    type: scenario
+    difficulty: hard
+    clause: 2/8/2
+    section: offer-period
+    prompt: A bank emails an offer to exchange USD for RM, open until 5 pm. The client replies "Accepted" at 6 pm. What is the position?
+    options:
+    - text: The bank is no longer bound by the offer, so no contract is formed on it unless the bank agrees again
+      correct: true
+      why: The offer binds only during the stated period.
+    - text: The contract is complete at 6 pm
+      correct: false
+      why: The period had ended, and possession has not taken place either.
+    - text: The bank must honour the offer, because it was made in writing
+      correct: false
+      why: The binding effect lasts only for the stated period.
+    - text: The contract is complete as soon as the bank reads the reply
+      correct: false
+      why: The offer had lapsed.
+    explanation: Under SS 1, clause 2/8/2, an offer for a stated period binds the offeror during that period. Even within the period, completion needs acceptance and possession by both parties.
+
+  - id: SS01-L4-Q25
+    type: scenario
+    difficulty: easy
+    clause: 2/7/3
+    section: way-3
+    prompt: After agreeing an exchange in a meeting, two business owners each send an agent to collect the money from the other's office. Both agents collect it before the owners end their meeting. What is the ruling?
+    options:
+    - text: 'Valid: agents appointed after the contract completed possession before the principals parted'
+      correct: true
+      why: This meets clause 2/7/3.
+    - text: Invalid, because agents cannot be appointed after the contract
+      correct: false
+      why: Clause 2/7/3 expressly permits it.
+    - text: Invalid, because the owners did not receive the money themselves
+      correct: false
+      why: Possession through agents is enough.
+    - text: Valid only if the agents are family members
+      correct: false
+      why: There is no such condition.
+    explanation: SS 1, clause 2/7/3 permits agents appointed after the contract, provided possession is completed before the principal parties part.
+
+  - id: SS01-L4-Q26
+    type: scenario
+    difficulty: hard
+    clause: 2/7/2
+    section: way-2
+    prompt: A trader appoints an agent to sell USD 50,000 for RM, without authority to receive. The agent concludes the deal with the buyer at 11 am, and the buyer leaves. The trader collects the RM himself at 4 pm. What is the ruling?
+    options:
+    - text: 'Invalid: the principals parted before possession was completed'
+      correct: true
+      why: Clause 2/7/2 requires possession before the principals part.
+    - text: Valid, because the trader received the full amount the same day
+      correct: false
+      why: Receiving it after parting is too late.
+    - text: Valid, because the agent had authority to contract
+      correct: false
+      why: Authority to contract does not replace possession.
+    - text: Valid, because the delay was only five hours
+      correct: false
+      why: Any deferment after parting invalidates the exchange.
+    explanation: 'SS 1, clause 2/7/2: a contracting-only agent is permitted if the principal or another agent takes possession at the closing of the transaction, before the principals part.'
+
+  - id: SS01-L4-Q27
+    type: scenario
+    difficulty: medium
+    clause: 2/8/2
+    section: offer-period
+    prompt: At 9 am a bank emails an offer to exchange currencies, open until noon. At 10 am the client accepts. At 10:05 am the bank debits the client's RM account and credits its USD account at the same time. When is the exchange complete?
+    options:
+    - text: At 10:05 am, when both countervalues were received
+      correct: true
+      why: Completion needs acceptance and possession by both.
+    - text: At 10 am, on acceptance
+      correct: false
+      why: Acceptance alone is not enough.
+    - text: At noon, when the offer period ends
+      correct: false
+      why: The end of the period is not the point of completion.
+    - text: Never, because the exchange was agreed by email
+      correct: false
+      why: Email contracts are valid.
+    explanation: Under SS 1, clause 2/8/2, the contract completes once the offer is accepted and both parties take possession.
