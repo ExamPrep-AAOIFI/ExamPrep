@@ -126,6 +126,22 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
 - Reusable study components are in `components/study/` (page header,
   progress meter, callout, clause chip, term chip, lesson card, etc.).
 
+### Navigation and notices
+
+- Main nav items come from `getMainNav()` in `lib/navigation.ts`.
+  `components/main-nav.tsx` shows them as a bottom tab bar below `lg` and
+  inline in the header from `lg` up. The bottom bar is hidden on lesson and
+  quiz pages (`lib/focus-routes.ts`).
+- Bottom bars: the main nav carries `data-bottom-nav`, which pads `<body>`.
+  Any other bar stuck to the bottom carries `data-bottom-bar`. Notices sit
+  `var(--bottom-bar-height)` above the bottom edge (see `app/globals.css`).
+- "New version" notice: `next.config.ts` inlines `NEXT_PUBLIC_BUILD_ID`
+  (Vercel deployment id, else commit, else build time); `/api/version`
+  returns the server's. `components/update-notice.tsx` compares them on focus
+  and every 10 minutes and shows the bar once per version. It waits while a
+  quiz route is open or any element has `data-hold-updates` (an open
+  checkpoint card).
+
 ## Study content
 
 - `lib/content/load.ts` (server-only) reads `content/` at build time:

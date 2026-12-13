@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter, Noto_Naskh_Arabic } from "next/font/google";
 
+import { BottomNav } from "@/components/main-nav";
 import { SiteHeader } from "@/components/site-header";
+import { UpdateNotice } from "@/components/update-notice";
+import { getMainNav } from "@/lib/navigation";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -45,6 +48,7 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const nav = getMainNav();
   return (
     <html
       lang="en"
@@ -57,8 +61,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="flex min-h-dvh flex-col">
-        <SiteHeader />
+        <SiteHeader nav={nav} />
         {children}
+        <BottomNav items={nav} />
+        <UpdateNotice />
       </body>
     </html>
   );
