@@ -24,8 +24,16 @@ export const adminRoutes = {
   contentTerms: (standard: string) => `/admin/content/${standard}/terms`,
   editTerm: (standard: string, id: string, report?: string) =>
     withQuery(`/admin/content/${standard}/terms/${encodeURIComponent(id)}`, { report }),
+  /** Lesson 0 is the standard's mock exam bank (questions/mock.yaml). */
   editQuestion: (standard: string, lesson: number, id: string, report?: string) =>
-    withQuery(`/admin/content/${standard}/lessons/${lesson}/questions/${encodeURIComponent(id)}`, { report }),
+    withQuery(
+      lesson === 0
+        ? `/admin/content/${standard}/mock/${encodeURIComponent(id)}`
+        : `/admin/content/${standard}/lessons/${lesson}/questions/${encodeURIComponent(id)}`,
+      { report },
+    ),
+  contentMock: (standard: string) => `/admin/content/${standard}/mock`,
+  examSettings: "/admin/exam",
   edits: (query?: Record<string, string | undefined>) => withQuery("/admin/edits", query),
   edit: (id: string) => `/admin/edits/${id}`,
   // Insights and publishing

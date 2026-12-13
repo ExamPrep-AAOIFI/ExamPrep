@@ -20,6 +20,7 @@ import {
 import { getContents } from "@/lib/content/contents";
 import { atLeastOne } from "@/lib/content/lesson-page";
 import { routes } from "@/lib/content/routes";
+import { checkQuestionBanks } from "@/lib/learning/questions";
 
 export function generateStaticParams() {
   return atLeastOne(
@@ -47,6 +48,8 @@ export default async function StandardPage({
   const terms = getTerms(slug);
   // Also the build-time coverage check: throws if an entry points nowhere.
   const contents = getContents(slug);
+  // Build-time check of the question files (fixed option orders, mock lessons).
+  checkQuestionBanks();
 
   const header = (
     <div className="flex items-start gap-4">

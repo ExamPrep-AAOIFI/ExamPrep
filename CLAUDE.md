@@ -550,6 +550,43 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
 - Admin: `/admin/stats` and `/admin/quality` take `?practice=1` ("Include
   practice") and add `admin_practice_stats` / `practice_answer_stats`.
 
+## Mock exam
+
+- Migration `20261223000000_mock_exams.sql`: `exam_settings` (one row;
+  signed-in users read it; written only by `admin_set_exam_settings`, admins,
+  logged as `exam_settings`), `mock_attempts` (the drawn questions with their
+  option order, the settings used, `deadline_at`, score) and `mock_answers`
+  (one row per position: answer, flag). Students read their own rows; the
+  server writes with the admin client. `mock_answer_stats(standard)` (staff)
+  feeds Question quality.
+- Banks: `content/<std>/questions/mock.yaml` (each question has `lesson`;
+  see content/README.md), read by `getMockQuestions()` in
+  `lib/learning/questions.ts`. `checkQuestionBanks()` (run when the standard
+  pages prerender) fails the build on a mock question without a valid lesson
+  or on options that refer to each other without `shuffle_options: false`
+  (`lib/learning/option-order.ts`; the editor checks the same). Every quiz
+  keeps the written order for such questions.
+- Settings: Admin → Exam settings (`/admin/exam`, admins): question count,
+  time limit, pass mark (both may be empty), true/false share. Defaults,
+  limits, the grace period and the other mock numbers are in
+  `lib/exam/settings.ts`; `readExamSettings()` in `lib/exam/config.ts`.
+- `lib/exam/draw.ts` `planMock()`: round robin across standards (at least one
+  each), true/false share as close as the banks allow; fewer questions than
+  the setting = "mini mock". `lib/exam/attempts.ts`: start (reuses the open
+  attempt), `saveMockAnswer` (refused after `deadline + MOCK_GRACE_SECONDS`,
+  which submits the exam), `gradeMockAttempt`, results and the per-standard
+  breakdown. Mock exams never write `lesson_progress`; the exam page has an
+  `ActivityTracker`, so minutes and streaks count.
+- Pages: `/practice/mock` (start, standards included, history),
+  `/practice/mock/[attempt]` (focus route: `MockExamPlayer`, one question at a
+  time, A–D, timer from the server's clock, navigator, flags, each answer saved
+  at once, no feedback) and `.../results` (score, pass/fail when set, time,
+  by standard with re-read links, full review). Server Functions in
+  `app/practice/mock/actions.ts`.
+- Admin: Content → standard → Mock exam edits `mock.yaml` (lesson 0 in
+  `editQuestion` and report locations); Question quality lists mock questions
+  tagged "mock".
+
 ## Progress
 
 - `/progress` (protected; linked from Home's "Your progress" row and the

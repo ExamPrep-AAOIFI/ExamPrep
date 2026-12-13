@@ -1,4 +1,4 @@
-import { BookA, ListChecks } from "lucide-react";
+import { BookA, ClipboardList, ListChecks } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -51,6 +51,16 @@ async function StandardContent({ params }: Pick<PageProps<"/admin/content/[stand
               details={`Lesson ${i + 1} · ${l.status.replace("_", " ")}`}
             />
           ))}
+        </ListGroup>
+      </PageSection>
+      <PageSection id="mock" title="Mock exam">
+        <ListGroup>
+          <ListRow
+            href={adminRoutes.contentMock(slug)}
+            icon={<ClipboardList />}
+            title="Mock exam questions"
+            details="questions/mock.yaml"
+          />
         </ListGroup>
       </PageSection>
       {sections.length ? (

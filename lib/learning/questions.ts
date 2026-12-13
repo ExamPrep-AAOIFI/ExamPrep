@@ -5,12 +5,15 @@ import path from "node:path";
 import { cache } from "react";
 import { parse as parseYaml } from "yaml";
 
-import { getAnyStandard, getLessons } from "@/lib/content/load";
+import { getAllStandards, getAnyStandard, getLessons, isVisibleToStudents } from "@/lib/content/load";
 
+import { FIXED_ORDER_MESSAGE, needsFixedOrder } from "./option-order";
 import type { Difficulty, QuestionType } from "./types";
 
 /*
- * Reads a lesson's question pool from content/<standard>/questions/.
+ * Reads a lesson's question pool from content/<standard>/questions/, and a
+ * standard's mock exam bank (questions/mock.yaml: the same schema, plus a
+ * `lesson` on each question for the re-read link).
  * Server only: these files hold the answers. Only lib/learning/ reads them,
  * and only prompts and option texts may be passed on before grading.
  */
@@ -32,6 +35,10 @@ export type Question = {
   answer?: boolean;
   /** All other types: exactly 4, one correct. */
   options: QuizOption[];
+  /** False: show the options in their written order (A–D). Default true. */
+  shuffleOptions: boolean;
+  /** The lesson to re-read (mock questions; lesson pools use their own number). */
+  lesson?: number;
 };
 
 const TYPES: QuestionType[] = ["true_false", "mcq", "which_clause", "scenario"];
@@ -40,38 +47,30 @@ const LEVELS: Difficulty[] = ["easy", "medium", "hard"];
 type Raw = Record<string, unknown>;
 const str = (v: unknown) => (typeof v === "string" ? v : v == null ? "" : String(v));
 
-/**
- * The pool for lesson `position` (1-based) of a standard, or [] if none.
- * Reads unpublished standards too (staff pages); student routes check the
- * lesson is visible before they call this.
- */
-export const getQuestions = cache((slug: string, position: number): Question[] => {
+function questionsDir(slug: string): string | null {
   const standard = getAnyStandard(slug);
-  if (!standard || !Number.isInteger(position) || position < 1) return [];
-  const file = path.join(
-    process.cwd(),
-    "content",
-    standard.folder,
-    "questions",
-    `lesson-${String(position).padStart(2, "0")}.yaml`,
-  );
+  return standard ? path.join(process.cwd(), "content", standard.folder, "questions") : null;
+}
 
-  let raw: Raw;
+function readYaml(file: string): Raw | null {
   try {
-    raw = parseYaml(readFileSync(file, "utf8")) as Raw;
+    return parseYaml(readFileSync(file, "utf8")) as Raw;
   } catch {
-    return [];
+    return null;
   }
+}
 
-  const sections = (raw.sections ?? {}) as Record<string, unknown>;
+const lessonFile = (position: number) => `lesson-${String(position).padStart(2, "0")}.yaml`;
+
+/** One question file's questions; `headingFor` maps a section key to a heading id. */
+function parseQuestions(raw: Raw, headingFor: (section: string, lesson?: number) => string | undefined): Question[] {
   const list = Array.isArray(raw.questions) ? (raw.questions as Raw[]) : [];
-
   return list.flatMap((q): Question[] => {
     const type = str(q.type) as QuestionType;
     const difficulty = str(q.difficulty) as Difficulty;
     if (!TYPES.includes(type) || !LEVELS.includes(difficulty)) return [];
     const section = str(q.section);
-    const heading = sections[section];
+    const lesson = Number.isInteger(Number(q.lesson)) && Number(q.lesson) > 0 ? Number(q.lesson) : undefined;
     const options = Array.isArray(q.options)
       ? (q.options as Raw[]).map((o) => ({
           text: str(o.text),
@@ -89,15 +88,81 @@ export const getQuestions = cache((slug: string, position: number): Question[] =
         difficulty,
         clause: str(q.clause),
         section,
-        sectionHeading: typeof heading === "string" ? heading : undefined,
+        sectionHeading: headingFor(section, lesson),
         prompt: str(q.prompt),
         explanation: str(q.explanation),
         answer: type === "true_false" ? (q.answer as boolean) : undefined,
         options,
+        shuffleOptions: q.shuffle_options !== false,
+        lesson,
       },
     ];
   });
+}
+
+const sectionsOf = (raw: Raw | null) => ((raw?.sections ?? {}) as Record<string, unknown>);
+
+/**
+ * The pool for lesson `position` (1-based) of a standard, or [] if none.
+ * Reads unpublished standards too (staff pages); student routes check the
+ * lesson is visible before they call this.
+ */
+export const getQuestions = cache((slug: string, position: number): Question[] => {
+  const dir = questionsDir(slug);
+  if (!dir || !Number.isInteger(position) || position < 1) return [];
+  const raw = readYaml(path.join(dir, lessonFile(position)));
+  if (!raw) return [];
+  const sections = sectionsOf(raw);
+  return parseQuestions(raw, (section) => {
+    const heading = sections[section];
+    return typeof heading === "string" ? heading : undefined;
+  });
 });
+
+/**
+ * A standard's mock exam bank (questions/mock.yaml), or [] if none. Each
+ * question's `section` is looked up in mock.yaml's own `sections:` map,
+ * then in its lesson's question file.
+ */
+export const getMockQuestions = cache((slug: string): Question[] => {
+  const dir = questionsDir(slug);
+  if (!dir) return [];
+  const raw = readYaml(path.join(dir, "mock.yaml"));
+  if (!raw) return [];
+  const own = sectionsOf(raw);
+  return parseQuestions(raw, (section, lesson) => {
+    const heading = own[section] ?? (lesson ? sectionsOf(readYaml(path.join(dir, lessonFile(lesson))))[section] : undefined);
+    return typeof heading === "string" ? heading : undefined;
+  });
+});
+
+/**
+ * Build-time check of every published standard's question files: options
+ * that refer to each other ("All of the above") need shuffle_options:
+ * false, and mock questions need a lesson. Throws, failing the build.
+ */
+export function checkQuestionBanks(): void {
+  const problems: string[] = [];
+  for (const standard of getAllStandards().filter((s) => isVisibleToStudents(s.status))) {
+    const pools: [string, Question[]][] = standard.lessonFiles.map((_, i) => [
+      `questions/${lessonFile(i + 1)}`,
+      getQuestions(standard.slug, i + 1),
+    ]);
+    pools.push(["questions/mock.yaml", getMockQuestions(standard.slug)]);
+    for (const [file, questions] of pools) {
+      for (const q of questions) {
+        const where = `${standard.label} ${file}, ${q.id}`;
+        if (q.type !== "true_false" && q.shuffleOptions && needsFixedOrder(q.options)) {
+          problems.push(`${where}: ${FIXED_ORDER_MESSAGE}`);
+        }
+        if (file.endsWith("mock.yaml") && (!q.lesson || q.lesson > standard.lessonFiles.length)) {
+          problems.push(`${where}: a mock question needs \`lesson:\` (a lesson of this standard).`);
+        }
+      }
+    }
+  }
+  if (problems.length) throw new Error(`Question check failed:\n- ${problems.join("\n- ")}`);
+}
 
 /**
  * How many questions a standard's lesson quizzes hold in total (a number

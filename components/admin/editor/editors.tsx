@@ -236,15 +236,24 @@ const TYPE_LABELS: Record<QuestionFields["type"], string> = {
 export function QuestionEditor({
   initial,
   sections,
+  mockLessons,
   ...common
-}: Common & { initial: QuestionFields; sections: string[] }) {
+}: Common & {
+  initial: QuestionFields;
+  sections: string[];
+  /** Mock exam questions: the standard's lesson titles (to choose the lesson). */
+  mockLessons?: string[];
+}) {
   const uid = useId();
   const [q, setQ] = useState<QuestionFields>(() =>
     initial.type !== "true_false" && initial.options.length === 0
       ? { ...initial, options: Array.from({ length: 4 }, (_, i) => ({ text: "", correct: i === 0, why: "" })) }
       : initial,
   );
-  const check = useMemo(() => validateQuestion(q, sections), [q, sections]);
+  const check = useMemo(
+    () => validateQuestion(q, sections, mockLessons ? { lessonCount: mockLessons.length } : undefined),
+    [q, sections, mockLessons],
+  );
   const set = (key: keyof QuestionFields) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setQ((v) => ({ ...v, [key]: e.target.value }));
   const setOption = (i: number, patch: Partial<QuestionFields["options"][number]>) =>
@@ -297,6 +306,23 @@ export function QuestionEditor({
             <Field id={`${uid}-clause`} label="Clause" hint="For example 2/1/3, or Section 1 (Scope).">
               <Input id={`${uid}-clause`} value={q.clause} onChange={set("clause")} aria-describedby={`${uid}-clause-hint`} />
             </Field>
+            {mockLessons ? (
+              <Field id={`${uid}-lesson`} label="Lesson">
+                <select
+                  id={`${uid}-lesson`}
+                  value={q.lesson ?? ""}
+                  onChange={(e) => setQ((v) => ({ ...v, lesson: e.target.value ? Number(e.target.value) : null }))}
+                  className={selectClass}
+                >
+                  {q.lesson == null ? <option value="">Choose…</option> : null}
+                  {mockLessons.map((title, i) => (
+                    <option key={i} value={i + 1}>
+                      Lesson {i + 1}: {title}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+            ) : null}
             <Field id={`${uid}-section`} label="Lesson part to re-read">
               <select id={`${uid}-section`} value={q.section} onChange={set("section")} className={selectClass}>
                 {sections.includes(q.section) ? null : <option value={q.section}>{q.section || "Choose…"}</option>}
@@ -384,6 +410,20 @@ export function QuestionEditor({
                   />
                 </div>
               ))}
+              <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border border-border px-3.5 py-2.5 text-sm has-[:checked]:border-primary has-[:checked]:bg-secondary/50">
+                <input
+                  type="checkbox"
+                  checked={!q.shuffle_options}
+                  onChange={(e) => setQ((v) => ({ ...v, shuffle_options: !e.target.checked }))}
+                  className="mt-0.5 size-4 accent-[var(--primary)]"
+                />
+                <span>
+                  <span className="block font-medium text-heading">Keep the option order (A–D)</span>
+                  <span className="block text-muted-foreground">
+                    Needed when an option says “All of the above”, “(a) and (b)” or “None of the above”.
+                  </span>
+                </span>
+              </label>
               {q.options.length < 4 ? (
                 <button
                   type="button"
@@ -413,11 +453,16 @@ function QuestionPreview({ q }: { q: QuestionFields }) {
   return (
     <div className="mx-auto grid max-w-[65ch] gap-6">
       <div>
-        <p className="text-xs font-semibold tracking-[0.08em] text-muted-foreground uppercase">In the quiz</p>
+        <p className="text-xs font-semibold tracking-[0.08em] text-muted-foreground uppercase">
+          In the quiz{q.type !== "true_false" ? (q.shuffle_options ? " (options shuffled)" : " (fixed order)") : ""}
+        </p>
         <p className="mt-2 text-[1.0625rem] leading-relaxed font-medium text-heading">{q.prompt || "Your question"}</p>
         <ul className="mt-3 grid gap-2">
           {options.map((o, i) => (
-            <li key={i} className="flex min-h-12 items-center rounded-xl border border-border bg-card px-4 py-2.5 text-[0.9375rem]">
+            <li key={i} className="flex min-h-12 items-center gap-3 rounded-xl border border-border bg-card px-4 py-2.5 text-[0.9375rem]">
+              <span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-full border border-input text-xs font-semibold text-muted-foreground">
+                {String.fromCharCode(65 + i)}
+              </span>
               {o.text || `Option ${i + 1}`}
             </li>
           ))}

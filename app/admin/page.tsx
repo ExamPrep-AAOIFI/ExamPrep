@@ -1,4 +1,4 @@
-import { Activity, ChartColumn, CircleHelp, Download, Eye, Flag, GitPullRequest, Inbox, Megaphone, PencilLine, Users } from "lucide-react";
+import { Activity, ChartColumn, ClipboardCheck, CircleHelp, Download, Eye, Flag, GitPullRequest, Inbox, Megaphone, PencilLine, Users } from "lucide-react";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
@@ -165,6 +165,13 @@ async function AdminHome() {
                 tone="valid"
                 title="Stats"
                 details="Sign-ups, active users, quizzes · 7, 30, 90 days"
+              />
+              <ListRow
+                href={adminRoutes.examSettings}
+                icon={<ClipboardCheck />}
+                tone="soft"
+                title="Exam settings"
+                details="Mock exam questions, time limit, pass mark"
               />
               <ListRow
                 href={adminRoutes.publish}

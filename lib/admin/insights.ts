@@ -1,7 +1,7 @@
 import "server-only";
 
 import { getAllLessons } from "@/lib/content/load";
-import { getQuestions, type Question } from "@/lib/learning/questions";
+import { getMockQuestions, getQuestions, type Question } from "@/lib/learning/questions";
 import type { createClient } from "@/lib/supabase/server";
 
 import { QUALITY_EASY_ABOVE, QUALITY_HARD_BELOW, QUALITY_MIN_ANSWERS } from "./settings";
@@ -144,6 +144,42 @@ export function flagFor(answered: number, rate: number | null): QuestionFlag {
   return null;
 }
 
+/** One question's numbers from its answer counts (answer → times). */
+function qualityOf(q: Question, byAnswer: Map<string, number> = new Map()): QuestionQuality {
+  let answered = 0;
+  let correct = 0;
+  let topWrong: QuestionQuality["topWrong"] = null;
+  for (const [answer, times] of byAnswer) {
+    answered += times;
+    if (isCorrect(q, answer)) correct += times;
+    else if (answer !== "null" && (!topWrong || times > topWrong.times)) {
+      topWrong = { label: answerLabel(q, answer), times };
+    }
+  }
+  const rate = answered ? correct / answered : null;
+  return { id: q.id, prompt: q.prompt, type: q.type, answered, correct, rate, flag: flagFor(answered, rate), topWrong };
+}
+
+/**
+ * The standard's mock exam questions (questions/mock.yaml), from submitted
+ * mock exams; unanswered questions count as answered wrong ("No answer").
+ * Null when the numbers can't be read (migration not run).
+ */
+export async function getMockQuality(db: Client, slug: string): Promise<QuestionQuality[] | null> {
+  const { data, error } = await db.rpc("mock_answer_stats", { p_standard: slug });
+  if (error) {
+    console.error("[admin] mock quality failed", { code: error.code, message: error.message });
+    return null;
+  }
+  const counts = new Map<string, Map<string, number>>();
+  for (const r of (data ?? []) as Record<string, unknown>[]) {
+    const m = counts.get(String(r.question_id)) ?? new Map<string, number>();
+    m.set(String(r.answer), (m.get(String(r.answer)) ?? 0) + Number(r.times));
+    counts.set(String(r.question_id), m);
+  }
+  return getMockQuestions(slug).map((q) => qualityOf(q, counts.get(q.id)));
+}
+
 /**
  * Per lesson and question. With `includePractice`, answers from practice
  * quizzes and the daily review are added to the question numbers (the
@@ -185,21 +221,7 @@ export async function getQuality(
     const n = i + 1;
     const row = lessonRows.get(n);
     const attempts = num(row?.attempts);
-    const questions = getQuestions(slug, n).map((q): QuestionQuality => {
-      const byAnswer = counts.get(`${n}:${q.id}`) ?? new Map<string, number>();
-      let answered = 0;
-      let correct = 0;
-      let topWrong: QuestionQuality["topWrong"] = null;
-      for (const [answer, times] of byAnswer) {
-        answered += times;
-        if (isCorrect(q, answer)) correct += times;
-        else if (answer !== "null" && (!topWrong || times > topWrong.times)) {
-          topWrong = { label: answerLabel(q, answer), times };
-        }
-      }
-      const rate = answered ? correct / answered : null;
-      return { id: q.id, prompt: q.prompt, type: q.type, answered, correct, rate, flag: flagFor(answered, rate), topWrong };
-    });
+    const questions = getQuestions(slug, n).map((q) => qualityOf(q, counts.get(`${n}:${q.id}`)));
     return {
       lesson: n,
       title: lesson.title,

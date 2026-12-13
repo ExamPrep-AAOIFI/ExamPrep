@@ -172,7 +172,7 @@ export async function startDailyReview(
       const reusable =
         saved !== null &&
         (q.type === "true_false" ? saved.length === 0 : saved.length === q.options.length && saved.every((o) => Number.isInteger(o) && o >= 0 && o < q.options.length));
-      const order = reusable ? saved! : q.type === "true_false" ? [] : shuffleIndexes(q.options.length);
+      const order = reusable ? saved! : q.type === "true_false" ? [] : q.shuffleOptions ? shuffleIndexes(q.options.length) : q.options.map((_, i) => i);
       questions.push({
         order,
         card: {

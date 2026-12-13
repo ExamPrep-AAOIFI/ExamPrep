@@ -11,4 +11,8 @@ export const practiceRoutes = {
   },
   quiz: (attemptId: string) => `/practice/quiz/${attemptId}`,
   results: (attemptId: string) => `/practice/quiz/${attemptId}/results`,
+  // Mock exam
+  mock: "/practice/mock",
+  mockExam: (attemptId: string) => `/practice/mock/${attemptId}`,
+  mockResults: (attemptId: string) => `/practice/mock/${attemptId}/results`,
 };

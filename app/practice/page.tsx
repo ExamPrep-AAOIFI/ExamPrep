@@ -1,4 +1,4 @@
-import { CalendarCheck, Dumbbell, Layers, LibraryBig, LogIn } from "lucide-react";
+import { CalendarCheck, ClipboardCheck, Dumbbell, Layers, LibraryBig, LogIn } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -24,7 +24,7 @@ export default function PracticePage() {
     <PageShell width="narrow">
       <h1 className="text-[2rem] leading-tight font-semibold tracking-tight">Practice</h1>
       <p className="mt-1.5 text-[0.9375rem] text-muted-foreground">
-        Keep what you have learned fresh: a short review each day, flashcards and practice quizzes.
+        Keep what you have learned fresh: a short review each day, flashcards, practice quizzes and mock exams.
       </p>
       <Suspense fallback={<p className="mt-10 text-muted-foreground" role="status">Loading…</p>}>
         <PracticeHome />
@@ -148,6 +148,18 @@ async function PracticeHome() {
           )}
         </ListGroup>
         <p className="mt-3 px-1 text-sm text-muted-foreground">Practice never changes your lesson progress.</p>
+      </PageSection>
+
+      <PageSection id="mock" title="Mock exam">
+        <ListGroup>
+          <ListRow
+            href={practiceRoutes.mock}
+            icon={<ClipboardCheck />}
+            tone="gold"
+            title="Mock exam"
+            details="Across every standard · graded at the end"
+          />
+        </ListGroup>
       </PageSection>
     </>
   );

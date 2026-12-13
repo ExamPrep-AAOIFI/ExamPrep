@@ -25,6 +25,7 @@ export type ReportLocation =
   | { kind: "card"; standard: string; lesson: number; cardKey: string; cardTitle: string }
   | { kind: "keyPoint"; standard: string; keyPoint: string }
   | { kind: "term"; standard: string; termId: string }
+  /** lesson 0: a mock exam question. */
   | { kind: "question"; standard: string; lesson: number; questionId: string };
 
 export function reportTypeLabel(type: string): string {

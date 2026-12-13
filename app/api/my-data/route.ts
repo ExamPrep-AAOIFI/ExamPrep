@@ -23,6 +23,8 @@ const TABLES = [
   ["review_items", "user_id"],
   ["review_answers", "user_id"],
   ["practice_attempts", "user_id"],
+  ["mock_attempts", "user_id"],
+  ["mock_answers", "user_id"],
 ] as const;
 
 export async function GET() {
