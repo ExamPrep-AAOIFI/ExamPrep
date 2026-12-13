@@ -1,0 +1,412 @@
+# One card per term. A term used by several standards keeps one card; add the new standard to `appears_in`.
+terms:
+  - id: sarf
+    term: Ṣarf
+    search: [sarf]
+    arabic: صرف
+    category: arabic
+    general_fiqh_term: true
+    meaning: Currency exchange; exchanging money for money.
+    example: Exchanging RM 470 for USD 100 at a money changer.
+    non_example: Buying a phone with RM, since that exchanges money for goods, not money for money.
+    appears_in: [{standard: SS01, clause: "whole standard"}]
+    related: [qabd, iwadan]
+
+  - id: iwadan
+    term: "'Iwaḍān (countervalues)"
+    search: [iwadan, countervalues]
+    arabic: عوضان
+    category: arabic
+    meaning: The two amounts being exchanged, one from each party.
+    example: In RM 470 for USD 100, the RM 470 and the USD 100 are the two countervalues.
+    non_example: A fee charged for a separate service is not one of the countervalues.
+    appears_in: [{standard: SS01, clause: "2/1/1"}]
+    related: [sarf, qabd]
+
+  - id: qabd
+    term: Qabḍ (possession)
+    search: [qabd, possession]
+    arabic: قبض
+    category: arabic
+    meaning: Taking delivery of something so that it is under your control.
+    example: Receiving USD cash at a counter, or USD credited to your account that you can use at once.
+    non_example: Being told the money will reach your account next week.
+    opposite: null
+    appears_in: [{standard: SS01, clause: "2/1/1, 2/6"}, {standard: SS18, clause: "whole standard"}]
+    related: [qabd-haqiqi, qabd-hukmi, tafarruq]
+
+  - id: qabd-haqiqi
+    term: Qabḍ Ḥaqīqī (actual possession)
+    search: [qabd haqiqi, actual possession, physical possession]
+    arabic: قبض حقيقي
+    category: arabic
+    meaning: Physical possession; delivery by hand at the same time.
+    example: Cash handed over at a counter while both parties are present.
+    non_example: An instant account credit, which is constructive possession instead.
+    opposite: qabd-hukmi
+    appears_in: [{standard: SS01, clause: "2/6/4"}]
+    related: [qabd, qabd-hukmi]
+
+  - id: qabd-hukmi
+    term: Qabḍ Ḥukmī (constructive possession)
+    search: [qabd hukmi, constructive possession]
+    arabic: قبض حكمي
+    category: arabic
+    meaning: Possession without physical handover, where you have control and can use the asset now.
+    example: You exchange RM for USD in your bank's app, and the USD appears in your account at once, ready to use.
+    non_example: The bank says the USD will be credited in 3 days and cannot be used until then.
+    opposite: qabd-haqiqi
+    appears_in: [{standard: SS01, clause: "2/6/5"}, {standard: SS18, clause: "whole standard"}]
+    related: [qabd, qabd-haqiqi, tasarruf]
+
+  - id: tafarruq
+    term: Tafarruq (parting)
+    search: [tafarruq, parting, dispersing]
+    arabic: تفرّق
+    category: arabic
+    general_fiqh_term: true
+    meaning: The moment the parties separate and the contract session ends.
+    example: Hassan walks away from the exchange counter.
+    non_example: The parties still being on the same phone call.
+    appears_in: [{standard: SS01, clause: "2/1/1"}]
+    related: [majlis-al-aqd, qabd]
+
+  - id: majlis-al-aqd
+    term: Majlis al-'Aqd (contract session)
+    search: [majlis al-aqd, majlis al aqd, contract session]
+    arabic: مجلس العقد
+    category: arabic
+    general_fiqh_term: true
+    meaning: The meeting in which a contract is made; for a phone call or online chat, the live exchange itself.
+    example: A phone call between a company and its bank in which they agree an exchange.
+    non_example: An email reply sent the next day after the call ended.
+    appears_in: [{standard: SS01, clause: "2/1/1, 2/8/1"}]
+    related: [tafarruq, ijab, qabul]
+
+  - id: khiyar-al-shart
+    term: Khiyār al-Sharṭ (conditional option)
+    search: [khiyar al-shart, khiyar al shart, conditional option]
+    arabic: خيار الشرط
+    category: arabic
+    meaning: A right, written into the contract, to cancel within a set period.
+    example: A clause saying "the customer may cancel within 2 days". Not allowed in currency exchange.
+    non_example: A customer simply choosing not to make an exchange before agreeing to it.
+    appears_in: [{standard: SS01, clause: "2/1/3"}]
+    related: [tajil]
+
+  - id: tajil
+    term: Ta'jīl (deferment)
+    search: [tajil, deferment, delay]
+    arabic: تأجيل
+    category: arabic
+    meaning: Delaying delivery or payment to a later date.
+    example: "I'll deliver the USD next week."
+    non_example: Both sides delivered at the same time.
+    appears_in: [{standard: SS01, clause: "2/1/3, 2/2"}]
+    related: [khiyar-al-shart, forward]
+
+  - id: ihtikar
+    term: Iḥtikār (monopoly)
+    search: [ihtikar, monopoly]
+    arabic: احتكار
+    category: arabic
+    meaning: Controlling a market, for example by buying up a currency to push its price.
+    example: A trader buying huge amounts of USD to control its price.
+    non_example: A person exchanging money for travel.
+    appears_in: [{standard: SS01, clause: "2/1/4"}]
+    related: []
+
+  - id: riba-al-fadl
+    term: Ribā al-Faḍl
+    search: [riba al-fadl, riba al fadl, excess riba]
+    arabic: ربا الفضل
+    category: arabic
+    general_fiqh_term: true
+    meaning: Riba through excess when exchanging the same kind, such as RM 50 for RM 48.
+    example: An RM 50 note exchanged for RM 48 in coins.
+    non_example: RM 470 for USD 100, since these are different kinds.
+    opposite: riba-al-nasiah
+    appears_in: [{standard: SS01, clause: "2/1/2"}]
+    related: [riba-al-nasiah]
+
+  - id: riba-al-nasiah
+    term: Ribā al-Nasī'ah
+    search: [riba al-nasiah, riba al nasiah, riba of delay]
+    arabic: ربا النسيئة
+    category: arabic
+    general_fiqh_term: true
+    meaning: Riba through delay, when one side of an exchange of ribawi items is deferred.
+    example: RM paid today for USD delivered next week.
+    non_example: RM and USD exchanged on the spot.
+    opposite: riba-al-fadl
+    appears_in: [{standard: SS01, clause: "2/1/1, 2/2"}]
+    related: [riba-al-fadl, tajil]
+
+  - id: forward
+    term: Forward contract
+    search: [forward, forward contract]
+    arabic: null
+    category: finance
+    meaning: An agreement made today to exchange currencies on a future date at a rate fixed today.
+    example: Agreeing in March to exchange RM 470,000 for USD 100,000 in June.
+    non_example: Exchanging RM for USD on the spot today.
+    appears_in: [{standard: SS01, clause: "2/2, 2/3"}]
+    related: [futures, hedging, tajil]
+
+  - id: futures
+    term: Futures
+    search: [futures]
+    arabic: null
+    category: finance
+    meaning: Forward-like contracts bought and sold on a public exchange in fixed amounts and dates.
+    example: Buying an RM/USD contract due in March on an exchange.
+    non_example: A spot exchange at a bank counter.
+    appears_in: [{standard: SS01, clause: "2/1/5"}]
+    related: [forward]
+
+  - id: hedging
+    term: Hedging
+    search: [hedging, hedge]
+    arabic: null
+    category: finance
+    meaning: Taking steps today to protect yourself from a loss caused by a later price change.
+    example: Earning USD from a Murabahah sale to match USD you must pay later.
+    non_example: Buying currency hoping its price rises, which is speculation.
+    appears_in: [{standard: SS01, clause: "2/3, 2/4"}]
+    related: [forward, qard, murabahah]
+
+  - id: qard
+    term: Qarḍ (interest-free loan)
+    search: [qard, loan]
+    arabic: قرض
+    category: arabic
+    meaning: An interest-free loan; the lender gets back exactly what was lent, nothing more.
+    example: Lending USD 1 million and getting back exactly USD 1 million.
+    non_example: Lending USD 1 million and getting back USD 1.05 million.
+    appears_in: [{standard: SS01, clause: "2/4/1, 2/12/2"}, {standard: SS19, clause: "whole standard"}]
+    related: [qard-jarra-nafan, hedging]
+
+  - id: qard-jarra-nafan
+    term: Qarḍ jarra naf'an (a loan that brings a benefit)
+    search: [qard jarra nafan, loan with benefit]
+    arabic: قرض جرّ نفعًا
+    category: arabic
+    general_fiqh_term: true
+    meaning: A loan in which the lender gets an extra benefit because of the loan; this counts as riba.
+    example: A bank lends on condition the borrower trades currencies only with that bank.
+    non_example: A loan with no conditions or extra benefit.
+    appears_in: [{standard: SS01, clause: "2/12/2"}]
+    related: [qard]
+
+  - id: murabahah
+    term: Murābaḥah
+    search: [murabahah, murabaha]
+    arabic: مرابحة
+    category: arabic
+    meaning: A credit sale in which the seller tells the buyer the original cost and adds an agreed profit.
+    example: A bank buys goods for USD 450,000 and sells them for USD 500,000 payable in 6 months.
+    non_example: A loan with interest.
+    appears_in: [{standard: SS01, clause: "2/4/2, 2/5"}, {standard: SS08, clause: "whole standard"}]
+    related: [hedging]
+
+  - id: urf
+    term: "'Urf (custom)"
+    search: [urf, custom]
+    arabic: عرف
+    category: arabic
+    meaning: The accepted practice among people or in a market.
+    example: The business world treats an instant usable account credit as money received.
+    non_example: A private habit of one person.
+    appears_in: [{standard: SS01, clause: "2/6/3"}]
+    related: [qabd-hukmi]
+
+  - id: tasarruf
+    term: Taṣarruf (disposal)
+    search: [tasarruf, disposal]
+    arabic: تصرّف
+    category: arabic
+    meaning: Being able to use something as you wish, such as spending, transferring or withdrawing it.
+    example: Spending USD as soon as it is credited.
+    non_example: Money shown as pending that you cannot use yet.
+    appears_in: [{standard: SS01, clause: "2/6/5"}]
+    related: [qabd-hukmi]
+
+  - id: daman
+    term: Ḍamān (risk; guarantee)
+    search: [daman, risk, guarantee, liability]
+    arabic: ضمان
+    category: arabic
+    meaning: Responsibility for loss. Also a commitment to cover someone else's loss (a guarantee).
+    example: After you receive currency, its loss is your loss.
+    non_example: Money still held by the seller, whose loss is the seller's.
+    appears_in: [{standard: SS01, clause: "2/6, 2/9/3"}, {standard: SS05, clause: "whole standard"}]
+    related: [qabd]
+
+  - id: wakalah
+    term: Wakālah (agency)
+    search: [wakalah, agency]
+    arabic: وكالة
+    category: arabic
+    meaning: Authorising someone to act on your behalf.
+    example: Yusuf authorises his brother to exchange currency for him.
+    non_example: A stranger acting without authorisation.
+    appears_in: [{standard: SS01, clause: "2/7"}, {standard: SS23, clause: "whole standard"}]
+    related: [wakil, muwakkil]
+
+  - id: wakil
+    term: Wakīl (agent)
+    search: [wakil, agent]
+    arabic: وكيل
+    category: arabic
+    meaning: The person who acts on someone else's behalf.
+    example: The brother who exchanges currency for Yusuf.
+    non_example: Yusuf himself, who is the principal.
+    opposite: muwakkil
+    appears_in: [{standard: SS01, clause: "2/7"}]
+    related: [wakalah, muwakkil]
+
+  - id: muwakkil
+    term: Muwakkil (principal)
+    search: [muwakkil, principal]
+    arabic: موكّل
+    category: arabic
+    meaning: The person an agent acts for.
+    example: Yusuf, who authorises his brother.
+    non_example: The brother, who is the agent.
+    opposite: wakil
+    appears_in: [{standard: SS01, clause: "2/7"}]
+    related: [wakalah, wakil]
+
+  - id: ijab
+    term: Ījāb (offer)
+    search: [ijab, offer]
+    arabic: إيجاب
+    category: arabic
+    meaning: The statement by which one party offers to make a contract.
+    example: "We offer USD 100,000 for RM 470,000, open until 5 pm."
+    non_example: An advertisement of general rates, without a specific offer.
+    opposite: qabul
+    appears_in: [{standard: SS01, clause: "2/8/2"}]
+    related: [qabul, majlis-al-aqd]
+
+  - id: qabul
+    term: Qabūl (acceptance)
+    search: [qabul, acceptance]
+    arabic: قبول
+    category: arabic
+    meaning: The statement by which the other party accepts the offer.
+    example: The company replies "accepted" at 3 pm.
+    non_example: Silence, or a reply after the offer period ended.
+    opposite: ijab
+    appears_in: [{standard: SS01, clause: "2/8/2"}]
+    related: [ijab, majlis-al-aqd]
+
+  - id: wad
+    term: Wa'd (unilateral promise)
+    search: [wad, waad, promise, unilateral promise]
+    arabic: وعد
+    category: arabic
+    meaning: A promise made by one party only.
+    example: Only the bank promises to sell USD to a customer later.
+    non_example: Both bank and customer promising, which is a bilateral promise.
+    appears_in: [{standard: SS01, clause: "2/9/1"}, {standard: SS49, clause: "whole standard"}]
+    related: [muwaadah, mulzim]
+
+  - id: muwaadah
+    term: Muwā'adah (bilateral promise)
+    search: [muwaadah, muwaada, bilateral promise]
+    arabic: مواعدة
+    category: arabic
+    meaning: Promises made by both parties to each other.
+    example: The bank promises to sell and the customer promises to buy USD in 3 months.
+    non_example: Only one party promising.
+    appears_in: [{standard: SS01, clause: "2/9/1"}, {standard: SS49, clause: "whole standard"}]
+    related: [wad, mulzim]
+
+  - id: mulzim
+    term: Mulzim (binding)
+    search: [mulzim, binding]
+    arabic: ملزم
+    category: arabic
+    meaning: A promise that must be kept and can be enforced.
+    example: A signed promise that obliges the bank to sell.
+    non_example: A non-binding statement of intention.
+    appears_in: [{standard: SS01, clause: "2/9/1"}]
+    related: [wad, muwaadah]
+
+  - id: musharakah
+    term: Mushārakah
+    search: [musharakah, musharaka, partnership]
+    arabic: مشاركة
+    category: arabic
+    meaning: A partnership in which partners contribute capital and share profit and loss.
+    example: Two companies investing together in a project.
+    non_example: A loan.
+    appears_in: [{standard: SS01, clause: "2/9/3"}, {standard: SS12, clause: "whole standard"}]
+    related: [mudarabah, daman]
+
+  - id: mudarabah
+    term: Muḍārabah
+    search: [mudarabah, mudaraba]
+    arabic: مضاربة
+    category: arabic
+    meaning: A partnership in which one party gives capital and the other manages it for an agreed share of profit.
+    example: An investor gives capital to a manager who trades and shares the profit.
+    non_example: An employee paid a fixed salary.
+    appears_in: [{standard: SS01, clause: "2/9/3"}, {standard: SS13, clause: "whole standard"}]
+    related: [musharakah, daman]
+
+  - id: dayn
+    term: Dayn (debt)
+    search: [dayn, debt]
+    arabic: دين
+    category: arabic
+    meaning: An amount someone owes and must pay.
+    example: Company A owes Company B USD 10,000.
+    non_example: Cash already handed over.
+    appears_in: [{standard: SS01, clause: "2/10"}]
+    related: [muqassah]
+
+  - id: muqassah
+    term: Muqāṣṣah (set-off)
+    search: [muqassah, set-off, setoff]
+    arabic: مقاصّة
+    category: arabic
+    meaning: Cancelling two debts that people owe each other against one another.
+    example: A owes B USD 10,000 and B owes A RM 47,000; at USD 1 = RM 4.70 both debts cancel.
+    non_example: Moving a debt to a third person, which is hawalah.
+    appears_in: [{standard: SS01, clause: "2/10/1"}, {standard: SS04, clause: "whole standard"}]
+    related: [dayn]
+
+  - id: remittance
+    term: Remittance
+    search: [remittance, money transfer]
+    arabic: null
+    category: finance
+    meaning: Sending money to someone in another place, often another country.
+    example: Sending USD 1,000 to a son studying abroad.
+    non_example: Exchanging cash at a counter for yourself.
+    appears_in: [{standard: SS01, clause: "2/11"}]
+    related: [bank-draft]
+
+  - id: bank-draft
+    term: Bank draft
+    search: [bank draft, draft]
+    arabic: null
+    category: finance
+    meaning: A payment document issued by a bank, showing the amount it will pay.
+    example: The draft recording the USD amount bought for a remittance.
+    non_example: A personal promise to pay later.
+    appears_in: [{standard: SS01, clause: "2/11"}]
+    related: [remittance]
+
+  - id: margin-trading
+    term: Margin (leveraged) trading
+    search: [margin, leverage, leveraged trading]
+    arabic: null
+    category: finance
+    meaning: Trading with borrowed money from the platform or bank, beyond your own funds.
+    example: Trading USD 100,000 of currency with only USD 1,000 of your own money.
+    non_example: Exchanging only money you own.
+    appears_in: [{standard: SS01, clause: "2/12/1"}]
+    related: [qard-jarra-nafan]

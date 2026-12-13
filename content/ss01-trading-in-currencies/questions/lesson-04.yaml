@@ -1,0 +1,198 @@
+standard: SS01
+lesson: 4
+status: in_review
+questions:
+  - id: SS01-L4-Q01
+    type: true_false
+    difficulty: easy
+    clause: "2/8/1"
+    section: distance
+    prompt: A currency exchange agreed by phone between parties in different cities has the same legal effect as one made face to face.
+    answer: true
+    explanation: SS 1, clause 2/8/1 gives contracts by modern means between distant parties the same effect as a contract in one place.
+
+  - id: SS01-L4-Q02
+    type: true_false
+    difficulty: hard
+    clause: "2/8/2"
+    section: offer-period
+    prompt: Once the offeree accepts an offer sent by email, the currency exchange is complete, even before any money moves.
+    answer: false
+    explanation: SS 1, clause 2/8/2 says the contract is complete only after acceptance and possession of the countervalues by both parties.
+
+  - id: SS01-L4-Q03
+    type: true_false
+    difficulty: medium
+    clause: "2/7/2; Appendix B"
+    section: whose-parting
+    prompt: When an agent is appointed only to receive the money, what matters is that the principals do not part before possession is completed.
+    answer: true
+    explanation: Appendix B explains that, in agency for receiving only, the rule relates to the principals leaving, not the agent.
+
+  - id: SS01-L4-Q04
+    type: mcq
+    difficulty: medium
+    clause: "2/8/2"
+    section: offer-period
+    prompt: At 10 am a bank emails, "USD 100,000 for RM 470,000, open until 5 pm today." At 2 pm the bank wants to withdraw it. Under SS 1,
+    options:
+      - text: The bank may withdraw at any time before acceptance
+        correct: false
+        why: An offer with a stated period binds the offeror during that period.
+      - text: The bank is bound by the offer until 5 pm
+        correct: true
+        why: Clause 2/8/2.
+      - text: The offer was never valid, because email cannot be used
+        correct: false
+        why: Modern means are accepted (clause 2/8/1).
+      - text: The bank may withdraw only if the rate has moved
+        correct: false
+        why: No such exception is given.
+    explanation: "SS 1, clause 2/8/2: an offer for a stated period remains binding on the offeror during that period."
+
+  - id: SS01-L4-Q05
+    type: mcq
+    difficulty: hard
+    clause: "2/7/2"
+    section: way-2
+    prompt: A company's treasurer agrees an exchange with the bank by phone but has no authority to receive funds. For the exchange to be valid,
+    options:
+      - text: The treasurer must receive the money personally anyway
+        correct: false
+        why: She does not need to receive it herself.
+      - text: The company or another authorised agent must receive the countervalue before the principal parties part
+        correct: true
+        why: Clause 2/7/2.
+      - text: The money can be received by anyone within the week
+        correct: false
+        why: That would be deferment.
+      - text: The exchange is invalid, because only agents with authority to receive may contract
+        correct: false
+        why: An agent may contract without authority to receive (clause 2/7/2).
+    explanation: SS 1, clause 2/7/2 allows an agent to sell without authority to receive if the principal or another agent takes possession before the principals part.
+
+  - id: SS01-L4-Q06
+    type: mcq
+    difficulty: hard
+    clause: "2/8/2, 2/1/1"
+    section: offer-period
+    prompt: The company accepts the bank's offer at 3 pm. The bank credits the USD at once; the company pays the RM the next morning. What is the ruling?
+    options:
+      - text: Valid, because the offer and acceptance were within the offer period
+        correct: false
+        why: Possession by both sides is also required.
+      - text: Valid, because the bank delivered first
+        correct: false
+        why: One side alone is not enough.
+      - text: Invalid, because the RM side was deferred, so possession by both parties did not take place
+        correct: true
+        why: Clauses 2/8/2 and 2/1/1.
+      - text: Invalid, because offers by email are not allowed
+        correct: false
+        why: Email is an accepted means (clause 2/8/1).
+    explanation: The contract completes only with possession by both parties (SS 1, clause 2/8/2); deferring one side breaks clause 2/1/1.
+
+  - id: SS01-L4-Q07
+    type: mcq
+    difficulty: medium
+    clause: "2/7; Appendix B"
+    section: basis
+    prompt: Why is agency permitted in currency exchange?
+    options:
+      - text: Because agency is permitted in any act the principal could do personally
+        correct: true
+        why: SS 1, Appendix B.
+      - text: Because currency exchange has no conditions
+        correct: false
+        why: It has strict conditions.
+      - text: Because agents are always banks
+        correct: false
+        why: Any person may be an agent.
+      - text: Because possession is not needed when an agent is used
+        correct: false
+        why: Possession is still required.
+    explanation: A person may exchange currency personally, so may authorise another to do it (SS 1, Appendix B).
+
+  - id: SS01-L4-Q08
+    type: mcq
+    difficulty: easy
+    clause: "2/7/1"
+    section: way-1
+    prompt: Yusuf authorises his brother to exchange RM for USD for him, and to hand over and receive the money. The brother does it on the spot. This is
+    options:
+      - text: Not permitted, because only the owner may exchange currency
+        correct: false
+        why: Agency is permitted.
+      - text: Permitted under clause 2/7/1
+        correct: true
+        why: An agent may contract, receive and deliver.
+      - text: Permitted only if the brother is paid a fee
+        correct: false
+        why: A fee is not a condition.
+      - text: Permitted only if Yusuf is present
+        correct: false
+        why: The agent acts in his place.
+    explanation: SS 1, clause 2/7/1.
+
+  - id: SS01-L4-Q09
+    type: mcq
+    difficulty: hard
+    clause: "2/8/1; Appendix B"
+    section: basis
+    prompt: Which source does SS 1 cite for contracting through modern means of communication?
+    options:
+      - text: International Islamic Fiqh Academy Resolution No. 52 (3/6)
+        correct: true
+        why: Cited in SS 1, Appendix B.
+      - text: International Islamic Fiqh Academy Resolution No. 21 (9/3)
+        correct: false
+        why: That resolution concerns currencies as separate kinds.
+      - text: International Islamic Fiqh Academy Resolution No. 48 (1/9)
+        correct: false
+        why: That resolution concerns remittances.
+      - text: Al Baraka Seminar No. 9
+        correct: false
+        why: That seminar concerns partner guarantees.
+    explanation: SS 1, Appendix B cites IIFA Resolution No. 52 (3/6) for modern means of communication.
+
+  - id: SS01-L4-Q10
+    type: which_clause
+    difficulty: medium
+    clause: "2/7/3"
+    section: way-3
+    prompt: After an exchange contract is made, the parties authorise agents to receive the countervalues, and the agents complete this before the principals part. Which clause permits this?
+    options:
+      - text: Clause 2/7/1
+        correct: false
+        why: That covers an agent who contracts, receives and delivers.
+      - text: Clause 2/7/3
+        correct: true
+        why: Authorising possession after the contract, completed before the principals part.
+      - text: Clause 2/8/2
+        correct: false
+        why: That covers offers for a stated period.
+      - text: Clause 2/6/4
+        correct: false
+        why: That defines physical possession.
+    explanation: SS 1, clause 2/7/3.
+
+  - id: SS01-L4-Q11
+    type: scenario
+    difficulty: hard
+    clause: "2/7/3"
+    section: whose-parting
+    prompt: Two business owners agree an exchange of RM for USD in a meeting. Each sends his assistant to collect the money from the other's office. Both owners leave the meeting before the assistants collect anything. What is the ruling?
+    options:
+      - text: Valid, because agents may receive on behalf of the principals
+        correct: false
+        why: Agents may receive, but before the principals part.
+      - text: Invalid, because the principals parted before possession was completed
+        correct: true
+        why: Clause 2/7/3 and Appendix B.
+      - text: Valid, as long as the assistants collect the money the same day
+        correct: false
+        why: The deciding point is the principals' parting.
+      - text: Invalid, because assistants can never act as agents
+        correct: false
+        why: Anyone authorised can act as an agent.
+    explanation: Possession by agents must be completed before the principal parties part (SS 1, clause 2/7/3).

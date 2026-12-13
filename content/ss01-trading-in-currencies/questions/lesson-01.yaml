@@ -1,0 +1,220 @@
+standard: SS01
+lesson: 1
+status: in_review
+# One quiz attempt's worth. The full pool will add more per lesson.
+questions:
+  - id: SS01-L1-Q01
+    type: true_false
+    difficulty: medium
+    clause: "2/1/1, 2/1/3, 2/1/4"
+    section: condition-1
+    prompt: If both currencies are received on the spot, the exchange is valid whatever else the contract says.
+    answer: false
+    explanation: Possession is only one of five conditions. An option clause (SS 1, clause 2/1/3) or a monopoly aim (clause 2/1/4) still makes the exchange invalid.
+
+  - id: SS01-L1-Q02
+    type: true_false
+    difficulty: hard
+    clause: "2/1/1"
+    section: condition-1
+    prompt: Constructive possession (qabḍ ḥukmī) satisfies the "hand to hand" requirement just as physical possession does.
+    answer: true
+    explanation: Possession may be actual or constructive (SS 1, clause 2/1/1). Appendix B explains that the Shari'ah set no single method of possession, so custom decides.
+
+  - id: SS01-L1-Q03
+    type: true_false
+    difficulty: medium
+    clause: "Section 1 (Scope)"
+    section: scope-not-covered
+    prompt: Transferring a USD debt from one debtor to another, with no currency exchanged, falls outside SS 1.
+    answer: true
+    explanation: Debt transfers that involve no currency exchange are excluded from SS 1 (Section 1, Scope).
+
+  - id: SS01-L1-Q04
+    type: mcq
+    difficulty: hard
+    clause: "Section 1 (Scope)"
+    section: scope-covered
+    prompt: Which situation falls within the scope of SS 1?
+    options:
+      - text: Transferring an RM debt to a new debtor, in RM
+        correct: false
+        why: Debt transfers with no currency exchange are excluded.
+      - text: Discounting a bill of exchange
+        correct: false
+        why: Discounting bills of exchange is explicitly excluded.
+      - text: Two companies settling debts they owe each other, one in RM and one in USD, by exchanging them
+        correct: true
+        why: Exchanging currencies to settle mutual debts is covered.
+      - text: Valuing the craftsmanship when selling gold bracelets
+        correct: false
+        why: The effect of goldsmithery in selling gold and silver is excluded.
+    explanation: SS 1 covers exchanging currencies to settle debts owed by the parties; the other three are listed as not covered (Section 1, Scope).
+
+  - id: SS01-L1-Q05
+    type: mcq
+    difficulty: hard
+    clause: "2/1/2; Appendix B"
+    section: basis
+    prompt: Why may RM and USD be exchanged in unequal amounts, but not RM for RM?
+    options:
+      - text: Because paper money is not a ribawi item at all
+        correct: false
+        why: Paper money is treated like gold and silver, so it is a ribawi item.
+      - text: Because each country's currency is treated as a separate kind, and different kinds may be exchanged unequally
+        correct: true
+        why: International Islamic Fiqh Academy Resolution No. 21 (9/3), cited in Appendix B.
+      - text: Because exchange rates are set by central banks
+        correct: false
+        why: Who sets the rate is not the reason for the ruling.
+      - text: Because unequal exchange is allowed whenever both parties agree
+        correct: false
+        why: Agreement cannot make an unequal same-currency exchange valid.
+    explanation: Each country's currency is a separate kind, like gold and silver; same kind requires equality, different kinds do not (SS 1, Appendix B).
+
+  - id: SS01-L1-Q06
+    type: mcq
+    difficulty: medium
+    clause: "2/1/1"
+    section: condition-1
+    prompt: A customer exchanges RM for USD in a banking app. The RM is debited and the USD credited instantly, and he can use it at once. He never touches cash. Is this valid?
+    options:
+      - text: No, because physical cash must change hands
+        correct: false
+        why: Constructive possession is accepted.
+      - text: No, because online exchange is not covered by SS 1
+        correct: false
+        why: Modern means of communication are within the scope.
+      - text: Yes, because constructive possession took place on the spot
+        correct: true
+        why: Instant, usable credit is constructive possession.
+      - text: Yes, but only if the amounts are equal
+        correct: false
+        why: The currencies differ, so the amounts may differ.
+    explanation: Possession may be actual or constructive (SS 1, clause 2/1/1); an instant usable credit counts.
+
+  - id: SS01-L1-Q07
+    type: mcq
+    difficulty: hard
+    clause: "2/1/3"
+    section: condition-3
+    prompt: RM 4,700 is exchanged for USD 1,000. Both sides are handed over immediately, but the contract lets the customer cancel within 24 hours. What is the ruling?
+    options:
+      - text: Valid, since possession took place on the spot
+        correct: false
+        why: Possession alone is not enough; all conditions must be met.
+      - text: Valid, since the cancellation right protects the customer
+        correct: false
+        why: A protective purpose does not permit a conditional option.
+      - text: Invalid, because a conditional option is not allowed in currency exchange, even when possession happened
+        correct: true
+        why: Clause 2/1/3 forbids options and deferment clauses.
+      - text: Invalid, because the amounts are unequal
+        correct: false
+        why: Different currencies may be exchanged in unequal amounts.
+    explanation: SS 1, clause 2/1/3 forbids any conditional option (khiyār al-sharṭ) in currency exchange.
+
+  - id: SS01-L1-Q08
+    type: mcq
+    difficulty: medium
+    clause: "2/1/2"
+    section: same-vs-different
+    prompt: The rule requiring equal amounts in a same-currency exchange mainly prevents
+    options:
+      - text: Riba al-faḍl (excess in exchanging the same kind)
+        correct: true
+        why: Equality prevents excess within the same kind.
+      - text: Riba al-nasī'ah (riba through delay)
+        correct: false
+        why: The on-the-spot rule prevents delay.
+      - text: Gharar (excessive uncertainty)
+        correct: false
+        why: Gharar is a different prohibition (SS 31).
+      - text: Iḥtikār (monopoly)
+        correct: false
+        why: Monopoly is covered by clause 2/1/4.
+    explanation: Equal amounts prevent riba al-faḍl; receiving on the spot prevents riba al-nasī'ah.
+
+  - id: SS01-L1-Q09
+    type: mcq
+    difficulty: hard
+    clause: "2/1/5"
+    section: condition-5
+    prompt: An investor buys RM/USD futures and fully intends to take delivery on the due date. Under SS 1,
+    options:
+      - text: It is allowed, since he intends real delivery
+        correct: false
+        why: Intention to deliver does not remove the delay.
+      - text: It is allowed, if done through an Islamic bank
+        correct: false
+        why: The institution does not change the ruling.
+      - text: It is not allowed, because currency transactions must not be made in forward or futures markets
+        correct: true
+        why: Clause 2/1/5.
+      - text: It is allowed, if the futures are bought and sold on the same day
+        correct: false
+        why: Trading futures within a day is still futures dealing.
+    explanation: SS 1, clause 2/1/5 forbids currency transactions in forward or futures markets.
+
+  - id: SS01-L1-Q10
+    type: mcq
+    difficulty: easy
+    clause: "2/1/2"
+    section: condition-2
+    prompt: An exchange counter takes an RM 100 note and gives back RM 99 in coins, keeping RM 1 as a "fee". Which statement is correct?
+    options:
+      - text: Valid, since the difference is very small
+        correct: false
+        why: Any difference in a same-currency exchange is excess.
+      - text: Valid, since notes and coins are different forms
+        correct: false
+        why: Notes and coins of the same currency are the same kind.
+      - text: Invalid, because same-currency exchange must be equal; any fee should be for a separate, real service
+        correct: true
+        why: Clause 2/1/2.
+      - text: Valid, if the customer agrees
+        correct: false
+        why: Consent does not make excess permissible.
+    explanation: SS 1, clause 2/1/2 requires equal amounts in a same-currency exchange, even notes for coins.
+
+  - id: SS01-L1-Q11
+    type: which_clause
+    difficulty: medium
+    clause: "2/1/1, 2/1/3"
+    section: condition-3
+    prompt: A money changer gives a tourist USD 200 immediately, but agrees that the tourist will pay the RM that evening at the hotel. Which clauses are broken?
+    options:
+      - text: Clauses 2/1/1 and 2/1/3
+        correct: true
+        why: Both sides were not received before parting, and one side is deferred.
+      - text: Clause 2/1/2 only
+        correct: false
+        why: Equality applies only to the same currency.
+      - text: Clause 2/1/4 only
+        correct: false
+        why: There is no monopoly here.
+      - text: Clause 2/1/5 only
+        correct: false
+        why: This is a private deal, not a futures market.
+    explanation: Possession before parting (SS 1, clause 2/1/1) failed, and the RM payment is deferred (clause 2/1/3).
+
+  - id: SS01-L1-Q12
+    type: scenario
+    difficulty: hard
+    clause: "2/1/1, 2/1/3"
+    section: condition-1
+    prompt: A company in Kuala Lumpur agrees by phone with its bank to exchange RM 470,000 for USD 100,000. The bank credits the USD to the company's account immediately, and the company can use it. The company says, "We'll transfer the RM tomorrow morning." What is the ruling?
+    options:
+      - text: Valid, because the bank delivered its side immediately
+        correct: false
+        why: Both sides must be received, not one.
+      - text: Valid, because phone contracts are treated like face-to-face contracts
+        correct: false
+        why: True for the contract, but possession is still required from both sides.
+      - text: Invalid, because the RM side is deferred; it becomes valid if the RM is debited at the same time
+        correct: true
+        why: Clauses 2/1/1 and 2/1/3.
+      - text: Invalid, because currency cannot be exchanged by phone
+        correct: false
+        why: Modern means of communication are allowed (Lesson 4).
+    explanation: Only one side was received; the RM is deferred (SS 1, clauses 2/1/1 and 2/1/3). Debiting the RM at the same time, for example from the company's account at the same bank, would make it valid.

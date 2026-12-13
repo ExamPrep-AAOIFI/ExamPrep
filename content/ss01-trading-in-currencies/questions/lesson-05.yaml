@@ -1,0 +1,198 @@
+standard: SS01
+lesson: 5
+status: in_review
+questions:
+  - id: SS01-L5-Q01
+    type: true_false
+    difficulty: medium
+    clause: "2/9/1"
+    section: promises
+    prompt: A binding promise from one party only, to sell currency to the other later, is permitted.
+    answer: true
+    explanation: SS 1, clause 2/9/1 permits a promise from one party, even if it is binding.
+
+  - id: SS01-L5-Q02
+    type: true_false
+    difficulty: hard
+    clause: "2/9/1"
+    section: promises
+    prompt: A binding bilateral promise to exchange currencies becomes permissible when its purpose is hedging against devaluation.
+    answer: false
+    explanation: SS 1, clause 2/9/1 forbids a binding bilateral promise even for hedging.
+
+  - id: SS01-L5-Q03
+    type: true_false
+    difficulty: medium
+    clause: "2/9/3"
+    section: guarantees
+    prompt: No one may ever guarantee a Musharakah against currency losses.
+    answer: false
+    explanation: A third party may volunteer a guarantee, provided it is not stated in the contract (SS 1, clause 2/9/3).
+
+  - id: SS01-L5-Q04
+    type: mcq
+    difficulty: hard
+    clause: "2/9/1; Appendix B"
+    section: promises
+    prompt: Why is a binding bilateral promise to exchange currencies forbidden?
+    options:
+      - text: Because binding promises from both sides are equivalent to a contract, and possession does not follow at once
+        correct: true
+        why: SS 1, Appendix B.
+      - text: Because all promises in Islamic finance are forbidden
+        correct: false
+        why: Unilateral promises are permitted.
+      - text: Because banks cannot make promises
+        correct: false
+        why: Banks commonly make unilateral promises.
+      - text: Because the exchange rate may change
+        correct: false
+        why: Rate change is not the reason given.
+    explanation: Binding promises from both parties work like a contract with deferred possession (SS 1, Appendix B).
+
+  - id: SS01-L5-Q05
+    type: mcq
+    difficulty: medium
+    clause: "2/9/1"
+    section: promises
+    prompt: Which arrangement is permitted?
+    options:
+      - text: Bank and customer both sign binding promises to exchange USD for RM in 3 months at today's rate
+        correct: false
+        why: A binding bilateral promise is forbidden.
+      - text: Only the bank gives a binding promise to sell USD if the customer asks; the exchange then happens on the spot
+        correct: true
+        why: A unilateral binding promise is permitted.
+      - text: A forward contract to exchange USD for RM in 3 months
+        correct: false
+        why: Forwards are forbidden (clause 2/2).
+      - text: A binding bilateral promise, provided it is only for hedging
+        correct: false
+        why: The purpose does not change the ruling.
+    explanation: "SS 1, clause 2/9/1: only a binding promise from both sides is forbidden."
+
+  - id: SS01-L5-Q06
+    type: mcq
+    difficulty: hard
+    clause: "2/9/2"
+    section: parallel
+    prompt: A bank says, "We will buy your USD 50,000 today on condition that you buy it back from us in 6 months at RM 4.75." Which defect does this contain?
+    options:
+      - text: One currency exchange is made conditional on another
+        correct: true
+        why: Clause 2/9/2 (b).
+      - text: The amounts are unequal
+        correct: false
+        why: Different currencies may be unequal.
+      - text: The bank is not allowed to buy USD
+        correct: false
+        why: Spot purchases are permitted.
+      - text: There is no defect
+        correct: false
+        why: This is a forbidden parallel purchase and sale.
+    explanation: Parallel purchase and sale is not permissible; here one exchange is conditional on another (SS 1, clause 2/9/2 (b)).
+
+  - id: SS01-L5-Q07
+    type: mcq
+    difficulty: hard
+    clause: "2/9/3"
+    section: guarantees
+    prompt: In a Mudarabah investing in USD assets, which guarantee against currency loss is permitted?
+    options:
+      - text: The managing partner guarantees the investor's capital against a fall in the dollar
+        correct: false
+        why: A partner may not guarantee the other against currency risk.
+      - text: The investor guarantees the manager against currency loss
+        correct: false
+        why: Neither party may guarantee the other.
+      - text: An unrelated company volunteers to cover currency losses, and the contract does not mention it
+        correct: true
+        why: Clause 2/9/3.
+      - text: The guarantee is written into the contract and given by a third party
+        correct: false
+        why: The guarantee must not be stated in the contract.
+    explanation: "SS 1, clause 2/9/3: only a voluntary third-party guarantee not stated in the contract is permitted."
+
+  - id: SS01-L5-Q08
+    type: mcq
+    difficulty: medium
+    clause: "2/9/2"
+    section: parallel
+    prompt: Which is NOT one of the defects listed for parallel purchase and sale of currencies?
+    options:
+      - text: No delivery of the currencies, so it becomes a deferred sale
+        correct: false
+        why: This is listed in clause 2/9/2 (a).
+      - text: One exchange made conditional on another
+        correct: false
+        why: This is listed in clause 2/9/2 (b).
+      - text: A binding bilateral promise
+        correct: false
+        why: This is listed in clause 2/9/2 (c).
+      - text: The exchange rate being higher than the market rate
+        correct: true
+        why: This is not one of the listed defects.
+    explanation: "SS 1, clause 2/9/2 lists three defects: no delivery, a linking condition, and a binding bilateral promise."
+
+  - id: SS01-L5-Q09
+    type: mcq
+    difficulty: medium
+    clause: "2/9/3; Appendix B"
+    section: basis
+    prompt: Which source does SS 1 cite for forbidding a partner's guarantee against currency risk?
+    options:
+      - text: Al Baraka Seminar No. 9 (9/5)
+        correct: true
+        why: Cited in SS 1, Appendix B.
+      - text: International Islamic Fiqh Academy Resolution No. 52 (3/6)
+        correct: false
+        why: That concerns modern means of communication.
+      - text: Al Baraka Seminar No. 12, Fatwa (12/6)
+        correct: false
+        why: That concerns card payment slips.
+      - text: International Islamic Fiqh Academy Resolution No. 48 (1/9)
+        correct: false
+        why: That concerns remittances.
+    explanation: SS 1, Appendix B cites the ninth Al Baraka Seminar for this prohibition.
+
+  - id: SS01-L5-Q10
+    type: which_clause
+    difficulty: medium
+    clause: "2/9/3"
+    section: guarantees
+    prompt: Two Musharakah partners add a clause in which one partner covers the other's losses if the ringgit falls. Which clause does this break?
+    options:
+      - text: Clause 2/9/1
+        correct: false
+        why: That clause covers promises.
+      - text: Clause 2/9/2
+        correct: false
+        why: That clause covers parallel deals.
+      - text: Clause 2/9/3
+        correct: true
+        why: A partner may not guarantee a partner against currency risk.
+      - text: Clause 2/12/2
+        correct: false
+        why: That clause covers conditional loans.
+    explanation: SS 1, clause 2/9/3.
+
+  - id: SS01-L5-Q11
+    type: scenario
+    difficulty: hard
+    clause: "2/9/1"
+    section: promises
+    prompt: An importer wants certainty about next quarter's USD cost. Its bank offers two options. Option 1 - both sign binding promises to exchange at RM 4.70 in 3 months. Option 2 - the bank alone gives a binding promise to sell USD at RM 4.70 if the importer asks, and the exchange is then done on the spot. Which is permissible?
+    options:
+      - text: Both options
+        correct: false
+        why: Option 1 is a binding bilateral promise.
+      - text: Option 1 only
+        correct: false
+        why: Option 1 is forbidden.
+      - text: Option 2 only
+        correct: true
+        why: A unilateral binding promise is permitted; a bilateral one is not.
+      - text: Neither option
+        correct: false
+        why: Option 2 is permitted.
+    explanation: SS 1, clause 2/9/1 forbids binding bilateral promises but permits unilateral ones, even if binding.
