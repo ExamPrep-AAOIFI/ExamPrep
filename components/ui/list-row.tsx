@@ -74,6 +74,7 @@ export function ListRow({
   body,
   external = false,
   chevron = true,
+  onSelect,
   className,
 }: {
   /** Without href the row is plain text (no chevron). */
@@ -89,6 +90,8 @@ export function ListRow({
   body?: React.ReactNode;
   external?: boolean;
   chevron?: boolean;
+  /** Client components only: the row is a button (e.g. opens a sheet). */
+  onSelect?: () => void;
   className?: string;
 }) {
   const content = (
@@ -102,7 +105,7 @@ export function ListRow({
         {body ? <span className="mt-1.5 block text-[0.9375rem] leading-relaxed">{body}</span> : null}
       </span>
       {trailing ? <span className="shrink-0">{trailing}</span> : null}
-      {href && chevron ? (
+      {(href || onSelect) && chevron ? (
         <ChevronRight
           aria-hidden
           className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5"
@@ -124,6 +127,14 @@ export function ListRow({
             {content}
           </Link>
         )
+      ) : onSelect ? (
+        <button
+          type="button"
+          onClick={onSelect}
+          className={cn(rowClass, "group w-full text-left transition-colors hover:bg-secondary/40")}
+        >
+          {content}
+        </button>
       ) : (
         <div className={rowClass}>{content}</div>
       )}

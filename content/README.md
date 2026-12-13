@@ -15,6 +15,34 @@ content/
       lesson-01.yaml … lesson-06.yaml
 ```
 
+## Contents (`contents:` in `standard.yaml`)
+
+The standard page shows a Contents list in the order of the AAOIFI standard.
+Labels are our own words; each entry points to the card that teaches it:
+
+```yaml
+contents:
+  preface:
+    - { label: "What the standard is for", clause: "Preface", lesson: 1, card: purpose-of-the-standard }
+  statement:
+    - section: 1
+      title: Scope of the standard
+      items:
+        - { label: "...", clause: "Section 1", lesson: 1, card: scope-what-ss-1-covers }
+    - section: 2
+      title: Shari'ah rules
+      items:
+        - { label: "...", clause: "2/1/1", lesson: 1, card: condition-1-... }
+  adoption: [...]
+  appendix_a: [...]   # brief history of the standard
+  appendix_b: [...]   # the Shari'ah basis
+```
+
+`card` is the card's key: the id of its first `##` heading (lower case,
+hyphens, punctuation removed). The build fails if an entry of a published
+standard names a lesson or card that doesn't exist. Rename the key here when
+you rename a heading.
+
 ## Lesson files (`lesson-NN.md`)
 
 Markdown with YAML front matter: `id`, `standard`, `order`, `title`, `covers` (clauses), `status`, `goals`.

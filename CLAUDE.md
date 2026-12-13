@@ -409,8 +409,18 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
 ### Navigation and notices
 
 - Main nav: Home · Learn · Practice · Challenge · Profile, from
-  `getMainNav()` in `lib/navigation.ts`. Learn (`/learn`) lists the
-  standards; each standard's page holds its lessons, key points and terms.
+  `getMainNav()` in `lib/navigation.ts`. Learn (`/learn`) is the full
+  catalogue (`content/catalogue.yaml`, `getCatalogue()` in
+  `lib/content/catalogue.ts`; `CatalogueBrowser` in `components/learn/`):
+  available standards open their page ("6 lessons · In progress", statuses
+  from `getLearningOverview()` in `lib/learning/overview.ts`, inside
+  `<Suspense>`); the rest are greyed "Coming soon" rows that open a small
+  sheet and never a lesson. Search by number or title, and filter chips.
+  Each standard's page holds its lessons, Contents, key points and terms.
+- Home (`app/page.tsx`): signed-in students see "Assalamu alaikum, <first
+  name>", Continue learning, Today (`TodayCard`: minutes vs daily goal,
+  streak, reviews due) and Overall progress; the big banner is only for
+  signed-out visitors. No standards list on Home.
   Practice is described in "Practice" below; Challenge is a "Coming soon"
   screen (`components/coming-soon.tsx`).
   `components/main-nav.tsx` shows them as a bottom tab bar below `lg` and
@@ -442,6 +452,13 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   prerender only published content; use `atLeastOne()`
   (`lib/content/lesson-page.ts`) in any `generateStaticParams` that can be
   empty (Cache Components refuses an empty list).
+- Contents: `contents:` in `standard.yaml` (preface, statement sections,
+  adoption, appendix_a, appendix_b; each entry has our own label, clause,
+  lesson and card key). `lib/content/contents.ts` reads it; the standard page
+  shows it (`components/learn/standard-contents.tsx`) with a check once the
+  lesson is passed. `checkContents()` runs when the standard pages
+  prerender and fails the build if an entry of a published standard points
+  to a missing lesson or card.
 - Lesson Markdown is rendered on the server by `LessonMarkdown`; the remark
   plugin `lib/content/remark-lesson.ts` turns `> [!type]` blocks into
   callouts, adds heading ids and wraps Arabic text.
