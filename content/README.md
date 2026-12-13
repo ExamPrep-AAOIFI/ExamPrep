@@ -99,3 +99,12 @@ One card per term: `term`, `search` (plain spellings for search), `arabic`, `cat
 ## Copyright
 
 Never copy AAOIFI text. Write in our own words and cite clauses. Never add the standards PDF to this repository.
+
+## Standards catalogue
+
+`content/catalogue.yaml` lists all 61 AAOIFI Shari'ah Standards (number, English
+title, Arabic title where known, title source, edition, and notes on possible
+revisions). It holds titles only, never standard text. The Learn tab shows every
+entry: standards with a published folder in `content/` open normally; the rest
+show as "Coming soon". Titles marked `title_source: our_translation` should be
+replaced with AAOIFI's official English titles when available.
