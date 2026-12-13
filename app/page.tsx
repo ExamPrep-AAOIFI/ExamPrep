@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { Suspense } from "react";
+
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -6,6 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { getCurrentUser } from "@/lib/auth/profile";
 
 export default function Home() {
   return (
@@ -20,11 +24,40 @@ export default function Home() {
           </CardDescription>
         </CardHeader>
         <CardContent className="md:px-10">
-          <Button size="lg" className="h-12 w-full text-base">
-            Start learning
-          </Button>
+          {/* Who is signed in is only known per request, so it streams in. */}
+          <Suspense fallback={<div className="h-12" aria-hidden />}>
+            <AccountActions />
+          </Suspense>
         </CardContent>
       </Card>
     </main>
+  );
+}
+
+async function AccountActions() {
+  const user = await getCurrentUser();
+
+  if (user) {
+    return (
+      <div className="grid gap-4">
+        <p className="text-lg font-medium [overflow-wrap:anywhere]">
+          Hi, {user.displayName}
+        </p>
+        <Button asChild size="lg" className="h-12 w-full text-base">
+          <Link href="/profile">Profile</Link>
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="grid gap-3 sm:grid-cols-2">
+      <Button asChild size="lg" className="h-12 w-full text-base">
+        <Link href="/login">Log in</Link>
+      </Button>
+      <Button asChild variant="outline" size="lg" className="h-12 w-full text-base">
+        <Link href="/signup">Sign up</Link>
+      </Button>
+    </div>
   );
 }
