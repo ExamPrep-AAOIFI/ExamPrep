@@ -93,3 +93,16 @@ export function reportTarget(r: AdminReport): { what: string; href: string } {
 export function reportStandardLabel(slug: string): string {
   return getStandard(slug)?.label ?? slug;
 }
+
+/** The editor page for the reported place ("Fix this"), with the report preselected. */
+export function reportEditHref(r: AdminReport): string | null {
+  if (r.questionId && r.lesson) return adminRoutes.editQuestion(r.standard, r.lesson, r.questionId, r.id);
+  if (r.termId) return adminRoutes.editTerm(r.standard, r.termId, r.id);
+  if (r.keyPoint) {
+    const index = getKeyPoints(r.standard)?.sections.findIndex((s) => s.title === r.keyPoint) ?? -1;
+    return index >= 0 ? adminRoutes.editKeyPoint(r.standard, index, r.id) : adminRoutes.contentStandard(r.standard);
+  }
+  if (r.cardKey && r.lesson) return adminRoutes.editCard(r.standard, r.lesson, r.cardKey, r.id);
+  if (r.lesson) return adminRoutes.contentLesson(r.standard, r.lesson);
+  return getStandard(r.standard) ? adminRoutes.contentStandard(r.standard) : null;
+}

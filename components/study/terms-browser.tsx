@@ -183,16 +183,19 @@ export function TermsBrowser({
   );
 }
 
-function TermCard({
+export function TermCard({
   term,
   standard,
   standardLabel,
   onShowTerm,
+  preview = false,
 }: {
   term: Term;
   standard: string;
   standardLabel: string;
   onShowTerm: (name: string) => void;
+  /** The admin editor's preview: no Report button. */
+  preview?: boolean;
 }) {
   return (
     <article className="flex w-full flex-col gap-4 rounded-lg border border-border bg-card p-5 shadow-soft md:p-6">
@@ -250,18 +253,20 @@ function TermCard({
           ) : null}
         </footer>
       ) : null}
-      <div
-        className={cn(
-          "-mb-2 flex justify-end",
-          term.clauses.length > 0 || term.related.length > 0 ? "-mt-2" : "mt-auto",
-        )}
-      >
-        <ReportButton
-          className="-mr-2"
-          where={term.term}
-          location={{ kind: "term", standard, termId: term.id }}
-        />
-      </div>
+      {preview ? null : (
+        <div
+          className={cn(
+            "-mb-2 flex justify-end",
+            term.clauses.length > 0 || term.related.length > 0 ? "-mt-2" : "mt-auto",
+          )}
+        >
+          <ReportButton
+            className="-mr-2"
+            where={term.term}
+            location={{ kind: "term", standard, termId: term.id }}
+          />
+        </div>
+      )}
     </article>
   );
 }

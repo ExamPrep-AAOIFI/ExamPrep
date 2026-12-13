@@ -1,0 +1,29 @@
+import type { Metadata } from "next";
+import { Suspense } from "react";
+
+import { PageShell } from "@/components/ui/page";
+import { requireStaff } from "@/lib/admin/auth";
+
+import { AdminLoading } from "../../../../loading-text";
+import { EditorPage } from "../../../editor-page";
+
+export const metadata: Metadata = { title: "Edit term" };
+
+type Props = PageProps<"/admin/content/[standard]/terms/[id]">;
+
+export default function EditTermPage({ params, searchParams }: Props) {
+  return (
+    <PageShell width="wide">
+      <Suspense fallback={<AdminLoading />}>
+        <Editor params={params} searchParams={searchParams} />
+      </Suspense>
+    </PageShell>
+  );
+}
+
+async function Editor({ params, searchParams }: Props) {
+  await requireStaff();
+  const { standard, id } = await params;
+  const { report } = await searchParams;
+  return <EditorPage target={{ kind: "term", standard, id: decodeURIComponent(id) }} report={report} />;
+}

@@ -194,16 +194,31 @@ const components: Components = {
   },
 };
 
+/** For the editor's live preview: cards render as plain sections (no deck). */
+const previewComponents: Components = {
+  ...components,
+  section({ node, children, ...props }) {
+    void node;
+    const p = { ...(props as Record<string, unknown>) };
+    delete p["data-card"];
+    delete p["data-index"];
+    return <section {...(p as React.ComponentProps<"section">)}>{children}</section>;
+  },
+};
+
 /**
  * Renders a lesson's Markdown on the server, with our styled blocks. The
- * lesson is grouped into cards, so it must sit inside a <CardDeck>.
+ * lesson is grouped into cards, so it must sit inside a <CardDeck>, except
+ * with `preview` (the admin editor), where each card is a plain section.
  */
 export function LessonMarkdown({
   markdown,
   className,
+  preview = false,
 }: {
   markdown: string;
   className?: string;
+  preview?: boolean;
 }) {
   return (
     <div
@@ -212,7 +227,7 @@ export function LessonMarkdown({
         className,
       )}
     >
-      <Markdown remarkPlugins={[remarkGfm, remarkLesson]} components={components}>
+      <Markdown remarkPlugins={[remarkGfm, remarkLesson]} components={preview ? previewComponents : components}>
         {markdown}
       </Markdown>
     </div>

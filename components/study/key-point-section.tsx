@@ -8,11 +8,14 @@ export function KeyPointSectionCard({
   number,
   title,
   points,
+  preview = false,
 }: {
   slug: string;
   number: number;
   title: string;
   points: string[];
+  /** The admin editor's preview: no Report button. */
+  preview?: boolean;
 }) {
   const id = `kp-${number}`;
   return (
@@ -29,12 +32,12 @@ export function KeyPointSectionCard({
             <ClauseText text={title} />
           </span>
         </h2>
-        <ReportButton
+        {preview ? null : <ReportButton
           compact
           className="-mt-1 -mr-2 shrink-0"
           where={`Key points: ${title}`}
           location={{ kind: "keyPoint", standard: slug, keyPoint: title }}
-        />
+        />}
       </div>
       <ul className="mt-3 space-y-2.5">
         {points.map((point) => (
