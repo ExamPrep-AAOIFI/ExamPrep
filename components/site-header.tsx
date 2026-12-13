@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 
 import { BrandMark } from "@/components/brand-mark";
 import { HeaderNav } from "@/components/main-nav";
@@ -20,7 +21,9 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
           <BrandMark />
           StudyHub
         </Link>
-        <HeaderNav items={nav} />
+        <Suspense fallback={null}>
+          <HeaderNav items={nav} />
+        </Suspense>
       </div>
     </header>
   );

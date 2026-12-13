@@ -2,14 +2,14 @@ import { ArrowRight, Languages, ListChecks } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+
+import { StandardPath, StandardPathView } from "@/components/learning/standard-path";
 
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Arabic } from "@/components/study/arabic";
 import { BackLink } from "@/components/study/back-link";
-import { LessonCard } from "@/components/study/lesson-card";
 import { PageHeader } from "@/components/study/page-header";
-import { ProgressMeter } from "@/components/study/progress-meter";
 import { StatusBadge } from "@/components/study/status-badge";
 import {
   getKeyPoints,
@@ -82,48 +82,10 @@ export default async function StandardPage({
         }
       />
 
-      <section
-        aria-label="Your progress"
-        className="mt-8 grid gap-6 rounded-xl border border-border bg-card p-5 shadow-soft sm:grid-cols-2 sm:gap-8 md:p-6"
-      >
-        <ProgressMeter
-          label="Learned"
-          value={0}
-          description="Lessons you have read to the end."
-        />
-        <ProgressMeter
-          label="Mastery"
-          tone="gold"
-          value={0}
-          description="How well you answer the lesson quizzes."
-        />
-      </section>
-
-      {lessons.length > 0 ? (
-        <Button asChild size="lg" className="mt-6 w-full sm:w-auto">
-          <Link href={routes.lesson(slug, 1)}>
-            Start Lesson 1
-            <ArrowRight aria-hidden />
-          </Link>
-        </Button>
-      ) : null}
-
-      <section aria-labelledby="lessons-heading" className="mt-14">
-        <h2 id="lessons-heading" className="text-2xl font-semibold tracking-tight">
-          Lessons
-        </h2>
-        <ol className="mt-5 grid gap-4">
-          {lessons.map((lesson, i) => (
-            <li key={lesson.id}>
-              <LessonCard
-                href={routes.lesson(slug, i + 1)}
-                position={i + 1}
-                lesson={lesson}
-              />
-            </li>
-          ))}
-        </ol>
-      </section>
+      {/* Progress and statuses are per student, so they stream in. */}
+      <Suspense fallback={<StandardPathView slug={slug} lessons={lessons} />}>
+        <StandardPath slug={slug} lessons={lessons} />
+      </Suspense>
 
       <section aria-labelledby="revise-heading" className="mt-14">
         <h2 id="revise-heading" className="text-2xl font-semibold tracking-tight">

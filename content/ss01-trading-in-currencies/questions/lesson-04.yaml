@@ -1,6 +1,18 @@
 standard: SS01
 lesson: 4
 status: in_review
+# Where each question's `section` is taught: the lesson heading id (the card
+# a student is sent back to after a wrong answer).
+sections:
+  agency: agency-in-currency-exchange
+  way-1: the-three-forms-of-agency
+  way-2: the-three-forms-of-agency
+  way-3: the-three-forms-of-agency
+  whose-parting: whose-parting-counts
+  distance: contracting-at-a-distance
+  offer-period: an-offer-open-for-a-stated-period
+  basis: summary-table-and-shariah-basis
+
 questions:
   - id: SS01-L4-Q01
     type: true_false

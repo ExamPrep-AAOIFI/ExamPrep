@@ -1,6 +1,18 @@
 standard: SS01
 lesson: 2
 status: in_review
+# Where each question's `section` is taught: the lesson heading id (the card
+# a student is sent back to after a wrong answer).
+sections:
+  forward: what-is-a-forward-contract
+  forward-ruling: the-ruling-forward-contracts-are-prohibited
+  hedging: what-is-hedging-and-is-it-permitted
+  forward-for-hedging: hedging-does-not-make-a-forward-permissible
+  method-a: permitted-method-a-back-to-back-interest-free-loans
+  method-b: permitted-method-b-earn-the-currency-you-owe
+  instalments: paying-instalments-in-another-currency
+  basis: summary-table-and-shariah-basis
+
 questions:
   - id: SS01-L2-Q01
     type: true_false

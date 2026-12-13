@@ -1,6 +1,13 @@
 import { Clock, Target } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
+
+import {
+  LessonPreviewBadge,
+  LessonPreviewNotice,
+  LessonQuizPanel,
+} from "@/components/learning/lesson-access";
 
 import {
   CardDeck,
@@ -70,6 +77,10 @@ export default async function LessonPage({
   // the lesson's own overview card (exam focus, links) follows.
   const overview = (
     <>
+      {/* Per-student parts of this static page stream in. */}
+      <Suspense fallback={null}>
+        <LessonPreviewNotice slug={slug} position={position} />
+      </Suspense>
       <header className="space-y-4">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
           <span className="font-semibold tracking-[0.12em] text-primary uppercase">
@@ -125,11 +136,25 @@ export default async function LessonPage({
   );
 
   return (
-    <CardDeck cards={lesson.cards} overview={overview} next={nextLink}>
+    <CardDeck
+      cards={lesson.cards}
+      overview={overview}
+      quiz={
+        <Suspense fallback={null}>
+          <LessonQuizPanel slug={slug} position={position} />
+        </Suspense>
+      }
+      next={nextLink}
+    >
       <LessonTopBar
         backHref={routes.standard(slug)}
         backLabel={standard.label}
         title={lesson.title}
+        badge={
+          <Suspense fallback={null}>
+            <LessonPreviewBadge slug={slug} position={position} />
+          </Suspense>
+        }
         toc={lesson.toc}
         articleId={ARTICLE_ID}
       />
