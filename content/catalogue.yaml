@@ -1,0 +1,330 @@
+# Catalogue of all AAOIFI Shari'ah Standards, for the Learn tab.
+# Titles only (factual names), never standard text.
+# SS 1-54: AAOIFI Shari'ah Standards, English, 2015 edition (table of contents).
+# SS 55-61: AAOIFI's official website list (December 2026). English titles marked
+#   title_source: our_translation were translated by us from the Arabic; replace them
+#   with AAOIFI's official English titles when available.
+# A standard is available to students only when content/ has its folder and it is published;
+# every other entry shows as "Coming soon".
+
+standards:
+  - number: 1
+    id: SS01
+    title: "Trading in Currencies"
+    arabic_title: "المتاجرة في العملات"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 2
+    id: SS02
+    title: "Debit Card, Charge Card and Credit Card"
+    title_source: aaoifi_2015
+    edition: 2015
+    note: "Possibly revised by SS 61 (Payment Cards). To confirm before writing."
+  - number: 3
+    id: SS03
+    title: "Procrastinating Debtor"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 4
+    id: SS04
+    title: "Settlement of Debt by Set-Off"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 5
+    id: SS05
+    title: "Guarantees"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 6
+    id: SS06
+    title: "Conversion of a Conventional Bank to an Islamic Bank"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 7
+    id: SS07
+    title: "Hawalah"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 8
+    id: SS08
+    title: "Murabahah"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 9
+    id: SS09
+    title: "Ijarah and Ijarah Muntahia Bittamleek"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 10
+    id: SS10
+    title: "Salam and Parallel Salam"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 11
+    id: SS11
+    title: "Istisna'a and Parallel Istisna'a"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 12
+    id: SS12
+    title: "Sharikah (Musharakah) and Modern Corporations"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 13
+    id: SS13
+    title: "Mudarabah"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 14
+    id: SS14
+    title: "Documentary Credit"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 15
+    id: SS15
+    title: "Ju'alah"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 16
+    id: SS16
+    title: "Commercial Papers"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 17
+    id: SS17
+    title: "Investment Sukuk"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 18
+    id: SS18
+    title: "Possession (Qabd)"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 19
+    id: SS19
+    title: "Loan (Qard)"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 20
+    id: SS20
+    title: "Sale of Commodities in Organized Markets"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 21
+    id: SS21
+    title: "Financial Paper (Shares and Bonds)"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 22
+    id: SS22
+    title: "Concession Contracts"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 23
+    id: SS23
+    title: "Agency and the Act of an Uncommissioned Agent (Fodooli)"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 24
+    id: SS24
+    title: "Syndicated Financing"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 25
+    id: SS25
+    title: "Combination of Contracts"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 26
+    id: SS26
+    title: "Islamic Insurance"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 27
+    id: SS27
+    title: "Indices"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 28
+    id: SS28
+    title: "Banking Services in Islamic Banks"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 29
+    id: SS29
+    title: "Stipulations and Ethics of Fatwa in the Institutional Framework"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 30
+    id: SS30
+    title: "Monetization (Tawarruq)"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 31
+    id: SS31
+    title: "Controls on Gharar in Financial Transactions"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 32
+    id: SS32
+    title: "Arbitration"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 33
+    id: SS33
+    title: "Waqf"
+    title_source: aaoifi_2015
+    edition: 2015
+    note: "Possibly revised by SS 60 (Waqf). To confirm before writing."
+  - number: 34
+    id: SS34
+    title: "Hiring of Persons"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 35
+    id: SS35
+    title: "Zakah"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 36
+    id: SS36
+    title: "Impact of Contingent Incidents on Commitments"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 37
+    id: SS37
+    title: "Credit Agreement"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 38
+    id: SS38
+    title: "Online Financial Dealings"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 39
+    id: SS39
+    title: "Mortgage and its Contemporary Applications"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 40
+    id: SS40
+    title: "Distribution of Profit in Mudarabah-Based Investment Accounts"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 41
+    id: SS41
+    title: "Islamic Reinsurance"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 42
+    id: SS42
+    title: "Financial Rights and How They Are Exercised and Transferred"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 43
+    id: SS43
+    title: "Insolvency"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 44
+    id: SS44
+    title: "Obtaining and Deploying Liquidity"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 45
+    id: SS45
+    title: "Protection of Capital and Investments"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 46
+    id: SS46
+    title: "Al-Wakalah Bi Al-Istithmar (Investment Agency)"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 47
+    id: SS47
+    title: "Rules for Calculating Profit in Financial Transactions"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 48
+    id: SS48
+    title: "Options to Terminate Due to Breach of Trust (Trust-Based Options)"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 49
+    id: SS49
+    title: "Unilateral and Bilateral Promise"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 50
+    id: SS50
+    title: "Irrigation Partnership (Musaqat)"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 51
+    id: SS51
+    title: "Options to Revoke Contracts Due to Incomplete Performance"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 52
+    id: SS52
+    title: "Options to Reconsider (Cooling-Off Options, Either-Or Options, and Options to Revoke Due to Non-Payment)"
+    arabic_title: "خيارات التروي: الشرط - التعيين - النقد"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 53
+    id: SS53
+    title: "'Arboun (Earnest Money)"
+    arabic_title: "العربون"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 54
+    id: SS54
+    title: "Revocation of Contracts by Exercise of a Cooling-Off Option"
+    arabic_title: "فسخ العقود بالشرط"
+    title_source: aaoifi_2015
+    edition: 2015
+  - number: 55
+    id: SS55
+    title: "Competitions and Prizes"
+    arabic_title: "المسابقات والجوائز"
+    title_source: aaoifi_website
+    edition: post_2015
+  - number: 56
+    id: SS56
+    title: "Investment Manager's Guarantee"
+    arabic_title: "ضمان مدير الاستثمار"
+    title_source: our_translation
+    edition: post_2015
+  - number: 57
+    id: SS57
+    title: "The Gold Standard"
+    arabic_title: "الذهب وضوابط التعامل به"
+    title_source: aaoifi_website
+    edition: post_2015
+  - number: 58
+    id: SS58
+    title: "Repurchase"
+    arabic_title: "إعادة الشراء"
+    title_source: our_translation
+    edition: post_2015
+  - number: 59
+    id: SS59
+    title: "Sale of Debt"
+    arabic_title: "بيع الدين"
+    title_source: aaoifi_website
+    edition: post_2015
+  - number: 60
+    id: SS60
+    title: "Waqf"
+    arabic_title: "الوقف"
+    title_source: aaoifi_website
+    edition: post_2015
+    note: "Possibly revises SS 33 (Waqf). To confirm."
+  - number: 61
+    id: SS61
+    title: "Payment Cards"
+    arabic_title: "بطاقات الدفع"
+    title_source: our_translation
+    edition: post_2015
+    note: "Possibly revises SS 2 (Debit Card, Charge Card and Credit Card). To confirm."
