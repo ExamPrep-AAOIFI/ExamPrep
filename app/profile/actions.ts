@@ -5,8 +5,10 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 import { updateUsername } from "@/app/auth/username-actions";
+import { friendlyAuthError } from "@/lib/auth/errors";
 import { DAILY_GOALS, getCurrentUser, type DailyGoal } from "@/lib/auth/profile";
 import { USERNAME_COOKIE } from "@/lib/auth/username-gate";
+import { FEEDBACK_BUCKET } from "@/lib/help/feedback";
 import { usernameProblem } from "@/lib/auth/username";
 import { isValidTimeZone, todayIn } from "@/lib/profile/dates";
 import { revalidateProfilePages, updateOwnProfile } from "@/lib/profile/save";
@@ -148,9 +150,12 @@ export async function deleteAccount(_prev: DeleteState, formData: FormData): Pro
     };
   }
 
-  const storage = db.storage.from(AVATAR_BUCKET);
-  const { data: files } = await storage.list(user.id, { limit: 1000 });
-  if (files?.length) await storage.remove(files.map((f) => `${user.id}/${f.name}`));
+  // Photos and Contact us screenshots, each in the user's own folder.
+  for (const bucket of [AVATAR_BUCKET, FEEDBACK_BUCKET]) {
+    const storage = db.storage.from(bucket);
+    const { data: files } = await storage.list(user.id, { limit: 1000 });
+    if (files?.length) await storage.remove(files.map((f) => `${user.id}/${f.name}`));
+  }
 
   const { error } = await db.auth.admin.deleteUser(user.id);
   if (error) return { error: "Your account could not be deleted. Please try again, or contact us." };
@@ -169,5 +174,42 @@ export async function deleteAccount(_prev: DeleteState, formData: FormData): Pro
  */
 export async function marksChanged(): Promise<void> {
   const user = await getCurrentUser();
-  if (user) revalidatePath("/profile");
+  if (user) {
+    revalidatePath("/profile");
+    revalidatePath("/profile/bookmarks");
+  }
+}
+
+export type PasswordState = { error?: string; saved?: boolean };
+
+const PASSWORD_MIN = 8;
+
+/**
+ * Profile → Account: change the password with Supabase Auth. The current
+ * password is checked first (signing in again also counts as a recent
+ * login, which "Secure password change" asks for).
+ */
+export async function changePassword(_prev: PasswordState, formData: FormData): Promise<PasswordState> {
+  const user = await requireUser();
+  const current = String(formData.get("current") ?? "");
+  const next = String(formData.get("password") ?? "");
+  const confirm = String(formData.get("confirm") ?? "");
+  if (!current) return { error: "Please enter your current password." };
+  if (next.length < PASSWORD_MIN) return { error: `Your new password needs at least ${PASSWORD_MIN} characters.` };
+  if (next.length > 72) return { error: "Please use a password of at most 72 characters." };
+  if (next !== confirm) return { error: "The two new passwords don't match." };
+  if (next === current) return { error: "Your new password must be different from the current one." };
+
+  const supabase = await createClient();
+  const { error: signInError } = await supabase.auth.signInWithPassword({ email: user.email, password: current });
+  if (signInError) {
+    if (signInError.code === "invalid_credentials") return { error: "Your current password isn't right." };
+    return { error: friendlyAuthError(signInError) };
+  }
+  const { error } = await supabase.auth.updateUser({ password: next });
+  if (error) {
+    if (error.code === "same_password") return { error: "Your new password must be different from the current one." };
+    return { error: friendlyAuthError(error) };
+  }
+  return { saved: true };
 }

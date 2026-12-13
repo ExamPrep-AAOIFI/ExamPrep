@@ -39,7 +39,7 @@ export function DataSection() {
           <DialogTitle>Delete your account?</DialogTitle>
           <DialogDescription>
             This removes your profile, photo, progress, quiz results, notes,
-            bookmarks and reports for good. It cannot be undone. You may want
+            bookmarks, reports and messages for good. It cannot be undone. You may want
             to download your data first.
           </DialogDescription>
           <form action={action} className="mt-5 grid gap-4">

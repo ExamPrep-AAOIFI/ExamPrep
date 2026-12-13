@@ -11,21 +11,19 @@ const ROLE_BADGES: Partial<Record<Role, string>> = {
   admin: "Admin",
 };
 
-/** Photo, name, @username, role badge (reviewers and admins) and Edit. */
+/** Photo, name, @username, role badge (reviewers and admins) and Edit. The email is under Account. */
 export function ProfileHeader({
   id,
   name,
   username,
   avatarUrl,
   role,
-  email,
 }: {
   id: string;
   name: string;
   username: string | null;
   avatarUrl: string | null;
   role: Role;
-  email: string;
 }) {
   const badge = ROLE_BADGES[role];
   return (
@@ -43,7 +41,6 @@ export function ProfileHeader({
           ) : null}
         </div>
         {username ? <p className="mt-0.5 text-lg text-muted-foreground">@{username}</p> : null}
-        <p className="mt-0.5 text-sm text-muted-foreground [overflow-wrap:anywhere]">{email}</p>
       </div>
       <Button asChild variant="outline" size="default" className="shrink-0">
         <Link href="/profile/edit">

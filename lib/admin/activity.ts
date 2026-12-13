@@ -16,6 +16,8 @@ export const ACTIVITY_ACTIONS = {
   edit_merge: "Edit merged",
   publish_change: "Publish status change",
   export: "Data exported",
+  message_reply: "Message replied to",
+  message_status: "Message status changed",
 } as const;
 
 export type ActivityAction = keyof typeof ACTIVITY_ACTIONS;
@@ -30,6 +32,7 @@ export function activityDetails(action: string, details: Record<string, unknown>
   switch (action) {
     case "role_change":
     case "report_status":
+    case "message_status":
       return `${s(details.from)} → ${s(details.to)}${details.note ? ` · “${s(details.note)}”` : ""}`;
     case "report_assign":
       return details.to ? `to ${s(details.to)}` : "unassigned";
@@ -40,6 +43,8 @@ export function activityDetails(action: string, details: Record<string, unknown>
     case "announcement_create":
     case "announcement_update":
       return `Audience: ${s(details.audience)}`;
+    case "message_reply":
+      return details.reply ? `“${s(details.reply)}”` : "";
     case "export":
       return `${s(details.kind)} · ${s(details.rows)} rows`;
     default: {

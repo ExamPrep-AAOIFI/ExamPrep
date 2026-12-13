@@ -1,26 +1,39 @@
-import { LogOut, ShieldCheck } from "lucide-react";
+import {
+  Bookmark,
+  CircleHelp,
+  Flag,
+  Info,
+  Lightbulb,
+  LogOut,
+  Mail,
+  Megaphone,
+  MessagesSquare,
+  Palette,
+  ShieldCheck,
+  Target,
+  Timer,
+  UserCog,
+  FileText,
+} from "lucide-react";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
 import { logOut } from "@/app/auth/actions";
-import { AppearanceSettings } from "@/components/appearance/appearance-settings";
 import { FormMessage } from "@/components/auth/form-message";
-import { AboutSection } from "@/components/profile/about-section";
-import { DailyGoalSection } from "@/components/profile/daily-goal-section";
-import { DataSection } from "@/components/profile/data-section";
-import { GoalSection } from "@/components/profile/goal-section";
-import { MarksSection } from "@/components/profile/marks-section";
+import { AppearanceDetail } from "@/components/profile/appearance-detail";
 import { ProfileHeader } from "@/components/profile/profile-header";
-import { ProfileListSection, ProfileSection } from "@/components/profile/profile-section";
-import { ReportsSection } from "@/components/profile/reports-section";
 import { QuickStats } from "@/components/profile/quick-stats";
+import { ShareRow } from "@/components/profile/share-row";
 import { Button } from "@/components/ui/button";
 import { ListGroup, ListRow } from "@/components/ui/list-row";
-import { PageShell } from "@/components/ui/page";
+import { PageSection, PageShell } from "@/components/ui/page";
 import { isAdminRole, isStaffRole } from "@/lib/admin/roles";
 import { getCurrentUser } from "@/lib/auth/profile";
-import { getProfileData } from "@/lib/profile/data";
+import { versionLine } from "@/lib/legal";
+import { getProfileSummary } from "@/lib/profile/data";
+import { countdownLabel, daysBetween } from "@/lib/profile/dates";
+import { profileRoutes } from "@/lib/profile/routes";
 
 export const metadata: Metadata = {
   title: "Profile",
@@ -42,94 +55,143 @@ export default function ProfilePage() {
   );
 }
 
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
 async function Profile() {
   // Reads the login cookies, so this runs on every request. proxy.ts already
   // redirects signed-out visitors; this check is a second line of defence.
   const user = await getCurrentUser();
   if (!user) redirect("/login");
-  const data = await getProfileData(user);
+  const { today, streak, stats, counts } = await getProfileSummary(user);
+
+  const goalDetail =
+    user.goal === "cpss"
+      ? user.examDate
+        ? `CPSS · ${countdownLabel(daysBetween(today, user.examDate)).toLowerCase()}`
+        : "CPSS · set your exam date"
+      : "Learn at my own pace";
+  const messagesDetail =
+    counts.messages == null
+      ? "Your messages and our replies"
+      : counts.messages === 0
+        ? "No messages yet"
+        : `${plural(counts.messages, "message")}${counts.replies ? ` · ${plural(counts.replies, "reply", "replies")}` : ""}`;
 
   return (
-    <div className="grid gap-8">
+    <>
       <ProfileHeader
         id={user.id}
         name={user.displayName}
         username={user.username}
         avatarUrl={user.avatarUrl}
         role={user.role}
-        email={user.email}
       />
+
+      <div className="mt-6">
+        <QuickStats stats={stats} streak={streak.current} />
+      </div>
+
+      {!user.hasProfile ? (
+        <div className="mt-6">
+          <FormMessage type="info">
+            Your profile hasn&apos;t been created yet, so some details are
+            missing. (The profiles migration may not have been run.)
+          </FormMessage>
+        </div>
+      ) : null}
+
+      <PageSection id="my-learning" title="My learning">
+        <ListGroup>
+          <ListRow href={profileRoutes.goal} icon={<Target />} tone="gold" title="Goal and exam date" details={goalDetail} />
+          <ListRow
+            href={profileRoutes.dailyGoal}
+            icon={<Timer />}
+            tone="gold"
+            title="Daily goal"
+            details={`${user.dailyGoalMinutes} min · ${streak.current}-day streak`}
+          />
+          <ListRow
+            href={profileRoutes.bookmarks}
+            icon={<Bookmark />}
+            title="Bookmarks and notes"
+            details={`${plural(counts.bookmarks, "bookmark")} · ${plural(counts.notes, "note")}`}
+          />
+          <ListRow
+            href={profileRoutes.reports}
+            icon={<Flag />}
+            title="My reports"
+            details={counts.reports ? plural(counts.reports, "report") : "Problems you reported in lessons"}
+          />
+        </ListGroup>
+      </PageSection>
 
       {/* Reviewers and admins only (each admin page checks the role again). */}
       {isStaffRole(user.role) ? (
-        <ListGroup label="Admin">
+        <PageSection id="admin" title="Admin">
+          <ListGroup>
+            <ListRow
+              href="/admin"
+              icon={<ShieldCheck />}
+              tone="primary"
+              title="Admin"
+              details={
+                isAdminRole(user.role)
+                  ? "Reports, inbox, users, content and stats"
+                  : "Reports, inbox and content"
+              }
+            />
+          </ListGroup>
+        </PageSection>
+      ) : null}
+
+      <PageSection id="settings" title="Settings">
+        <ListGroup>
           <ListRow
-            href="/admin"
-            icon={<ShieldCheck />}
-            tone="primary"
-            title="Admin"
-            details={
-              isAdminRole(user.role)
-                ? "Reports, users, announcements and activity log"
-                : "Reports from students"
-            }
+            href={profileRoutes.appearance}
+            icon={<Palette />}
+            title="Appearance"
+            details={<AppearanceDetail />}
+          />
+          <ListRow
+            href={profileRoutes.account}
+            icon={<UserCog />}
+            title="Account"
+            details="Email, password, your data"
           />
         </ListGroup>
-      ) : null}
+      </PageSection>
 
-      {!user.hasProfile ? (
-        <FormMessage type="info">
-          Your profile hasn&apos;t been created yet, so some details are
-          missing. (The profiles migration may not have been run.)
-        </FormMessage>
-      ) : null}
+      <PageSection id="help" title="Help and support">
+        <ListGroup>
+          <ListRow href={profileRoutes.help} icon={<CircleHelp />} title="Help and FAQ" details="Lessons, quizzes, streaks, your data" />
+          <ListRow href={profileRoutes.contact()} icon={<Mail />} title="Contact us" details="Questions, problems, partnerships" />
+          <ListRow
+            href={profileRoutes.contact("feature")}
+            icon={<Lightbulb />}
+            title="Request a feature"
+            details="Tell us what would help you study"
+          />
+          <ListRow href={profileRoutes.messages} icon={<MessagesSquare />} title="My messages" details={messagesDetail} />
+          <ListRow href={profileRoutes.whatsNew} icon={<Megaphone />} title="What's new" details="Announcements from the team" />
+          <ShareRow />
+        </ListGroup>
+      </PageSection>
 
-      <ProfileSection id="goal" title="My goal">
-        <GoalSection goal={user.goal} examDate={user.examDate} today={data.today} />
-      </ProfileSection>
+      <PageSection id="about" title="About">
+        <ListGroup>
+          <ListRow href={profileRoutes.about} icon={<Info />} title="About StudyHub" details="Who we are and our disclaimer" />
+          <ListRow href="/privacy" icon={<ShieldCheck />} title="Privacy" details="What we store and why" />
+          <ListRow href="/terms" icon={<FileText />} title="Terms" details="Using StudyHub" />
+        </ListGroup>
+      </PageSection>
 
-      <ProfileSection id="daily-goal" title="Daily goal and streak">
-        <DailyGoalSection goal={user.dailyGoalMinutes} streak={data.streak} />
-      </ProfileSection>
-
-      <ProfileSection id="stats" title="Quick stats">
-        <QuickStats stats={data.stats} />
-      </ProfileSection>
-
-      <ProfileListSection id="bookmarks" title="Bookmarks and notes">
-        <MarksSection bookmarks={data.bookmarks} notes={data.notes} />
-      </ProfileListSection>
-
-      <ProfileListSection
-        id="my-reports"
-        title="My reports"
-        description="Problems you reported, and what we did about them."
-      >
-        <ReportsSection reports={data.reports} />
-      </ProfileListSection>
-
-      <ProfileSection id="appearance" title="Appearance" description="Saved on this device.">
-        <AppearanceSettings idPrefix="profile" />
-      </ProfileSection>
-
-      <ProfileListSection id="about" title="About">
-        <AboutSection />
-      </ProfileListSection>
-
-      <ProfileSection
-        id="my-data"
-        title="My data"
-        description="Download everything we store about you, or delete your account."
-      >
-        <DataSection />
-      </ProfileSection>
-
-      <form action={logOut}>
+      <form action={logOut} className="mt-10">
         <Button type="submit" variant="outline" size="lg" className="w-full">
           <LogOut aria-hidden />
           Sign out
         </Button>
       </form>
-    </div>
+      <p className="mt-4 text-center text-sm text-muted-foreground">{versionLine()}</p>
+    </>
   );
 }

@@ -1,4 +1,4 @@
-import { Activity, ChartColumn, CircleHelp, Download, Eye, Flag, GitPullRequest, Megaphone, PencilLine, Users } from "lucide-react";
+import { Activity, ChartColumn, CircleHelp, Download, Eye, Flag, GitPullRequest, Inbox, Megaphone, PencilLine, Users } from "lucide-react";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
@@ -9,6 +9,7 @@ import { requireStaff } from "@/lib/admin/auth";
 import { getOverview } from "@/lib/admin/data";
 import { isAdminRole } from "@/lib/admin/roles";
 import { adminRoutes } from "@/lib/admin/routes";
+import { APP_VERSION, BUILD_DATE, BUILD_ID } from "@/lib/legal";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 
@@ -66,6 +67,13 @@ async function AdminHome() {
             highlight={Boolean(overview?.assignedToMe)}
           />
           <StatTile
+            href={adminRoutes.inbox({ status: "new" })}
+            value={n(overview?.newMessages)}
+            label="New messages"
+            hint={overview && overview.newMessages == null ? "Run the Contact us migration" : undefined}
+            highlight={Boolean(overview?.newMessages)}
+          />
+          <StatTile
             href={adminRoutes.edits()}
             value={n(overview?.editsWaiting)}
             label="Edits waiting for review"
@@ -93,6 +101,13 @@ async function AdminHome() {
             tone="primary"
             title="Reports"
             details="Problems students reported · filter, assign, resolve"
+          />
+          <ListRow
+            href={adminRoutes.inbox()}
+            icon={<Inbox />}
+            tone="primary"
+            title="Inbox"
+            details="Contact us messages and feature requests · reply in the app"
           />
           <ListRow
             href={adminRoutes.content}
@@ -163,6 +178,14 @@ async function AdminHome() {
           ) : null}
         </ListGroup>
       </PageSection>
+
+      {/* The full build id is for staff only; students see "Version 1.0.0". */}
+      <p className="mt-10 px-1 text-sm text-muted-foreground">
+        Version {APP_VERSION}
+        {BUILD_DATE ? ` · built ${new Date(BUILD_DATE).toISOString().slice(0, 16).replace("T", " ")} UTC` : ""}
+        <br />
+        Build <code className="break-all">{BUILD_ID}</code>
+      </p>
     </>
   );
 }

@@ -22,6 +22,11 @@ export default function PrivacyPage() {
         <li>Your progress: lessons passed, quiz answers and scores, and the minutes you spend on lessons and quizzes.</li>
         <li>Your bookmarks and notes.</li>
         <li>Problems you report to us, with where in the app you reported them.</li>
+        <li>
+          Messages you send us from Contact us (topic, subject, message, the
+          app version, and a screenshot if you attach one), and our replies.
+          Screenshots are kept in private storage.
+        </li>
         <li>Your notifications, and which announcements you have already seen.</li>
         <li>
           If an admin suspends your account: when and why. For reviewers and
@@ -34,11 +39,13 @@ export default function PrivacyPage() {
         <li>To let you log in and keep your progress across devices.</li>
         <li>To show your streak, stats and learning path.</li>
         <li>To fix mistakes you report, and tell you when we have.</li>
+        <li>To answer your messages and requests.</li>
       </ul>
       <p>
         Your profile, progress and notes are private: other students cannot see
-        them. Reviewers and admins can read the reports you send (with your
-        username), so they can check and fix them. Admins can see your email,
+        them. Reviewers and admins can read the reports and messages you send
+        (with your username, and any screenshot), so they can check, fix and
+        answer them. Admins can see your email,
         username, role, sign-up date, last activity and how many lessons you
         have passed, to run the app and keep it safe. Admins also see totals
         (such as how many people studied each day) and how often each quiz
@@ -57,10 +64,10 @@ export default function PrivacyPage() {
 
       <h2>Download or delete your data</h2>
       <p>
-        In <Link href="/profile">Profile → My data</Link> you can download all
+        In <Link href="/profile/account">Profile → Account → My data</Link> you can download all
         your data as a file, or delete your account. Deleting your account
-        removes your profile, photo, progress, notes, bookmarks and reports
-        straight away, and it cannot be undone.
+        removes your profile, photo, progress, notes, bookmarks, reports,
+        messages and screenshots straight away, and it cannot be undone.
       </p>
 
       <h2>Questions</h2>
