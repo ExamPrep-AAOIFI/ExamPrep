@@ -43,7 +43,7 @@ export type PracticeAttemptRow = {
   submitted_at: string | null;
 };
 
-const COLUMNS =
+export const PRACTICE_COLUMNS =
   "id, user_id, standard, lessons, question_lessons, difficulty, question_ids, option_order, answers, score, started_at, submitted_at";
 
 /** Lessons of a standard the student has passed (and students may see). */
@@ -110,7 +110,7 @@ export async function createPracticeAttempt(
       question_ids: drawn.questionIds,
       option_order: drawn.optionOrder,
     })
-    .select(COLUMNS)
+    .select(PRACTICE_COLUMNS)
     .single();
   if (error || !data) throw new Error(`Could not start the practice quiz: ${error?.message}`);
   return data as PracticeAttemptRow;
@@ -120,7 +120,7 @@ export async function getPracticeAttempt(db: Db, userId: string, id: string): Pr
   if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
   const { data, error } = await db
     .from("practice_attempts")
-    .select(COLUMNS)
+    .select(PRACTICE_COLUMNS)
     .eq("id", id)
     .eq("user_id", userId)
     .maybeSingle();

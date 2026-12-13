@@ -105,6 +105,7 @@ export async function updateSession(request: NextRequest) {
 const PROTECTED_PATHS: (string | RegExp)[] = [
   "/profile",
   "/notifications",
+  "/progress",
   "/admin",
   /^\/standards\/[^/]+\/lessons\/[^/]+\/quiz(?:\/|$)/,
   // Practice sessions (the Practice tab itself shows a sign-in prompt).

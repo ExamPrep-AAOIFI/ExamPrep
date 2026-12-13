@@ -64,6 +64,10 @@ const FAQ: { group: string; items: { q: string; a: React.ReactNode }[] }[] = [
         a: "Time on lessons, quizzes and practice while the page is open on your screen. A day counts towards your streak once you reach that day's goal.",
       },
       {
+        q: "What is a streak freeze?",
+        a: "You earn one for every 7 days in a row that meet your goal, and can hold 2. If you miss a day, a freeze is used automatically and your streak carries on. See them under Progress.",
+      },
+      {
         q: "Which time zone is used?",
         a: "Your device's time zone, saved the first time you study. Days start at midnight where you are.",
       },

@@ -91,12 +91,23 @@ export async function startPractice(_prev: PracticeFormState, formData: FormData
   if (!PRACTICE_SIZES.includes(size)) return { error: "Please choose 10, 15 or 20 questions." };
   if (lessons.length === 0) return { error: "Please choose at least one lesson." };
   if (lessons.some((n) => n < 1 || n > getLessons(slug).length)) return { error: "Please choose lessons from the list." };
+  // "Practise this" (Progress → Weak areas): only one part of a lesson.
+  const section = String(formData.get("section") ?? "");
+  if (section && !/^[a-z0-9-]{1,120}$/.test(section)) return { error: "Please choose lessons from the list." };
 
   let target: string;
   try {
     const passed = new Set(await passedLessons(db, user.id, slug));
     if (lessons.some((n) => !passed.has(n))) return { error: "You can practise only lessons you have passed." };
-    const attempt = await createPracticeAttempt(db, user.id, slug, lessons, difficulty, size);
+    const attempt = await createPracticeAttempt(
+      db,
+      user.id,
+      slug,
+      lessons,
+      difficulty,
+      size,
+      section ? (q) => q.sectionHeading === section : undefined,
+    );
     if (!attempt) return { error: "There are no questions for that choice. Try Mixed, or more lessons." };
     target = practiceRoutes.quiz(attempt.id);
   } catch (error) {

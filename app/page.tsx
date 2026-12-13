@@ -1,3 +1,4 @@
+import { ChartColumn } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -8,11 +9,12 @@ import {
 import { AccountDeletedNotice } from "@/components/account-deleted-notice";
 import { HomeExamCountdown } from "@/components/profile/home-exam-countdown";
 import { StandardRow } from "@/components/study/standard-card";
-import { ListGroup } from "@/components/ui/list-row";
+import { ListGroup, ListRow } from "@/components/ui/list-row";
 import { PageSection, PageShell } from "@/components/ui/page";
 import { Button } from "@/components/ui/button";
 import { getLessons, getStandards } from "@/lib/content/load";
 import { getCurrentUser } from "@/lib/auth/profile";
+import { getStreak } from "@/lib/profile/data";
 
 export default function Home() {
   const standards = getStandards();
@@ -59,6 +61,10 @@ export default function Home() {
         </div>
       ) : null}
 
+      <Suspense fallback={null}>
+        <ProgressLink />
+      </Suspense>
+
       <PageSection id="standards" title="Standards">
         <ListGroup>
           {standards.map((s) => (
@@ -74,6 +80,24 @@ export default function Home() {
         </Suspense>
       </section>
     </PageShell>
+  );
+}
+
+/** "Your progress", for signed-in students. */
+async function ProgressLink() {
+  const user = await getCurrentUser();
+  if (!user) return null;
+  const { streak } = await getStreak(user);
+  return (
+    <ListGroup className="mt-6">
+      <ListRow
+        href="/progress"
+        icon={<ChartColumn />}
+        tone="gold"
+        title="Your progress"
+        details={`${streak.current}-day streak · ${streak.freezes} freeze${streak.freezes === 1 ? "" : "s"} · this week, weak areas`}
+      />
+    </ListGroup>
   );
 }
 

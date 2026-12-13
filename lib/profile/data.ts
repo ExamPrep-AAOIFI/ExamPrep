@@ -7,7 +7,7 @@ import { isFeedbackStatus, type FeedbackStatus } from "@/lib/help/feedback";
 import { REPORT_STATUSES, type ReportStatus } from "@/lib/reports";
 import { createClient } from "@/lib/supabase/server";
 
-import { addDays, summariseStreaks, todayIn, type ActivityDay, type StreakSummary } from "./dates";
+import { summariseStreaks, todayIn, type ActivityDay, type StreakSummary } from "./dates";
 
 /*
  * Everything the Profile screen shows about the student's own activity.
@@ -117,8 +117,8 @@ export async function getProfileSummary(user: CurrentUser): Promise<ProfileSumma
       .from("daily_activity")
       .select("day, minutes, goal_minutes")
       .eq("user_id", user.id)
-      .gte("day", addDays(today, -400))
-      .order("day", { ascending: false }),
+      .order("day", { ascending: false })
+      .limit(5000),
     supabase.from("lesson_bookmarks").select("card_key", head).eq("user_id", user.id),
     supabase.from("lesson_notes").select("card_key", head).eq("user_id", user.id),
     // Errors (e.g. a migration not run yet) just give 0.
@@ -154,8 +154,8 @@ export async function getStreak(user: CurrentUser): Promise<{ today: string; str
     .from("daily_activity")
     .select("day, minutes, goal_minutes")
     .eq("user_id", user.id)
-    .gte("day", addDays(today, -400))
-    .order("day", { ascending: false });
+    .order("day", { ascending: false })
+    .limit(5000);
   return { today, streak: summariseStreaks((data ?? []) as ActivityDay[], today) };
 }
 
