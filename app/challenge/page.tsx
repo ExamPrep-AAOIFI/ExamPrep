@@ -1,18 +1,154 @@
-import { Trophy } from "lucide-react";
+import { CalendarDays, History, LogIn, Swords, Trophy, Users, Zap } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
 
-import { ComingSoon } from "@/components/coming-soon";
+import { InviteListener } from "@/components/challenge/invite-listener";
+import { Notice } from "@/components/learning/notice";
+import { Button } from "@/components/ui/button";
+import { IconTile, ListGroup, ListRow } from "@/components/ui/list-row";
+import { PageSection, PageShell } from "@/components/ui/page";
+import { getCurrentUser } from "@/lib/auth/profile";
+import { pendingInvites } from "@/lib/challenge/live";
+import { challengeRoutes } from "@/lib/challenge/routes";
+import {
+  CHALLENGE_TIME_ZONE_LABEL,
+  DAILY_QUESTIONS,
+  LIVE_QUESTIONS,
+  SPEED_ROUND_SECONDS,
+  TEAM_MAX_PLAYERS,
+  TEAM_MIN_PLAYERS,
+} from "@/lib/challenge/settings";
+import { bestSpeed, getTodayRun } from "@/lib/challenge/solo";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { getSupabaseEnv } from "@/lib/supabase/env";
+import { createClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = {
-  title: "Challenge",
-};
+export const metadata: Metadata = { title: "Challenge" };
 
 export default function ChallengePage() {
   return (
-    <ComingSoon
-      icon={Trophy}
-      title="Challenge"
-      description="Challenges with friends and teams, to test each other on the standards."
-    />
+    <PageShell width="narrow">
+      <h1 className="text-[2rem] leading-tight font-semibold tracking-tight">Challenge</h1>
+      <p className="mt-1.5 text-[0.9375rem] text-muted-foreground">
+        Test yourself against the clock, and each other, on the standards you study.
+      </p>
+      <Suspense fallback={<p className="mt-10 text-muted-foreground" role="status">Loading…</p>}>
+        <ChallengeHome />
+      </Suspense>
+    </PageShell>
+  );
+}
+
+async function ChallengeHome() {
+  if (!getSupabaseEnv()) {
+    return <Notice className="mt-10" tone="warning" title="Challenges are not set up yet">Sign-in is not configured on this site.</Notice>;
+  }
+  const user = await getCurrentUser();
+  if (!user) {
+    return (
+      <div className="surface mt-10 flex flex-col items-start gap-4 p-4 md:p-5">
+        <IconTile tone="soft" size="lg">
+          <Trophy />
+        </IconTile>
+        <div>
+          <h2 className="text-xl font-semibold">Log in to take a challenge</h2>
+          <p className="mt-1 text-muted-foreground">Your scores, duels and team challenges are saved to your account.</p>
+        </div>
+        <Button asChild size="lg">
+          <Link href="/login">
+            <LogIn aria-hidden />
+            Log in
+          </Link>
+        </Button>
+      </div>
+    );
+  }
+
+  const supabase = await createClient();
+  const admin = createAdminClient();
+  let today, best, invites;
+  try {
+    [today, best, invites] = await Promise.all([
+      getTodayRun(supabase, user.id),
+      bestSpeed(supabase, user.id),
+      admin ? pendingInvites(admin, user.id) : Promise.resolve([]),
+    ]);
+  } catch (error) {
+    console.error("[challenge] home failed", { error });
+    return <Notice className="mt-10" tone="warning" title="Challenges could not be loaded">Please try again in a moment.</Notice>;
+  }
+
+  return (
+    <>
+      <InviteListener userId={user.id} />
+      {invites.length > 0 ? (
+        <PageSection id="invites" title="Waiting for you">
+          <ListGroup>
+            {invites.map((i) => (
+              <ListRow
+                key={i.matchId}
+                href={challengeRoutes.match(i.matchId)}
+                icon={<Swords />}
+                tone="gold"
+                title={`${i.hostName} challenged you`}
+                details="Duel · tap to accept or decline"
+              />
+            ))}
+          </ListGroup>
+        </PageSection>
+      ) : null}
+
+      <PageSection id="solo" title="On your own">
+        <ListGroup>
+          <ListRow
+            href={today?.submitted_at ? challengeRoutes.runResults(today.id) : challengeRoutes.daily}
+            icon={<CalendarDays />}
+            tone={today?.submitted_at ? "valid" : "primary"}
+            title="Daily challenge"
+            details={
+              today?.submitted_at
+                ? `Done today · ${today.correct} of ${today.questions.length} · ${today.points} points`
+                : `${DAILY_QUESTIONS} questions · new at midnight ${CHALLENGE_TIME_ZONE_LABEL}`
+            }
+          />
+          <ListRow
+            href={challengeRoutes.speed}
+            icon={<Zap />}
+            tone="gold"
+            title="Speed round"
+            details={best ? `Best ${best.points} points · ${SPEED_ROUND_SECONDS} s` : `${SPEED_ROUND_SECONDS} seconds on the clock`}
+          />
+        </ListGroup>
+      </PageSection>
+
+      <PageSection id="live" title="Live">
+        <ListGroup>
+          <ListRow
+            href={challengeRoutes.duel}
+            icon={<Swords />}
+            tone="soft"
+            title="Challenge a friend"
+            details={`Live duel · ${LIVE_QUESTIONS} questions`}
+          />
+          <ListRow
+            href={challengeRoutes.team}
+            icon={<Users />}
+            tone="soft"
+            title="Team challenge"
+            details={`${TEAM_MIN_PLAYERS}–${TEAM_MAX_PLAYERS} players · join with a code`}
+          />
+        </ListGroup>
+      </PageSection>
+
+      <PageSection id="mine" title="Your history">
+        <ListGroup>
+          <ListRow href={challengeRoutes.mine} icon={<History />} tone="muted" title="My challenges" details="Scores, duels and team results" />
+        </ListGroup>
+        <p className="mt-3 px-1 text-sm text-muted-foreground">
+          Challenges count towards your daily minutes and streak, never your lesson progress.
+        </p>
+      </PageSection>
+    </>
   );
 }

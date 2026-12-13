@@ -25,6 +25,11 @@ const TABLES = [
   ["practice_attempts", "user_id"],
   ["mock_attempts", "user_id"],
   ["mock_answers", "user_id"],
+  ["challenge_runs", "user_id"],
+  ["challenge_answers", "user_id"],
+  ["matches", "host_id"],
+  ["match_players", "user_id"],
+  ["match_answers", "user_id"],
 ] as const;
 
 export async function GET() {

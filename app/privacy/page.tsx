@@ -29,6 +29,13 @@ export default function PrivacyPage() {
           Your mock exams: the questions drawn, each answer and flag as you
           save it, when you started and finished, and your score.
         </li>
+        <li>
+          Your challenges: daily challenges and speed rounds (questions,
+          answers, points), and the duels and team challenges you host, join
+          or are invited to, with your answers and score. The other players
+          in a duel or team challenge see your name, username, photo and
+          score in that challenge.
+        </li>
         <li>Your bookmarks and notes.</li>
         <li>Problems you report to us, with where in the app you reported them.</li>
         <li>
@@ -75,7 +82,7 @@ export default function PrivacyPage() {
       <p>
         In <Link href="/profile/account">Profile → Account → My data</Link> you can download all
         your data as a file, or delete your account. Deleting your account
-        removes your profile, photo, progress, practice and mock exam history, notes, bookmarks, reports,
+        removes your profile, photo, progress, practice, mock exam and challenge history, notes, bookmarks, reports,
         messages and screenshots straight away, and it cannot be undone.
       </p>
 
