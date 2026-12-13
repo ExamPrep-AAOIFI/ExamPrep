@@ -9,7 +9,16 @@ import { createClient } from "@/lib/supabase/server";
 
 import { DEFAULT_REVIEW_SIZE, REVIEW_SIZES, type ReviewSize } from "@/lib/practice/settings";
 
-import { DAILY_GOALS, ROLES, type DailyGoal, type Goal, type Role } from "./profile-types";
+import {
+  DAILY_GOALS,
+  DEFAULT_PROFILE_VISIBILITY,
+  PROFILE_VISIBILITIES,
+  ROLES,
+  type DailyGoal,
+  type Goal,
+  type ProfileVisibility,
+  type Role,
+} from "./profile-types";
 
 export { DAILY_GOALS, GOALS, ROLES } from "./profile-types";
 export type { DailyGoal, Goal, Role } from "./profile-types";
@@ -38,6 +47,12 @@ export type CurrentUser = {
   leagueHidden: boolean;
   /** Profile → Notifications switches. */
   pushPrefs: PushPrefs;
+  /** Profile → Privacy: who can see the public profile. */
+  profileVisibility: ProfileVisibility;
+  /** Profile → Privacy: show the certificate on the public profile. */
+  showCertificate: boolean;
+  /** ISO 3166-1 alpha-2 code, e.g. "MY", or null. */
+  country: string | null;
   /** False when the profile row is missing (for example, the migration has not been run). */
   hasProfile: boolean;
 };
@@ -108,6 +123,11 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
       : DEFAULT_REVIEW_SIZE,
     leagueHidden: profile?.league_hidden === true,
     pushPrefs: prefsOf(profile),
+    profileVisibility: PROFILE_VISIBILITIES.includes(profile?.profile_visibility as ProfileVisibility)
+      ? (profile?.profile_visibility as ProfileVisibility)
+      : DEFAULT_PROFILE_VISIBILITY,
+    showCertificate: profile?.show_certificate === true,
+    country: typeof profile?.country === "string" && /^[A-Z]{2}$/.test(profile.country) ? profile.country : null,
     hasProfile: Boolean(profile),
   };
 }

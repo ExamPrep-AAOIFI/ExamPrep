@@ -4,6 +4,8 @@ import { randomBytes } from "node:crypto";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 
+import { isBlockedBetween } from "@/lib/friends/data";
+
 import { TEAM_INVITE_CODE_BYTES, TEAM_MAX_MEMBERS, TEAM_MIN_MEMBERS, TEAM_NAME_LENGTH } from "./settings";
 
 /*
@@ -191,6 +193,7 @@ export async function inviteToTeam(db: Db, userId: string, teamId: string, profi
   if (!members(rows).some((m) => m.user_id === userId)) return { ok: false, message: "Only members can invite people." };
   const existing = rows.find((m) => m.user_id === profileId);
   if (existing?.status === "member") return { ok: false, message: "They're already in the team." };
+  if (await isBlockedBetween(db, userId, profileId)) return { ok: false, message: "You can't invite this person." };
   if (existing?.status === "invited") return { ok: false, message: "They've already been invited." };
   if (existing?.status === "removed" && team.creator_id !== userId) {
     return { ok: false, message: "Only the team's creator can invite them again." };

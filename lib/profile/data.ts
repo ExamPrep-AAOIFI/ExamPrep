@@ -81,6 +81,10 @@ export type ProfileSummary = {
     replies: number;
     /** Standards whose test is passed. */
     completed: number;
+    badges: number;
+    friends: number;
+    /** Friend requests waiting for this student's answer. */
+    friendRequests: number;
   };
   /** The student's certificate, if issued. */
   certificate: { id: string; revoked: boolean } | null;
@@ -110,7 +114,7 @@ export async function getProfileSummary(user: CurrentUser): Promise<ProfileSumma
   const today = todayIn(user.timeZone);
   const head = { count: "exact" as const, head: true };
 
-  const [progress, attempts, activity, bookmarks, notes, reports, messages, replies, completed, certificate] = await Promise.all([
+  const [progress, attempts, activity, bookmarks, notes, reports, messages, replies, completed, certificate, badges, friends, friendRequests] = await Promise.all([
     supabase.from("lesson_progress").select("status").eq("user_id", user.id),
     supabase
       .from("quiz_attempts")
@@ -131,6 +135,13 @@ export async function getProfileSummary(user: CurrentUser): Promise<ProfileSumma
     supabase.from("feedback_messages").select("id", head).eq("user_id", user.id).not("reply", "is", null),
     supabase.from("standard_completions").select("standard", head).eq("user_id", user.id),
     supabase.from("certificates").select("id, revoked_at").eq("user_id", user.id).maybeSingle(),
+    supabase.from("user_badges").select("badge", head).eq("user_id", user.id),
+    supabase
+      .from("friendships")
+      .select("id", head)
+      .eq("status", "accepted")
+      .or(`requester_id.eq.${user.id},addressee_id.eq.${user.id}`),
+    supabase.from("friendships").select("id", head).eq("status", "pending").eq("addressee_id", user.id),
   ]);
 
   const scores = (attempts.data ?? []).map((a) => Number(a.score)).filter((n) => !Number.isNaN(n));
@@ -149,6 +160,9 @@ export async function getProfileSummary(user: CurrentUser): Promise<ProfileSumma
       messages: messages.error ? null : (messages.count ?? 0),
       replies: countOf(replies),
       completed: countOf(completed),
+      badges: countOf(badges),
+      friends: countOf(friends),
+      friendRequests: countOf(friendRequests),
     },
     certificate: certificate.data
       ? { id: certificate.data.id as string, revoked: certificate.data.revoked_at != null }
