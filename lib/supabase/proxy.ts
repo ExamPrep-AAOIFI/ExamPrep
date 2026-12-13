@@ -6,7 +6,8 @@ import { getSupabaseEnv } from "./env";
 /**
  * Refreshes the Supabase login session on every request and writes the
  * updated auth cookies to both the request (for Server Components) and the
- * response (for the browser). Called from the root proxy.ts.
+ * response (for the browser). Also sends signed-out visitors away from
+ * protected pages. Called from the root proxy.ts.
  */
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
@@ -41,9 +42,48 @@ export async function updateSession(request: NextRequest) {
   // Do not run code between createServerClient and getClaims(): it can make
   // users get logged out at random. getClaims() validates the token and
   // refreshes it when it has expired.
-  await supabase.auth.getClaims();
+  const { data } = await supabase.auth.getClaims();
+  const signedIn = Boolean(data?.claims);
+  const { pathname } = request.nextUrl;
+
+  // Signed-out visitors cannot open protected pages.
+  if (!signedIn && PROTECTED_PATHS.some((path) => matches(pathname, path))) {
+    return redirectWithCookies(request, "/login", supabaseResponse);
+  }
+
+  // Signed-in users have no need for the login and sign-up pages.
+  if (signedIn && GUEST_ONLY_PATHS.some((path) => matches(pathname, path))) {
+    return redirectWithCookies(request, "/profile", supabaseResponse);
+  }
 
   // Always return supabaseResponse as is, so the refreshed cookies reach the
   // browser.
   return supabaseResponse;
+}
+
+/** Pages that need a signed-in user (sub-paths included). */
+const PROTECTED_PATHS = ["/profile"];
+
+/** Pages only for signed-out visitors. */
+const GUEST_ONLY_PATHS = ["/login", "/signup"];
+
+function matches(pathname: string, path: string) {
+  return pathname === path || pathname.startsWith(`${path}/`);
+}
+
+/** Redirects while keeping any auth cookies set during this request. */
+function redirectWithCookies(
+  request: NextRequest,
+  to: string,
+  from: NextResponse,
+) {
+  const url = request.nextUrl.clone();
+  url.pathname = to;
+  url.search = "";
+  const response = NextResponse.redirect(url);
+  from.cookies.getAll().forEach((cookie) => response.cookies.set(cookie));
+  from.headers.forEach((value, key) => {
+    if (key.toLowerCase() === "cache-control") response.headers.set(key, value);
+  });
+  return response;
 }
