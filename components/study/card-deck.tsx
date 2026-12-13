@@ -382,6 +382,8 @@ export function CardNav() {
   return (
     <nav
       aria-label="Cards"
+      // Keeps notices (e.g. "new version available") above this bar.
+      data-bottom-bar=""
       className="sticky bottom-0 z-20 -mx-4 mt-10 border-t border-border/70 bg-background/90 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:-mx-6 sm:px-6 lg:mx-0 lg:rounded-t-xl lg:border-x lg:px-4"
     >
       <div className="flex items-center gap-3">
