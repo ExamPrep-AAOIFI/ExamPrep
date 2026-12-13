@@ -12,7 +12,7 @@ import {
 import { checkSupabaseConnection } from "@/lib/supabase/check-connection";
 
 export const metadata: Metadata = {
-  title: "Status · CPSS Prep",
+  title: "Status",
 };
 
 export default function StatusPage() {

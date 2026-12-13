@@ -1,4 +1,4 @@
-# CPSS App
+# StudyHub
 Exam prep app for AAOIFI CPSS.
 
 ## Getting started
