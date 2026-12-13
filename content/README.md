@@ -13,6 +13,7 @@ content/
     terms.yaml           term cards (also used as flashcards)
     questions/
       lesson-01.yaml … lesson-06.yaml
+      mock.yaml          optional: the standard's mock exam bank
 ```
 
 ## Contents (`contents:` in `standard.yaml`)
@@ -111,6 +112,19 @@ Rules for the app:
 - Never send `answer`, `correct`, `why` or `explanation` to the browser before the student answers.
 - A lesson quiz needs 80% to unlock the next lesson. Shuffle options (in the files the correct option is often written first). Show the difficulty only after answering.
 - Pool: each lesson has 25–30 questions (SS 1: 27 each, 162 in total). Each attempt draws 15: 3 `true_false`, 7 `mcq`, 2 `which_clause`, 3 `scenario`, aiming for about 20% easy, 45% medium and 35% hard. A retry draws questions the student has not just seen, where possible.
+
+### Fixed option order (`shuffle_options: false`)
+
+Options are shuffled in every quiz. A question whose options point at each other ("All of the above", "None of the above", "Both A and B", "Options A and C") must keep its order: add `shuffle_options: false` and write the options in the order A–D. The editor and the build both refuse such a question without it (`lib/learning/option-order.ts`). Only true/false questions never need it.
+
+## Mock exam bank (`questions/mock.yaml`)
+
+Optional, one per standard: questions written only for the mock exam (Practice → Mock exam), never shown in lesson quizzes. Same fields as a lesson question file, plus on each question:
+
+- `lesson`: the lesson the question tests (1..n). Required. The question is used only once that lesson is published, and wrong answers link to it.
+- `shuffle_options: false` when needed, as above.
+
+Its `sections:` map may be left out: a question's `section` is then looked up in its lesson's file. The build fails if a mock question has no valid `lesson`. The mock exam draws across every standard with a bank, spread evenly (at least one from each), with the true/false share from Admin → Exam settings. If the banks hold fewer questions than the setting, students get a "mini mock" of everything available.
 
 ## Terms (`terms.yaml`)
 

@@ -8,7 +8,7 @@ import { loadSource, readTarget, targetPath } from "@/lib/admin/content-source";
 import type { EditTarget } from "@/lib/admin/edit-types";
 import { editorContext } from "@/lib/admin/editor-context";
 import { adminRoutes } from "@/lib/admin/routes";
-import { getAllTerms, getAnyStandard } from "@/lib/content/load";
+import { getAllLessons, getAllTerms, getAnyStandard } from "@/lib/content/load";
 
 /*
  * One editor page for any part (card, lesson details, key-points section,
@@ -102,18 +102,34 @@ export async function EditorPage({
       );
       break;
     }
-    case "question":
+    case "question": {
       title = target.id;
-      back = { href: adminRoutes.contentLesson(target.standard, target.lesson), label: `Lesson ${target.lesson}` };
+      const mock = target.lesson === 0;
+      back = mock
+        ? { href: adminRoutes.contentMock(target.standard), label: "Mock exam" }
+        : { href: adminRoutes.contentLesson(target.standard, target.lesson), label: `Lesson ${target.lesson}` };
+      let sections = questionSections(source.text);
+      if (mock) {
+        // A mock question re-reads a part of any lesson: offer every lesson file's parts.
+        const lessonSections = await Promise.all(
+          standard.lessonFiles.map(async (_, i) => {
+            const file = await loadSource(`content/${standard.folder}/questions/lesson-${String(i + 1).padStart(2, "0")}.yaml`);
+            return file ? questionSections(file.text) : [];
+          }),
+        );
+        sections = [...new Set([...sections, ...lessonSections.flat()])];
+      }
       editor = (
         <QuestionEditor
           {...common}
           cancelHref={back.href}
           initial={initial as QuestionFields}
-          sections={questionSections(source.text)}
+          sections={sections}
+          mockLessons={mock ? getAllLessons(target.standard).map((l) => l.title) : undefined}
         />
       );
       break;
+    }
   }
 
   return (

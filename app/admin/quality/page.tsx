@@ -8,7 +8,7 @@ import { PracticeToggle } from "@/components/admin/practice-toggle";
 import { ListGroup, ListRow } from "@/components/ui/list-row";
 import { PageSection, PageShell } from "@/components/ui/page";
 import { requireStaff } from "@/lib/admin/auth";
-import { getQuality, type QuestionQuality } from "@/lib/admin/insights";
+import { getMockQuality, getQuality, type QuestionQuality } from "@/lib/admin/insights";
 import { adminRoutes } from "@/lib/admin/routes";
 import { QUALITY_EASY_ABOVE, QUALITY_HARD_BELOW, QUALITY_MIN_ANSWERS } from "@/lib/admin/settings";
 import { getAllStandards } from "@/lib/content/load";
@@ -65,8 +65,13 @@ async function Quality({ searchParams }: Pick<PageProps<"/admin/quality">, "sear
       </>
     );
   }
-  const lessons = await getQuality(await createClient(), standard.slug, practice);
-  const flagged = (lessons ?? []).flatMap((l) => l.questions.filter((q) => q.flag === "check").map((q) => ({ q, lesson: l.lesson })));
+  const db = await createClient();
+  const [lessons, mock] = await Promise.all([getQuality(db, standard.slug, practice), getMockQuality(db, standard.slug)]);
+  // Lesson 0: a mock exam question (questions/mock.yaml).
+  const flagged = [
+    ...(lessons ?? []).flatMap((l) => l.questions.filter((q) => q.flag === "check").map((q) => ({ q, lesson: l.lesson }))),
+    ...(mock ?? []).filter((q) => q.flag === "check").map((q) => ({ q, lesson: 0 })),
+  ];
 
   return (
     <>
@@ -125,7 +130,12 @@ async function Quality({ searchParams }: Pick<PageProps<"/admin/quality">, "sear
             {flagged.length ? (
               <ListGroup>
                 {flagged.map(({ q, lesson }) => (
-                  <QuestionRow key={q.id} q={q} href={adminRoutes.editQuestion(standard.slug, lesson, q.id)} />
+                  <QuestionRow
+                    key={`${lesson}:${q.id}`}
+                    q={q}
+                    mock={lesson === 0}
+                    href={adminRoutes.editQuestion(standard.slug, lesson, q.id)}
+                  />
                 ))}
               </ListGroup>
             ) : (
@@ -148,13 +158,33 @@ async function Quality({ searchParams }: Pick<PageProps<"/admin/quality">, "sear
               )}
             </PageSection>
           ))}
+
+          {mock && mock.length > 0 ? (
+            <PageSection id="mock" title="Mock exam questions">
+              <p className="mb-3 px-1 text-sm text-muted-foreground">
+                From submitted mock exams (never with practice); an unanswered question counts as wrong.
+              </p>
+              <ListGroup>
+                {[...mock]
+                  .sort((a, b) => (a.flag ? ORDER[a.flag] : 2) - (b.flag ? ORDER[b.flag] : 2))
+                  .map((q) => (
+                    <QuestionRow key={q.id} q={q} mock href={adminRoutes.editQuestion(standard.slug, 0, q.id)} />
+                  ))}
+              </ListGroup>
+            </PageSection>
+          ) : null}
+          {mock === null ? (
+            <div className="mt-6">
+              <AdminNotice>Mock exam numbers need the migration 20261223000000_mock_exams.sql.</AdminNotice>
+            </div>
+          ) : null}
         </>
       )}
     </>
   );
 }
 
-function QuestionRow({ q, href }: { q: QuestionQuality; href: string }) {
+function QuestionRow({ q, href, mock = false }: { q: QuestionQuality; href: string; mock?: boolean }) {
   return (
     <ListRow
       href={href}
@@ -163,9 +193,14 @@ function QuestionRow({ q, href }: { q: QuestionQuality; href: string }) {
       title={<span className="line-clamp-2">{q.prompt}</span>}
       details={`${pct(q.rate)} correct · ${q.answered} answer${q.answered === 1 ? "" : "s"} · ${q.id}`}
       body={
-        q.flag || q.topWrong ? (
+        q.flag || q.topWrong || mock ? (
           <span className="flex flex-col items-start gap-1.5">
-            <FlagPill q={q} />
+            {mock || q.flag ? (
+              <span className="flex flex-wrap gap-1.5">
+                {mock ? <Pill tone="muted">mock</Pill> : null}
+                <FlagPill q={q} />
+              </span>
+            ) : null}
             {q.topWrong ? (
               <span className="text-sm text-muted-foreground">
                 Most chosen wrong answer: <span className="text-foreground">{q.topWrong.label}</span> ({q.topWrong.times})

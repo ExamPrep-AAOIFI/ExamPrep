@@ -45,6 +45,8 @@ export function targetPath(target: EditTarget): string | null {
     case "term":
       return standard.termsFile ? `${dir}/${standard.termsFile}` : null;
     case "question":
+      // Lesson 0 is the standard's mock exam bank.
+      if (target.lesson === 0) return `${dir}/questions/mock.yaml`;
       return Number.isInteger(target.lesson) && target.lesson >= 1 && target.lesson <= standard.lessonFiles.length
         ? `${dir}/questions/lesson-${String(target.lesson).padStart(2, "0")}.yaml`
         : null;
@@ -117,7 +119,9 @@ export function targetLabel(target: EditTarget, partTitle?: string): string {
     case "term":
       return `${label} term: ${partTitle || target.id}`;
     case "question":
-      return `${label}, Lesson ${target.lesson} quiz: ${target.id}`;
+      return target.lesson === 0
+        ? `${label} mock exam: ${target.id}`
+        : `${label}, Lesson ${target.lesson} quiz: ${target.id}`;
   }
 }
 

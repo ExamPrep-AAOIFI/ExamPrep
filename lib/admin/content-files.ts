@@ -225,6 +225,10 @@ export type QuestionFields = {
   answer: boolean;
   /** Other types: 4 options. */
   options: { text: string; correct: boolean; why: string }[];
+  /** False: options keep their written order (A–D). Saved only when false. */
+  shuffle_options: boolean;
+  /** Mock questions only: the lesson to re-read. Null for lesson pools. */
+  lesson: number | null;
 };
 
 export function readQuestion(source: string, id: string): QuestionFields | null {
@@ -252,6 +256,8 @@ export function readQuestion(source: string, id: string): QuestionFields | null 
     explanation: s(q.explanation),
     answer: q.answer === true,
     options,
+    shuffle_options: q.shuffle_options !== false,
+    lesson: Number.isInteger(Number(q.lesson)) && Number(q.lesson) > 0 ? Number(q.lesson) : null,
   };
 }
 
@@ -269,6 +275,7 @@ export function replaceQuestion(source: string, id: string, q: QuestionFields): 
   const set = (key: string, value: unknown) => setIfChanged(doc, path(key), value);
   set("type", q.type);
   set("difficulty", q.difficulty);
+  if (q.lesson != null) set("lesson", q.lesson);
   set("clause", q.clause.trim());
   set("section", q.section.trim());
   set("prompt", q.prompt.trim());
@@ -294,6 +301,9 @@ export function replaceQuestion(source: string, id: string, q: QuestionFields): 
     }
   }
   set("explanation", q.explanation.trim());
+  // Written only when the order must stay; the default (shuffle) is no key.
+  if (q.type !== "true_false" && !q.shuffle_options) set("shuffle_options", false);
+  else if (doc.getIn(path("shuffle_options")) != null) doc.deleteIn(path("shuffle_options"));
   return spliceItem(source, doc, "questions", i);
 }
 

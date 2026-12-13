@@ -22,11 +22,15 @@ export function ResultCard({
   number,
   standard,
   lesson,
+  letters = false,
 }: {
   item: ResultItem;
   number: number;
   standard: string;
+  /** The question's lesson, or 0 for a mock exam question (mock.yaml). */
   lesson: number;
+  /** Show A–D before the options (mock exams), except for true/false. */
+  letters?: boolean;
 }) {
   const difficulty = DIFFICULTY[item.difficulty];
   return (
@@ -72,7 +76,15 @@ export function ResultCard({
                 ) : (
                   <span aria-hidden className="size-4 shrink-0" />
                 )}
+                {letters && item.type !== "true_false" ? (
+                  <span aria-hidden className="w-4 shrink-0 font-semibold">
+                    {String.fromCharCode(65 + i)}
+                  </span>
+                ) : null}
                 <span className="min-w-0 flex-1">
+                  {letters && item.type !== "true_false" ? (
+                    <span className="sr-only">{`Option ${String.fromCharCode(65 + i)}: `}</span>
+                  ) : null}
                   {text}
                   {isChosen || isAnswer ? (
                     <span className="mt-0.5 block text-xs font-semibold">

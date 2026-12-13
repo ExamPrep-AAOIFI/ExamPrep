@@ -18,6 +18,7 @@ export const ACTIVITY_ACTIONS = {
   export: "Data exported",
   message_reply: "Message replied to",
   message_status: "Message status changed",
+  exam_settings: "Exam settings changed",
 } as const;
 
 export type ActivityAction = keyof typeof ACTIVITY_ACTIONS;
@@ -47,6 +48,20 @@ export function activityDetails(action: string, details: Record<string, unknown>
       return details.reply ? `“${s(details.reply)}”` : "";
     case "export":
       return `${s(details.kind)} · ${s(details.rows)} rows`;
+    case "exam_settings": {
+      const before = (details.before ?? {}) as Record<string, unknown>;
+      const after = (details.after ?? {}) as Record<string, unknown>;
+      const names: Record<string, string> = {
+        question_count: "questions",
+        duration_minutes: "minutes",
+        pass_mark: "pass mark %",
+        true_false_share: "true/false %",
+      };
+      const changed = Object.keys(names)
+        .filter((k) => before[k] !== after[k])
+        .map((k) => `${names[k]}: ${s(before[k])} → ${s(after[k])}`);
+      return changed.join(" · ") || "No change";
+    }
     default: {
       const parts = Object.entries(details)
         .filter(([, v]) => v != null && typeof v !== "object")

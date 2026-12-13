@@ -3,7 +3,8 @@
 import { getCurrentUser } from "@/lib/auth/profile";
 import { getKeyPoints, getLesson, getStandard, getTerms } from "@/lib/content/load";
 import { routes } from "@/lib/content/routes";
-import { getQuestions } from "@/lib/learning/questions";
+import { getMockQuestions, getQuestions } from "@/lib/learning/questions";
+import { practiceRoutes } from "@/lib/practice/routes";
 import {
   REPORT_MESSAGE_MAX,
   REPORT_MESSAGE_MIN,
@@ -83,6 +84,17 @@ function locate(loc: ReportLocation): Row | null {
       };
     }
     case "question": {
+      if (loc.lesson === 0) {
+        // A mock exam question (lesson 0): stored without a lesson.
+        const mock = getMockQuestions(standard.slug).find((q) => q.id === loc.questionId);
+        if (!mock) return null;
+        return {
+          ...base,
+          question_id: mock.id,
+          location_label: `${standard.label} mock exam`,
+          page_path: practiceRoutes.mock,
+        };
+      }
       if (!Number.isInteger(loc.lesson) || !getLesson(standard.slug, loc.lesson)) return null;
       const question = getQuestions(standard.slug, loc.lesson).find((q) => q.id === loc.questionId);
       if (!question) return null;

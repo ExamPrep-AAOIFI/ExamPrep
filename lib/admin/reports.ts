@@ -97,6 +97,8 @@ export function reportStandardLabel(slug: string): string {
 /** The editor page for the reported place ("Fix this"), with the report preselected. */
 export function reportEditHref(r: AdminReport): string | null {
   if (r.questionId && r.lesson) return adminRoutes.editQuestion(r.standard, r.lesson, r.questionId, r.id);
+  // A mock exam question is reported without a lesson.
+  if (r.questionId) return adminRoutes.editQuestion(r.standard, 0, r.questionId, r.id);
   if (r.termId) return adminRoutes.editTerm(r.standard, r.termId, r.id);
   if (r.keyPoint) {
     const index = getAnyKeyPoints(r.standard)?.sections.findIndex((s) => s.title === r.keyPoint) ?? -1;

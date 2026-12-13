@@ -84,15 +84,20 @@ export function drawAttempt(pool: Question[], previousIds: string[] = []): Drawn
   const ordered = shuffle(picked);
   return {
     questionIds: ordered.map((q) => q.id),
-    optionOrder: ordered.map((q) =>
-      q.type === "true_false" ? [] : shuffle(q.options.map((_, i) => i)),
-    ),
+    optionOrder: optionOrders(ordered),
   };
 }
 
-/** Option display orders for drawn questions (empty for true/false). */
+/**
+ * Option display orders for drawn questions: empty for true/false, the
+ * written order for `shuffle_options: false`, else shuffled.
+ */
 export function optionOrders(questions: Question[]): number[][] {
-  return questions.map((q) => (q.type === "true_false" ? [] : shuffle(q.options.map((_, i) => i))));
+  return questions.map((q) => {
+    if (q.type === "true_false") return [];
+    const written = q.options.map((_, i) => i);
+    return q.shuffleOptions ? shuffle(written) : written;
+  });
 }
 
 /**

@@ -6,8 +6,8 @@
  */
 const LESSON = /^\/standards\/[^/]+\/lessons\/[^/]+(?:\/(?:key-points|terms))?\/?$/;
 const QUIZ = /^\/standards\/[^/]+\/(?:lessons\/[^/]+\/)?quiz(?:\/|$)/;
-/** Practice sessions: the daily review, flashcards and a practice quiz (not its results). */
-const PRACTICE = /^\/practice\/(?:review|flashcards|quiz\/[^/]+)\/?$/;
+/** Practice sessions: the daily review, flashcards, a practice quiz and a mock exam (not their results). */
+const PRACTICE = /^\/practice\/(?:review|flashcards|quiz\/[^/]+|mock\/[^/]+)\/?$/;
 
 /** Lesson reading pages: they have their own top and bottom bars. */
 export function hidesBottomNav(pathname: string): boolean {

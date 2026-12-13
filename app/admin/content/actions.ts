@@ -20,6 +20,7 @@ import {
   validateWholeFile,
 } from "@/lib/admin/validate";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { getAnyStandard } from "@/lib/content/load";
 
 /*
  * Submits an edit from the content editor (reviewers and admins): checks
@@ -67,6 +68,8 @@ function cleanQuestion(v: unknown, id: string): QuestionFields | null {
     explanation: s(r.explanation),
     answer: r.answer === true,
     options,
+    shuffle_options: r.shuffle_options !== false,
+    lesson: Number.isInteger(Number(r.lesson)) && Number(r.lesson) > 0 ? Number(r.lesson) : null,
   };
 }
 
@@ -122,7 +125,12 @@ export async function submitEdit(input: SubmitEditInput): Promise<SubmitEditResu
       };
     }
     if (target.kind === "question") {
-      errors = validateQuestion(value as QuestionFields, questionSections(file.text)).errors;
+      const lessonCount = getAnyStandard(target.standard)?.lessonFiles.length ?? 0;
+      errors =
+        target.lesson === 0
+          ? // Mock questions re-read a part of any lesson, so the section isn't checked against this file.
+            validateQuestion(value as QuestionFields, [], { lessonCount }).errors
+          : validateQuestion(value as QuestionFields, questionSections(file.text)).errors;
     }
     if (errors.length) return { ok: false, error: errors.join(" ") };
 

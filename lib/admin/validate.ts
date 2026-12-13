@@ -1,6 +1,7 @@
 import { parse as parseYaml, parseDocument } from "yaml";
 
 import { CARD_MARKER, CARD_TYPES } from "@/lib/content/cards";
+import { FIXED_ORDER_MESSAGE, needsFixedOrder } from "@/lib/learning/option-order";
 
 import { DIFFICULTIES, QUESTION_TYPES, type QuestionFields, type TermFields } from "./content-files";
 
@@ -123,8 +124,16 @@ export function validateTerm(t: TermFields): Check {
   return check;
 }
 
-export function validateQuestion(q: QuestionFields, sections: string[] = []): Check {
+export function validateQuestion(
+  q: QuestionFields,
+  sections: string[] = [],
+  /** Mock questions (questions/mock.yaml): how many lessons the standard has. */
+  mock?: { lessonCount: number },
+): Check {
   const check = ok();
+  if (mock && (q.lesson == null || q.lesson < 1 || q.lesson > mock.lessonCount)) {
+    check.errors.push("Choose the lesson this mock question comes from.");
+  }
   if (!(QUESTION_TYPES as readonly string[]).includes(q.type)) check.errors.push("Choose a question type.");
   if (!(DIFFICULTIES as readonly string[]).includes(q.difficulty)) check.errors.push("Choose a difficulty.");
   if (!q.clause.trim()) check.errors.push("The clause is missing.");
@@ -144,6 +153,7 @@ export function validateQuestion(q: QuestionFields, sections: string[] = []): Ch
     });
     const correct = q.options.filter((o) => o.correct).length;
     if (correct !== 1) check.errors.push(`Exactly one option must be correct (has ${correct}).`);
+    if (q.shuffle_options && needsFixedOrder(q.options)) check.errors.push(FIXED_ORDER_MESSAGE);
   }
   return check;
 }
