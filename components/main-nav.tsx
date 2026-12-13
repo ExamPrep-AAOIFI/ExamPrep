@@ -3,9 +3,9 @@
 import {
   BookOpen,
   CircleUser,
+  Dumbbell,
   House,
-  Languages,
-  ListChecks,
+  Trophy,
   type LucideIcon,
 } from "lucide-react";
 import Link from "next/link";
@@ -17,20 +17,21 @@ import { cn } from "@/lib/utils";
 
 const ICONS: Record<NavKey, LucideIcon> = {
   home: House,
-  lessons: BookOpen,
-  terms: Languages,
-  revise: ListChecks,
+  learn: BookOpen,
+  practice: Dumbbell,
+  challenge: Trophy,
   profile: CircleUser,
 };
 
 /** Whether `item` is the section the reader is in. */
 function isActive(item: NavItem, pathname: string): boolean {
   if (item.key === "home") return pathname === "/";
-  if (item.key === "lessons") {
-    // The standard page and its lessons; terms and key points have tabs.
+  if (item.key === "learn") {
+    // The standards list and everything inside a standard.
     return (
       pathname === item.href ||
-      pathname.startsWith(`${item.href}/lessons`)
+      pathname.startsWith(`${item.href}/`) ||
+      pathname.startsWith("/standards/")
     );
   }
   return pathname === item.href || pathname.startsWith(`${item.href}/`);

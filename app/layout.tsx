@@ -5,6 +5,7 @@ import { BottomNav } from "@/components/main-nav";
 import { SiteHeader } from "@/components/site-header";
 import { UpdateNotice } from "@/components/update-notice";
 import { getMainNav } from "@/lib/navigation";
+import { textSizeScript } from "@/lib/text-size";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -52,13 +53,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      // The theme script sets the "dark" class before React hydrates.
+      // The head scripts set the theme classes and text size before React
+      // hydrates.
       suppressHydrationWarning
       className={`${inter.variable} ${fraunces.variable} ${naskh.variable} h-full antialiased`}
     >
       <head>
-        {/* Runs before first paint so there is no flash of the wrong theme. */}
+        {/* Run before first paint, so there is no flash of the wrong theme
+            or text size. */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: textSizeScript }} />
       </head>
       <body className="flex min-h-dvh flex-col">
         <SiteHeader nav={nav} />

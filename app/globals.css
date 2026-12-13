@@ -73,6 +73,33 @@
   --note-strong: oklch(0.42 0.02 70);
 }
 
+/*
+ * White theme: pure white surfaces with the same brand colours (emerald,
+ * gold, deep green) as Ivory. Only surfaces, borders and soft tints change;
+ * every text colour pair still passes WCAG AA.
+ */
+.theme-white {
+  --shadow-soft:
+    0 1px 2px oklch(0.33 0.05 170 / 0.06), 0 4px 16px -4px oklch(0.33 0.05 170 / 0.1);
+
+  --background: oklch(1 0 0); /* #FFFFFF */
+  --card: oklch(1 0 0);
+  --muted: oklch(0.967 0.005 165);
+  --muted-foreground: oklch(0.5 0.019 162); /* green-grey */
+  --border: oklch(0.9 0.012 165);
+  --input: oklch(0.82 0.016 165);
+
+  --secondary: oklch(0.952 0.026 168);
+  --primary-foreground: oklch(0.99 0.004 85);
+
+  --gold-soft: oklch(0.958 0.035 85);
+  --info-soft: oklch(0.96 0.018 245);
+  --valid-soft: oklch(0.96 0.026 150);
+  --invalid-soft: oklch(0.962 0.018 25);
+  --warning-soft: oklch(0.962 0.034 78);
+  --note-soft: oklch(0.955 0.008 82);
+}
+
 .dark {
   /* Palette: public/brand/BRAND.md (dark mode) */
   --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.3), 0 8px 24px -8px oklch(0 0 0 / 0.45);
@@ -167,6 +194,12 @@
 
   --shadow-soft: var(--shadow-soft);
 
+  /* Theme preview swatches (Appearance settings): fixed in every theme. */
+  --color-swatch-ivory: #f6f1e7;
+  --color-swatch-white: #ffffff;
+  --color-swatch-dark: #12241e;
+  --color-swatch-ink: #0f3d30;
+
   /* Motion: small and smooth */
   --animate-fade-in: fade-in 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-grow-x: grow-x 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -196,6 +229,7 @@
     @apply border-border outline-ring/50;
   }
   html {
+    font-size: 100%;
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
     scroll-padding-top: 5rem; /* keep headings clear of sticky bars */
@@ -221,6 +255,22 @@
     outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
+}
+
+/*
+ * Text size (Profile → Appearance, or "Aa" on lessons). lib/text-size.ts
+ * sets data-text-size on <html> before first paint. All sizes are in rem,
+ * so this one rule scales every piece of text, lesson text included
+ * (Default: 17px on phones, 18px from md).
+ */
+html[data-text-size="sm"] {
+  font-size: 93.75%;
+}
+html[data-text-size="lg"] {
+  font-size: 112.5%;
+}
+html[data-text-size="xl"] {
+  font-size: 125%;
 }
 
 @media (prefers-reduced-motion: no-preference) {

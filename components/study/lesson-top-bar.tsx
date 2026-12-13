@@ -4,6 +4,7 @@ import { ArrowLeft, ChevronDown, ListTree } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 
+import { AppearanceMenu } from "@/components/appearance/appearance-menu";
 import {
   Collapsible,
   CollapsibleContent,
@@ -18,8 +19,8 @@ import { TocList } from "./toc-list";
 import { useActiveHeading } from "./use-active-heading";
 
 /**
- * Sticky bar on lesson pages: back link, title, the "Read as one page"
- * switch, progress (card dots, or a scroll bar in one-page mode) and, on
+ * Sticky bar on lesson pages: back link, title, the "Aa" text size and
+ * theme menu, the "Read as one page" switch, progress (card dots, or a scroll bar in one-page mode) and, on
  * phones and tablets, a "Contents" menu for jumping between sections.
  */
 export function LessonTopBar({
@@ -71,6 +72,7 @@ export function LessonTopBar({
               />
             </CollapsibleTrigger>
           ) : null}
+          <AppearanceMenu />
           <ViewSwitch />
           {mode === "page" ? <ReadingProgress targetId={articleId} /> : null}
         </div>
