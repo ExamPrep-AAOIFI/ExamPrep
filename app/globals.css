@@ -239,6 +239,29 @@
   }
 }
 
+/*
+ * Bottom bars. The main nav (phones and tablets) marks itself with
+ * data-bottom-nav: <body> gets matching padding so nothing hides behind it.
+ * Any other bar fixed or stuck to the bottom marks itself with
+ * data-bottom-bar. --bottom-bar-height is how far notices (the "new
+ * version" bar) must sit above the bottom edge.
+ */
+:root {
+  --bottom-nav-bar: 4.5rem; /* main nav, without the iPhone home-bar inset */
+  --bottom-bar-height: 0px;
+}
+@media (max-width: 63.999rem) {
+  :root:has([data-bottom-nav]) {
+    --bottom-bar-height: calc(var(--bottom-nav-bar) + env(safe-area-inset-bottom));
+  }
+  :root:has([data-bottom-nav]) body {
+    padding-bottom: var(--bottom-bar-height);
+  }
+}
+:root:has([data-bottom-bar]) {
+  --bottom-bar-height: calc(var(--bottom-nav-bar) + env(safe-area-inset-bottom));
+}
+
 /* Arabic words inside lesson text (added by lib/content/remark-lesson.ts). */
 .arabic-inline {
   font-family: var(--font-arabic);
