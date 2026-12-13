@@ -88,7 +88,7 @@ Code:
   `<Suspense>`. Client Components import the role/goal types and lists from
   `lib/auth/profile-types.ts` (profile.ts is server-only).
 - `lib/supabase/proxy.ts`: sends signed-out visitors from protected pages
-  (`PROTECTED_PATHS`: `/profile`, and a pattern for lesson quizzes and their
+  (`PROTECTED_PATHS`: `/profile`, `/notifications`, `/admin`, and a pattern for lesson quizzes and their
   results) to `/login`, and signed-in users
   from `/login` and `/signup` to `/profile`. Pages still check
   `getCurrentUser()` themselves; the proxy is not the only guard.
@@ -155,8 +155,40 @@ Code:
   their audience: everyone, cpss/learn by `goal`, reviewers) and
   `announcement_reads`. `components/announcements/announcement-sheet.tsx`
   shows each one once, never while `isHeld()` (`lib/focus-routes.ts`: quiz
-  routes or `[data-hold-updates]`). No admin screen yet: insert rows in the
-  SQL Editor.
+  routes or `[data-hold-updates]`). Admins manage them in
+  `/admin/announcements`.
+
+## Admin area
+
+- Migration `20261217000000_admin.sql`. `/admin` is for reviewers and admins
+  (in `PROTECTED_PATHS`); Profile shows an "Admin" row for them only.
+- Role checks: `lib/admin/auth.ts`. Pages call `requireStaff()` /
+  `requireAdmin()` from a component inside `<Suspense>` (students get a 404);
+  Server Functions and route handlers call `getStaff()` / `getAdmin()` and
+  refuse on null. The database checks again: admin data comes from security
+  definer functions (`admin_overview`, `admin_users`, `admin_set_role`,
+  `admin_set_suspension`, `staff_profiles`, `staff_members`,
+  `announcement_read_counts`, `admin_activity_actors`) that check
+  `is_staff()`/`is_admin()` first. Call them with the user's own client
+  (`lib/admin/data.ts`), not the admin client.
+- Pages: home (counts), Reports (`/admin/reports`, filters in the query
+  string; detail with status + note and, for admins, Assign), Users,
+  Announcements (create/edit/schedule, live preview), Activity log, and a
+  read-only quiz question view (`/admin/questions/[standard]/[lesson]#q-<id>`).
+  URLs in `lib/admin/routes.ts`. Shared UI in `components/admin/`
+  (`AdminHeader`, `Pill`, `StatTile`, `Field`, `FilterForm`, `ConfirmDialog`).
+- Reports: `assigned_to` (only admins change it, to a reviewer or admin;
+  enforced by a trigger, which also notifies the assignee).
+- Roles: `admin_set_role`; an admin can't remove their own admin role.
+- Suspension (admins, never yourself or another admin): Supabase Auth ban
+  with the admin client (`ban_duration`), plus `profiles.suspended_at` /
+  `suspended_reason` via `admin_set_suspension`. `getCurrentUser()` redirects
+  a suspended user to `/auth/suspended` (signs out) → `/suspended`;
+  `logIn` sends `user_banned` there too.
+- Activity log: `admin_activity` (admins read; nobody writes with their own
+  session). Triggers log report status/note/assignment, announcement
+  changes, role and suspension changes (actor = `auth.uid()`, null from the
+  SQL Editor). Labels in `lib/admin/activity.ts`. Log every new admin action.
 
 ## Legal
 

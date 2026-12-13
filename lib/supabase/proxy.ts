@@ -105,6 +105,7 @@ export async function updateSession(request: NextRequest) {
 const PROTECTED_PATHS: (string | RegExp)[] = [
   "/profile",
   "/notifications",
+  "/admin",
   /^\/standards\/[^/]+\/lessons\/[^/]+\/quiz(?:\/|$)/,
 ];
 

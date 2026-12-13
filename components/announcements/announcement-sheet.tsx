@@ -96,21 +96,31 @@ export function AnnouncementSheet() {
 export function AnnouncementCard({
   announcement,
   onDismiss,
+  preview = false,
 }: {
   announcement: Announcement;
   onDismiss: () => void;
+  /** Admin preview: drawn in place (not fixed to the screen), buttons inert. */
+  preview?: boolean;
 }) {
   const titleId = useId();
   const external = announcement.link?.startsWith("https://");
 
   return (
     <section
-      role="dialog"
-      aria-modal="false"
+      role={preview ? "figure" : "dialog"}
+      aria-modal={preview ? undefined : "false"}
       aria-labelledby={titleId}
-      className="pointer-events-none fixed inset-x-0 z-40 flex justify-center px-3 [bottom:calc(max(var(--bottom-bar-height),env(safe-area-inset-bottom))+0.75rem)]"
+      className={
+        preview
+          ? "flex justify-center"
+          : "pointer-events-none fixed inset-x-0 z-40 flex justify-center px-3 [bottom:calc(max(var(--bottom-bar-height),env(safe-area-inset-bottom))+0.75rem)]"
+      }
     >
-      <div className="pointer-events-auto w-full max-w-md animate-fade-in rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-soft">
+      <div
+        inert={preview || undefined}
+        className="pointer-events-auto w-full max-w-md animate-fade-in rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-soft"
+      >
         <div className="flex items-start gap-3">
           <span
             aria-hidden

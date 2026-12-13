@@ -1,5 +1,6 @@
 import "server-only";
 
+import { redirect } from "next/navigation";
 import { connection } from "next/server";
 
 import { getSupabaseEnv } from "@/lib/supabase/env";
@@ -10,6 +11,9 @@ import { DAILY_GOALS, ROLES, type DailyGoal, type Goal, type Role } from "./prof
 export { DAILY_GOALS, GOALS, ROLES } from "./profile-types";
 export type { DailyGoal, Goal, Role } from "./profile-types";
 
+
+/** Signs a suspended user out, then shows /suspended. */
+export const SUSPENDED_SIGN_OUT_PATH = "/auth/suspended";
 
 export type CurrentUser = {
   id: string;
@@ -36,6 +40,7 @@ export type CurrentUser = {
  * Reads cookies, so call it from a component inside <Suspense> (or from a
  * Server Function / Route Handler). The role always comes from the profiles
  * table, never from user metadata, because users can edit their metadata.
+ * A suspended user is redirected to SUSPENDED_SIGN_OUT_PATH instead.
  */
 export async function getCurrentUser(): Promise<CurrentUser | null> {
   // Always run per request, even when Supabase is not configured.
@@ -59,6 +64,13 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
   // "*" so this still works before newer profile columns exist.
   const { data: row } = await supabase.from("profiles").select("*").eq("id", id).maybeSingle();
   const profile = row as Record<string, unknown> | null;
+
+  // A suspended account (Profile → Admin → Users) is signed out at once,
+  // even while its old login token is still valid: /auth/suspended signs
+  // out and shows the calm "suspended" page.
+  if (profile?.suspended_at) {
+    redirect(SUSPENDED_SIGN_OUT_PATH);
+  }
 
   const metadataName =
     typeof claims.user_metadata?.display_name === "string"

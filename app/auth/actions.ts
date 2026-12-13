@@ -115,6 +115,10 @@ export async function logIn(
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
 
+  // A suspended account is banned in Supabase Auth.
+  if (error?.code === "user_banned") {
+    redirect("/suspended");
+  }
   if (error) {
     return { error: friendlyAuthError(error), values };
   }
