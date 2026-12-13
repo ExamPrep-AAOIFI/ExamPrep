@@ -138,6 +138,13 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
 - Lesson Markdown is rendered on the server by `LessonMarkdown`; the remark
   plugin `lib/content/remark-lesson.ts` turns `> [!type]` blocks into
   callouts, adds heading ids and wraps Arabic text.
+- Lessons are split into cards (`<!-- card: type -->`, see content/README.md).
+  `remark-lesson.ts` groups the Markdown into `<section data-card>` elements
+  and turns ```` ```checkpoint ```` blocks into `<Checkpoint>`; `lib/content/cards.ts`
+  holds the shared parsing. `components/study/card-deck.tsx` shows one card at
+  a time (dots, Back/Next, swipe, arrow keys) or the whole lesson with "Read as
+  one page" (saved in `localStorage` as `studyhub:lesson-view`). Checkpoints
+  are ungraded and checked in the browser; quizzes never are.
 - Routes (see `lib/content/routes.ts`): `/standards/[standard]`,
   `/standards/[standard]/lessons/[n]`, `/standards/[standard]/key-points`,
   `/standards/[standard]/terms`. All prerendered via `generateStaticParams`.

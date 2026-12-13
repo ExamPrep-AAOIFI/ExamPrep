@@ -17,7 +17,9 @@ export function useActiveHeading(ids: string[]) {
       let current: string | undefined;
       for (const id of ids) {
         const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= line) current = id;
+        // Skip headings on hidden cards (card mode shows one card at a time).
+        if (!el || el.offsetParent === null) continue;
+        if (el.getBoundingClientRect().top <= line) current = id;
       }
       setActive(current ?? ids[0]);
     };

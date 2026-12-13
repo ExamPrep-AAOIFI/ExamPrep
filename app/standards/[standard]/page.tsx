@@ -40,7 +40,7 @@ export default async function StandardPage({
   const lessons = getLessonMetas(slug);
   const keyPoints = getKeyPoints(slug);
   const terms = getTerms(slug);
-  const totalMinutes = lessons.reduce((sum, l) => sum + l.readingMinutes, 0);
+  const totalMinutes = lessons.reduce((sum, l) => sum + l.estimatedMinutes, 0);
 
   return (
     <main className="mx-auto w-full max-w-3xl animate-fade-in px-4 pt-8 pb-20 sm:px-6 md:pt-12">
@@ -73,7 +73,7 @@ export default async function StandardPage({
               •
             </span>
             <span>
-              {lessons.length} lessons · about {totalMinutes} min of reading
+              {lessons.length} lessons · about {totalMinutes} min of study
             </span>
           </span>
         }

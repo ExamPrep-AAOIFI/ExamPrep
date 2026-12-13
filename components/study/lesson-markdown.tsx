@@ -1,6 +1,7 @@
 import Markdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 
+import { toCardType, type CheckpointData } from "@/lib/content/cards";
 import {
   CALLOUT_TYPES,
   remarkLesson,
@@ -9,6 +10,8 @@ import {
 import { cn } from "@/lib/utils";
 
 import { Callout } from "./callout";
+import { LessonCard } from "./card-deck";
+import { Checkpoint } from "./checkpoint";
 
 function textOf(children: React.ReactNode): string {
   if (typeof children === "string") return children;
@@ -148,6 +151,31 @@ const components: Components = {
   hr() {
     return <hr className="my-12 border-border" />;
   },
+  // One <section> per lesson card (see remark-lesson.ts).
+  section({ node, children, ...props }) {
+    void node;
+    const p = props as Record<string, unknown>;
+    const type = p["data-card"] as string | undefined;
+    if (type === undefined) return <section {...props}>{children}</section>;
+    return (
+      <LessonCard type={toCardType(type)} index={Number(p["data-index"])}>
+        {children}
+      </LessonCard>
+    );
+  },
+  div({ node, children, ...props }) {
+    void node;
+    const p = props as Record<string, unknown>;
+    const raw = p["data-checkpoint"] as string | undefined;
+    if (raw === undefined) return <div {...props}>{children}</div>;
+    let data: CheckpointData | null = null;
+    try {
+      data = raw === "invalid" ? null : (JSON.parse(raw) as CheckpointData);
+    } catch {
+      data = null;
+    }
+    return <Checkpoint data={data} />;
+  },
   aside({ node, children, ...props }) {
     void node;
     const p = props as Record<string, unknown>;
@@ -166,7 +194,10 @@ const components: Components = {
   },
 };
 
-/** Renders a lesson's Markdown on the server, with our styled blocks. */
+/**
+ * Renders a lesson's Markdown on the server, with our styled blocks. The
+ * lesson is grouped into cards, so it must sit inside a <CardDeck>.
+ */
 export function LessonMarkdown({
   markdown,
   className,

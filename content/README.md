@@ -31,6 +31,44 @@ Special blocks use GitHub alert syntax. The app should render each as its own st
 | `> [!mistake]` | Common mistake or warning | Amber box with ⚠ |
 | `> [!link]` | Link to another lesson | Small box with a link icon |
 
+## Card format (lessons)
+
+Lessons are split into cards. Each card starts with an HTML comment on its own line:
+
+| Marker | Card |
+| --- | --- |
+| `<!-- card: overview -->` | Opening card: links back, exam focus (title and goals come from the front matter) |
+| `<!-- card: case -->` | Case study that opens the lesson |
+| `<!-- card: content -->` | One full section of the lesson, starting with `##` and the clause reference |
+| `<!-- card: checkpoint -->` | A practice question in a fenced ```` ```checkpoint ```` YAML block |
+| `<!-- card: summary -->` | Case study answer, common mistakes and summary; then the quiz |
+
+The app shows one card at a time (swipe or Next/Back, progress dots) and also offers "Read as one page", which shows all cards in order.
+
+Extra block types:
+
+| Block | Meaning | Suggested look |
+| --- | --- | --- |
+| `> [!exam] Exam focus` | What the exam tests in this lesson | Gold or emerald box with a target icon |
+| `> [!case] Title` | Case study (opening and answer) | Neutral box with a briefcase icon |
+| `> [!deeper] Title` | Optional extra depth | Collapsed by default ("Go deeper"), opens on tap |
+
+### Checkpoints
+
+```yaml
+question: "..."
+options:
+  - text: "..."
+    correct: true
+  - text: "..."
+    correct: false
+explanation: "..."
+```
+
+Checkpoints are ungraded practice inside the lesson: the student picks an option and sees the explanation. Because they are not graded, their answers may be sent to the browser. Quiz questions in `questions/` must never be.
+
+Every lesson follows the AAOIFI standard's order: every section and clause, including sub-items, appears in sequence. `estimated_minutes` in the front matter is the suggested time.
+
 ## Question files (`questions/lesson-NN.yaml`)
 
 Each question has: `id`, `type` (`true_false`, `mcq`, `which_clause`, `scenario`), `difficulty` (`easy`, `medium`, `hard`), `clause`, `section` (the lesson part to re-read), `prompt`, `explanation`.

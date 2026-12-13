@@ -53,7 +53,7 @@ export function LessonCard({
         <span className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
             <Clock aria-hidden className="size-4" />
-            {lesson.readingMinutes} min read
+            {lesson.estimatedMinutes} min
           </span>
           <Badge variant="outline" className="gap-1.5">
             <Circle aria-hidden className="size-2.5!" />

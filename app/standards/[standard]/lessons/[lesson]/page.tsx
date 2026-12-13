@@ -2,6 +2,12 @@ import { Clock, Target } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import {
+  CardDeck,
+  CardNav,
+  CardStage,
+  PageModeOnly,
+} from "@/components/study/card-deck";
 import { ClauseChip } from "@/components/study/clause-chip";
 import { LessonMarkdown } from "@/components/study/lesson-markdown";
 import { LessonPager } from "@/components/study/lesson-pager";
@@ -48,8 +54,78 @@ export default async function LessonPage({
   if (!data) notFound();
   const { standard, lesson, position, total, previous, next } = data;
 
-  return (
+  const nextLink = next
+    ? {
+        href: routes.lesson(slug, position + 1),
+        label: "Next lesson",
+        title: next.title,
+      }
+    : {
+        href: routes.keyPoints(slug),
+        label: "Key points",
+        title: `${standard.label} key points`,
+      };
+
+  // The opening card: title, goals and time come from the front matter;
+  // the lesson's own overview card (exam focus, links) follows.
+  const overview = (
     <>
+      <header className="space-y-4">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+          <span className="font-semibold tracking-[0.12em] text-primary uppercase">
+            Lesson {position} of {total}
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <Clock aria-hidden className="size-4" />
+            About {lesson.estimatedMinutes} min
+          </span>
+          <StatusBadge status={lesson.status} />
+        </div>
+        <h1 className="text-[2rem] leading-[1.15] font-semibold tracking-tight md:text-[2.5rem]">
+          {lesson.title}
+        </h1>
+        {lesson.covers.length > 0 ? (
+          <div className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
+            <span className="mr-1">Covers</span>
+            {lesson.covers.map((c) => (
+              <ClauseChip key={c} clause={c} />
+            ))}
+          </div>
+        ) : null}
+      </header>
+
+      {lesson.goals.length > 0 ? (
+        <section
+          aria-labelledby="goals-heading"
+          className="mt-8 rounded-xl border border-border bg-card p-5 shadow-soft md:p-6"
+        >
+          <h2
+            id="goals-heading"
+            className="flex items-center gap-2 font-sans text-sm font-semibold tracking-[0.1em] text-gold-strong uppercase"
+          >
+            <Target aria-hidden className="size-4" />
+            By the end of this lesson you can
+          </h2>
+          <ul className="mt-4 space-y-2.5">
+            {lesson.goals.map((goal, i) => (
+              <li key={goal} className="flex gap-3 leading-snug">
+                <span
+                  aria-hidden
+                  className="mt-px grid size-6 shrink-0 place-items-center rounded-full bg-gold-soft text-xs font-semibold text-gold-strong tabular-nums"
+                >
+                  {i + 1}
+                </span>
+                <span className="pt-0.5">{goal}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+    </>
+  );
+
+  return (
+    <CardDeck cards={lesson.cards} overview={overview} next={nextLink}>
       <LessonTopBar
         backHref={routes.standard(slug)}
         backLabel={standard.label}
@@ -58,105 +134,51 @@ export default async function LessonPage({
         articleId={ARTICLE_ID}
       />
 
-      <main className="mx-auto w-full max-w-6xl animate-fade-in px-4 sm:px-6">
+      <main className="mx-auto w-full max-w-6xl flex-1 animate-fade-in px-4 sm:px-6">
         <div className="lg:grid lg:grid-cols-[minmax(0,36rem)_15rem] lg:justify-center lg:gap-14 xl:gap-20">
           <article
             id={ARTICLE_ID}
-            className="mx-auto max-w-[36rem] min-w-0 pt-8 pb-20 md:pt-12 lg:mx-0"
+            className="mx-auto flex min-h-[calc(100dvh-5.25rem)] max-w-[36rem] min-w-0 flex-col pt-8 md:pt-12 lg:mx-0"
           >
-            <header className="space-y-4">
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
-                <span className="font-semibold tracking-[0.12em] text-primary uppercase">
-                  Lesson {position} of {total}
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Clock aria-hidden className="size-4" />
-                  {lesson.readingMinutes} min read
-                </span>
-                <StatusBadge status={lesson.status} />
+            <CardStage>
+              <LessonMarkdown markdown={lesson.body} />
+            </CardStage>
+
+            <PageModeOnly>
+              <div className="pb-20">
+                <LessonPager
+                  previous={
+                    previous
+                      ? {
+                          href: routes.lesson(slug, position - 1),
+                          label: `Lesson ${position - 1}`,
+                          title: previous.title,
+                        }
+                      : {
+                          href: routes.standard(slug),
+                          label: `${standard.label} overview`,
+                          title: standard.title,
+                        }
+                  }
+                  next={nextLink}
+                />
               </div>
-              <h1 className="text-[2rem] leading-[1.15] font-semibold tracking-tight md:text-[2.5rem]">
-                {lesson.title}
-              </h1>
-              {lesson.covers.length > 0 ? (
-                <div className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
-                  <span className="mr-1">Covers</span>
-                  {lesson.covers.map((c) => (
-                    <ClauseChip key={c} clause={c} />
-                  ))}
-                </div>
-              ) : null}
-            </header>
+            </PageModeOnly>
 
-            {lesson.goals.length > 0 ? (
-              <section
-                aria-labelledby="goals-heading"
-                className="mt-8 rounded-xl border border-border bg-card p-5 shadow-soft md:p-6"
-              >
-                <h2
-                  id="goals-heading"
-                  className="flex items-center gap-2 font-sans text-sm font-semibold tracking-[0.1em] text-gold-strong uppercase"
-                >
-                  <Target aria-hidden className="size-4" />
-                  By the end of this lesson you can
-                </h2>
-                <ul className="mt-4 space-y-2.5">
-                  {lesson.goals.map((goal, i) => (
-                    <li key={goal} className="flex gap-3 leading-snug">
-                      <span
-                        aria-hidden
-                        className="mt-px grid size-6 shrink-0 place-items-center rounded-full bg-gold-soft text-xs font-semibold text-gold-strong tabular-nums"
-                      >
-                        {i + 1}
-                      </span>
-                      <span className="pt-0.5">{goal}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ) : null}
-
-            <LessonMarkdown markdown={lesson.body} className="mt-10" />
-
-            <LessonPager
-              previous={
-                previous
-                  ? {
-                      href: routes.lesson(slug, position - 1),
-                      label: `Lesson ${position - 1}`,
-                      title: previous.title,
-                    }
-                  : {
-                      href: routes.standard(slug),
-                      label: `${standard.label} overview`,
-                      title: standard.title,
-                    }
-              }
-              next={
-                next
-                  ? {
-                      href: routes.lesson(slug, position + 1),
-                      label: `Lesson ${position + 1}`,
-                      title: next.title,
-                    }
-                  : {
-                      href: routes.keyPoints(slug),
-                      label: "Revise",
-                      title: `${standard.label} key points`,
-                    }
-              }
-            />
+            {/* Pushes Back / Next to the bottom of short cards. */}
+            <div className="flex-1" />
+            <CardNav />
           </article>
 
           {lesson.toc.length > 0 ? (
             <aside className="hidden lg:block">
-              <div className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto pt-12 pb-8">
+              <div className="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto pt-12 pb-8">
                 <LessonToc items={lesson.toc} />
               </div>
             </aside>
           ) : null}
         </div>
       </main>
-    </>
+    </CardDeck>
   );
 }

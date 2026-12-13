@@ -5,6 +5,7 @@ import path from "node:path";
 import { cache } from "react";
 import { parse as parseYaml } from "yaml";
 
+import { splitCardMeta } from "./cards";
 import { extractToc, readingMinutes } from "./markdown";
 import type {
   ContentStatus,
@@ -99,6 +100,8 @@ export const getStandard = cache((slug: string): Standard | undefined =>
 
 const loadLesson = cache((folder: string, file: string): Lesson => {
   const { data, body } = splitFrontMatter(read(folder, file));
+  const minutes = readingMinutes(body);
+  const estimated = Number(data.estimated_minutes);
   return {
     id: str(data.id),
     order: Number(data.order),
@@ -106,9 +109,11 @@ const loadLesson = cache((folder: string, file: string): Lesson => {
     covers: strList(data.covers),
     status: status(data.status),
     goals: strList(data.goals),
-    readingMinutes: readingMinutes(body),
+    readingMinutes: minutes,
+    estimatedMinutes: estimated > 0 ? Math.round(estimated) : minutes,
     body,
     toc: extractToc(body),
+    cards: splitCardMeta(body),
   };
 });
 
@@ -126,6 +131,7 @@ export function getLessonMetas(slug: string): LessonMeta[] {
     const meta: LessonMeta & Partial<Lesson> = { ...lesson };
     delete meta.body;
     delete meta.toc;
+    delete meta.cards;
     return meta;
   });
 }
