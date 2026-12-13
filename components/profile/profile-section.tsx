@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-/** One card on the Profile screen. */
+/** One card with a title (Profile → Edit, Account). */
 export function ProfileSection({
   id,
   title,
@@ -34,31 +34,6 @@ export function ProfileSection({
         {action}
       </div>
       <div className="mt-4">{children}</div>
-    </section>
-  );
-}
-
-/** A list section of the Profile screen: a title over its own list card. */
-export function ProfileListSection({
-  id,
-  title,
-  description,
-  children,
-}: {
-  id: string;
-  title: string;
-  description?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-20">
-      <div className="mb-3 px-1">
-        <h2 id={`${id}-heading`} className="text-lg font-semibold tracking-tight">
-          {title}
-        </h2>
-        {description ? <p className="mt-0.5 text-[0.9375rem] text-muted-foreground">{description}</p> : null}
-      </div>
-      {children}
     </section>
   );
 }

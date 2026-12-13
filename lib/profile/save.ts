@@ -42,7 +42,7 @@ export async function updateOwnProfile(
  * neither the server nor the browser's router cache serves the old value.
  */
 export function revalidateProfilePages() {
-  revalidatePath("/profile");
-  revalidatePath("/profile/edit");
+  // "layout": /profile and every sub-page (goal, daily goal, edit, …).
+  revalidatePath("/profile", "layout");
   revalidatePath("/"); // Home shows the exam countdown
 }

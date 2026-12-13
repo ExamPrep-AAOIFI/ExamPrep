@@ -5,6 +5,8 @@ export const adminRoutes = {
   report: (id: string) => `/admin/reports/${id}`,
   users: (query?: Record<string, string | undefined>) => withQuery("/admin/users", query),
   user: (id: string) => `/admin/users/${id}`,
+  inbox: (query?: Record<string, string | undefined>) => withQuery("/admin/inbox", query),
+  inboxMessage: (id: string) => `/admin/inbox/${id}`,
   activity: (query?: Record<string, string | undefined>) => withQuery("/admin/activity", query),
   announcements: "/admin/announcements",
   newAnnouncement: "/admin/announcements/new",

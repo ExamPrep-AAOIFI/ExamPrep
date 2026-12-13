@@ -21,6 +21,8 @@ export type Overview = {
   assignedToMe: number;
   users: number | null;
   liveAnnouncements: number;
+  /** Null until the Contact us migration has been run. */
+  newMessages: number | null;
   /** Null until the content editor's table exists. */
   editsWaiting: number | null;
 };
@@ -41,6 +43,7 @@ export async function getOverview(db: Client): Promise<Overview | null> {
     assignedToMe: Number(row?.assigned_to_me ?? 0),
     users: row?.users == null ? null : Number(row.users),
     liveAnnouncements: Number(row?.live_announcements ?? 0),
+    newMessages: row && "new_messages" in row ? Number(row.new_messages ?? 0) : null,
     editsWaiting: edits.error || edits.count == null ? null : edits.count,
   };
 }

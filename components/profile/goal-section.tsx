@@ -2,10 +2,9 @@
 
 import { BookOpenText, GraduationCap } from "lucide-react";
 import { RadioGroup } from "radix-ui";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { setExamDate, setGoal } from "@/app/profile/actions";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { Goal } from "@/lib/auth/profile-types";
@@ -33,12 +32,51 @@ export function GoalSection({
   const optimisticGoal = goalSetting.value;
   const savedDate = exam.value;
   const [date, setDate] = useState(examDate ?? "");
+  const [dateProblem, setDateProblem] = useState<string | null>(null);
   const error = goalSetting.error ?? exam.error;
+
+  // The exam date saves itself: shortly after the last change, once it is
+  // a whole date (typing a year digit by digit gives "0002-…", "0020-…").
+  const timer = useRef<number | undefined>(undefined);
+  const { change: changeExam } = exam;
+  const lastSent = useRef(examDate ?? "");
+  const waiting = useRef<string | null>(null);
+  // Leaving the page before the delay ends still saves the date.
+  useEffect(
+    () => () => {
+      window.clearTimeout(timer.current);
+      if (waiting.current !== null) void setExamDate(waiting.current || null);
+    },
+    [],
+  );
+  function onDateChange(value: string) {
+    setDate(value);
+    window.clearTimeout(timer.current);
+    if (value && (!/^\d{4}-\d{2}-\d{2}$/.test(value) || value < today)) {
+      waiting.current = null;
+      setDateProblem(value && value < today ? "Please choose today or a later date." : null);
+      return;
+    }
+    setDateProblem(null);
+    waiting.current = value === lastSent.current ? null : value;
+    timer.current = window.setTimeout(() => {
+      waiting.current = null;
+      if (value === lastSent.current) return;
+      lastSent.current = value;
+      changeExam(value || null);
+    }, 700);
+  }
 
   return (
     <div className="grid gap-5">
+      <div className="-mb-2 flex items-baseline justify-between gap-3">
+        <p id="goal-label" className="text-sm font-semibold text-heading">
+          My goal
+        </p>
+        <SaveStatusText status={goalSetting.status} className="text-sm text-muted-foreground" />
+      </div>
       <RadioGroup.Root
-        aria-label="My goal"
+        aria-labelledby="goal-label"
         value={optimisticGoal}
         onValueChange={(v) => goalSetting.change(v as Goal)}
         className="grid gap-3 sm:grid-cols-2"
@@ -60,36 +98,27 @@ export function GoalSection({
 
       {optimisticGoal === "cpss" ? (
         <div className="grid gap-4">
-          <form
-            className="flex flex-col gap-2 sm:flex-row sm:items-end"
-            onSubmit={(e) => {
-              e.preventDefault();
-              exam.change(date || null);
-            }}
-          >
-            <div className="grid flex-1 gap-2">
+          <div className="grid gap-2">
+            <div className="flex items-baseline justify-between gap-3">
               <Label htmlFor="exam-date" className="text-base">
                 Exam date
               </Label>
-              <Input
-                id="exam-date"
-                type="date"
-                value={date}
-                min={today}
-                onChange={(e) => setDate(e.target.value)}
-                className="h-12 text-base md:text-base"
-              />
+              <SaveStatusText status={exam.status} className="text-sm text-muted-foreground" />
             </div>
-            <Button
-              type="submit"
-              size="lg"
-              variant="outline"
-              disabled={exam.pending || date === (savedDate ?? "")}
-            >
-              {exam.pending ? "Saving…" : "Save date"}
-            </Button>
-          </form>
-          <SaveStatusText status={exam.status} className="text-sm text-muted-foreground empty:hidden" />
+            <Input
+              id="exam-date"
+              type="date"
+              value={date}
+              min={today}
+              onChange={(e) => onDateChange(e.target.value)}
+              aria-describedby="exam-date-hint"
+              aria-invalid={dateProblem ? true : undefined}
+              className="h-12 text-base md:text-base"
+            />
+            <p id="exam-date-hint" className={dateProblem ? "text-sm text-invalid-strong" : "text-sm text-muted-foreground"}>
+              {dateProblem ?? "Saved automatically. Clear it if you haven't booked yet."}
+            </p>
+          </div>
           {savedDate ? <ExamCountdown examDate={savedDate} today={today} /> : null}
         </div>
       ) : null}

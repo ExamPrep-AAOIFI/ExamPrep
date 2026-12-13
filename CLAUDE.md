@@ -102,19 +102,37 @@ Code:
 
 ## Profile
 
-- `/profile` sections, in order: header, My goal (CPSS exam date and
-  countdown, also on Home), Daily goal and streak, Quick stats, Bookmarks and
-  notes, Appearance, About, My data, Sign out. Components are in
-  `components/profile/`; data in `lib/profile/data.ts`; Server Functions in
+- `/profile` is a short settings hub: header (photo, name, @username, role
+  badge, Edit profile; no email), the stats row (`QuickStats`), then
+  `PageSection`s of `ListRow`s whose grey line shows the current value: My
+  learning (Goal and exam date, Daily goal, Bookmarks and notes, My
+  reports), Admin (staff only), Settings (Appearance, Account), Help and
+  support (Help and FAQ, Contact us, Request a feature, My messages, What's
+  new, Share StudyHub), About (About StudyHub with the disclaimer, Privacy,
+  Terms), Sign out, and "Version 1.0.0 · 13 Dec 2026".
+- Each row opens its own sub-page (URLs in `lib/profile/routes.ts`), built
+  with `ProfileSubPage` (`components/profile/sub-page.tsx`: back to Profile,
+  title, grey line, content in `<Suspense>`). Components are in
+  `components/profile/`; data in `lib/profile/data.ts` (`getProfileSummary`
+  for the hub's counts, one reader per sub-page); Server Functions in
   `app/profile/actions.ts`.
+- Version: `package.json` `version` (inlined as `NEXT_PUBLIC_APP_VERSION`)
+  and the build date (`NEXT_PUBLIC_BUILD_DATE`); `versionLine()` in
+  `lib/legal.ts`. Students never see the raw build id (`BUILD_ID`); it is
+  shown on `/admin` and with each report and message.
 - Saving: Server Functions write the profile through `updateOwnProfile()`
   (`lib/profile/save.ts`), which treats "0 rows updated" as an error and
   logs `[profile] update failed` with the real Postgres error, then
-  `revalidateProfilePages()`. With `cacheComponents`, every mutation must
-  `revalidatePath` the pages that show it (and `refresh()` when staying on
-  the page) before any `redirect`. Settings that save on tap use
-  `useSavedValue()` (`components/profile/use-saved-value.tsx`): the chosen
-  value stays, reverts only on an error, and shows "Saving…"/"Saved".
+  `revalidateProfilePages()` (`/profile` as a layout, so every sub-page, and
+  `/`). With `cacheComponents`, every mutation must `revalidatePath` the
+  pages that show it (and `refresh()` when staying on the page) before any
+  `redirect`. Settings save themselves, with no Save buttons: `useSavedValue()`
+  (`components/profile/use-saved-value.tsx`): the chosen value stays,
+  reverts only on an error, and shows "Saving…"/"Saved". The exam date saves
+  700 ms after the last change, once it is a whole date (and on leaving).
+- Account: email, change password (`changePassword`: checks the current
+  password with `signInWithPassword`, then `auth.updateUser`), download my
+  data, delete account.
 - Photos: public Storage bucket `avatars` (created by the migration; 2 MB,
   JPEG/PNG/WebP). Users write only `avatars/<their id>/…`. The browser
   resizes to 256px (`avatar-upload.tsx`), then `saveAvatar` stores the URL.
@@ -131,8 +149,31 @@ Code:
   RLS: own rows only; written from the browser by `LessonMarksProvider` and
   `CardTools` in `components/study/lesson-marks.tsx`.
 - `/api/my-data` downloads everything we store as JSON. `deleteAccount`
-  (type DELETE) uses the admin client: it removes the user's photos, then the
-  auth user; every table cascades.
+  (type DELETE) uses the admin client: it removes the user's files in
+  `avatars` and `feedback`, then the auth user; every table cascades.
+
+## Contact us and the inbox
+
+- Migration `20261220000000_feedback.sql`: `feedback_messages` (topic,
+  subject, message 10–2000, optional `screenshot_path`, build id, status
+  `new`/`replied`/`closed`, `reply`). Users insert and read their own
+  (insert grant only on what they say); staff read all and may change only
+  `status` and `reply`. Triggers: at most 5 messages per user per 24 hours;
+  a new reply sets `replied_by`/`replied_at` and Replied, notifies the
+  sender ("We replied to your message") and is logged (`message_reply`,
+  `message_status`). Private bucket `feedback` (2 MB, images): users write
+  and read only `feedback/<their id>/…`; staff read all.
+- Shared values in `lib/help/feedback.ts`. `/profile/contact` (`?topic=feature`
+  for Request a feature) uses `ContactForm` (`components/help/`): the
+  browser uploads the screenshot, then `sendMessage` (`app/help/actions.ts`)
+  checks everything again. Content mistakes go to the Report button.
+- `/profile/messages` (My messages), `/profile/whats-new` (live and past
+  announcements from the definer function `my_announcements()`),
+  `/profile/help` (FAQ).
+- Admin → Inbox (`/admin/inbox`, staff): filters in the query string (status,
+  topic), detail with the screenshot (signed URL), sender, date and build
+  id; `replyToMessage` (`app/admin/inbox/actions.ts`). `admin_overview()`
+  counts `new_messages` for the admin home.
 
 ## Reports, notifications and announcements
 
@@ -146,10 +187,10 @@ Code:
   client. `reports`: students insert and read their own (only location, type
   and message columns); staff read all and change only `status` and
   `admin_note`. A trigger allows 10 reports per user per 24 hours.
-  Profile → My reports lists them.
+  Profile → My reports (`/profile/reports`) lists them.
 - Notifications: `notifications` rows are added only by database triggers
   (a report becoming `fixed` or `rejected`). Users read theirs and may set
-  only `read_at`. `components/notification-bell.tsx` in the header;
+  only `read_at`. `components/notification-bell.tsx` in the header (the header row is full width, so the bell sits at the right edge);
   `/notifications` (protected) marks them read when opened and fires
   `NOTIFICATIONS_EVENT`.
 - Announcements: `announcements` (admins write; users read live ones for
@@ -257,9 +298,9 @@ Code:
 ## Legal
 
 - `lib/legal.ts` holds the disclaimer (exact wording), the short line, the
-  contact email and the app version. Pages `/disclaimer`, `/privacy`,
+  contact email and the version helpers (`APP_VERSION`, `BUILD_ID`, `versionLine()`). Pages `/disclaimer`, `/privacy`,
   `/terms` (`components/legal-page.tsx`). The disclaimer is in Profile →
-  About, as one line on sign-up, and in `components/site-footer.tsx` (from
+  About StudyHub (`/profile/about`, once), as one line on sign-up, and in `components/site-footer.tsx` (from
   `lg`, not on lesson or quiz pages). Update Privacy when we store something
   new.
 

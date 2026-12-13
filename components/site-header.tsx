@@ -14,8 +14,10 @@ import type { NavItem } from "@/lib/navigation";
  */
 export function SiteHeader({ nav }: { nav: NavItem[] }) {
   return (
-    <header className="border-b border-border/70">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
+    // Full width at every size: the bottom border and the row run edge to
+    // edge, so the bell sits at the right edge (no max-width on the row).
+    <header className="w-full border-b border-border/70">
+      <div className="flex h-14 w-full items-center justify-between gap-3 px-4 sm:px-6">
         <Link
           href="/"
           className="-mx-2 flex min-h-11 items-center gap-2.5 rounded-md px-2 font-serif text-lg font-semibold tracking-tight text-heading"
