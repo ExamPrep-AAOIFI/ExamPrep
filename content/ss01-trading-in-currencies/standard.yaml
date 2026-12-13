@@ -17,5 +17,65 @@ lessons:
   - lesson-06.md
 key_points: key-points.md
 terms: terms.yaml
+# Contents, in the order of the AAOIFI standard (labels in our own words).
+# Each entry links to the lesson card that teaches it; the build fails if
+# an entry of a published standard points to a missing lesson or card.
+contents:
+  preface:
+    - { label: "What the standard is for", clause: "Preface", lesson: 1, card: purpose-of-the-standard }
+  statement:
+    - section: 1
+      title: Scope of the standard
+      items:
+        - { label: "Matters the standard covers", clause: "Section 1", lesson: 1, card: scope-what-ss-1-covers }
+        - { label: "Matters left outside the standard", clause: "Section 1", lesson: 1, card: scope-what-ss-1-does-not-cover }
+    - section: 2
+      title: Shari'ah rules
+      items:
+        - { label: "Currency trading is allowed, on conditions", clause: "2/1", lesson: 1, card: the-general-ruling }
+        - { label: "Both amounts received before the parties part", clause: "2/1/1", lesson: 1, card: condition-1-both-countervalues-received-before-parting }
+        - { label: "Same currency only in equal amounts", clause: "2/1/2", lesson: 1, card: condition-2-same-currency-equal-amounts }
+        - { label: "No option and no deferment", clause: "2/1/3", lesson: 1, card: condition-3-no-option-and-no-deferment }
+        - { label: "No monopoly or harm; no forward or futures markets", clause: "2/1/4–2/1/5", lesson: 1, card: conditions-4-and-5 }
+        - { label: "Forward contracts are prohibited", clause: "2/2", lesson: 2, card: the-ruling-forward-contracts-are-prohibited }
+        - { label: "Hedging does not make a forward allowed", clause: "2/3", lesson: 2, card: hedging-does-not-make-a-forward-permissible }
+        - { label: "Allowed hedge: back-to-back interest-free loans", clause: "2/4/1", lesson: 2, card: permitted-method-a-back-to-back-interest-free-loans }
+        - { label: "Allowed hedge: earning the currency owed", clause: "2/4/2", lesson: 2, card: permitted-method-b-earn-the-currency-you-owe }
+        - { label: "Paying instalments in another currency", clause: "2/5", lesson: 2, card: paying-instalments-in-another-currency }
+        - { label: "Possession of the whole amount", clause: "2/6–2/6/1", lesson: 3, card: possession-of-the-whole-amount }
+        - { label: "When only one side or part is received", clause: "2/6/2", lesson: 3, card: one-sided-and-partial-possession }
+        - { label: "Actual and constructive possession", clause: "2/6/3–2/6/4", lesson: 3, card: actual-and-constructive-possession }
+        - { label: "What counts as constructive possession", clause: "2/6/5", lesson: 3, card: constructive-possession-the-definition }
+        - { label: "Crediting the customer's account", clause: "2/6/5 (a)", lesson: 3, card: form-a-crediting-the-customers-account }
+        - { label: "Cheques and card payment slips", clause: "2/6/5 (b)–(c)", lesson: 3, card: forms-b-and-c-cheques-and-card-payment-slips }
+        - { label: "Exchanging currencies through an agent", clause: "2/7", lesson: 4, card: agency-in-currency-exchange }
+        - { label: "The forms of agency", clause: "2/7/1–2/7/3", lesson: 4, card: the-three-forms-of-agency }
+        - { label: "Contracting by modern means of communication", clause: "2/8–2/8/1", lesson: 4, card: contracting-at-a-distance }
+        - { label: "An offer open for a fixed period", clause: "2/8/2", lesson: 4, card: an-offer-open-for-a-stated-period }
+        - { label: "Promises to exchange currencies", clause: "2/9", lesson: 5, card: unilateral-and-bilateral-promises }
+        - { label: "When a promise may be binding", clause: "2/9/1", lesson: 5, card: the-ruling-on-promises }
+        - { label: "Parallel purchase and sale", clause: "2/9/2", lesson: 5, card: parallel-purchase-and-sale-of-currencies }
+        - { label: "Partners guaranteeing against currency risk", clause: "2/9/3", lesson: 5, card: guarantees-against-currency-risk-between-partners }
+        - { label: "Exchanging currencies owed as debts", clause: "2/10", lesson: 6, card: exchanging-currencies-that-are-debts }
+        - { label: "Setting off two debts", clause: "2/10/1", lesson: 6, card: case-1-set-off-of-two-debts }
+        - { label: "Settling a debt in another currency", clause: "2/10/2", lesson: 6, card: case-2-settling-a-debt-in-another-currency }
+        - { label: "Remittances in another currency", clause: "2/11", lesson: 6, card: remittances-in-another-currency }
+        - { label: "Institutions trading beyond their own funds", clause: "2/12–2/12/1", lesson: 6, card: practices-of-institutions-trading-beyond-ones-own-funds }
+        - { label: "A loan on condition of trading", clause: "2/12/2", lesson: 6, card: practices-of-institutions-a-loan-conditional-on-trading }
+    - section: 3
+      title: Date of issuance
+      items:
+        - { label: "When the standard was issued", clause: "Section 3", lesson: 1, card: scope-what-ss-1-does-not-cover }
+  adoption:
+    - { label: "How the Shari'ah Board adopted the standard", clause: "Adoption", lesson: 1, card: scope-what-ss-1-does-not-cover }
+  appendix_a:
+    - { label: "How the standard was prepared", clause: "Appendix A", lesson: 1, card: scope-what-ss-1-does-not-cover }
+  appendix_b:
+    - { label: "Basis for the conditions of exchange", clause: "Appendix B", lesson: 1, card: same-currency-vs-different-currencies-and-the-shariah-basis }
+    - { label: "Basis for the rulings on forwards and hedging", clause: "Appendix B", lesson: 2, card: summary-table-and-shariah-basis }
+    - { label: "Basis for the rulings on possession", clause: "Appendix B", lesson: 3, card: summary-table-and-shariah-basis }
+    - { label: "Basis for agency and modern communication", clause: "Appendix B", lesson: 4, card: summary-table-and-shariah-basis }
+    - { label: "Basis for promises and guarantees", clause: "Appendix B", lesson: 5, card: summary-table-and-shariah-basis }
+    - { label: "Basis for debts, remittances and Institutions' practices", clause: "Appendix B", lesson: 6, card: summary-table-and-shariah-basis }
 notes: >
   Drafted from the 2015 edition. Check against the latest edition before publishing.

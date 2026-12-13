@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { ContentsView, ContentsWithProgress } from "@/components/learn/standard-contents";
 import { StandardPath, StandardPathView } from "@/components/learning/standard-path";
 import { Arabic } from "@/components/study/arabic";
 import { BackLink } from "@/components/study/back-link";
@@ -16,6 +17,7 @@ import {
   getStandards,
   getTerms,
 } from "@/lib/content/load";
+import { getContents } from "@/lib/content/contents";
 import { atLeastOne } from "@/lib/content/lesson-page";
 import { routes } from "@/lib/content/routes";
 
@@ -43,6 +45,8 @@ export default async function StandardPage({
   const lessons = getLessonMetas(slug);
   const keyPoints = getKeyPoints(slug);
   const terms = getTerms(slug);
+  // Also the build-time coverage check: throws if an entry points nowhere.
+  const contents = getContents(slug);
 
   const header = (
     <div className="flex items-start gap-4">
@@ -70,6 +74,10 @@ export default async function StandardPage({
           <StandardPath slug={slug} lessons={lessons} header={header} />
         </Suspense>
       </div>
+
+      <Suspense fallback={<ContentsView slug={slug} contents={contents} />}>
+        <ContentsWithProgress slug={slug} contents={contents} />
+      </Suspense>
 
       {keyPoints || terms.length > 0 ? (
         <PageSection id="revise" title="Revise">

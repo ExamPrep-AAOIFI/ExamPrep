@@ -1,133 +1,205 @@
-import { ChartColumn } from "lucide-react";
+import { BookOpen, ChartColumn, Library, Trophy } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 
-import {
-  ContinueLearning,
-  ContinueLearningView,
-} from "@/components/learning/continue-learning";
 import { AccountDeletedNotice } from "@/components/account-deleted-notice";
-import { HomeExamCountdown } from "@/components/profile/home-exam-countdown";
-import { StandardRow } from "@/components/study/standard-card";
+import { TodayCard } from "@/components/home/today-card";
+import { ExamCountdown } from "@/components/profile/exam-countdown";
+import { Button } from "@/components/ui/button";
 import { ListGroup, ListRow } from "@/components/ui/list-row";
 import { PageSection, PageShell } from "@/components/ui/page";
-import { Button } from "@/components/ui/button";
-import { getLessons, getStandards } from "@/lib/content/load";
-import { getCurrentUser } from "@/lib/auth/profile";
+import { getCurrentUser, type CurrentUser } from "@/lib/auth/profile";
+import { getCatalogue } from "@/lib/content/catalogue";
+import { getLessons } from "@/lib/content/load";
+import { routes } from "@/lib/content/routes";
+import { getLearningOverview, type StandardOverview } from "@/lib/learning/overview";
+import { LESSON_STATUS_LABELS } from "@/lib/learning/types";
+import { countDue } from "@/lib/practice/review";
+import { practiceRoutes } from "@/lib/practice/routes";
+import { todayIn } from "@/lib/profile/dates";
 import { getStreak } from "@/lib/profile/data";
+import { createClient } from "@/lib/supabase/server";
+
+/*
+ * Home. Signed-in students: a greeting, Continue learning, Today and
+ * Overall progress. Signed-out visitors: the banner and a way in. Who is
+ * signed in is only known per request, so everything streams in.
+ */
 
 export default function Home() {
-  const standards = getStandards();
-  const first = standards[0];
-
   return (
-    <PageShell className="md:pt-16">
+    <PageShell>
       <Suspense fallback={null}>
         <AccountDeletedNotice />
       </Suspense>
-      <section className="space-y-3">
-        <p className="text-sm font-semibold tracking-[0.14em] text-primary uppercase">
-          AAOIFI CPSS exam prep
-        </p>
-        <h1 className="text-[2.25rem] leading-[1.1] font-semibold tracking-tight md:text-[2.75rem]">
-          Shari&apos;ah Standards, made clear.
-        </h1>
-        <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
-          Short lessons in plain English, with clause references, worked
-          examples and quick revision pages.
-        </p>
-      </section>
-
-      <Suspense fallback={null}>
-        <HomeExamCountdown />
+      <Suspense fallback={<HomeLoading />}>
+        <HomeBody />
       </Suspense>
-
-      {first ? (
-        <div>
-          {/* Progress is per student, so it streams in. */}
-          <Suspense
-            fallback={
-              <ContinueLearningView
-                slug={first.slug}
-                label={first.label}
-                total={getLessons(first.slug).length}
-                passed={0}
-                signedIn
-              />
-            }
-          >
-            <ContinueLearning slug={first.slug} />
-          </Suspense>
-        </div>
-      ) : null}
-
-      <Suspense fallback={null}>
-        <ProgressLink />
-      </Suspense>
-
-      <PageSection id="standards" title="Standards">
-        <ListGroup>
-          {standards.map((s) => (
-            <StandardRow key={s.slug} standard={s} />
-          ))}
-        </ListGroup>
-      </PageSection>
-
-      <section aria-label="Your account" className="mt-10 border-t border-border/70 pt-6">
-        {/* Who is signed in is only known per request, so it streams in. */}
-        <Suspense fallback={<div className="h-12" aria-hidden />}>
-          <AccountActions />
-        </Suspense>
-      </section>
     </PageShell>
   );
 }
 
-/** "Your progress", for signed-in students. */
-async function ProgressLink() {
-  const user = await getCurrentUser();
-  if (!user) return null;
-  const { streak } = await getStreak(user);
+function HomeLoading() {
   return (
-    <ListGroup className="mt-6">
-      <ListRow
-        href="/progress"
-        icon={<ChartColumn />}
-        tone="gold"
-        title="Your progress"
-        details={`${streak.current}-day streak · ${streak.freezes} freeze${streak.freezes === 1 ? "" : "s"} · this week, weak areas`}
-      />
-    </ListGroup>
+    <div aria-hidden className="space-y-4">
+      <div className="h-9 w-3/4 rounded-lg bg-muted/70" />
+      <div className="h-5 w-1/2 rounded-lg bg-muted/50" />
+      <div className="surface mt-10 h-40" />
+    </div>
   );
 }
 
-async function AccountActions() {
+async function HomeBody() {
   const user = await getCurrentUser();
+  return user ? <SignedInHome user={user} /> : <SignedOutHome />;
+}
 
-  if (user) {
-    return (
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="text-lg font-medium [overflow-wrap:anywhere]">
-          Hi, {user.displayName}
-        </p>
-        <Button asChild variant="outline" size="lg">
-          <Link href="/profile">Profile</Link>
-        </Button>
-      </div>
-    );
-  }
+/** "Aisha Rahman" → "Aisha"; falls back to the username. */
+function firstName(user: CurrentUser): string {
+  const name = user.displayName?.trim().split(/\s+/)[0];
+  return name || user.username || "";
+}
+
+async function SignedInHome({ user }: { user: CurrentUser }) {
+  const today = todayIn(user.timeZone);
+  const db = await createClient();
+  const [overview, { streak }, due] = await Promise.all([
+    getLearningOverview(user),
+    getStreak(user),
+    countDue(db, user.id, today).catch(() => null),
+  ]);
+  const name = firstName(user);
 
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-      <p className="text-muted-foreground">Log in or create an account.</p>
-      <div className="grid grid-cols-2 gap-3">
+    <>
+      <h1 className="text-[2rem] leading-[1.15] font-semibold tracking-tight [overflow-wrap:anywhere] md:text-[2.25rem]">
+        Assalamu alaikum{name ? `, ${name}` : ""}
+      </h1>
+      <p className="mt-2 text-[0.9375rem] text-muted-foreground">
+        {streak.metToday ? "You've met today's goal. Well done." : "A few minutes today keeps your streak going."}
+      </p>
+
+      {user.goal === "cpss" && user.examDate ? (
+        <ExamCountdown examDate={user.examDate} today={today} className="mt-8" />
+      ) : null}
+
+      <ContinueSection overview={overview} />
+
+      <PageSection id="today" title="Today">
+        <TodayCard
+          minutes={streak.minutesToday}
+          goal={user.dailyGoalMinutes}
+          streak={streak.current}
+          reviewsDue={due ? due.questions + due.terms : null}
+          reviewHref={practiceRoutes.review}
+          progressHref="/progress"
+        />
+      </PageSection>
+
+      <OverallSection overview={overview} />
+    </>
+  );
+}
+
+/** The standard to continue: one in progress, else the first not finished. */
+function pickNext(overview: StandardOverview[]): StandardOverview | undefined {
+  return (
+    overview.find((o) => o.status === "in_progress" && o.next) ??
+    overview.find((o) => o.status !== "completed" && o.next)
+  );
+}
+
+function ContinueSection({ overview }: { overview: StandardOverview[] | null }) {
+  if (!overview || overview.length === 0) return null;
+  const pick = pickNext(overview);
+  const lesson = pick?.next ? getLessons(pick.slug)[pick.next.position - 1] : undefined;
+  return (
+    <PageSection id="continue" title="Continue learning">
+      <ListGroup>
+        {pick?.next && lesson ? (
+          <ListRow
+            href={routes.lesson(pick.slug, pick.next.position)}
+            icon={pick.next.position}
+            tone="primary"
+            title={lesson.title}
+            details={`${pick.label} · Lesson ${pick.next.position} · ${LESSON_STATUS_LABELS[pick.next.status]}`}
+          />
+        ) : (
+          <ListRow
+            icon={<Trophy />}
+            tone="valid"
+            title="You've passed every lesson available"
+            details="New standards appear in Learn as they're written."
+          />
+        )}
+      </ListGroup>
+    </PageSection>
+  );
+}
+
+function OverallSection({ overview }: { overview: StandardOverview[] | null }) {
+  const total = overview?.reduce((n, o) => n + o.total, 0) ?? 0;
+  const passed = overview?.reduce((n, o) => n + o.passed, 0) ?? 0;
+  const completed = overview?.filter((o) => o.status === "completed").length ?? 0;
+  return (
+    <PageSection id="overall" title="Overall progress">
+      <ListGroup>
+        <ListRow
+          href="/learn"
+          icon={<Library />}
+          tone="primary"
+          title={overview ? `${passed} of ${total} lessons` : "Your lessons"}
+          details={
+            overview
+              ? `${completed} of ${overview.length} ${overview.length === 1 ? "standard" : "standards"} completed`
+              : "Progress couldn't be loaded right now"
+          }
+        />
+        <ListRow
+          href="/progress"
+          icon={<ChartColumn />}
+          tone="gold"
+          title="Your progress"
+          details="This week, streak and weak areas"
+        />
+      </ListGroup>
+    </PageSection>
+  );
+}
+
+function SignedOutHome() {
+  const catalogue = getCatalogue();
+  const available = catalogue.filter((c) => c.slug).length;
+  return (
+    <div className="md:pt-6">
+      <section className="space-y-3">
+        <p className="text-sm font-semibold tracking-[0.14em] text-primary uppercase">AAOIFI CPSS exam prep</p>
+        <h1 className="text-[2.25rem] leading-[1.1] font-semibold tracking-tight md:text-[2.75rem]">
+          Shari&apos;ah Standards, made clear.
+        </h1>
+        <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
+          Short lessons in plain English, with clause references, worked examples and quick revision pages.
+        </p>
+      </section>
+
+      <div className="mt-8 grid grid-cols-2 gap-3 sm:max-w-sm">
         <Button asChild size="lg">
-          <Link href="/login">Log in</Link>
-        </Button>
-        <Button asChild variant="outline" size="lg">
           <Link href="/signup">Sign up</Link>
         </Button>
+        <Button asChild variant="outline" size="lg">
+          <Link href="/login">Log in</Link>
+        </Button>
       </div>
+
+      <ListGroup className="mt-10">
+        <ListRow
+          href="/learn"
+          icon={<BookOpen />}
+          tone="primary"
+          title="Browse the standards"
+          details={`${available} available now · all ${catalogue.length} listed`}
+        />
+      </ListGroup>
     </div>
   );
 }
