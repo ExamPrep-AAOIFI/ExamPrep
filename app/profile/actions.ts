@@ -8,6 +8,7 @@ import { updateUsername } from "@/app/auth/username-actions";
 import { friendlyAuthError } from "@/lib/auth/errors";
 import { DAILY_GOALS, getCurrentUser, type DailyGoal } from "@/lib/auth/profile";
 import { REVIEW_SIZES } from "@/lib/practice/settings";
+import { PUSH_MAX_DEVICES, PUSH_SWITCHES } from "@/lib/push/settings";
 import { USERNAME_COOKIE } from "@/lib/auth/username-gate";
 import { FEEDBACK_BUCKET } from "@/lib/help/feedback";
 import { usernameProblem } from "@/lib/auth/username";
@@ -20,8 +21,8 @@ import { createClient } from "@/lib/supabase/server";
 /*
  * Profile settings. Each one checks who the user is and writes with the
  * user's own session: row-level security and the column grants on profiles
- * decide what may change (never the role). Only account deletion and
- * activity minutes use the admin client.
+ * decide what may change (never the role). Only account deletion, activity
+ * minutes and push subscriptions use the admin client.
  */
 
 async function requireUser() {
@@ -221,4 +222,79 @@ export async function changePassword(_prev: PasswordState, formData: FormData): 
     return { error: friendlyAuthError(error) };
   }
   return { saved: true };
+}
+
+/** Profile → Weekly league: "Hide me from the league" (points still count). */
+export async function setLeagueHidden(hidden: boolean): Promise<string | null> {
+  const problem = await updateProfile({ league_hidden: Boolean(hidden) });
+  if (!problem) revalidatePath("/challenge", "layout");
+  return problem;
+}
+
+/** Profile → Notifications: one switch. */
+export async function setPushSwitch(key: string, on: boolean): Promise<string | null> {
+  const item = PUSH_SWITCHES.find((s) => s.key === key);
+  if (!item) return "Unknown setting.";
+  return updateProfile({ [item.column]: Boolean(on) });
+}
+
+/** Saves this browser's push subscription for the signed-in user. */
+export async function savePushSubscription(input: {
+  endpoint: string;
+  p256dh: string;
+  auth: string;
+  userAgent?: string;
+}): Promise<string | null> {
+  const user = await requireUser();
+  const admin = createAdminClient();
+  if (!admin) return "Notifications are not available right now.";
+  const endpoint = String(input?.endpoint ?? "");
+  const p256dh = String(input?.p256dh ?? "");
+  const auth = String(input?.auth ?? "");
+  let url: URL;
+  try {
+    url = new URL(endpoint);
+  } catch {
+    return "This browser gave us an invalid subscription.";
+  }
+  if (url.protocol !== "https:" || endpoint.length > 1000) return "This browser gave us an invalid subscription.";
+  if (!/^[A-Za-z0-9_-]{80,100}$/.test(p256dh) || !/^[A-Za-z0-9_-]{16,40}$/.test(auth)) {
+    return "This browser gave us an invalid subscription.";
+  }
+  const { count } = await admin.from("push_subscriptions").select("id", { count: "exact", head: true }).eq("user_id", user.id);
+  if ((count ?? 0) >= PUSH_MAX_DEVICES) {
+    // Make room: forget the oldest device.
+    const { data: oldest } = await admin
+      .from("push_subscriptions")
+      .select("id")
+      .eq("user_id", user.id)
+      .order("created_at")
+      .limit(1);
+    if (oldest?.[0]) await admin.from("push_subscriptions").delete().eq("id", oldest[0].id).eq("user_id", user.id);
+  }
+  // The same browser may have belonged to another account before.
+  await admin.from("push_subscriptions").delete().eq("endpoint", endpoint);
+  const { error } = await admin.from("push_subscriptions").insert({
+    user_id: user.id,
+    endpoint,
+    p256dh,
+    auth,
+    user_agent: String(input?.userAgent ?? "").slice(0, 300) || null,
+  });
+  if (error) {
+    console.error("[push] save failed", { code: error.code, message: error.message });
+    return "Could not turn on notifications. Please try again.";
+  }
+  revalidatePath("/profile", "layout");
+  return null;
+}
+
+/** Forgets this browser's subscription (Turn off on this device). */
+export async function removePushSubscription(endpoint: string): Promise<string | null> {
+  const user = await requireUser();
+  const admin = createAdminClient();
+  if (!admin) return "Notifications are not available right now.";
+  await admin.from("push_subscriptions").delete().eq("endpoint", String(endpoint)).eq("user_id", user.id);
+  revalidatePath("/profile", "layout");
+  return null;
 }

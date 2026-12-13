@@ -1,9 +1,4 @@
-import {
-  ChevronRight,
-  CircleCheck,
-  Megaphone,
-  MessageSquareText,
-} from "lucide-react";
+import { CalendarDays, ChevronRight, CircleCheck, Flame, Megaphone, MessageSquareText, Swords, Trophy, Users } from "lucide-react";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
@@ -36,7 +31,17 @@ export function NotificationList({ rows }: { rows: NotificationRow[] }) {
             ? CircleCheck
             : n.type.startsWith("report_")
               ? MessageSquareText
-              : Megaphone;
+              : n.type === "duel_invite"
+                ? Swords
+                : n.type === "team_invite" || n.type === "team_challenge"
+                  ? Users
+                  : n.type === "challenge_result"
+                    ? Trophy
+                    : n.type === "daily_ready"
+                      ? CalendarDays
+                      : n.type === "streak_reminder"
+                        ? Flame
+                        : Megaphone;
         const content = (
           <>
             <Icon

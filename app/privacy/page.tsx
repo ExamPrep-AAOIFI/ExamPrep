@@ -38,6 +38,20 @@ export default function PrivacyPage() {
           members, who invited whom); team members see each other&apos;s
           name, username and photo.
         </li>
+        <li>
+          The weekly league: your points are worked out from your challenges.
+          Other students see your name, username, photo and points on the
+          leaderboard (and among last week&apos;s top 3), unless you choose
+          &ldquo;Hide me from the league&rdquo; in Profile.
+        </li>
+        <li>
+          Push notifications, only if you turn them on: for each browser, the
+          push address and keys the browser gives us, and its user agent. We
+          use them only to send the notifications you chose in Profile →
+          Notifications, through your browser&apos;s push service (for
+          example Google, Mozilla or Apple). Turning them off on a device
+          deletes them.
+        </li>
         <li>Your bookmarks and notes.</li>
         <li>Problems you report to us, with where in the app you reported them.</li>
         <li>
