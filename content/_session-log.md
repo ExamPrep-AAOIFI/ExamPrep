@@ -26,7 +26,7 @@ Appendix B pp.80–82. No Appendix C. No Arabic title in the PDF.
 - [x] Lesson 1 – [x] Lesson 2 – [x] Lesson 3 – [x] Lesson 4 (25 quiz questions each; 20 mock, 2 per paper)
 - [x] key-points, terms (12 new; SS02 added to SS 1's qard, mudarabah, qabd-hukmi), standard.yaml + contents (42 entries), REVIEW.md
 - [x] statuses set to published; local lint and build
-- [ ] PR, preview build, merge, production check
+- [x] PR, preview build, merge, production check: PR #48 merged 14 Dec 2026; Vercel preview and production deployments both succeeded. SS 2 is live.
 
 ### Check log
 
@@ -58,13 +58,13 @@ pp.94–100; Appendix C (Definitions) p.101. No Arabic title in the PDF.
 
 ### Progress
 
-- [ ] Lesson 1 – [ ] Lesson 2 – [ ] Lesson 3 – [ ] Lesson 4 – [ ] Lesson 5
+- [x] Lesson 1 – [ ] Lesson 2 – [ ] Lesson 3 – [ ] Lesson 4 – [ ] Lesson 5
 - [ ] key-points, terms, standard.yaml + contents, REVIEW.md
 - [ ] PR, preview build, publish, merge
 
 ### Check log
 
-(filled in as each pass is done)
+- Lesson 1: pass 1 ✓ (Preface, Section 1, App. C's three definitions, 2/1/1, Section 3, Adoption, App. A); pass 2 ✓ (fixed 1: "Institution" described for SS 3 only, as its footnote says); pass 3 ✓ (removed an unused section key).
 
 ## Open questions for the owner
 

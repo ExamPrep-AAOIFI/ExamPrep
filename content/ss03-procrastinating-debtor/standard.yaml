@@ -1,0 +1,12 @@
+id: SS03
+series: SS
+number: 3
+title: Procrastinating Debtor
+arabic_title: المدين المماطل
+issued: "27 Safar 1421 AH (31 May 2000); amended version adopted June 2014"
+source_edition: "AAOIFI Shari'ah Standards, English, 2015"
+status: draft   # draft | in_review | approved | published
+lessons:
+  - lesson-01.md
+key_points: key-points.md
+terms: terms.yaml
