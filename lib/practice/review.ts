@@ -5,13 +5,13 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { getTerms } from "@/lib/content/load";
 import { routes } from "@/lib/content/routes";
 import type { Term } from "@/lib/content/types";
-import { getQuestions, type Question } from "@/lib/learning/questions";
+import { getMockQuestions, getQuestions, type Question } from "@/lib/learning/questions";
 import type { QuizQuestionView } from "@/lib/learning/types";
 import { isValidTimeZone, todayIn } from "@/lib/profile/dates";
 
 import { parseReviewKey, reviewKeyFor as reviewKey, type ReviewKind } from "./keys";
 import { schedule, type ReviewResult } from "./schedule";
-import type { CardRating } from "./settings";
+import { MISTAKES_MAX_BOX, type CardRating } from "./settings";
 
 /*
  * The review schedule, on the server. Every function takes the admin
@@ -82,9 +82,32 @@ export async function addToReview(
 
 // ---- Due items ---------------------------------------------------------------
 
+/** A lesson question, or a mock exam question (wrong mock answers join the review too). */
 export function findQuestion(standard: string, lesson: number | null, id: string): Question | undefined {
   if (!lesson) return undefined;
-  return getQuestions(standard, lesson).find((q) => q.id === id);
+  return getQuestions(standard, lesson).find((q) => q.id === id) ?? getMockQuestions(standard).find((q) => q.id === id);
+}
+
+/**
+ * My mistakes: questions answered wrongly in lesson quizzes, practice
+ * quizzes, mock exams and the daily review that haven't been answered right
+ * twice in a row since (box ≤ MISTAKES_MAX_BOX: wrong → box 1, each right
+ * answer +1). Challenges never add to it.
+ */
+export async function countMistakes(
+  db: Db,
+  userId: string,
+  isVisible: (standard: string, lesson: number | null) => boolean,
+): Promise<number> {
+  const { data, error } = await db
+    .from("review_items")
+    .select("standard, lesson")
+    .eq("user_id", userId)
+    .eq("kind", "question")
+    .gte("box", 1)
+    .lte("box", MISTAKES_MAX_BOX);
+  if (error) return 0;
+  return ((data ?? []) as { standard: string; lesson: number | null }[]).filter((r) => isVisible(r.standard, r.lesson)).length;
 }
 
 export function findTerm(standard: string, id: string): Term | undefined {
@@ -146,14 +169,17 @@ export async function startDailyReview(
   today: string,
   size: number,
   isVisible: (standard: string, lesson: number | null) => boolean,
+  /** "mistakes": My mistakes (questions in box 1–2, due or not). */
+  mode: "due" | "mistakes" = "due",
 ): Promise<ReviewCard[]> {
-  const { data, error } = await db
-    .from("review_items")
-    .select(ROW)
-    .eq("user_id", userId)
-    .lte("due_on", today)
-    .order("due_on", { ascending: true })
-    .order("box", { ascending: true })
+  let query = db.from("review_items").select(ROW).eq("user_id", userId);
+  query =
+    mode === "mistakes"
+      ? query.eq("kind", "question").gte("box", 1).lte("box", MISTAKES_MAX_BOX)
+      : query.lte("due_on", today);
+  const { data, error } = await query
+    .order(mode === "mistakes" ? "box" : "due_on", { ascending: true })
+    .order(mode === "mistakes" ? "due_on" : "box", { ascending: true })
     .limit(200);
   if (error) throw new Error(`Could not read the review schedule: ${error.message}`);
 

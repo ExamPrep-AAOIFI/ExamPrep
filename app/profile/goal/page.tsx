@@ -26,7 +26,7 @@ async function Goal() {
         <GoalSection goal={user.goal} examDate={user.examDate} today={todayIn(user.timeZone)} />
       </div>
       <div className="surface p-4 md:p-5">
-        <AboutYouSection role={user.learnerRole} studyTime={user.studyTime} />
+        <AboutYouSection role={user.learnerRole} studyTime={user.studyTime} restDay={user.restDay} />
       </div>
     </div>
   );

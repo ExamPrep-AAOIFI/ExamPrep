@@ -60,7 +60,7 @@ async function Results({ params }: Pick<Props, "params">) {
       <BackLink href={practiceRoutes.mock}>Mock exam</BackLink>
       <section aria-labelledby="score-heading" className="surface mt-4 p-6 md:p-8">
         <p className="text-sm font-semibold tracking-[0.12em] text-primary uppercase">
-          {attempt.mini ? "Mini mock" : "Mock exam"}
+          {attempt.paper ? `Mock ${attempt.paper}${attempt.mini ? " (mini)" : ""}` : attempt.mini ? "Mini mock" : "Mock exam"}
         </p>
         <h1 id="score-heading" className="mt-2 flex flex-wrap items-baseline gap-x-3 text-[2rem] leading-tight font-semibold tracking-tight">
           <span className="font-serif text-5xl text-heading tabular-nums">{percent}%</span>

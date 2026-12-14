@@ -39,6 +39,7 @@ const TABLES = [
   ["certificates", "user_id"],
   ["user_badges", "user_id"],
   ["blocks", "blocker_id"],
+  ["standard_unlocks", "user_id"],
 ] as const;
 
 export async function GET() {

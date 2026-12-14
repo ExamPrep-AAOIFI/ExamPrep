@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth/profile";
 import { getMockAttempt, gradeMockAttempt, saveMockAnswer, startMockAttempt, type SaveResult } from "@/lib/exam/attempts";
 import { readExamSettings } from "@/lib/exam/config";
+import { MOCK_PAPERS } from "@/lib/exam/settings";
 import { practiceRoutes } from "@/lib/practice/routes";
 import { createAdminClient, MISSING_SECRET_MESSAGE } from "@/lib/supabase/admin";
 
@@ -23,8 +24,10 @@ function revalidateMock() {
 
 export type StartMockState = { error?: string };
 
-/** Starts a mock exam (or reopens the open one) and opens it. */
-export async function startMock(): Promise<StartMockState> {
+/** Starts a mock exam (or reopens the open one) and opens it. `paper` in the form: a fixed paper, else a mixed mock. */
+export async function startMock(_prev: StartMockState, formData: FormData): Promise<StartMockState> {
+  const raw = Number(formData.get("paper"));
+  const paper = Number.isInteger(raw) && raw >= 1 && raw <= MOCK_PAPERS ? raw : null;
   const user = await getCurrentUser();
   if (!user) redirect("/login");
   const db = createAdminClient();
@@ -32,7 +35,7 @@ export async function startMock(): Promise<StartMockState> {
   let target: string;
   try {
     const { settings } = await readExamSettings(db);
-    const result = await startMockAttempt(db, user.id, settings);
+    const result = await startMockAttempt(db, user.id, settings, paper);
     if (!result.ok) return { error: result.message };
     target = practiceRoutes.mockExam(result.attempt.id);
   } catch (error) {

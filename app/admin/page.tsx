@@ -1,4 +1,4 @@
-import { Activity, Award, ChartColumn, ClipboardCheck, CircleHelp, Download, Eye, Flag, GitPullRequest, Inbox, Megaphone, PencilLine, Users } from "lucide-react";
+import { Activity, Award, CalendarRange, ChartColumn, CircleHelp, ClipboardCheck, Download, Eye, Flag, GitPullRequest, Inbox, Megaphone, PencilLine, Users } from "lucide-react";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
@@ -172,6 +172,13 @@ async function AdminHome() {
                 tone="soft"
                 title="Exam settings"
                 details="Mock exam questions, time limit, pass mark"
+              />
+              <ListRow
+                href={adminRoutes.examWindows}
+                icon={<CalendarRange />}
+                tone="soft"
+                title="Exam windows"
+                details="CPSS sittings and registration deadlines"
               />
               <ListRow
                 href={adminRoutes.certificates}

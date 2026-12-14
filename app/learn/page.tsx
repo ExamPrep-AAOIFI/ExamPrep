@@ -6,6 +6,7 @@ import { PageHeader } from "@/components/study/page-header";
 import { PageShell } from "@/components/ui/page";
 import { getCurrentUser } from "@/lib/auth/profile";
 import { getCatalogue } from "@/lib/content/catalogue";
+import { getPathway, pathwayRank } from "@/lib/content/pathway";
 import { routes } from "@/lib/content/routes";
 import { getLearningOverview } from "@/lib/learning/overview";
 import type { StandardStatus } from "@/lib/learning/types";
@@ -15,7 +16,8 @@ export const metadata: Metadata = {
 };
 
 function catalogueItems(): CatalogueItem[] {
-  return getCatalogue().map((e) => ({
+  const modules = getPathway();
+  const items = getCatalogue().map((e) => ({
     number: e.number,
     label: e.label,
     title: e.title,
@@ -23,7 +25,13 @@ function catalogueItems(): CatalogueItem[] {
     note: e.note,
     href: e.slug ? routes.standard(e.slug) : null,
     lessonCount: e.lessonCount,
+    module: (() => {
+      const index = modules.findIndex((m) => m.standards.includes(e.number));
+      return index >= 0 ? { index: index + 1, title: modules[index].title } : null;
+    })(),
   }));
+  // Pathway order: modules first to last, standards in their module's order.
+  return items.sort((a, b) => pathwayRank(a.number) - pathwayRank(b.number));
 }
 
 export default function LearnPage() {

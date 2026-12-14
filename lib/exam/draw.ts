@@ -104,3 +104,26 @@ export function planMock(banks: MockBank[], questionCount: number, trueFalseShar
     trueFalse: tf.reduce((a, b) => a + b, 0),
   };
 }
+
+/** The questions of fixed paper `paper`, from every bank, in a fresh order. */
+export function paperQuestions(banks: MockBank[], paper: number): { standard: string; q: Question }[] {
+  return banks.flatMap((b) => b.questions.filter((q) => q.paper === paper).map((q) => ({ standard: b.standard, q })));
+}
+
+/**
+ * A fixed paper: always the same questions (those tagged `paper:` in
+ * mock.yaml), shuffled, with fresh option orders. Fewer questions than the
+ * exam setting = a mini mock.
+ */
+export function planPaper(banks: MockBank[], paper: number, questionCount: number): MockPlan {
+  const ordered = shuffle(paperQuestions(banks, paper));
+  const orders = optionOrders(ordered.map((c) => c.q));
+  const perStandard: Record<string, number> = {};
+  for (const c of ordered) perStandard[c.standard] = (perStandard[c.standard] ?? 0) + 1;
+  return {
+    picks: ordered.map((c, i) => ({ standard: c.standard, id: c.q.id, order: orders[i] })),
+    mini: ordered.length < questionCount,
+    perStandard,
+    trueFalse: ordered.filter((c) => c.q.type === "true_false").length,
+  };
+}

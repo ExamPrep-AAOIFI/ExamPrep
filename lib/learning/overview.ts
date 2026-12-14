@@ -1,5 +1,6 @@
 import "server-only";
 
+import { after } from "next/server";
 import { cache } from "react";
 
 import type { CurrentUser } from "@/lib/auth/profile";
@@ -8,7 +9,7 @@ import { getSupabaseEnv } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 
 import { computeStatuses, nextLesson, type LessonProgress, type ProgressRow } from "./progress";
-import { getStandardAccess, isStandardOpen, standardOrder } from "./standard-access";
+import { getStandardAccess, isStandardOpen, rememberOpen, standardOrder } from "./standard-access";
 import type { StandardStatus } from "./types";
 
 /*
@@ -63,6 +64,9 @@ export const getLearningOverview = cache(async (user: CurrentUser | null): Promi
   const rows = (data ?? []) as (ProgressRow & { standard: string })[];
   const access = await getStandardAccess(user.id, db);
   const order = standardOrder();
+  // Never re-lock: remember what is open now, after the response.
+  const openNow = order.filter((slug) => isStandardOpen(slug, order, access));
+  after(() => rememberOpen(user.id, openNow, access));
   return getStandards().map((s) => {
     const total = getLessons(s.slug).length;
     const mine = rows.filter((r) => r.standard === s.slug && r.lesson <= total);
