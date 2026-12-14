@@ -2,9 +2,10 @@
 
 import { BookOpenText, GraduationCap } from "lucide-react";
 import { RadioGroup } from "radix-ui";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
 import { setExamDate, setGoal } from "@/app/profile/actions";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { Goal } from "@/lib/auth/profile-types";
@@ -35,36 +36,20 @@ export function GoalSection({
   const [dateProblem, setDateProblem] = useState<string | null>(null);
   const error = goalSetting.error ?? exam.error;
 
-  // The exam date saves itself: shortly after the last change, once it is
-  // a whole date (typing a year digit by digit gives "0002-…", "0020-…").
-  const timer = useRef<number | undefined>(undefined);
+  // The exam date is confirmed with "Save date" (round 2: no silent saving here).
   const { change: changeExam } = exam;
-  const lastSent = useRef(examDate ?? "");
-  const waiting = useRef<string | null>(null);
-  // Leaving the page before the delay ends still saves the date.
-  useEffect(
-    () => () => {
-      window.clearTimeout(timer.current);
-      if (waiting.current !== null) void setExamDate(waiting.current || null);
-    },
-    [],
-  );
+  const unsavedDate = (date || null) !== savedDate;
   function onDateChange(value: string) {
     setDate(value);
-    window.clearTimeout(timer.current);
-    if (value && (!/^\d{4}-\d{2}-\d{2}$/.test(value) || value < today)) {
-      waiting.current = null;
-      setDateProblem(value && value < today ? "Please choose today or a later date." : null);
+    setDateProblem(null);
+  }
+  function saveDate() {
+    if (date && (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < today)) {
+      setDateProblem("Please choose today or a later date.");
       return;
     }
     setDateProblem(null);
-    waiting.current = value === lastSent.current ? null : value;
-    timer.current = window.setTimeout(() => {
-      waiting.current = null;
-      if (value === lastSent.current) return;
-      lastSent.current = value;
-      changeExam(value || null);
-    }, 700);
+    changeExam(date || null);
   }
 
   return (
@@ -116,8 +101,11 @@ export function GoalSection({
               className="h-12 text-base md:text-base"
             />
             <p id="exam-date-hint" className={dateProblem ? "text-sm text-invalid-strong" : "text-sm text-muted-foreground"}>
-              {dateProblem ?? "Saved automatically. Clear it if you haven't booked yet."}
+              {dateProblem ?? "Clear it and save if you haven't booked yet."}
             </p>
+            <Button size="lg" onClick={saveDate} variant={unsavedDate ? "default" : "outline"} className="w-full sm:w-auto sm:justify-self-start">
+              {unsavedDate ? "Save date" : "Date saved"}
+            </Button>
           </div>
           {savedDate ? <ExamCountdown examDate={savedDate} today={today} /> : null}
         </div>

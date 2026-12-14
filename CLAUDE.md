@@ -116,15 +116,21 @@ Code:
 
 ## Profile
 
-- `/profile` is a short settings hub: header (photo, name, @username, role
-  badge, Edit profile; no email), the stats row (`QuickStats`), then
-  `PageSection`s of `ListRow`s whose grey line shows the current value: My
-  learning (Goal and exam date, Daily goal, Daily review, Bookmarks and
-  notes, My reports), Admin (staff only), Settings (Appearance, Notifications,
-  Weekly league, Privacy, Language, Account), Help and
-  support (Help and FAQ, Contact us, Request a feature, My messages, What's
-  new, Share StudyHub), About (About StudyHub with the disclaimer, Privacy,
-  Terms), Sign out, and "Version 1.0.0 · 13 Dec 2026".
+- `/profile` is a short hub (`ProfileView` in `components/profile/profile-hub.tsx`):
+  header (photo, name, @username, role badge, Edit profile; no email, no
+  stats row: progress lives on Home and /progress), three group rows (My
+  learning `/profile/learning`, Settings `/profile/settings`, Help and
+  support `/profile/support`), Badges and friends, Admin (staff only),
+  About, Sign out, and the version line. Each group page renders
+  `ProfileView group=…`: My learning (Goal and exam date, Daily goal, Daily
+  review, Certificate, Bookmarks and notes, My reports), Settings
+  (Appearance, Notifications, Weekly league, Privacy, Language, Account),
+  Help and support (Help and FAQ, Contact us, Request a feature, My
+  messages, What's new, Share StudyHub, then Privacy and Terms).
+- One inbox: `/notifications`, My messages and What's new share the
+  `InboxTabs` strip (`components/notifications/inbox-tabs.tsx`).
+- The daily goal and the exam date are confirmed with a button ("Set my
+  goal", "Save date"); other settings still save themselves.
 - Each row opens its own sub-page (URLs in `lib/profile/routes.ts`), built
   with `ProfileSubPage` (`components/profile/sub-page.tsx`: back to Profile,
   title, grey line, content in `<Suspense>`). Components are in
@@ -141,7 +147,7 @@ Code:
   `revalidateProfilePages()` (`/profile` as a layout, so every sub-page, and
   `/`). With `cacheComponents`, every mutation must `revalidatePath` the
   pages that show it (and `refresh()` when staying on the page) before any
-  `redirect`. Settings save themselves, with no Save buttons: `useSavedValue()`
+  `redirect`. Most settings save themselves (daily goal and exam date have a button): `useSavedValue()`
   (`components/profile/use-saved-value.tsx`): the chosen value stays,
   reverts only on an error, and shows "Saving…"/"Saved". The exam date saves
   700 ms after the last change, once it is a whole date (and on leaving).
@@ -423,7 +429,10 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   from `getLearningOverview()` in `lib/learning/overview.ts`, inside
   `<Suspense>`); the rest are greyed "Coming soon" rows that open a small
   sheet and never a lesson. Search by number or title, and filter chips.
-  Each standard's page holds its lessons, Contents, key points and terms.
+  Each standard's page holds its lessons, Contents, key points and terms,
+  in tabs (`StandardTabs`, `components/learn/standard-tabs.tsx`: Lessons
+  with the path, test and offline download · Contents · Key points and
+  terms; the open tab is kept in the hash).
 - Home (`app/page.tsx`): signed-in students see "Assalamu alaikum, <first
   name>", Continue learning, Today (`TodayCard`: minutes vs daily goal,
   streak, reviews due) and Overall progress; the big banner is only for

@@ -12,12 +12,14 @@ import { getCurrentUser } from "@/lib/auth/profile";
 import { topicLabel } from "@/lib/help/feedback";
 import { getMyMessages } from "@/lib/profile/data";
 import { profileRoutes } from "@/lib/profile/routes";
+import { InboxTabs } from "@/components/notifications/inbox-tabs";
 
 export const metadata: Metadata = { title: "My messages" };
 
 export default function MyMessagesPage() {
   return (
     <ProfileSubPage title="My messages" description="What you sent us, and our replies.">
+      <InboxTabs active="messages" className="mb-6" />
       <Messages />
     </ProfileSubPage>
   );

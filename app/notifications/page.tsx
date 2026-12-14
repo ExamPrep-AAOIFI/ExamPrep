@@ -11,6 +11,7 @@ import {
 } from "@/components/notifications/notification-list";
 
 import { MarkRead } from "./mark-read";
+import { InboxTabs } from "@/components/notifications/inbox-tabs";
 
 export const metadata: Metadata = { title: "Notifications" };
 
@@ -19,8 +20,9 @@ export default function NotificationsPage() {
     <main className="mx-auto w-full max-w-2xl flex-1 animate-fade-in px-4 pt-8 pb-20 sm:px-6 md:pt-12">
       <h1 className="flex items-center gap-3 text-[2rem] leading-tight font-semibold tracking-tight">
         <Bell aria-hidden className="size-7 text-gold" />
-        Notifications
+        Inbox
       </h1>
+      <InboxTabs active="notifications" className="mt-5" />
       <Suspense
         fallback={
           <p className="mt-6 text-muted-foreground" role="status">

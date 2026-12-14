@@ -2,8 +2,10 @@
 
 import { Flame, Trophy } from "lucide-react";
 import { RadioGroup } from "radix-ui";
+import { useState } from "react";
 
 import { setDailyGoal } from "@/app/profile/actions";
+import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { DAILY_GOALS, type DailyGoal } from "@/lib/auth/profile-types";
 import type { StreakSummary } from "@/lib/profile/dates";
@@ -19,6 +21,9 @@ export function DailyGoalSection({
   streak: StreakSummary;
 }) {
   const { value: optimistic, change, status, error } = useSavedValue<DailyGoal>(goal, setDailyGoal);
+  // The choice is confirmed with "Set my goal" (round 2: no silent saving here).
+  const [choice, setChoice] = useState<DailyGoal>(goal);
+  const unsaved = choice !== optimistic;
   const today = Math.min(streak.minutesToday, 999);
 
   return (
@@ -32,9 +37,9 @@ export function DailyGoalSection({
         </div>
         <RadioGroup.Root
           aria-labelledby="daily-goal-label"
-          value={String(optimistic)}
+          value={String(choice)}
           orientation="horizontal"
-          onValueChange={(v) => change(Number(v) as DailyGoal)}
+          onValueChange={(v) => setChoice(Number(v) as DailyGoal)}
           className="mt-2.5 grid grid-cols-4 gap-1 rounded-xl border border-border bg-muted p-1"
         >
           {DAILY_GOALS.map((m) => (
@@ -49,6 +54,9 @@ export function DailyGoalSection({
             </RadioGroup.Item>
           ))}
         </RadioGroup.Root>
+        <Button size="lg" className="mt-3 w-full sm:w-auto" onClick={() => change(choice)} variant={unsaved ? "default" : "outline"}>
+          {unsaved ? "Set my goal" : "Goal set"}
+        </Button>
         {error ? (
           <p role="alert" className="mt-2 text-sm text-invalid-strong">
             {error}

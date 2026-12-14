@@ -73,6 +73,25 @@ async function PracticeHome() {
 
   return (
     <>
+      <section aria-labelledby="mock-heading" className="surface mt-8 p-4 md:p-5">
+        <div className="flex items-start gap-4">
+          <IconTile tone="gold" size="lg">
+            <ClipboardCheck />
+          </IconTile>
+          <div className="min-w-0 flex-1">
+            <h2 id="mock-heading" className="text-xl font-semibold">
+              Mock exam
+            </h2>
+            <p className="mt-1 text-[0.9375rem] text-muted-foreground">
+              Your main CPSS rehearsal: questions across every standard, timed like the real exam, graded at the end.
+            </p>
+          </div>
+        </div>
+        <Button asChild size="lg" className="mt-4 w-full sm:w-auto">
+          <Link href={practiceRoutes.mock}>Go to mock exams</Link>
+        </Button>
+      </section>
+
       <PageSection id="review" title="Daily review">
         <ListGroup>
           <ListRow
@@ -150,17 +169,6 @@ async function PracticeHome() {
         <p className="mt-3 px-1 text-sm text-muted-foreground">Practice never changes your lesson progress.</p>
       </PageSection>
 
-      <PageSection id="mock" title="Mock exam">
-        <ListGroup>
-          <ListRow
-            href={practiceRoutes.mock}
-            icon={<ClipboardCheck />}
-            tone="gold"
-            title="Mock exam"
-            details="Across every standard · graded at the end"
-          />
-        </ListGroup>
-      </PageSection>
     </>
   );
 }
