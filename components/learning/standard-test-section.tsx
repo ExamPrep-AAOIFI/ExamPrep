@@ -17,7 +17,8 @@ const RULES = `${STANDARD_TEST_QUESTIONS} questions from every lesson · ${Math.
 
 export async function StandardTestSection({ slug, total }: { slug: string; total: number }) {
   const { progress, open } = await standardTestOpen(slug);
-  if (!progress.user) return <StandardTestView slug={slug} total={total} state="locked" />;
+  // The standard test is part of the CPSS exam pathway.
+  if (!progress.pathway) return null;
   return (
     <StandardTestView
       slug={slug}

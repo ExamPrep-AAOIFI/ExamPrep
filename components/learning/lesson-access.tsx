@@ -6,6 +6,7 @@ import { Notice } from "@/components/learning/notice";
 import { Button } from "@/components/ui/button";
 import { LessonTabLink } from "@/components/study/lesson-tabs";
 import { routes } from "@/lib/content/routes";
+import { profileRoutes } from "@/lib/profile/routes";
 import { getPathProgress } from "@/lib/learning/progress";
 import { previousStandard } from "@/lib/learning/standard-access";
 import { PASS_MARK, QUESTIONS_PER_ATTEMPT } from "@/lib/learning/settings";
@@ -138,7 +139,21 @@ export async function LessonQuizPanel({ slug, position }: { slug: string; positi
   const pass = `${QUESTIONS_PER_ATTEMPT} questions · ${Math.round(PASS_MARK * 100)}% to pass`;
 
   let body: React.ReactNode;
-  if (lesson.status === "locked") {
+  if (!progress.pathway) {
+    body = (
+      <>
+        <p className="text-muted-foreground">
+          Quizzes, the learning path and your progress are part of the <strong>CPSS exam pathway</strong>. You can keep
+          reading every lesson freely.
+        </p>
+        <Button asChild variant="outline" size="lg" className="mt-4 w-full sm:w-auto">
+          <Link href={progress.user ? profileRoutes.goal : "/signup"}>
+            {progress.user ? "Join the CPSS pathway" : "Sign up for the CPSS pathway"}
+          </Link>
+        </Button>
+      </>
+    );
+  } else if (lesson.status === "locked") {
     body = (
       <p className="flex items-start gap-2 text-muted-foreground">
         <Lock aria-hidden className="mt-1 size-4 shrink-0" />
@@ -188,7 +203,7 @@ export async function LessonQuizPanel({ slug, position }: { slug: string; positi
     <section
       id="lesson-quiz"
       // Read by CardNav: on the last card, "Next" goes to the quiz until it is passed.
-      data-quiz-status={progress.user ? lesson.status : "signed-out"}
+      data-quiz-status={!progress.pathway ? "off-pathway" : progress.user ? lesson.status : "signed-out"}
       // Read by the "Next lesson" links: shown locked until the next lesson opens.
       data-next-locked={progress.lessons[position]?.status === "locked" ? "true" : "false"}
       aria-labelledby="lesson-quiz-heading"
@@ -198,7 +213,7 @@ export async function LessonQuizPanel({ slug, position }: { slug: string; positi
         <h2 id="lesson-quiz-heading" className="text-xl font-semibold tracking-tight">
           Lesson quiz
         </h2>
-        <LessonStatusBadge status={lesson.status} />
+        {progress.pathway ? <LessonStatusBadge status={lesson.status} /> : null}
       </div>
       <div className="mt-2">{body}</div>
     </section>
@@ -215,8 +230,8 @@ export async function LessonQuizTab({
   position: number;
   active?: boolean;
 }) {
-  const { lesson } = await lessonStatus(slug, position);
-  if (!lesson || lesson.status === "locked") return null;
+  const { lesson, progress } = await lessonStatus(slug, position);
+  if (!lesson || lesson.status === "locked" || !progress.pathway) return null;
   return (
     <LessonTabLink href={routes.quiz(slug, position)} active={active}>
       Quiz

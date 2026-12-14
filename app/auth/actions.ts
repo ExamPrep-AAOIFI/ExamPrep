@@ -14,6 +14,8 @@ export type AuthFormState = {
   success?: string;
   /** Values to put back in the form after an error (never the password). */
   values?: { name?: string; username?: string; email?: string };
+  /** The account exists but its email isn't confirmed yet: offer to resend the link. */
+  needsConfirm?: boolean;
 };
 
 const MIN_PASSWORD_LENGTH = 8;
@@ -82,6 +84,15 @@ export async function signUp(
     return { error: friendlyAuthError(error), values };
   }
 
+  // Supabase answers a sign-up with an email that already has an account as
+  // if it worked, but sends nothing. It shows as a user with no identities.
+  if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+    return {
+      error: "This email already has an account. Log in, or use \u201cForgot password?\u201d on the log in page.",
+      values,
+    };
+  }
+
   // When email confirmation is turned off in Supabase, the user is signed in
   // straight away.
   if (data.session) {
@@ -120,10 +131,68 @@ export async function logIn(
     redirect("/suspended");
   }
   if (error) {
-    return { error: friendlyAuthError(error), values };
+    return { error: friendlyAuthError(error), values, needsConfirm: error.code === "email_not_confirmed" };
   }
 
   redirect("/profile");
+}
+
+/** Sends the confirmation link again (log in page, after "Please confirm your email first"). */
+export async function resendConfirmation(emailInput: string): Promise<{ ok: boolean; message: string }> {
+  const email = String(emailInput ?? "").trim().toLowerCase();
+  if (!EMAIL_PATTERN.test(email)) return { ok: false, message: "Please enter a valid email address." };
+  if (!getSupabaseEnv()) return { ok: false, message: NOT_CONFIGURED_ERROR };
+  const supabase = await createClient();
+  const { error } = await supabase.auth.resend({
+    type: "signup",
+    email,
+    options: { emailRedirectTo: `${await siteOrigin()}/auth/callback` },
+  });
+  if (error) return { ok: false, message: friendlyAuthError(error) };
+  return { ok: true, message: "We've sent a new link. Open it on this device; check your spam folder too." };
+}
+
+/** "Forgot password?": emails a link that opens /reset-password. */
+export async function requestPasswordReset(_prev: AuthFormState, formData: FormData): Promise<AuthFormState> {
+  const email = text(formData, "email").toLowerCase();
+  if (!EMAIL_PATTERN.test(email)) return { error: "Please enter a valid email address.", values: { email } };
+  if (!getSupabaseEnv()) return { error: NOT_CONFIGURED_ERROR, values: { email } };
+  const supabase = await createClient();
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${await siteOrigin()}/auth/callback?next=/reset-password`,
+  });
+  if (error) return { error: friendlyAuthError(error), values: { email } };
+  // The same answer whether or not the email has an account.
+  return {
+    success:
+      "If this email has a StudyHub account, we've sent a link to set a new password. Open it on this device; check your spam folder too.",
+  };
+}
+
+/** Sets a new password after the reset link signed the user in. */
+export async function setNewPassword(_prev: AuthFormState, formData: FormData): Promise<AuthFormState> {
+  const password = formData.get("password");
+  const confirm = formData.get("confirm");
+  if (typeof password !== "string" || password.length < MIN_PASSWORD_LENGTH) {
+    return { error: `Your password needs at least ${MIN_PASSWORD_LENGTH} characters.` };
+  }
+  if (password !== confirm) return { error: "The two passwords don't match." };
+  if (!getSupabaseEnv()) return { error: NOT_CONFIGURED_ERROR };
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) {
+    return { error: "This reset link has expired. Ask for a new one from \u201cForgot password?\u201d." };
+  }
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) {
+    return {
+      error:
+        error.code === "same_password"
+          ? "That's your current password. Choose a new one."
+          : friendlyAuthError(error),
+    };
+  }
+  redirect("/profile?password=updated");
 }
 
 export async function logOut() {

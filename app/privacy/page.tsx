@@ -84,6 +84,10 @@ export default function PrivacyPage() {
           see it; you can choose Everyone or Only me in Profile → Privacy. People you block always see it as private.
         </li>
         <li>
+          <strong>If you ask for help logging in</strong>: the email, name and message you send, and whether an account
+          uses that email. Only admins see it, to help you.
+        </li>
+        <li>
           <strong>Your study partner</strong>, if you choose one: your minutes on each of the last 7 days and your current
           streak. Never your scores, answers or notes. Either of you can end it at any time.
         </li>

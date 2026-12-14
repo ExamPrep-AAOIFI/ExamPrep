@@ -78,26 +78,26 @@ async function PracticeHome() {
 
   return (
     <>
-      <section aria-labelledby="mock-heading" className="surface mt-8 p-4 md:p-5">
-        <div className="flex items-start gap-4">
-          <IconTile tone="gold" size="lg">
-            <ClipboardCheck />
-          </IconTile>
-          <div className="min-w-0 flex-1">
-            <h2 id="mock-heading" className="text-xl font-semibold">
-              Mock exam
-            </h2>
-            <p className="mt-1 text-[0.9375rem] text-muted-foreground">
-              Your main CPSS rehearsal: questions across every standard, timed like the real exam, graded at the end.
-            </p>
-          </div>
-        </div>
-        <Button asChild size="lg" className="mt-4 w-full sm:w-auto">
-          <Link href={practiceRoutes.mock}>Go to mock exams</Link>
-        </Button>
-      </section>
+      <NextStep
+        step={
+          due > 0
+            ? { href: practiceRoutes.review, title: "Do today's daily review", why: `${plural(today, "item")}, about 5 minutes. It brings back what you're about to forget.` }
+            : mistakes > 0
+              ? { href: practiceRoutes.mistakes, title: "Fix your mistakes", why: `${plural(mistakes, "question")} you got wrong. Answer each right twice and it's gone.` }
+              : s.deckDue > 0
+                ? { href: practiceRoutes.flashcards(), title: "Study your due flashcards", why: `${plural(s.deckDue, "card")} due. Terms stick best in short, regular rounds.` }
+                : s.passedLessons > 0
+                  ? { href: practiceRoutes.setup(), title: "Take a practice quiz", why: "You're all caught up. A mixed quiz on passed lessons keeps them fresh." }
+                  : { href: "/learn", title: "Start with a lesson", why: "Practice builds on what you've studied. Pass a lesson quiz to unlock most of it." }
+        }
+      />
 
-      <PageSection id="review" title="Daily review">
+      <p className="mt-8 px-1 text-[0.9375rem] text-muted-foreground">
+        Your routine, in order. Do the first one that has something waiting; the step above already picks it for you.
+      </p>
+
+      <PageSection id="review" title="1 · Daily review and mistakes">
+        <Guide when="Every day, about 5 minutes" why="Spaced review brings back each question and term just before you'd forget it." />
         <ListGroup>
           <ListRow
             href={due > 0 ? practiceRoutes.review : undefined}
@@ -131,7 +131,8 @@ async function PracticeHome() {
         </ListGroup>
       </PageSection>
 
-      <PageSection id="flashcards" title="Flashcards">
+      <PageSection id="flashcards" title="2 · Flashcards">
+        <Guide when="Whenever you have a few spare minutes" why="Short rounds make the Arabic terms and their meanings stick." />
         {s.deckSize > 0 ? (
           <ListGroup>
             <ListRow
@@ -162,7 +163,8 @@ async function PracticeHome() {
         )}
       </PageSection>
 
-      <PageSection id="quiz" title="Practice quiz">
+      <PageSection id="quiz" title="3 · Practice quiz">
+        <Guide when="About once a week, after you've passed some lessons" why="Mixed questions from several lessons show what you really remember." />
         <ListGroup>
           {s.passedLessons > 0 ? (
             <ListRow
@@ -185,6 +187,46 @@ async function PracticeHome() {
         <p className="mt-3 px-1 text-sm text-muted-foreground">Practice never changes your lesson progress.</p>
       </PageSection>
 
+      <PageSection id="mock" title="4 · Mock exams">
+        <Guide when="In the last 2–3 weeks before your CPSS exam (your plan suggests dates)" why="Timed papers across every standard rehearse the real exam." />
+        <ListGroup>
+          <ListRow
+            href={practiceRoutes.mock}
+            icon={<ClipboardCheck />}
+            tone="gold"
+            title="Mock exams"
+            details="Mock 1 to Mock 10, plus a mixed mock · graded at the end"
+          />
+        </ListGroup>
+      </PageSection>
+
     </>
+  );
+}
+
+/** "When · Why" under each practice section. */
+function Guide({ when, why }: { when: string; why: string }) {
+  return (
+    <p className="-mt-1 mb-3 px-1 text-sm leading-relaxed text-muted-foreground">
+      <span className="font-medium text-foreground">When: </span>
+      {when}. <span className="font-medium text-foreground">Why: </span>
+      {why}
+    </p>
+  );
+}
+
+/** The one thing to do now, chosen from what's waiting. */
+function NextStep({ step }: { step: { href: string; title: string; why: string } }) {
+  return (
+    <section aria-labelledby="next-step-heading" className="surface mt-8 border-primary/40 p-4 md:p-5">
+      <p className="text-xs font-semibold tracking-[0.12em] text-primary uppercase">Your next step</p>
+      <h2 id="next-step-heading" className="mt-1 text-xl font-semibold">
+        {step.title}
+      </h2>
+      <p className="mt-1 text-[0.9375rem] text-muted-foreground">{step.why}</p>
+      <Button asChild size="lg" className="mt-4 w-full sm:w-auto">
+        <Link href={step.href}>Start</Link>
+      </Button>
+    </section>
   );
 }

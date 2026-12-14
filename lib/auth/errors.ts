@@ -45,8 +45,12 @@ export const NOT_CONFIGURED_ERROR =
 
 /** Messages for the ?error= codes the auth callback sends to /login. */
 export const LOGIN_NOTICES: Record<string, string> = {
+  confirmed_elsewhere:
+    "Your email is confirmed. Log in below with your email and password.",
+  reset_other_device:
+    "Please open the reset link on the same device and browser where you asked for it, or ask for a new link below.",
   confirm_failed:
     "We couldn't finish confirming your email automatically. If you opened the link on another device or browser, your email may already be confirmed: try logging in.",
   link_expired:
-    "That confirmation link has expired or was already used. Try logging in, or sign up again to get a new link.",
+    "That link has expired or was already used. Try logging in, or ask for a new link.",
 };

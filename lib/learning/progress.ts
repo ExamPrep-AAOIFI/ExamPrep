@@ -40,6 +40,11 @@ export type PathProgress = {
   open: boolean;
   /** Set once this standard's test is passed. */
   completion: Completion | null;
+  /**
+   * On the CPSS exam pathway (goal "cpss"): lessons unlock in order and have
+   * quizzes. Everyone else reads every lesson freely, with no quizzes.
+   */
+  pathway: boolean;
 };
 
 /**
@@ -98,18 +103,28 @@ export const getPathProgress = cache(async (slug: string): Promise<PathProgress>
     else rows = (data ?? []) as ProgressRow[];
   }
 
-  const lessons = computeStatuses(total, rows, open);
+  const pathway = isOnPathway(user);
+  // Off the pathway nothing is locked: every lesson is open to read.
+  const lessons = pathway
+    ? computeStatuses(total, rows, open)
+    : computeStatuses(total, rows, true).map((l) => (l.status === "locked" ? { ...l, status: "ready" as const } : l));
   return {
     user,
     lessons,
     passed: lessons.filter((l) => l.status === "passed").length,
     available,
-    open,
+    open: pathway ? open : true,
     completion,
+    pathway,
   };
 });
 
 /** The lesson to study next: the first one that is not passed and not locked. */
 export function nextLesson(lessons: LessonProgress[]): LessonProgress | undefined {
   return lessons.find((l) => l.status === "ready" || l.status === "in_progress");
+}
+
+/** Quizzes, locking and the learning path belong to the CPSS exam pathway (goal "cpss"). */
+export function isOnPathway(user: { goal?: string | null } | null): boolean {
+  return user?.goal === "cpss";
 }

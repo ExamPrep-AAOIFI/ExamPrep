@@ -106,8 +106,8 @@ export function WelcomeFlow({ sampleHref }: { sampleHref: string | null }) {
             saveWelcome({ goal: v });
           }}
           options={[
-            { value: "cpss", label: "Pass the CPSS exam", description: "A study plan to your exam date", icon: <GraduationCap /> },
-            { value: "learn", label: "Learn Islamic finance", description: "At your own pace", icon: <BookOpenText /> },
+            { value: "cpss", label: "Pass the CPSS exam", description: "Themed modules, quizzes and a study plan to your exam date", icon: <GraduationCap /> },
+            { value: "learn", label: "Learn Islamic finance", description: "Read every standard freely, at your own pace (no quizzes)", icon: <BookOpenText /> },
           ]}
         />
         <Button size="lg" className="mt-6 w-full" disabled={!goal} onClick={() => setStep("account")}>

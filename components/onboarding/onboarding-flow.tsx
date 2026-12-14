@@ -23,6 +23,7 @@ import { Celebration } from "@/components/celebrate/celebration";
 import { HoldToBegin } from "@/components/celebrate/hold-to-begin";
 import { Button } from "@/components/ui/button";
 import { ChoiceList } from "@/components/welcome/choice-list";
+import { recoverFromStaleBuild } from "@/lib/offline/stale-build";
 import {
   DAILY_GOALS,
   LEARNER_ROLE_LABELS,
@@ -82,6 +83,8 @@ export function OnboardingFlow({
   const [error, setError] = useState<string | null>(null);
   const [saving, startSaving] = useTransition();
   const [celebrating, setCelebrating] = useState(false);
+  // A new key gives a fresh hold button after a failed save, so it can be held again.
+  const [holdKey, setHoldKey] = useState(0);
 
   useEffect(() => {
     const saved = readWelcome();
@@ -99,15 +102,22 @@ export function OnboardingFlow({
   function begin() {
     setError(null);
     startSaving(async () => {
-      const problem = await completeOnboarding({
-        role,
-        goal: goal ?? "learn",
-        examDate: goal === "cpss" ? examDate : null,
-        dailyGoal: daily,
-        studyTime,
-      });
+      let problem: string | null;
+      try {
+        problem = await completeOnboarding({
+          role,
+          goal: goal ?? "learn",
+          examDate: goal === "cpss" ? examDate : null,
+          dailyGoal: daily,
+          studyTime,
+        });
+      } catch (e) {
+        if (recoverFromStaleBuild(e)) return;
+        problem = "We couldn't reach StudyHub. Check your connection and hold the button again.";
+      }
       if (problem) {
         setError(problem);
+        setHoldKey((k) => k + 1);
         return;
       }
       clearWelcome();
@@ -168,8 +178,8 @@ export function OnboardingFlow({
               value={goal}
               onChange={setGoal}
               options={[
-                { value: "cpss", label: "Pass the CPSS exam", description: "A study plan to your exam date", icon: <GraduationCap /> },
-                { value: "learn", label: "Learn Islamic finance", description: "At your own pace", icon: <BookOpenText /> },
+                { value: "cpss", label: "Pass the CPSS exam", description: "Themed modules, quizzes and a study plan to your exam date", icon: <GraduationCap /> },
+                { value: "learn", label: "Learn Islamic finance", description: "Read every standard freely, at your own pace (no quizzes)", icon: <BookOpenText /> },
               ]}
             />
             <Continue disabled={!goal} onClick={next} />
@@ -237,7 +247,7 @@ export function OnboardingFlow({
               {goal === "cpss" && examDate ? `, towards your exam on ${longDate(examDate)}` : ""}.
             </p>
             <div className="mt-10">
-              <HoldToBegin label="Hold to begin my journey" onComplete={begin} disabled={saving} />
+              <HoldToBegin key={holdKey} label="Hold to begin my journey" onComplete={begin} disabled={saving} />
             </div>
             {error ? (
               <p role="alert" className="mt-6 text-invalid-strong">

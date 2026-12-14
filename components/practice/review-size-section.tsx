@@ -1,14 +1,17 @@
 "use client";
 
 import { RadioGroup } from "radix-ui";
+import { useState } from "react";
 
 import { setDailyReviewSize } from "@/app/profile/actions";
 import { SaveStatusText, useSavedValue } from "@/components/profile/use-saved-value";
+import { Button } from "@/components/ui/button";
 import { REVIEW_SIZES, type ReviewSize } from "@/lib/auth/profile-types";
 
-/** Profile → Daily review: items a day (saves on tap). */
+/** Profile → Daily review: items a day, confirmed with "Save". */
 export function ReviewSizeSection({ size, due }: { size: ReviewSize; due: number }) {
-  const { value, change, status, error } = useSavedValue<ReviewSize>(size, setDailyReviewSize);
+  const { value: saved, change, status, error } = useSavedValue<ReviewSize>(size, setDailyReviewSize);
+  const [value, setValue] = useState<ReviewSize>(size);
   return (
     <div className="grid gap-4">
       <div>
@@ -22,7 +25,7 @@ export function ReviewSizeSection({ size, due }: { size: ReviewSize; due: number
           aria-labelledby="review-size-label"
           value={String(value)}
           orientation="horizontal"
-          onValueChange={(v) => change(Number(v) as ReviewSize)}
+          onValueChange={(v) => setValue(Number(v) as ReviewSize)}
           className="mt-2.5 grid grid-cols-4 gap-1 rounded-xl border border-border bg-muted p-1"
         >
           {REVIEW_SIZES.map((n) => (
@@ -36,6 +39,14 @@ export function ReviewSizeSection({ size, due }: { size: ReviewSize; due: number
             </RadioGroup.Item>
           ))}
         </RadioGroup.Root>
+        <Button
+          size="lg"
+          className="mt-3"
+          disabled={value === saved || status === "saving"}
+          onClick={() => change(value)}
+        >
+          {value === saved ? "Saved" : "Save"}
+        </Button>
         {error ? (
           <p role="alert" className="mt-2 text-sm text-invalid-strong">
             {error}

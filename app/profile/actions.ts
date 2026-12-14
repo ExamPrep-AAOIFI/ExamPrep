@@ -63,6 +63,37 @@ export async function setExamDate(date: string | null): Promise<string | null> {
   return updateProfile({ exam_date: date });
 }
 
+/** Profile → Goal: the goal and (for CPSS) the exam date, saved together with one button. */
+export async function saveGoalAndDate(goal: "learn" | "cpss", date: string | null): Promise<string | null> {
+  if (goal !== "learn" && goal !== "cpss") return "Please choose a goal.";
+  if (date !== null && (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(`${date}T00:00:00Z`)))) {
+    return "Please enter a valid date.";
+  }
+  const problem = await updateProfile(goal === "cpss" ? { goal, exam_date: date } : { goal });
+  if (!problem) {
+    revalidatePath(planRoutes.plan);
+    revalidatePath("/learn");
+    revalidatePath("/standards", "layout");
+  }
+  return problem;
+}
+
+/** Profile → Goal: role, study time and rest day, saved together with one button. */
+export async function saveAboutYou(role: string | null, studyTime: string | null, restDay: number): Promise<string | null> {
+  const values: Record<string, unknown> = {};
+  if (role !== null) {
+    if (!(LEARNER_ROLES as readonly string[]).includes(role)) return "Please choose an answer.";
+    values.learner_role = role;
+  }
+  if (studyTime !== null && !(STUDY_TIMES as readonly string[]).includes(studyTime)) return "Please choose a time.";
+  values.study_time = studyTime;
+  if (!Number.isInteger(restDay) || restDay < 0 || restDay > 6) return "Please choose a rest day.";
+  values.rest_day = restDay;
+  const problem = await updateProfile(values);
+  if (!problem) revalidatePath(planRoutes.plan);
+  return problem;
+}
+
 export async function setDailyGoal(minutes: number): Promise<string | null> {
   if (!DAILY_GOALS.includes(minutes as DailyGoal)) return "Please choose 5, 10, 15 or 20 minutes.";
   return updateProfile({ daily_goal_minutes: minutes });
