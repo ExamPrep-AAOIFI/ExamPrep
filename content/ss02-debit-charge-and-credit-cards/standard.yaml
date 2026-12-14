@@ -1,0 +1,85 @@
+id: SS02
+series: SS
+number: 2
+title: Debit Card, Charge Card and Credit Card
+arabic_title: بطاقة الحسم وبطاقة الائتمان
+issued: "27 Safar 1421 AH (31 May 2000)"
+source_edition: "AAOIFI Shari'ah Standards, English, 2015"
+status: published   # draft | in_review | approved | published
+lessons:
+  - lesson-01.md
+  - lesson-02.md
+  - lesson-03.md
+  - lesson-04.md
+key_points: key-points.md
+terms: terms.yaml
+# Contents, in the order of the AAOIFI standard (labels in our own words).
+# Each entry links to the lesson card that teaches it; the build fails if
+# an entry of a published standard points to a missing lesson or card.
+contents:
+  preface:
+    - { label: "What the standard is for", clause: "Preface", lesson: 1, card: purpose-of-the-standard }
+  statement:
+    - section: 1
+      title: Scope of the standard
+      items:
+        - { label: "The three cards the standard covers", clause: "Section 1", lesson: 1, card: scope-the-three-cards }
+    - section: 2
+      title: Features of the three cards
+      items:
+        - { label: "Shared and card-specific features", clause: "Section 2", lesson: 1, card: scope-the-three-cards }
+        - { label: "Debit card: issued against available funds", clause: "2/1/1", lesson: 1, card: debit-card-who-can-get-one }
+        - { label: "Debit card: up to the balance, no credit", clause: "2/1/2", lesson: 1, card: debit-card-spending-only-what-you-have }
+        - { label: "Debit card: charges to the cardholder", clause: "2/1/3", lesson: 1, card: debit-card-charges-to-the-cardholder }
+        - { label: "Debit card: issuing fee and merchant commission", clause: "2/1/4–2/1/5", lesson: 1, card: debit-card-issuing-fee-and-merchant-commission }
+        - { label: "Charge card: credit for a set period, purchases and cash", clause: "2/2/1–2/2/2", lesson: 2, card: charge-card-credit-for-a-set-period }
+        - { label: "Charge card: no revolving credit", clause: "2/2/3", lesson: 2, card: charge-card-pay-in-full-after-the-statement }
+        - { label: "Charge card: late payment", clause: "2/2/4", lesson: 2, card: charge-card-late-payment }
+        - { label: "Charge card: commission from the merchant", clause: "2/2/5", lesson: 2, card: charge-card-who-pays-the-commission }
+        - { label: "Charge card: the issuer's direct duty and direct right", clause: "2/2/6–2/2/7", lesson: 2, card: charge-card-the-issuers-two-direct-relationships }
+        - { label: "Credit card: revolving credit, purchases and cash", clause: "2/3/1–2/3/2", lesson: 2, card: credit-card-revolving-credit }
+        - { label: "Credit card: free credit period and interest", clause: "2/3/3", lesson: 2, card: credit-card-the-free-period-and-interest }
+        - { label: "Credit card: features shared with the charge card", clause: "2/3/4", lesson: 2, card: credit-card-features-shared-with-the-charge-card }
+    - section: 3
+      title: Shari'ah rulings on the cards
+      items:
+        - { label: "Debit card: permissible, on two conditions", clause: "3/1", lesson: 3, card: ruling-on-the-debit-card }
+        - { label: "Charge card: permissible, on three conditions", clause: "3/2", lesson: 3, card: ruling-on-the-charge-card }
+        - { label: "No interest on late payment", clause: "3/2/1", lesson: 3, card: charge-card-condition-1-no-interest-on-late-payment }
+        - { label: "A security deposit invested by Mudarabah", clause: "3/2/2", lesson: 3, card: charge-card-condition-2-a-security-deposit-must-be-invested-for-the-cardholder }
+        - { label: "No use for prohibited purposes", clause: "3/2/3", lesson: 3, card: charge-card-condition-3-no-use-for-prohibited-purposes }
+        - { label: "Credit card with interest-bearing revolving credit", clause: "3/3", lesson: 3, card: ruling-on-the-credit-card }
+    - section: 4
+      title: General provisions
+      items:
+        - { label: "Joining international card organisations", clause: "4/1/1", lesson: 4, card: joining-international-card-organisations }
+        - { label: "Fees paid to card organisations", clause: "4/1/2", lesson: 4, card: fees-paid-to-card-organisations }
+        - { label: "Commission from merchants", clause: "4/2", lesson: 4, card: commission-from-merchants }
+        - { label: "Fees charged to the cardholder", clause: "4/3", lesson: 4, card: fees-charged-to-the-cardholder }
+        - { label: "Buying gold, silver and currency with a card", clause: "4/4", lesson: 4, card: buying-gold-silver-and-currency-with-a-card }
+        - { label: "Cash withdrawal", clause: "4/5/1", lesson: 4, card: cash-withdrawal }
+        - { label: "Cash withdrawal fees", clause: "4/5/2", lesson: 4, card: cash-withdrawal-fees }
+        - { label: "Privileges that are not allowed", clause: "4/6/1", lesson: 4, card: privileges-that-are-not-allowed }
+        - { label: "Privileges that are allowed", clause: "4/6/2", lesson: 4, card: privileges-that-are-allowed }
+    - section: 5
+      title: Date of issuance
+      items:
+        - { label: "When the standard was issued", clause: "Section 5", lesson: 1, card: when-and-how-the-standard-was-issued }
+  adoption:
+    - { label: "How the Shari'ah Board adopted the standard", clause: "Adoption", lesson: 1, card: when-and-how-the-standard-was-issued }
+  appendix_a:
+    - { label: "How the standard was prepared", clause: "Appendix A", lesson: 1, card: when-and-how-the-standard-was-issued }
+  appendix_b:
+    - { label: "Basis for the debit card", clause: "Appendix B, item 1", lesson: 3, card: ruling-on-the-debit-card }
+    - { label: "Basis for the charge card", clause: "Appendix B, item 2", lesson: 3, card: ruling-on-the-charge-card }
+    - { label: "Basis for the credit card ruling", clause: "Appendix B, item 3", lesson: 3, card: ruling-on-the-credit-card }
+    - { label: "Basis for joining card organisations and paying their fees", clause: "Appendix B, item 4", lesson: 4, card: fees-paid-to-card-organisations }
+    - { label: "Basis for the merchant commission", clause: "Appendix B, item 5", lesson: 4, card: commission-from-merchants }
+    - { label: "Basis for cardholder fees", clause: "Appendix B, item 6", lesson: 4, card: fees-charged-to-the-cardholder }
+    - { label: "Basis for buying gold, silver and currency by card", clause: "Appendix B, item 7", lesson: 4, card: buying-gold-silver-and-currency-with-a-card }
+    - { label: "Basis for cash withdrawal", clause: "Appendix B, item 8", lesson: 4, card: cash-withdrawal }
+    - { label: "Basis for investing a card deposit", clause: "Appendix B, item 9", lesson: 3, card: charge-card-condition-2-a-security-deposit-must-be-invested-for-the-cardholder }
+notes: >
+  Written from the 2015 English edition (the attached PDF, book pp. 71-82).
+  AAOIFI later issued SS 61 on payment cards; check whether it revises SS 2.
+  The Arabic title is not in the English PDF; see REVIEW.md.

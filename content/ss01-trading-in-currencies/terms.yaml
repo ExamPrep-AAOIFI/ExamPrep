@@ -57,7 +57,7 @@ terms:
     example: You exchange RM for USD in your bank's app, and the USD appears in your account at once, ready to use.
     non_example: The bank says the USD will be credited in 3 days and cannot be used until then.
     opposite: qabd-haqiqi
-    appears_in: [{standard: SS01, clause: "2/6/5"}, {standard: SS18, clause: "whole standard"}]
+    appears_in: [{standard: SS01, clause: "2/6/5"}, {standard: SS02, clause: "4/4"}, {standard: SS18, clause: "whole standard"}]
     related: [qabd, qabd-haqiqi, tasarruf]
 
   - id: tafarruq
@@ -184,7 +184,7 @@ terms:
     meaning: An interest-free loan; the lender gets back exactly what was lent, nothing more.
     example: Lending USD 1 million and getting back exactly USD 1 million.
     non_example: Lending USD 1 million and getting back USD 1.05 million.
-    appears_in: [{standard: SS01, clause: "2/4/1, 2/12/2"}, {standard: SS19, clause: "whole standard"}]
+    appears_in: [{standard: SS01, clause: "2/4/1, 2/12/2"}, {standard: SS02, clause: "4/5/1"}, {standard: SS19, clause: "whole standard"}]
     related: [qard-jarra-nafan, hedging]
 
   - id: qard-jarra-nafan
@@ -354,7 +354,7 @@ terms:
     meaning: A partnership in which one party gives capital and the other manages it for an agreed share of profit.
     example: An investor gives capital to a manager who trades and shares the profit.
     non_example: An employee paid a fixed salary.
-    appears_in: [{standard: SS01, clause: "2/9/3"}, {standard: SS13, clause: "whole standard"}]
+    appears_in: [{standard: SS01, clause: "2/9/3"}, {standard: SS02, clause: "3/2/2"}, {standard: SS13, clause: "whole standard"}]
     related: [musharakah, daman]
 
   - id: dayn

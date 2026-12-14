@@ -1,0 +1,35 @@
+# SS 2 review sheet (for lecturers; never shown to students)
+
+Source: AAOIFI Shari'ah Standards, English, 2015 edition, SS 2 (book pp. 71–82).
+Four lessons, 100 quiz questions, 20 mock questions. About 20 minutes to check.
+
+## The 10 points most worth an expert's check
+
+| # | Clause (page) | What we teach | Why check |
+| --- | --- | --- | --- |
+| 1 | 2/1/3 (p. 72) | The debit cardholder normally pays no charge; the exceptions are cash withdrawal, or buying another currency, "through another Institution" than the issuer. | The English can be read with "through another Institution" applying to both cases or to the currency case only. The lesson states both readings in a "Go deeper" note; no quiz question depends on the choice. |
+| 2 | 2/3/4 (p. 74) | The three charge card features that also apply to credit cards are 2/2/5, 2/2/6 and 2/2/7. | The text says items "2/2 (e), (f) and (g)", but 2/2 is numbered 2/2/1–2/2/7. We read (e)–(g) as the 5th–7th items. No quiz question depends on this mapping. |
+| 3 | 2/2/6–2/2/7 (pp. 73–74) | Example: a cardholder's complaint about a hotel does not remove the issuer's duty to pay the hotel, or the cardholder's duty to repay the issuer. | Our application of "independent of the relationship". Used in L2 (Q18, Q20, Q24) and mock Q08. |
+| 4 | 3/1 and 4/5/1 (pp. 74, 76) | 3/1: debit cards are permissible if the cardholder does not exceed the balance and no interest arises. 4/5/1: cash beyond the available funds is permitted by the issuer's agreement, with no interest. | The two clauses sit side by side. We teach each as written and say in L1 that 4/5/1 covers withdrawals beyond the balance; we do not try to reconcile them further. |
+| 5 | 3/2/2 and App. B item 9 (pp. 74–75, 81–82) | A blocked deposit must be invested for the cardholder by Mudarabah; keeping it idle would be "like a loan that brings an extra benefit". | We do not say who lends to whom, because App. B does not. Please confirm the wording. |
+| 6 | 4/1/2 (p. 75) | Fees to card organisations are permitted if no interest is included, even indirectly, e.g. a service charge raised "to cater for the granted credit". | It is not clear who grants the credit. We kept the standard's own words and did not say. |
+| 7 | 4/4 (p. 76) | Gold, silver and currency may be bought with a **debit or charge** card if the issuer pays the merchant without delay. | The clause does not mention the credit card. We teach only what it says and never state a ruling for credit cards here. |
+| 8 | 4/5/2 (p. 76) | Flat cash withdrawal fee, in proportion to the service, not varying with the amount. Our "Why?": a fee tied to the amount is tied to the money, and where the cash is borrowed it would work like interest. | The "Why?" is our explanation; the standard gives no reason. |
+| 9 | 3/3 and App. B item 3 (pp. 75, 80) | Interest-bearing revolving credit is prohibited; a credit card free from riba is permissible. L3 Q25 treats a riba-free revolving card as permissible. | Please confirm the question's framing ("riba is the interest, not the revolving credit itself"). |
+| 10 | 3/2/3 (p. 75) | Examples of prohibited use: alcohol, gambling; L4 Q20 uses a free bottle of wine as a "prohibited gift". | The examples are ours, not the standard's. |
+
+## Left out because the text was unclear
+
+- **2/2/1 "a means of repayment"** (p. 73): the clause says the charge card provides credit "as well as providing a means of repayment". It is unclear whether "payment" is meant (as in 2/3/1). We left this phrase out; 2/2/2 already teaches that the card pays for goods and services.
+- **Hijri dates of the early meetings in Appendix A** (p. 78): see below. We give only the public hearing month (April 2000) and the adoption meeting.
+
+## Where the standard itself is ambiguous or inconsistent
+
+- **Appendix A dates** (p. 78): meeting No. (1) is dated 11 Dhul-Qa'dah 1419 AH = "27 February 1998", and the consultant was commissioned on the same Hijri date = "27 February 1999". The public hearing is dated "29–30 Dhul-Hijjah 1421 AH" = "4–5 April 2000" (1421 AH would be 2001). We did not teach these dates.
+- **2/1/3** and **2/3/4**: see points 1 and 2 above.
+
+## Other notes
+
+- **Arabic title** (standard.yaml): بطاقة الحسم وبطاقة الائتمان. It is not in the English PDF; it comes from our knowledge of AAOIFI's Arabic edition. Please confirm.
+- **SS 61 (Payment Cards)**: the catalogue notes it may revise SS 2. This course teaches SS 2 as in the 2015 edition; L1 mentions that SS 61 is a later standard on payment cards.
+- **Terms**: Qarḍ, Muḍārabah and Qabḍ Ḥukmī already have cards in SS 1; SS02 was added to their `appears_in`. The app reads terms per standard, so these three do not appear in SS 2's Terms tab (see the session log's open question).

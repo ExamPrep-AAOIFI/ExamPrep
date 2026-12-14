@@ -1,0 +1,330 @@
+---
+id: SS02-L3
+standard: SS02
+order: 3
+title: Shari'ah rulings on the three cards
+covers: ["3", "3/1", "3/2", "3/2/1", "3/2/2", "3/2/3", "3/3", "Appendix B"]
+status: published
+estimated_minutes: 20
+goals:
+  - State when an Institution may issue a debit card
+  - State the three conditions for issuing a charge card, and the reason behind each
+  - Explain why a credit card with interest-bearing revolving credit may not be issued, and when a credit card is permissible
+  - Review a card product and say what must change to make it permissible
+---
+
+<!-- card: overview -->
+
+> [!exam] Exam focus
+> Expect questions on: the **two conditions** for the debit card (stay **within the balance**, **no interest**); the **three conditions** for the charge card (**no interest on late payment**, a required **deposit invested by Mudarabah** for the cardholder, a ban on **prohibited use** with the right to **withdraw the card**); the prohibition of credit cards with **interest-bearing revolving credit**; and the point in Appendix B that a credit card **free from riba** is permissible.
+
+> [!link] Where this lesson fits
+> Lessons 1 and 2 **described** the three cards. This lesson gives the **rulings**: which cards an Institution may issue, and on what conditions. Lesson 4 then covers fees, cash, gold and currency, and privileges.
+
+<!-- card: case -->
+
+## Case study
+
+> [!case] Al-Amin Bank's card range
+> Al-Amin Bank, an Islamic bank in Kuala Lumpur, plans three cards:
+>
+> 1. A **debit card** for current account holders.
+> 2. A **charge card** for new customers. Each customer must place **RM 5,000** in a blocked account as security. The bank pays **no return** on it. The card terms say nothing about what the card may be used for.
+> 3. A **"credit card"** that lets customers pay **5%** of the balance each month and charges **1.5% a month** on the rest.
+>
+> **Question:** Which cards may the bank issue as planned, and what must change?
+>
+> Keep this case in mind. We return to it at the end of the lesson.
+
+<!-- card: content -->
+
+## Ruling on the debit card
+
+*SS 2, clause 3/1*
+
+An Institution **may issue debit cards**, on two conditions:
+
+1. the cardholder **does not go beyond the balance** available in their account, and
+2. **no interest** arises from the transaction.
+
+**Why?** When the cardholder spends only their own money, nothing is lent and nothing is owed, so there is no place for riba. The two conditions keep the debit card that way: going beyond the balance would turn it into credit, and interest would turn that credit into riba.
+
+> [!basis]
+> Appendix B: issuing debit cards is permissible, subject to the conditions in the standard, because it involves nothing the Shari'ah prohibits (SS 2, Appendix B, item 1).
+
+> [!valid]
+> Farah pays **RM 120** with her debit card from a balance of **RM 900**. No interest or penalty is involved.
+
+> [!invalid]
+> A debit card that lets the holder go **RM 500 below zero** and charges **interest** on the overdrawn amount. Both conditions of clause 3/1 are broken.
+
+<!-- card: content -->
+
+## Ruling on the charge card
+
+*SS 2, clause 3/2*
+
+An Institution **may issue charge cards**, on **three conditions** (clauses 3/2/1 to 3/2/3). Each condition is explained in the cards that follow:
+
+| Condition | In short | Clause |
+| --- | --- | --- |
+| 1 | No interest on late payment | 3/2/1 |
+| 2 | A required security deposit must be invested for the cardholder | 3/2/2 |
+| 3 | No use for prohibited purposes; the Institution may withdraw the card | 3/2/3 |
+
+> [!basis]
+> Appendix B: the charge card is permissible, subject to the conditions in the standard, because it involves nothing the Shari'ah prohibits, and because its contract **does not give credit in exchange for interest**. It could become prohibited through **conditions placed in the contract**, or through the cardholder's **dealings that go against the Shari'ah** (SS 2, Appendix B, item 2).
+
+<!-- card: content -->
+
+## Charge card condition 1: no interest on late payment
+
+*SS 2, clause 3/2/1*
+
+The cardholder must **not be obliged to pay interest** if they are late in paying the amount due.
+
+**Why?** The amount on the statement is a **debt** the cardholder owes the issuer. Charging extra because the debt is paid later is charging for time on a debt, which is riba. This is the line between a charge card an Institution may issue and a conventional one (Lesson 2, clause 2/2/4).
+
+> [!plain] Riba (ربا)
+> Here: an extra amount charged on a debt or loan in return for more time. Riba is prohibited in Islam.
+
+> [!invalid]
+> A charge card agreement that says: "Any amount unpaid after the due date will attract interest of 1.5% a month."
+
+> [!valid]
+> A charge card agreement with a payment date and **no interest** clause for late payment.
+
+> [!link]
+> **SS 3** (Procrastinating Debtor) deals with what a creditor may do when a debtor who is able to pay delays payment.
+
+<!-- card: checkpoint -->
+
+```checkpoint
+question: "Which pair of conditions must be met for an Institution to issue a debit card?"
+options:
+  - text: "The cardholder does not exceed the available balance, and no interest arises from the transaction"
+    correct: true
+  - text: "The cardholder pays an annual fee, and the card is used only in the home country"
+    correct: false
+  - text: "The cardholder places a security deposit, and the card is renewed every year"
+    correct: false
+  - text: "The merchant pays a commission, and the cardholder pays interest only on cash"
+    correct: false
+explanation: "Clause 3/1: debit cards may be issued as long as the cardholder does not exceed the available balance and no interest arises from the transaction."
+```
+
+```checkpoint
+type: true_false
+question: "A charge card may be issued even if its terms oblige the cardholder to pay interest on late payment, as long as the interest rate is low."
+answer: false
+explanation: "Clause 3/2/1 makes it a condition that the cardholder is not obliged to pay interest for delay. The rate does not matter."
+```
+
+<!-- card: content -->
+
+## Charge card condition 2: a security deposit must be invested for the cardholder
+
+*SS 2, clause 3/2/2*
+
+Some Institutions require the cardholder to place a **sum of money as a guarantee** (security) for the card. If that money is **not available for the cardholder to use**, the Institution must make clear that:
+
+- it will **invest the money for the cardholder's benefit** on the basis of **Mudarabah**, and
+- any **profit** will be **shared** between the cardholder and the Institution at an **agreed percentage**.
+
+> [!plain] Mudarabah (مضاربة)
+> An investment partnership: one party provides the money, the other manages it, and profit is shared at an agreed ratio.
+
+**Why?** Appendix B explains that the Institution may **not stop the cardholder from investing** the deposit. Keeping the money blocked with no return for the cardholder would be like a **loan that brings an extra benefit**, which is not permitted. The proper alternative is to invest the deposit for the cardholder on a **profit-and-loss sharing** basis (SS 2, Appendix B, item 9).
+
+```diagram
+type: compare
+title: A blocked security deposit
+columns:
+  - title: Not permitted
+    tone: invalid
+    items:
+      - "Deposit blocked as security"
+      - "Cardholder cannot use it"
+      - "Not invested for the cardholder"
+  - title: Permitted
+    tone: valid
+    items:
+      - "Deposit blocked as security"
+      - "Invested for the cardholder by Mudarabah"
+      - "Profit shared at an agreed percentage"
+caption: "If the deposit is not available to the cardholder, it must be invested for them (SS 2, clause 3/2/2; Appendix B, item 9)."
+```
+
+> [!example]
+> A bank requires **RM 5,000** as security for a charge card. The card terms state that the RM 5,000 is invested by Mudarabah, with profit shared **70:30** between the cardholder and the bank. This meets clause 3/2/2.
+
+<!-- card: content -->
+
+## Charge card condition 3: no use for prohibited purposes
+
+*SS 2, clause 3/2/3*
+
+The Institution must **state as a condition** that:
+
+- the cardholder **may not use the card** for purposes **prohibited by the Shari'ah**, and
+- the Institution has the **right to withdraw the card** if this condition is broken.
+
+**Why?** Appendix B notes that a charge card can become prohibited through the cardholder's **dealings that go against the Shari'ah**. The condition makes it clear that the Institution does not support such use, and gives it a way to act when it happens.
+
+> [!example]
+> The terms of an Islamic bank's charge card say: "The card may not be used for any purchase prohibited by the Shari'ah, such as alcohol or gambling. The bank may withdraw the card if this term is broken."
+
+> [!mistake]
+> "It is enough that the bank hopes customers will use the card properly." Clause 3/2/3 requires the Institution to **stipulate** the condition, and to keep the right to withdraw the card.
+
+<!-- card: checkpoint -->
+
+```checkpoint
+type: matching
+question: "Match each charge card condition to its clause."
+pairs:
+  - left: "No interest on late payment"
+    right: "3/2/1"
+  - left: "A blocked security deposit is invested for the cardholder by Mudarabah"
+    right: "3/2/2"
+  - left: "No use for prohibited purposes; the card may be withdrawn"
+    right: "3/2/3"
+explanation: "Clause 3/2 sets three conditions for issuing a charge card."
+```
+
+```checkpoint
+type: scenario
+scenario: "A bank requires RM 3,000 as security for its charge card, kept in an account the cardholder cannot touch. The bank uses the money freely and pays the cardholder nothing."
+question: "What must the bank do to meet SS 2?"
+options:
+  - text: "Invest the deposit for the cardholder by Mudarabah and share the profit at an agreed percentage"
+    correct: true
+  - text: "Nothing; a security deposit belongs to the bank"
+    correct: false
+  - text: "Pay the cardholder a fixed interest rate on the deposit"
+    correct: false
+  - text: "Return the deposit and charge interest on late payments instead"
+    correct: false
+explanation: "Clause 3/2/2 and Appendix B, item 9: a deposit not available to the cardholder must be invested for their benefit on a Mudarabah (profit-sharing) basis. Fixed interest and late-payment interest are both riba."
+```
+
+<!-- card: content -->
+
+## Ruling on the credit card
+
+*SS 2, clause 3/3*
+
+An Institution **may not issue credit cards** that give **interest-bearing revolving credit**, where the cardholder **pays interest** for being allowed to **pay off the debt in instalments**.
+
+**Why?** This is riba in its plainest form: extra money charged for more time on a debt. Appendix B explains that riba is prohibited **whether it is taken or given**, and that its prohibition rests on the **Qur'an**, on **clear and definite Hadith** and on the **consensus** of Muslim scholars, so that it is known to all Muslims (SS 2, Appendix B, item 3).
+
+> [!basis]
+> Appendix B adds an important point: issuing credit cards that are **free from riba**, and from any other prohibition, **is permissible** (SS 2, Appendix B, item 3). The prohibition is aimed at **interest-bearing** revolving credit, not at the word "credit card".
+
+```diagram
+type: compare
+title: Which credit card?
+columns:
+  - title: Not permitted
+    tone: invalid
+    items:
+      - "Revolving credit"
+      - "Interest charged on the balance carried forward"
+  - title: Permitted
+    tone: valid
+    items:
+      - "A credit card free from riba"
+      - "And free from any other Shari'ah prohibition"
+caption: "SS 2, clause 3/3 and Appendix B, item 3."
+```
+
+> [!mistake]
+> "SS 2 bans every credit card." No. Clause 3/3 prohibits cards whose revolving credit **bears interest**. Appendix B, item 3, permits credit cards free from riba.
+
+<!-- card: checkpoint -->
+
+```checkpoint
+type: short_answer
+question: "A bank's \"credit card\" lets customers pay 5% of the balance each month and charges 1.5% a month on the rest. In your own words, what is the ruling, and why?"
+model_answer: "It may not be issued. It gives interest-bearing revolving credit: the customer pays interest for being allowed to pay the debt off in parts. That is riba, which is prohibited whether taken or given (clause 3/3; Appendix B, item 3). A credit card free from riba would be permissible."
+explanation: "Clause 3/3 prohibits interest-bearing revolving credit; Appendix B, item 3, permits credit cards free from riba and other prohibitions."
+```
+
+```checkpoint
+type: fill_blank
+question: "Appendix B of SS 2 says that issuing credit cards free from ___ and from any other Shari'ah prohibition is permissible."
+options:
+  - text: "riba"
+    correct: true
+  - text: "fees"
+    correct: false
+  - text: "merchant commission"
+    correct: false
+explanation: "SS 2, Appendix B, item 3: the prohibition covers credit cards based on interest-bearing revolving credit; credit cards free from riba are permissible."
+```
+
+<!-- card: content -->
+
+## In practice: reviewing a card product
+
+*SS 2, Section 3*
+
+When a Shari'ah reviewer checks a card product, the rulings in Section 3 give a short checklist:
+
+| Card | Question to ask | If the answer is wrong | Clause |
+| --- | --- | --- | --- |
+| Debit | Can the holder go beyond the balance? Does any interest arise? | Remove the overdraft interest | 3/1 |
+| Charge | Is there any interest on late payment? | Remove the interest clause | 3/2/1 |
+| Charge | Is a blocked deposit required? Is it invested for the cardholder? | Invest it by Mudarabah with an agreed profit share | 3/2/2 |
+| Charge | Do the terms ban prohibited use and allow the card to be withdrawn? | Add the condition | 3/2/3 |
+| Credit | Does the revolving credit bear interest? | It may not be issued in that form | 3/3 |
+
+> [!link] Related standards
+> - **SS 13** (Mudarabah): the rules of the profit-sharing investment used for card deposits.
+> - **SS 19** (Loan, Qard): why a loan may not bring the lender an extra benefit.
+
+<!-- card: content -->
+
+## Summary table and Shari'ah basis
+
+| Card | Ruling | Conditions | Clause |
+| --- | --- | --- | --- |
+| Debit card | Permissible | Within the balance; no interest | SS 2, clause 3/1 |
+| Charge card | Permissible | No interest on late payment | SS 2, clause 3/2/1 |
+| | | A blocked deposit invested for the cardholder by Mudarabah | SS 2, clause 3/2/2 |
+| | | No prohibited use; the right to withdraw the card | SS 2, clause 3/2/3 |
+| Credit card with interest-bearing revolving credit | Not permissible | | SS 2, clause 3/3 |
+| Credit card free from riba | Permissible | Free from any other prohibition too | SS 2, Appendix B, item 3 |
+
+> [!basis]
+> **Debit card:** permissible, as it involves nothing prohibited (SS 2, Appendix B, item 1).
+
+> [!basis]
+> **Charge card:** permissible, as its contract does not give credit in exchange for interest. Prohibition can come from conditions in the contract, or from the cardholder's dealings that go against the Shari'ah (SS 2, Appendix B, item 2).
+
+> [!basis]
+> **Credit card:** prohibited where based on revolving credit with interest, because riba is prohibited whether taken or given. The prohibition is established by the Qur'an, clear and definite Hadith and the consensus of Muslim scholars. A credit card free from riba and from any other prohibition is permissible (SS 2, Appendix B, item 3).
+
+> [!basis]
+> **Security deposit:** stopping the cardholder from investing a required deposit would amount to a loan that brings an extra benefit; so the deposit is invested for the cardholder on a profit-and-loss sharing basis (SS 2, Appendix B, item 9).
+
+<!-- card: summary -->
+
+## Case study resolved, and summary
+
+> [!case] Al-Amin Bank's card range: the answer
+> 1. **Debit card:** may be issued, as long as customers cannot go beyond their balance and no interest arises (**clause 3/1**).
+> 2. **Charge card:** may be issued only after three changes. The RM 5,000 deposit must be **invested for the customer by Mudarabah**, with profit shared at an agreed percentage (**clause 3/2/2**). The terms must **ban prohibited use** and give the bank the **right to withdraw the card** (**clause 3/2/3**). And the bank must make sure there is **no interest on late payment** (**clause 3/2/1**).
+> 3. **"Credit card":** may **not** be issued as planned. Charging 1.5% a month on the balance carried forward is **interest-bearing revolving credit** (**clause 3/3**). A credit card free from riba would be permissible (**Appendix B, item 3**).
+
+> [!mistake]
+> "A charge card deposit may simply be kept by the bank, since it is only security." If the cardholder cannot use it, it must be invested for them by Mudarabah (clause 3/2/2).
+
+> [!mistake]
+> "Riba is only prohibited for the one who takes it." Appendix B, item 3: riba is prohibited whether taken or given.
+
+**Summary**
+
+- Debit cards: permissible, if the cardholder stays within the balance and no interest arises (3/1).
+- Charge cards: permissible on three conditions: no interest on late payment (3/2/1); a required blocked deposit invested for the cardholder by Mudarabah with an agreed profit share (3/2/2); a stipulated ban on prohibited use, with the right to withdraw the card (3/2/3).
+- Credit cards with interest-bearing revolving credit: not permissible (3/3). Credit cards free from riba and other prohibitions: permissible (Appendix B, item 3).

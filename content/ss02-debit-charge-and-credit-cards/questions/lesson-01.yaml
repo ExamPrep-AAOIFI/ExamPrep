@@ -1,0 +1,469 @@
+standard: SS02
+lesson: 1
+status: in_review
+# Question pool for this lesson. Each quiz attempt draws 15 (see content/README.md).
+# Where each question's `section` is taught: the lesson heading id (the card
+# a student is sent back to after a wrong answer).
+sections:
+  purpose: purpose-of-the-standard
+  scope: scope-the-three-cards
+  who-gets-one: debit-card-who-can-get-one
+  own-funds: debit-card-spending-only-what-you-have
+  charges: debit-card-charges-to-the-cardholder
+  fees: debit-card-issuing-fee-and-merchant-commission
+  issuance: when-and-how-the-standard-was-issued
+  basis: summary-table-and-shariah-basis
+
+questions:
+  - id: SS02-L1-Q01
+    type: true_false
+    difficulty: easy
+    clause: "Section 1 (Scope)"
+    section: scope
+    prompt: "SS 2 covers three types of card issued by Institutions to their customers, the debit card, the charge card and the credit card."
+    answer: true
+    explanation: "Section 1 (Scope) names exactly these three types of card."
+
+  - id: SS02-L1-Q02
+    type: true_false
+    difficulty: easy
+    clause: "2/1/2"
+    section: own-funds
+    prompt: "A debit card gives the cardholder a short period of credit before the account is debited."
+    answer: false
+    explanation: "With a debit card the account is debited immediately, and the card gives the cardholder no credit (SS 2, clause 2/1/2)."
+
+  - id: SS02-L1-Q03
+    type: true_false
+    difficulty: medium
+    clause: "2/1/4"
+    section: fees
+    prompt: "Under SS 2, the issuing Institution may either charge a fee for issuing a debit card or issue it free of charge."
+    answer: true
+    explanation: "Clause 2/1/4 allows both practices; an issuing fee is not required, and it is not forbidden."
+
+  - id: SS02-L1-Q04
+    type: true_false
+    difficulty: medium
+    clause: "2/1/5"
+    section: fees
+    prompt: "The commission described in clause 2/1/5 is charged to the cardholder for each purchase."
+    answer: false
+    explanation: "Clause 2/1/5 describes a commission that some Institutions charge the party accepting the card (the merchant), as a percentage of the payments it receives."
+
+  - id: SS02-L1-Q05
+    type: true_false
+    difficulty: easy
+    clause: "2/1/3"
+    section: charges
+    prompt: "A cardholder does not normally pay any charge for using a debit card."
+    answer: true
+    explanation: "Clause 2/1/3 says the customer does not normally pay charges for using the debit card, apart from the exceptions it names."
+
+  - id: SS02-L1-Q06
+    type: true_false
+    difficulty: medium
+    clause: "Section 2"
+    section: scope
+    prompt: "Section 2 of SS 2 treats every feature as belonging to only one type of card."
+    answer: false
+    explanation: "Section 2 explains that some features are common to more than one type of card, while others are specific to one type."
+
+  - id: SS02-L1-Q07
+    type: mcq
+    difficulty: easy
+    clause: "Preface"
+    section: purpose
+    prompt: "What is the purpose of SS 2, as stated in its Preface?"
+    options:
+      - text: "To explain the types and features of the three cards, the Shari'ah principles for dealing with them, and the rulings on their use"
+        correct: true
+        why: "The Preface names all three aims."
+      - text: "To set the accounting treatment of card fees in an Institution's financial statements"
+        correct: false
+        why: "SS 2 is a Shari'ah standard; it does not deal with accounting treatment."
+      - text: "To list the card networks that Islamic banks may join"
+        correct: false
+        why: "Joining card organisations is one general provision (clause 4/1), not the purpose of the standard."
+      - text: "To set the maximum interest rate on credit cards"
+        correct: false
+        why: "SS 2 does not allow interest-bearing revolving credit at all (clause 3/3)."
+    explanation: "The Preface says SS 2 explains the cards' types and features, sets the Shari'ah principles for Institutions and cardholders, and explains rulings on their use."
+
+  - id: SS02-L1-Q08
+    type: mcq
+    difficulty: easy
+    clause: "Section 1 (Scope)"
+    section: scope
+    prompt: "According to its scope, the cards covered by SS 2 enable customers to do which of the following?"
+    options:
+      - text: "Withdraw cash from their accounts, obtain credit, or pay for goods and services"
+        correct: true
+        why: "These are the three uses named in Section 1."
+      - text: "Only pay for goods and services in shops"
+        correct: false
+        why: "The scope also names cash withdrawal and obtaining credit."
+      - text: "Only obtain credit from the Institution"
+        correct: false
+        why: "The scope also names cash withdrawal and payment for purchases."
+      - text: "Buy shares and sukuk on a stock exchange"
+        correct: false
+        why: "This is not one of the uses named in the scope."
+    explanation: "Section 1 describes cards issued by Institutions to customers to withdraw cash from their accounts, to obtain credit, or to pay for goods or services."
+
+  - id: SS02-L1-Q09
+    type: mcq
+    difficulty: easy
+    clause: "2/1/1"
+    section: who-gets-one
+    prompt: "To whom does an Institution issue a debit card?"
+    options:
+      - text: "To a customer who has funds available in their account"
+        correct: true
+        why: "Clause 2/1/1 states this."
+      - text: "To any customer, whether or not their account has funds"
+        correct: false
+        why: "The debit card is issued against available funds."
+      - text: "Only to customers who already hold a credit card"
+        correct: false
+        why: "SS 2 sets no such requirement."
+      - text: "Only to merchants who accept cards"
+        correct: false
+        why: "Debit cards are issued to customers, who are cardholders, not to merchants."
+    explanation: "Clause 2/1/1 says the Institution issues the debit card to a customer with available funds in their account."
+
+  - id: SS02-L1-Q10
+    type: mcq
+    difficulty: easy
+    clause: "2/1/2"
+    section: own-funds
+    prompt: "Up to what limit may a debit card be used for cash withdrawals and purchases?"
+    options:
+      - text: "The available funds (credit balance) in the cardholder's account"
+        correct: true
+        why: "Clause 2/1/2 sets this limit."
+      - text: "A credit limit set by the Institution each year"
+        correct: false
+        why: "A debit card gives no credit, so there is no credit limit."
+      - text: "Twice the account balance"
+        correct: false
+        why: "The limit is the balance itself."
+      - text: "There is no limit"
+        correct: false
+        why: "The available balance is the limit."
+    explanation: "A debit card lets its holder withdraw cash or pay up to the available funds in the account (SS 2, clause 2/1/2)."
+
+  - id: SS02-L1-Q11
+    type: mcq
+    difficulty: medium
+    clause: "2/1/2"
+    section: own-funds
+    prompt: "Which statement best describes when a cardholder's account is debited after a debit card purchase?"
+    options:
+      - text: "Immediately"
+        correct: true
+        why: "Clause 2/1/2 says the debit is immediate."
+      - text: "At the end of a free credit period"
+        correct: false
+        why: "A free credit period belongs to the charge card and credit card, not the debit card."
+      - text: "When the cardholder receives a monthly statement"
+        correct: false
+        why: "Paying on a statement describes the charge card (clause 2/2/3)."
+      - text: "In instalments chosen by the cardholder"
+        correct: false
+        why: "A debit card gives no credit, so there are no instalments."
+    explanation: "Clause 2/1/2 says the debit to the customer's account is immediate and the card gives no credit."
+
+  - id: SS02-L1-Q12
+    type: mcq
+    difficulty: medium
+    clause: "2/1/3"
+    section: charges
+    prompt: "Clause 2/1/3 names situations in which a debit cardholder may pay a charge. Which of these is one of them?"
+    options:
+      - text: "Buying another currency through an Institution other than the card issuer"
+        correct: true
+        why: "This is one of the exceptions named in clause 2/1/3."
+      - text: "Paying for groceries from the cardholder's own balance"
+        correct: false
+        why: "Ordinary purchases are the normal case, with no charge to the cardholder."
+      - text: "Checking the account balance in the bank's app"
+        correct: false
+        why: "This is not mentioned in clause 2/1/3."
+      - text: "Receiving a salary into the linked account"
+        correct: false
+        why: "This is not mentioned in clause 2/1/3."
+    explanation: "The cardholder does not normally pay charges, except when the card is used to withdraw cash or to buy another currency through an Institution other than the issuer (SS 2, clause 2/1/3)."
+
+  - id: SS02-L1-Q13
+    type: mcq
+    difficulty: medium
+    clause: "2/1/5"
+    section: fees
+    prompt: "How is the commission that some Institutions charge merchants on debit card payments calculated?"
+    options:
+      - text: "As a percentage of the payments made by card"
+        correct: true
+        why: "Clause 2/1/5 describes a percentage commission."
+      - text: "As a fixed annual membership fee paid by the cardholder"
+        correct: false
+        why: "The commission is charged to the merchant, not the cardholder."
+      - text: "As interest on the balance of the merchant's account"
+        correct: false
+        why: "Clause 2/1/5 describes a commission, not interest."
+      - text: "As a share of the merchant's yearly profit"
+        correct: false
+        why: "It is based on the card payments, not on profit."
+    explanation: "Some Institutions charge the party accepting payment by card a commission calculated as a percentage of those payments (SS 2, clause 2/1/5)."
+
+  - id: SS02-L1-Q14
+    type: mcq
+    difficulty: medium
+    clause: "Section 1 (Scope)"
+    section: scope
+    prompt: "Which card gives revolving credit, allowing the holder to pay part of the amount due and carry the rest forward?"
+    options:
+      - text: "The credit card"
+        correct: true
+        why: "Revolving credit is the feature that sets the credit card apart."
+      - text: "The debit card"
+        correct: false
+        why: "A debit card gives no credit at all."
+      - text: "The charge card"
+        correct: false
+        why: "A charge card gives credit only for a set period and does not revolve."
+      - text: "All three cards"
+        correct: false
+        why: "Only the credit card has revolving credit."
+    explanation: "SS 2 covers three cards. The debit card spends the holder's own money; the charge card gives credit for a set period; only the credit card gives revolving credit (Section 1; Lesson 2 gives the details)."
+
+  - id: SS02-L1-Q15
+    type: mcq
+    difficulty: easy
+    clause: "Section 5 (Date of issuance)"
+    section: issuance
+    prompt: "When was SS 2 issued?"
+    options:
+      - text: "27 Ṣafar 1421 AH (31 May 2000)"
+        correct: true
+        why: "Section 5 gives this date."
+      - text: "11 Dhul-Qa'dah 1419 AH"
+        correct: false
+        why: "This is the date of an early meeting in Appendix A, not the date of issuance."
+      - text: "April 2000, at the public hearing"
+        correct: false
+        why: "The public hearing came before the standard was adopted and issued."
+      - text: "2015, when the English edition was printed"
+        correct: false
+        why: "The standard was issued in 2000."
+    explanation: "Section 5 says SS 2 was issued on 27 Ṣafar 1421 AH, corresponding to 31 May 2000."
+
+  - id: SS02-L1-Q16
+    type: mcq
+    difficulty: hard
+    clause: "Adoption; Appendix A"
+    section: issuance
+    prompt: "Which statement about how SS 2 was adopted is correct?"
+    options:
+      - text: "The Shari'ah Board adopted it at its meeting No. (4); some paragraphs were adopted unanimously and others by majority"
+        correct: true
+        why: "Appendix A records both kinds of vote."
+      - text: "It was adopted by the public hearing in Bahrain"
+        correct: false
+        why: "The public hearing gathered comments; the Shari'ah Board adopted the standard."
+      - text: "Every paragraph was adopted unanimously"
+        correct: false
+        why: "Appendix A says some paragraphs were adopted by majority."
+      - text: "It was adopted by the Shari'ah consultant who wrote the draft"
+        correct: false
+        why: "The consultant prepared the study and draft; the Board adopted it."
+    explanation: "The Adoption page and Appendix A say the Shari'ah Board adopted SS 2 at its meeting No. (4), some paragraphs unanimously and others by majority."
+
+  - id: SS02-L1-Q17
+    type: mcq
+    difficulty: hard
+    clause: "2/1/2; Appendix B"
+    section: basis
+    prompt: "Why does the debit card raise no Shari'ah objection when used as SS 2 describes?"
+    options:
+      - text: "Because the cardholder spends money already in their account, so no loan and no interest arise"
+        correct: true
+        why: "The card gives no credit (2/1/2), and Appendix B says issuing it involves nothing prohibited."
+      - text: "Because the issuer always charges a fee for issuing it"
+        correct: false
+        why: "An issuing fee is optional (2/1/4) and is not the reason."
+      - text: "Because merchants pay a commission on each payment"
+        correct: false
+        why: "The merchant commission is a separate matter and not the reason."
+      - text: "Because debit cards are used only inside one's own country"
+        correct: false
+        why: "SS 2 does not say this."
+    explanation: "A debit card spends the holder's own funds and gives no credit (SS 2, clause 2/1/2). Appendix B, item 1, says issuing debit cards involves no Shari'ah prohibition, subject to the standard's conditions."
+
+  - id: SS02-L1-Q18
+    type: which_clause
+    difficulty: easy
+    clause: "2/1/1"
+    section: who-gets-one
+    prompt: "Which clause says that a debit card is issued to a customer who has funds available in their account?"
+    options:
+      - text: "Clause 2/1/1"
+        correct: true
+        why: "This is the first feature of the debit card."
+      - text: "Clause 2/1/4"
+        correct: false
+        why: "Clause 2/1/4 is about the issuing fee."
+      - text: "Clause 2/1/5"
+        correct: false
+        why: "Clause 2/1/5 is about the merchant commission."
+      - text: "Section 1 (Scope)"
+        correct: false
+        why: "The scope names the cards but not this feature."
+    explanation: "SS 2, clause 2/1/1 states who receives a debit card."
+
+  - id: SS02-L1-Q19
+    type: which_clause
+    difficulty: medium
+    clause: "2/1/4"
+    section: fees
+    prompt: "A bank issues its debit card free to students, and charges RM 10 to other customers. Which clause describes this freedom to charge an issuing fee or not?"
+    options:
+      - text: "Clause 2/1/4"
+        correct: true
+        why: "It says the issuer may charge a fee for issuing the card or make no charge."
+      - text: "Clause 2/1/2"
+        correct: false
+        why: "Clause 2/1/2 is about the balance limit and the immediate debit."
+      - text: "Clause 2/1/3"
+        correct: false
+        why: "Clause 2/1/3 is about charges for using the card."
+      - text: "Clause 2/1/5"
+        correct: false
+        why: "Clause 2/1/5 is about the merchant commission."
+    explanation: "SS 2, clause 2/1/4 allows the issuing Institution to charge a fee for issuing the card, or to issue it without a fee."
+
+  - id: SS02-L1-Q20
+    type: which_clause
+    difficulty: medium
+    clause: "2/1/5"
+    section: fees
+    prompt: "A café's bank statement shows that the card issuer kept 1% of the card payments the café received. Which clause describes this practice?"
+    options:
+      - text: "Clause 2/1/5"
+        correct: true
+        why: "It describes a percentage commission charged to the party accepting the card."
+      - text: "Clause 2/1/3"
+        correct: false
+        why: "Clause 2/1/3 is about charges to the cardholder."
+      - text: "Clause 2/1/1"
+        correct: false
+        why: "Clause 2/1/1 is about who receives a debit card."
+      - text: "Clause 2/1/2"
+        correct: false
+        why: "Clause 2/1/2 is about the balance limit and the immediate debit."
+    explanation: "SS 2, clause 2/1/5 says some Institutions charge the party accepting the card a commission as a percentage of the payments."
+
+  - id: SS02-L1-Q21
+    type: which_clause
+    difficulty: hard
+    clause: "2/1/2"
+    section: own-funds
+    prompt: "A bank's product sheet says its \"debit card\" lets customers spend up to RM 1,000 more than their balance and repay later. Which clause of SS 2 shows that this is not a feature of a debit card?"
+    options:
+      - text: "Clause 2/1/2"
+        correct: true
+        why: "A debit card works up to the available funds and gives no credit."
+      - text: "Clause 2/1/4"
+        correct: false
+        why: "Clause 2/1/4 is about the issuing fee."
+      - text: "Clause 2/1/5"
+        correct: false
+        why: "Clause 2/1/5 is about the merchant commission."
+      - text: "Section 5 (Date of issuance)"
+        correct: false
+        why: "Section 5 gives the date the standard was issued."
+    explanation: "Clause 2/1/2 limits a debit card to the available balance, with an immediate debit and no credit. Spending beyond the balance and repaying later is credit."
+
+  - id: SS02-L1-Q22
+    type: scenario
+    difficulty: easy
+    clause: "2/1/2"
+    section: own-funds
+    prompt: "Siti has RM 600 in her account. She tries to pay RM 900 for a phone with her debit card. What should happen, according to the features of a debit card?"
+    options:
+      - text: "The payment is refused, because a debit card works only up to the available balance"
+        correct: true
+        why: "Clause 2/1/2 limits the card to the available funds."
+      - text: "The bank pays RM 900 and bills Siti for RM 300 later"
+        correct: false
+        why: "That would be credit, which a debit card does not give."
+      - text: "The bank pays RM 900 and charges Siti interest on RM 300"
+        correct: false
+        why: "A debit card gives no credit, and interest is not a feature of it."
+      - text: "The shop must accept RM 600 as full payment"
+        correct: false
+        why: "The card does not change the price agreed with the shop."
+    explanation: "A debit card allows payments only up to the available funds, with an immediate debit and no credit (SS 2, clause 2/1/2)."
+
+  - id: SS02-L1-Q23
+    type: scenario
+    difficulty: medium
+    clause: "2/1/3"
+    section: charges
+    prompt: "Hakim uses his debit card to pay for meals and petrol in Kuala Lumpur, from his own balance. His bank adds no charge. A friend says the bank must be breaking a rule, because \"banks always charge for card use\". Who is right?"
+    options:
+      - text: "Hakim's bank: under SS 2 a debit cardholder does not normally pay charges for using the card"
+        correct: true
+        why: "Clause 2/1/3 describes no charge as the normal case."
+      - text: "The friend: every card use must carry a charge to the cardholder"
+        correct: false
+        why: "SS 2 says the opposite for normal debit card use."
+      - text: "The friend: the bank should charge interest instead"
+        correct: false
+        why: "A debit card gives no credit, so interest has no place."
+      - text: "Neither: debit cards are not covered by SS 2"
+        correct: false
+        why: "The debit card is one of the three cards in the scope."
+    explanation: "SS 2, clause 2/1/3 says the cardholder does not normally pay charges for using a debit card, apart from the exceptions it names."
+
+  - id: SS02-L1-Q24
+    type: scenario
+    difficulty: hard
+    clause: "2/1/4, 2/1/5"
+    section: fees
+    prompt: "Bank A issues debit cards for RM 15 and takes no commission from merchants. Bank B issues debit cards free and takes a 1% commission from merchants. Which bank's practice matches the features described in clause 2/1?"
+    options:
+      - text: "Both banks"
+        correct: true
+        why: "Clause 2/1/4 allows a fee or no fee, and clause 2/1/5 says some issuers charge merchants a commission."
+      - text: "Bank A only"
+        correct: false
+        why: "A free card and a merchant commission are also described in clause 2/1."
+      - text: "Bank B only"
+        correct: false
+        why: "An issuing fee is also described in clause 2/1/4."
+      - text: "Neither bank"
+        correct: false
+        why: "Both practices are described in clause 2/1."
+    explanation: "The issuer may charge a fee for issuing the card or none (SS 2, clause 2/1/4), and some issuers charge merchants a percentage commission (clause 2/1/5). Charging the merchant is something \"some\" issuers do, so it is not required."
+
+  - id: SS02-L1-Q25
+    type: scenario
+    difficulty: hard
+    clause: "2/1/2, 2/1/5"
+    section: own-funds
+    prompt: "Nadia pays RM 200 at a pharmacy with her debit card. Her account is debited RM 200 at once. The pharmacy later receives RM 198, because the issuer kept RM 2. Which statement is correct under SS 2?"
+    options:
+      - text: "Nadia paid RM 200 from her own funds, and the RM 2 is a commission charged to the merchant, which some issuers take"
+        correct: true
+        why: "The immediate debit is clause 2/1/2; the merchant commission is clause 2/1/5."
+      - text: "The RM 2 is interest charged to Nadia for a short loan"
+        correct: false
+        why: "A debit card gives Nadia no credit, and the RM 2 was taken from the pharmacy's payment."
+      - text: "Nadia should have been debited RM 198 only"
+        correct: false
+        why: "She owes the pharmacy the full price; the commission is between the issuer and the merchant."
+      - text: "The debit card gave Nadia credit, because the pharmacy was paid later"
+        correct: false
+        why: "Nadia's account was debited at once; how the merchant is paid does not give her credit."
+    explanation: "The cardholder's account is debited immediately with no credit (SS 2, clause 2/1/2). Some issuers charge the merchant a percentage commission on card payments (clause 2/1/5); here 1% of RM 200 is RM 2."

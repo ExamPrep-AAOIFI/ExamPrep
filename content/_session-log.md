@@ -1,0 +1,76 @@
+# Content session log (never shown to students)
+
+Session started 14 Dec 2026. Task: write SS 2, then SS 3, publish each.
+Sources: the attached PDFs only (AAOIFI Shari'ah Standards, English, 2015 edition;
+the same edition as SS 1). SS 2: book pp. 71–82. SS 3 (revised 2014): pp. 85–101.
+
+## SS 2: Debit Card, Charge Card and Credit Card
+
+Folder `content/ss02-debit-charge-and-credit-cards/`, branch `content/ss02-cards`.
+
+PDF pages (book numbering): Preface p.71; Statement pp.72–76 (Scope 72; 2/1 72–73;
+2/2 73–74; 2/3 74; 3 74–75; 4 75–76; 5 Date 76); Adoption p.77; Appendix A pp.78–79;
+Appendix B pp.80–82. No Appendix C. No Arabic title in the PDF.
+
+### Clause map (every clause once, AAOIFI order)
+
+| Lesson | Clauses | Planned card headings |
+| --- | --- | --- |
+| 1 Debit cards and the standard | Preface, Section 1, Section 2 (intro), 2/1/1–2/1/5, Section 5, Adoption, App. A | Purpose of the standard; Scope: the three cards; How the standard is prepared and dated (deeper); Debit card: who gets one; Debit card: spending your own money; Debit card: charges to the cardholder; Debit card: issuing fee and merchant commission; In practice; Summary table and Shari'ah basis |
+| 2 Charge cards and credit cards | 2/2/1–2/2/7, 2/3/1–2/3/4 | Charge card: credit for a set period; Charge card: no revolving credit; Charge card: late payment; Charge card: who pays the commission; Charge card: the issuer's two direct relationships; Credit card: revolving credit; Credit card: the free period and interest; Credit card: features shared with the charge card; Comparing the three cards; In practice; Summary table and Shari'ah basis |
+| 3 Shari'ah rulings on the three cards | 3/1, 3/2/1–3/2/3, 3/3; App. B 1–3, 9 | Ruling on the debit card; Ruling on the charge card; Charge card condition 1: no interest on late payment; Charge card condition 2: a security deposit must be invested; Charge card condition 3: no prohibited use; Ruling on the credit card; In practice; Summary table and Shari'ah basis |
+| 4 General provisions | 4/1/1–4/1/2, 4/2, 4/3, 4/4, 4/5/1–4/5/2, 4/6/1–4/6/2; App. B 4–8 | Joining international card organisations; Fees paid to card organisations; Commission from merchants; Fees charged to the cardholder; Buying gold, silver and currency with a card; Cash withdrawal; Cash withdrawal fees; Privileges that are not allowed; Privileges that are allowed; In practice; Summary table and Shari'ah basis |
+
+### Progress
+
+- [x] Lesson 1 – [x] Lesson 2 – [x] Lesson 3 – [x] Lesson 4 (25 quiz questions each; 20 mock, 2 per paper)
+- [x] key-points, terms (12 new; SS02 added to SS 1's qard, mudarabah, qabd-hukmi), standard.yaml + contents (42 entries), REVIEW.md
+- [x] statuses set to published; local lint and build
+- [ ] PR, preview build, merge, production check
+
+### Check log
+
+- Lesson 1: pass 1 ✓; pass 2 ✓ (fixed 4: an "invalid" box that clashed with 4/5/1 became a neutral example; the 2/1/3 "Why?" no longer assumes one reading; a diagram caption made precise; the SS 1 link reworded); pass 3 ✓ (fixed 2 difficulty labels).
+- Lesson 2: pass 1 ✓ (2/2/1 "means of repayment" left out, logged); pass 2 ✓ (fixed 1: the "Why?" for non-revolving credit now follows App. B item 2); pass 3 ✓ (fixed 1 option "why" that relied on the 2/3/4 mapping; 2 difficulty labels).
+- Lesson 3: pass 1 ✓; pass 2 ✓ (fixed 2: riba definition narrowed to this context; "authentic Hadith" → "clear and definite Hadith", closer to App. B); pass 3 ✓ (fixed 1 "why" that cited a later lesson; 2 difficulty labels).
+- Lesson 4: pass 1 ✓; pass 2 ✓ (fixed 4: 4/1/2 example and case no longer say who grants the credit; 4/4 "Why?" no longer says SS 1 covers gold; 4/5/2 "Why?" softened); pass 3 ✓ (4 difficulty labels).
+- Contents vs clause map: every clause from the Preface to Appendix B item 9 has an entry pointing to the right card (validator: 0 problems).
+- Modal-word sweep (always/never/only/must not): fixed 1 ("issued only to a customer with funds" → "issued to a customer with funds").
+
+## SS 3: Procrastinating Debtor
+
+Folder `content/ss03-procrastinating-debtor/`, branch `content/ss03-procrastinating-debtor`.
+
+PDF pages (book numbering): Preface p.87; Statement pp.88–90 (Scope 88; 2/1 88–89;
+2/2 89; 2/3 89; 2/4 90; 2/5 90; 2/6 90; 3 Date 90); Adoption p.91; Appendix A pp.92–93
+(revised: Review Committee Nov 2011, Board meeting No. 38, June 2014); Appendix B
+pp.94–100; Appendix C (Definitions) p.101. No Arabic title in the PDF.
+
+### Clause map (every clause once, AAOIFI order)
+
+| Lesson | Clauses | Planned card headings |
+| --- | --- | --- |
+| 1 Who the standard covers | Preface, Section 1, App. C, 2/1/1, Section 3, Adoption, App. A | Purpose of the standard; Scope: who the standard covers; Scope: who it does not cover; Three key definitions; Default by a debtor who can pay is prohibited; When and how the standard was issued; In practice; Summary table and Shari'ah basis |
+| 2 No compensation for late payment | 2/1/2, 2/1/3, 2/1/4 | No compensation clause for late payment; Opportunity loss and currency loss; No court claim for compensation; Recovery expenses; In practice; Summary table and Shari'ah basis |
+| 3 Securing and recovering the debt | 2/1/5, 2/1/6, 2/1/7, 2/1/8 | Selling the mortgaged asset; All instalments falling due; Taking back a sold asset after bankruptcy; An undertaking to give to charity; In practice; Summary table and Shari'ah basis |
+| 4 Guarantors, contractors and non-material penalties | 2/2 (a), 2/2 (b), 2/3, 2/4 | Claiming from the debtor or the guarantor; Guarantors in default; Penalty clauses for contractors; Blacklists and warnings; In practice; Summary table and Shari'ah basis |
+| 5 General rulings and establishing default | 2/5/1, 2/5/2, 2/5/3, 2/6 | Monitoring a defaulting debtor; Accepting an extra payment; Recovering from the debtor's accounts; When default is established; In practice; Summary table and Shari'ah basis |
+
+### Progress
+
+- [ ] Lesson 1 – [ ] Lesson 2 – [ ] Lesson 3 – [ ] Lesson 4 – [ ] Lesson 5
+- [ ] key-points, terms, standard.yaml + contents, REVIEW.md
+- [ ] PR, preview build, publish, merge
+
+### Check log
+
+(filled in as each pass is done)
+
+## Open questions for the owner
+
+1. Terms are read per standard (`getAllTerms` only reads the standard's own
+   terms.yaml), so a shared term such as Qarḍ that lives in SS 1's file does not
+   show in SS 2's Terms tab or get underlined in SS 2 lessons, even with SS02 in
+   its `appears_in`. Following the rule (no duplicates), SS 2's file has only new
+   terms and SS 1's shared cards got an `appears_in` entry. Should the loader also
+   pick up other standards' cards whose `appears_in` names this standard?
