@@ -1,0 +1,467 @@
+standard: SS03
+lesson: 4
+status: in_review
+# Question pool for this lesson. Each quiz attempt draws 15 (see content/README.md).
+# Where each question's `section` is taught: the lesson heading id (the card
+# a student is sent back to after a wrong answer).
+sections:
+  claim: claiming-from-the-debtor-or-the-guarantor
+  guarantor: guarantors-in-default
+  penalty: penalty-clauses-for-contractors
+  refuse: when-the-contractor-will-not-pay-the-penalty
+  blacklist: black-lists-and-warnings
+
+questions:
+  - id: SS03-L4-Q01
+    type: true_false
+    difficulty: easy
+    clause: "2/2 (a)"
+    section: claim
+    prompt: "A creditor may ask either the debtor or the guarantor to pay a guaranteed debt, unless the guarantor stipulated that the debtor be asked first."
+    answer: true
+    explanation: "Clause 2/2 (a) states this right and its exception."
+
+  - id: SS03-L4-Q02
+    type: true_false
+    difficulty: easy
+    clause: "2/3"
+    section: penalty
+    prompt: "Penalty clauses are permitted in construction, Istisna'a and supply contracts."
+    answer: true
+    explanation: "Clause 2/3 permits penalty clauses in these three kinds of contract."
+
+  - id: SS03-L4-Q03
+    type: true_false
+    difficulty: easy
+    clause: "2/4"
+    section: blacklist
+    prompt: "An Institution may put the name of a debtor in default on a list of undesirable customers."
+    answer: true
+    explanation: "Clause 2/4 allows the Institution to include a defaulting debtor in a black list."
+
+  - id: SS03-L4-Q04
+    type: true_false
+    difficulty: medium
+    clause: "2/2 (b)"
+    section: guarantor
+    prompt: "The rulings on debtors in default do not apply to guarantors, because a guarantor did not receive the financing."
+    answer: false
+    explanation: "Clause 2/2 (b): all rulings applicable to debtors in default apply equally to guarantors in default."
+
+  - id: SS03-L4-Q05
+    type: true_false
+    difficulty: easy
+    clause: "2/3"
+    section: refuse
+    prompt: "An Institution may deduct the amount due under a penalty clause from amounts it still owes the contractor."
+    answer: true
+    explanation: "Clause 2/3: it is permitted to deduct the amount from outstanding amounts due to the contractor."
+
+  - id: SS03-L4-Q06
+    type: true_false
+    difficulty: hard
+    clause: "Appendix B"
+    section: penalty
+    prompt: "According to Appendix B, a penalty clause may be stipulated for financial obligations as well as non-financial ones."
+    answer: false
+    explanation: "Appendix B: the stipulation of a penalty clause is permissible only for non-financial obligations."
+
+  - id: SS03-L4-Q07
+    type: mcq
+    difficulty: easy
+    clause: "2/3"
+    section: penalty
+    prompt: "In which of these contracts does SS 3 permit a penalty clause?"
+    options:
+      - text: "An Istisna'a contract to build a factory"
+        correct: true
+        why: "Clause 2/3 names Istisna'a contracts."
+      - text: "A Murabahah sale on instalments, for late payment"
+        correct: false
+        why: "A penalty for late payment of a debt is riba (2/1/2)."
+      - text: "A loan (qard), for late repayment"
+        correct: false
+        why: "Any increase on a debt for delay is riba."
+      - text: "A credit card, for late payment"
+        correct: false
+        why: "A penalty for late payment of a debt is riba."
+    explanation: "Clause 2/3: penalty clauses are permitted in construction, Istisna'a and supply contracts; they may not apply to delay in paying a debt."
+
+  - id: SS03-L4-Q08
+    type: mcq
+    difficulty: easy
+    clause: "2/3"
+    section: refuse
+    prompt: "A contractor refuses to pay the amount due under a penalty clause. Which rules apply to him?"
+    options:
+      - text: "The rules on a debtor in default"
+        correct: true
+        why: "Clause 2/3 applies these rules."
+      - text: "The rules on bankruptcy"
+        correct: false
+        why: "Nothing suggests he is bankrupt."
+      - text: "No rules, since a penalty is not a debt"
+        correct: false
+        why: "Once due, the penalty is owed like a debt."
+      - text: "The rules on charity"
+        correct: false
+        why: "This is not what clause 2/3 says."
+    explanation: "Clause 2/3: in case of refusal to pay the amount due under a penalty clause, the rulings on default by a debtor apply."
+
+  - id: SS03-L4-Q09
+    type: mcq
+    difficulty: easy
+    clause: "2/4"
+    section: blacklist
+    prompt: "When may an Institution send other companies a warning about a defaulting debtor?"
+    options:
+      - text: "When another company asks about the debtor, or when black lists are exchanged between companies directly"
+        correct: true
+        why: "These are the two occasions in clause 2/4."
+      - text: "Only after a court judgment"
+        correct: false
+        why: "Clause 2/4 requires no court judgment."
+      - text: "Only if the debtor agrees"
+        correct: false
+        why: "Clause 2/4 does not require the debtor's consent."
+      - text: "Never; it would be slander"
+        correct: false
+        why: "Appendix B says it is not forbidden slander."
+    explanation: "Clause 2/4: the warning may be sent on an inquiry from other companies, or when black lists are exchanged directly."
+
+  - id: SS03-L4-Q10
+    type: mcq
+    difficulty: medium
+    clause: "Appendix B"
+    section: penalty
+    prompt: "Why is a penalty clause allowed in a construction contract but not for late payment of a debt?"
+    options:
+      - text: "A penalty clause is allowed only for non-financial obligations; an increase in a debt is riba"
+        correct: true
+        why: "Appendix B draws exactly this line."
+      - text: "Contractors are companies, while debtors are individuals"
+        correct: false
+        why: "SS 3 makes no such distinction."
+      - text: "Construction contracts are not binding"
+        correct: false
+        why: "They are binding contracts."
+      - text: "Debtors never agree to penalty clauses"
+        correct: false
+        why: "Agreement does not make riba allowed."
+    explanation: "Appendix B: the stipulation of the penalty clause is permissible only for non-financial obligations; in a debt, any increase is riba."
+
+  - id: SS03-L4-Q11
+    type: mcq
+    difficulty: medium
+    clause: "Appendix B"
+    section: claim
+    prompt: "Why may a creditor ask either the debtor or the guarantor to pay?"
+    options:
+      - text: "A guarantee adds the guarantor's liability to the debtor's, which is the essence of suretyship"
+        correct: true
+        why: "Appendix B gives this reason."
+      - text: "Because the guarantor received the financing"
+        correct: false
+        why: "The guarantor's liability comes from the guarantee, not from receiving the financing."
+      - text: "Because the debtor is always insolvent"
+        correct: false
+        why: "Nothing in SS 3 says this."
+      - text: "Because a court decides whom to ask"
+        correct: false
+        why: "The right comes from the guarantee itself."
+    explanation: "Appendix B: suretyship adds one obligation to another, and demanding payment from either the debtor or the guarantor is the very essence of suretyship."
+
+  - id: SS03-L4-Q12
+    type: mcq
+    difficulty: medium
+    clause: "Appendix B"
+    section: blacklist
+    prompt: "How does Appendix B describe warning other companies about a defaulter?"
+    options:
+      - text: "As advice that it is a duty to give, not forbidden slander"
+        correct: true
+        why: "Appendix B says this."
+      - text: "As backbiting that is tolerated"
+        correct: false
+        why: "Appendix B says it is not forbidden slander."
+      - text: "As allowed only for amounts over a set limit"
+        correct: false
+        why: "Appendix B sets no such limit."
+      - text: "As a form of compensation"
+        correct: false
+        why: "It is a non-material penalty; no money is taken."
+    explanation: "Appendix B: a public complaint about the default is not prohibited slander; warning other companies is advice which it is a duty to give."
+
+  - id: SS03-L4-Q13
+    type: mcq
+    difficulty: medium
+    clause: "Appendix B"
+    section: penalty
+    prompt: "Which condition does IIFA Resolution No. 56 (3/7), cited in SS 3, attach to a penalty clause in an Istisna'a contract?"
+    options:
+      - text: "That there are no unusual circumstances"
+        correct: true
+        why: "Appendix B quotes this condition."
+      - text: "That the penalty is paid to charity"
+        correct: false
+        why: "That is not in the resolution as cited."
+      - text: "That a court approves it"
+        correct: false
+        why: "That is not in the resolution as cited."
+      - text: "That it does not exceed 10% of the price"
+        correct: false
+        why: "No such limit is cited."
+    explanation: "Appendix B: IIFA Resolution No. 56 (3/7) permits a penalty clause in Istisna'a as agreed by the parties, provided there are no unusual circumstances."
+
+  - id: SS03-L4-Q14
+    type: mcq
+    difficulty: easy
+    clause: "2/4"
+    section: blacklist
+    prompt: "Clause 2/4 is headed 'non-material punishments'. What makes them non-material?"
+    options:
+      - text: "They act on the debtor's reputation and dealings, not by taking money from him"
+        correct: true
+        why: "A black list and a warning take no money from the debtor."
+      - text: "They are applied only by courts"
+        correct: false
+        why: "The Institution applies them itself."
+      - text: "They are applied only to guarantors"
+        correct: false
+        why: "Clause 2/4 is about debtors in default."
+      - text: "They cannot be enforced"
+        correct: false
+        why: "This is not what 'non-material' means here."
+    explanation: "The black list and warnings in clause 2/4 affect the debtor's standing, not his money."
+
+  - id: SS03-L4-Q15
+    type: mcq
+    difficulty: hard
+    clause: "Appendix B"
+    section: claim
+    prompt: "Which evidence does Appendix B cite for the validity of guarantees?"
+    options:
+      - text: "The verse in Surah Yusuf 'and I will be a guarantor for it', and the hadith of Abu Qatadah's guarantee"
+        correct: true
+        why: "Appendix B cites both."
+      - text: "The hadith to the wife of Abu Sufyan"
+        correct: false
+        why: "That is cited for the right of set-off."
+      - text: "The opinion of Ibn Nafi' and Ibn Dinar"
+        correct: false
+        why: "That is cited for the charity undertaking."
+      - text: "The statement of Shurayh"
+        correct: false
+        why: "That is cited for penalty clauses."
+    explanation: "Appendix B cites Yusuf 12:72 and the Prophet's acceptance of Abu Qatadah's guarantee of a dead man's debt."
+
+  - id: SS03-L4-Q16
+    type: mcq
+    difficulty: hard
+    clause: "Appendix B"
+    section: penalty
+    prompt: "Who said, according to Appendix B, that 'whoever binds himself to a condition willingly, without coercion, is bound by it'?"
+    options:
+      - text: "Shurayh"
+        correct: true
+        why: "Appendix B quotes Shurayh for penalty clauses."
+      - text: "Salman al-Farisi"
+        correct: false
+        why: "Salman's saying is 'Give everyone their due'."
+      - text: "Abu Qatadah"
+        correct: false
+        why: "Abu Qatadah is mentioned for guarantees."
+      - text: "Ibn Abidin"
+        correct: false
+        why: "Ibn Abidin is quoted on instalments falling due."
+    explanation: "Appendix B cites Shurayh's statement in support of penalty clauses in construction, Istisna'a and supply contracts."
+
+  - id: SS03-L4-Q17
+    type: which_clause
+    difficulty: easy
+    clause: "2/4"
+    section: blacklist
+    prompt: "Which clause allows an Institution to black-list a defaulting debtor and warn other companies?"
+    options:
+      - text: "Clause 2/4"
+        correct: true
+        why: "This is the clause on non-material punishments."
+      - text: "Clause 2/5/1"
+        correct: false
+        why: "Clause 2/5/1 is about investigating the debtor."
+      - text: "Clause 2/3"
+        correct: false
+        why: "Clause 2/3 is about contractors."
+      - text: "Clause 2/1/1"
+        correct: false
+        why: "Clause 2/1/1 says default is haram."
+    explanation: "Clause 2/4: non-material punishments for default in payment."
+
+  - id: SS03-L4-Q18
+    type: which_clause
+    difficulty: medium
+    clause: "2/2 (b)"
+    section: guarantor
+    prompt: "Which clause says that all rulings on debtors in default apply equally to guarantors in default?"
+    options:
+      - text: "Clause 2/2 (b)"
+        correct: true
+        why: "This is the second paragraph on guarantors."
+      - text: "Clause 2/2 (a)"
+        correct: false
+        why: "Clause 2/2 (a) is about whom the creditor may ask."
+      - text: "Section 1 (Scope)"
+        correct: false
+        why: "Section 1 brings guarantors into the scope but does not apply the rulings to them."
+      - text: "Clause 2/3"
+        correct: false
+        why: "Clause 2/3 is about contractors."
+    explanation: "Clause 2/2 (b): all rulings applicable to debtors in default are equally applicable to guarantors in default."
+
+  - id: SS03-L4-Q19
+    type: which_clause
+    difficulty: medium
+    clause: "2/3"
+    section: refuse
+    prompt: "Which clause lets an Institution deduct a penalty from amounts it owes the contractor?"
+    options:
+      - text: "Clause 2/3"
+        correct: true
+        why: "Clause 2/3 ends with this permission."
+      - text: "Clause 2/5/3"
+        correct: false
+        why: "Clause 2/5/3 is about recovering from the customer's accounts."
+      - text: "Clause 2/1/5"
+        correct: false
+        why: "Clause 2/1/5 is about selling a mortgaged asset."
+      - text: "Clause 2/1/4"
+        correct: false
+        why: "Clause 2/1/4 is about recovery expenses."
+    explanation: "Clause 2/3: it is permitted to deduct the amount from outstanding amounts due to the contractor."
+
+  - id: SS03-L4-Q20
+    type: which_clause
+    difficulty: medium
+    clause: "2/2 (a)"
+    section: claim
+    prompt: "A guarantor says: 'Under my guarantee, you must ask the debtor first.' Which clause gives effect to such a stipulation?"
+    options:
+      - text: "Clause 2/2 (a)"
+        correct: true
+        why: "Clause 2/2 (a) gives the exception for a guarantor's stipulation."
+      - text: "Clause 2/2 (b)"
+        correct: false
+        why: "Clause 2/2 (b) applies the default rules to guarantors."
+      - text: "Clause 2/6"
+        correct: false
+        why: "Clause 2/6 is about establishing default."
+      - text: "Clause 2/1/6"
+        correct: false
+        why: "Clause 2/1/6 is about instalments falling due."
+    explanation: "Clause 2/2 (a): the creditor may demand from the debtor or the guarantor, unless the guarantor stipulated that settlement must first be sought from the debtor."
+
+  - id: SS03-L4-Q21
+    type: scenario
+    difficulty: easy
+    clause: "2/2 (a)"
+    section: claim
+    prompt: "Puan Mei guaranteed her son's home financing, with no condition about the order of claims. Her son stops paying. May the bank ask Puan Mei to pay?"
+    options:
+      - text: "Yes. With no order stipulated, the bank may ask the debtor or the guarantor"
+        correct: true
+        why: "Clause 2/2 (a) allows this."
+      - text: "No, the bank must first sue her son"
+        correct: false
+        why: "That applies only if the guarantor stipulated it."
+      - text: "No, guarantors pay only if the debtor dies"
+        correct: false
+        why: "SS 3 sets no such condition."
+      - text: "Only if she agrees again now"
+        correct: false
+        why: "Her guarantee already makes her liable."
+    explanation: "Clause 2/2 (a): a creditor may demand settlement from the debtor or the guarantor, unless the guarantor stipulated otherwise."
+
+  - id: SS03-L4-Q22
+    type: scenario
+    difficulty: medium
+    clause: "2/3"
+    section: refuse
+    prompt: "A supplier was to deliver 1,000 laptops to an Islamic bank by 1 March, with a penalty of RM 2,000 per day of delay. It delivers 5 days late. The bank still owes it RM 30,000. What may the bank do?"
+    options:
+      - text: "Deduct RM 10,000 and pay RM 20,000"
+        correct: true
+        why: "5 days x RM 2,000 = RM 10,000, which clause 2/3 allows the bank to deduct."
+      - text: "Pay the full RM 30,000 and sue for the penalty"
+        correct: false
+        why: "The bank may sue, but it may also simply deduct the penalty."
+      - text: "Nothing, as penalty clauses are not allowed in supply contracts"
+        correct: false
+        why: "Clause 2/3 names supply contracts."
+      - text: "Deduct RM 10,000 plus profit for the delay in paying the penalty"
+        correct: false
+        why: "Once due, the penalty is a debt; no increase for delay is allowed."
+    explanation: "Clause 2/3: penalty clauses are permitted in supply contracts, and the penalty may be deducted from amounts due to the contractor."
+
+  - id: SS03-L4-Q23
+    type: scenario
+    difficulty: medium
+    clause: "2/2 (b)"
+    section: guarantor
+    prompt: "A solvent guarantor refuses to pay a guaranteed debt. The bank wants to charge him 1% a month for the delay. What does SS 3 say?"
+    options:
+      - text: "It may not: the ban on compensation for delay applies to guarantors too"
+        correct: true
+        why: "Clause 2/2 (b) applies all the default rulings, including 2/1/2, to guarantors."
+      - text: "It may, because guarantors are not debtors"
+        correct: false
+        why: "The rulings on debtors apply to guarantors equally."
+      - text: "It may, if the debtor is insolvent"
+        correct: false
+        why: "This does not change the ruling for the guarantor."
+      - text: "It may, if the guarantor agreed in writing"
+        correct: false
+        why: "A condition that makes riba allowed does not bind."
+    explanation: "Clause 2/2 (b): all rulings on debtors in default apply equally to guarantors in default; compensation for delay is not allowed (2/1/2)."
+
+  - id: SS03-L4-Q24
+    type: scenario
+    difficulty: hard
+    clause: "2/4"
+    section: blacklist
+    prompt: "A company has defaulted on its Murabahah instalments with an Islamic bank. Another bank phones to ask about the company before giving it financing. What may the first bank do?"
+    options:
+      - text: "Warn the other bank that the company is a defaulter"
+        correct: true
+        why: "Clause 2/4 allows a warning when another company makes an inquiry."
+      - text: "Refuse to say anything, as warning others is slander"
+        correct: false
+        why: "Appendix B says it is not forbidden slander."
+      - text: "Warn the other bank only if the company agrees"
+        correct: false
+        why: "Clause 2/4 does not require the debtor's agreement."
+      - text: "Ask the other bank to pay part of the debt"
+        correct: false
+        why: "This has no basis in SS 3."
+    explanation: "Clause 2/4: the Institution may send a warning about the defaulting debtor when other companies make an inquiry."
+
+  - id: SS03-L4-Q25
+    type: scenario
+    difficulty: hard
+    clause: "2/3"
+    section: penalty
+    prompt: "Two contracts: (A) a construction contract with a penalty of RM 1,000 for each day the building is late; (B) a Murabahah sale with a charge of RM 1,000 for each day an instalment is late, paid to the bank. Which are valid under SS 3?"
+    shuffle_options: false
+    options:
+      - text: "A only"
+        correct: true
+        why: "A penalty clause is allowed for non-financial obligations such as construction, not for late payment of a debt."
+      - text: "B only"
+        correct: false
+        why: "B is compensation for delay in paying a debt, which is riba."
+      - text: "Both A and B"
+        correct: false
+        why: "B is not allowed."
+      - text: "Neither A nor B"
+        correct: false
+        why: "A is allowed under clause 2/3."
+    explanation: "Clause 2/3 allows penalty clauses in construction contracts; clause 2/1/2 and Appendix B forbid them for delay in paying a debt."
