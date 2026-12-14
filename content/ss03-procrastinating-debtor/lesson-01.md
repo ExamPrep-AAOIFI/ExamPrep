@@ -4,7 +4,7 @@ standard: SS03
 order: 1
 title: Who the standard covers, and why default is prohibited
 covers: ["Preface", "Section 1 (Scope)", "Appendix C", "2/1", "2/1/1", "Section 3 (Date of issuance)", "Adoption", "Appendix A"]
-status: draft
+status: published
 estimated_minutes: 17
 goals:
   - Explain the purpose of SS 3 and who it covers and does not cover

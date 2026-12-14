@@ -4,7 +4,7 @@ standard: SS03
 order: 4
 title: Guarantors, contractors and non-material penalties
 covers: ["2/2", "2/3", "2/4"]
-status: draft
+status: published
 estimated_minutes: 17
 goals:
   - Explain whom a creditor may ask to pay when a debt is guaranteed

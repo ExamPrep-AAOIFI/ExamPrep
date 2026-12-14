@@ -4,7 +4,7 @@ standard: SS03
 order: 5
 title: General rulings and when default is established
 covers: ["2/5", "2/5/1", "2/5/2", "2/5/3", "2/6"]
-status: draft
+status: published
 estimated_minutes: 16
 goals:
   - Explain the Institution's right to monitor and investigate a defaulting debtor

@@ -4,7 +4,7 @@ standard: SS03
 order: 2
 title: No compensation for late payment
 covers: ["2/1/2", "2/1/3", "2/1/4"]
-status: draft
+status: published
 estimated_minutes: 16
 goals:
   - Explain why a contract may not require a late payer to pay compensation for the delay

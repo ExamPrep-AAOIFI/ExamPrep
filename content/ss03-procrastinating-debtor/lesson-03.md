@@ -4,7 +4,7 @@ standard: SS03
 order: 3
 title: Securing and recovering the debt
 covers: ["2/1/5", "2/1/6", "2/1/7", "2/1/8"]
-status: draft
+status: published
 estimated_minutes: 18
 goals:
   - Explain how a creditor may use a mortgaged asset to recover a debt

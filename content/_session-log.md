@@ -61,8 +61,9 @@ pp.94–100; Appendix C (Definitions) p.101. No Arabic title in the PDF.
 ### Progress
 
 - [x] Lesson 1 – [x] Lesson 2 – [x] Lesson 3 – [x] Lesson 4 – [x] Lesson 5
-- [ ] key-points, terms, standard.yaml + contents, REVIEW.md
-- [ ] PR, preview build, publish, merge
+- [x] mock (20, 2 per paper), key-points (6 sections), terms (12 new; SS03 added to SS 1's murabahah, dayn, daman, muqassah, wakalah, urf and SS 2's riba), standard.yaml + contents (39 entries, new appendix_c part), REVIEW.md
+- [x] statuses set to published; local lint and build pass
+- [ ] PR, preview build, merge, production check (owner asked to pause and merge now; review sheet kept short)
 
 ### Check log
 
@@ -78,3 +79,5 @@ pp.94–100; Appendix C (Definitions) p.101. No Arabic title in the PDF.
    its `appears_in`. Following the rule (no duplicates), SS 2's file has only new
    terms and SS 1's shared cards got an `appears_in` entry. Should the loader also
    pick up other standards' cards whose `appears_in` names this standard?
+2. SS 3 clause 2/1/8: may the Institution itself benefit from the donated amount, or must all of it go to charity? The PDF says only "spent for charitable causes through the Institution"; the lesson says no more.
+3. SS 3 clause 2/1/4: may a contract set a fixed "recovery fee", or only expenses actually incurred? Not addressed in the lesson.
