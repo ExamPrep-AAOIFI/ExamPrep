@@ -120,7 +120,8 @@ Code:
   badge, Edit profile; no email), the stats row (`QuickStats`), then
   `PageSection`s of `ListRow`s whose grey line shows the current value: My
   learning (Goal and exam date, Daily goal, Daily review, Bookmarks and
-  notes, My reports), Admin (staff only), Settings (Appearance, Account), Help and
+  notes, My reports), Admin (staff only), Settings (Appearance, Notifications,
+  Weekly league, Privacy, Language, Account), Help and
   support (Help and FAQ, Contact us, Request a feature, My messages, What's
   new, Share StudyHub), About (About StudyHub with the disclaimer, Privacy,
   Terms), Sign out, and "Version 1.0.0 · 13 Dec 2026".
@@ -747,6 +748,39 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   first (Only me / Friends only / Everyone); otherwise "This profile is
   private". The server reads the streak with the admin client only once the
   profile is visible. Profile → Settings → Privacy (`/profile/privacy`).
+
+## Country and language
+
+- Migration `20261228000000_country_language.sql`: `profiles.language`
+  (interface language, default `en`, users may update it) and the league
+  functions `league_week` / `league_winners_for` now also return
+  `country` (dropped and created again; same rules).
+- Country (`profiles.country`, ISO 3166-1 alpha-2, optional): chosen in
+  Edit profile with `CountryPicker` (`components/profile/country-picker.tsx`:
+  a searchable list, saves at once through `setCountry`). Codes, names and
+  flags in `lib/profile/country.ts` (names come from `Intl.DisplayNames`, so
+  no data package). Show a flag with `CountryFlag`
+  (`components/profile/country-flag.tsx`: named for screen readers): on the
+  public profile and in the weekly league (table and last week's winners).
+- Language: Profile → Settings → Language (`/profile/language`,
+  `LanguageSettings`, `setLanguage`). English is the only language for now;
+  lessons, questions and terms always stay English.
+
+### Translations
+
+- Interface text lives in `lib/i18n/messages/<locale>.ts`; `en.ts` is the
+  source. Components call `t("profile.rows.badges")`, `t(key, { name })`
+  for placeholders and `tn(key, count)` for counts (plural forms from
+  `Intl.PluralRules`), from `lib/i18n` (server and browser). Keys are
+  type-checked. Already moved there: the main nav, footer, update notice,
+  badge toast, the Profile hub, privacy labels, Language and Country. Put
+  new shared interface text there too.
+- To add a language: add its code to `LOCALES` and `LOCALE_INFO`
+  (`lib/i18n/config.ts`, with `dir: "rtl"` for Arabic), add
+  `messages/<code>.ts` typed as `Messages` (every key), register it in
+  `CATALOGUES` (`lib/i18n/index.ts`), then pass the user's
+  `getCurrentUser().language` as the locale to `t()` and set `<html lang
+  dir>` from it. Never translate lesson content or standard text.
 
 ## Progress
 

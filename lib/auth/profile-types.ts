@@ -1,5 +1,7 @@
 /** Profile values shared by server and browser code. */
 
+import { t } from "@/lib/i18n";
+
 export const ROLES = ["student", "reviewer", "admin"] as const;
 export type Role = (typeof ROLES)[number];
 
@@ -17,7 +19,7 @@ export const PROFILE_VISIBILITIES = ["everyone", "friends", "private"] as const;
 export type ProfileVisibility = (typeof PROFILE_VISIBILITIES)[number];
 export const DEFAULT_PROFILE_VISIBILITY: ProfileVisibility = "friends";
 export const PROFILE_VISIBILITY_LABELS: Record<ProfileVisibility, { label: string; description: string }> = {
-  everyone: { label: "Everyone", description: "Anyone with the link, signed in or not." },
-  friends: { label: "Friends only", description: "Only people you are friends with." },
-  private: { label: "Only me", description: "Nobody else sees your profile." },
+  everyone: { label: t("privacy.visibility.everyone"), description: t("privacy.visibilityHint.everyone") },
+  friends: { label: t("privacy.visibility.friends"), description: t("privacy.visibilityHint.friends") },
+  private: { label: t("privacy.visibility.private"), description: t("privacy.visibilityHint.private") },
 };

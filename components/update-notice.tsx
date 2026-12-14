@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { t } from "@/lib/i18n";
 import { isHeld } from "@/lib/focus-routes";
 
 /*
@@ -111,17 +112,17 @@ export function UpdateNotice() {
       <div className="pointer-events-auto flex w-full max-w-md animate-fade-in items-center gap-2 rounded-xl border border-border bg-card py-1.5 pr-1.5 pl-4 text-card-foreground shadow-soft">
         <Sparkles aria-hidden className="size-4 shrink-0 text-gold" />
         <p className="min-w-0 flex-1 py-2 text-sm leading-snug">
-          A new version of StudyHub is available.
+          {t("updateNotice.text")}
         </p>
         <Button size="sm" onClick={() => window.location.reload()}>
           <RefreshCw aria-hidden />
-          Refresh
+          {t("updateNotice.refresh")}
         </Button>
         <Button
           variant="ghost"
           size="icon"
-          aria-label="Dismiss"
-          title="Dismiss"
+          aria-label={t("updateNotice.dismiss")}
+          title={t("updateNotice.dismiss")}
           onClick={() => {
             setShown(false);
             setPending(null);

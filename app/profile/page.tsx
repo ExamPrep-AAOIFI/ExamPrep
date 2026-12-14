@@ -22,9 +22,10 @@ import {
   Shield,
   UserRound,
   UsersRound,
+  Languages,
 } from "lucide-react";
 import { BADGES } from "@/lib/badges/settings";
-import { PROFILE_VISIBILITY_LABELS } from "@/lib/auth/profile-types";
+import { LOCALE_INFO, t, tn } from "@/lib/i18n";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -49,7 +50,7 @@ import { profileRoutes } from "@/lib/profile/routes";
 import { PUSH_SWITCHES, type PushPrefs } from "@/lib/push/settings";
 
 export const metadata: Metadata = {
-  title: "Profile",
+  title: t("nav.profile"),
 };
 
 export default function ProfilePage() {
@@ -58,7 +59,7 @@ export default function ProfilePage() {
       <Suspense
         fallback={
           <p className="text-base text-muted-foreground" role="status">
-            Loading your profile…
+            {t("profile.loading")}
           </p>
         }
       >
@@ -68,7 +69,6 @@ export default function ProfilePage() {
   );
 }
 
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 async function Profile() {
   // Reads the login cookies, so this runs on every request. proxy.ts already
@@ -81,15 +81,16 @@ async function Profile() {
   const goalDetail =
     user.goal === "cpss"
       ? user.examDate
-        ? `CPSS · ${countdownLabel(daysBetween(today, user.examDate)).toLowerCase()}`
-        : "CPSS · set your exam date"
-      : "Learn at my own pace";
+        ? t("profile.details.goalCpssCountdown", { countdown: countdownLabel(daysBetween(today, user.examDate)).toLowerCase() })
+        : t("profile.details.goalCpssNoDate")
+      : t("profile.details.goalLearn");
   const messagesDetail =
     counts.messages == null
-      ? "Your messages and our replies"
+      ? t("profile.details.messagesDefault")
       : counts.messages === 0
-        ? "No messages yet"
-        : `${plural(counts.messages, "message")}${counts.replies ? ` · ${plural(counts.replies, "reply", "replies")}` : ""}`;
+        ? t("profile.details.messagesNone")
+        : `${tn("profile.counts.messages", counts.messages)}${counts.replies ? ` · ${tn("profile.counts.replies", counts.replies)}` : ""}`;
+  const audience = t(`privacy.visibility.${user.profileVisibility}`);
 
   return (
     <>
@@ -107,72 +108,69 @@ async function Profile() {
 
       {!user.hasProfile ? (
         <div className="mt-6">
-          <FormMessage type="info">
-            Your profile hasn&apos;t been created yet, so some details are
-            missing. (The profiles migration may not have been run.)
-          </FormMessage>
+          <FormMessage type="info">{t("profile.missingProfile")}</FormMessage>
         </div>
       ) : null}
 
-      <PageSection id="my-learning" title="My learning">
+      <PageSection id="my-learning" title={t("profile.sections.myLearning")}>
         <ListGroup>
-          <ListRow href={profileRoutes.goal} icon={<Target />} tone="gold" title="Goal and exam date" details={goalDetail} />
+          <ListRow href={profileRoutes.goal} icon={<Target />} tone="gold" title={t("profile.rows.goal")} details={goalDetail} />
           <ListRow
             href={profileRoutes.dailyGoal}
             icon={<Timer />}
             tone="gold"
-            title="Daily goal"
-            details={`${user.dailyGoalMinutes} min · ${streak.current}-day streak`}
+            title={t("profile.rows.dailyGoal")}
+            details={t("profile.details.dailyGoal", { minutes: user.dailyGoalMinutes, days: streak.current })}
           />
           <ListRow
             href={profileRoutes.dailyReview}
             icon={<CalendarCheck />}
             tone="gold"
-            title="Daily review"
-            details={`${user.dailyReviewSize} items a day`}
+            title={t("profile.rows.dailyReview")}
+            details={t("profile.details.dailyReview", { size: user.dailyReviewSize })}
           />
           <ListRow
             href={certificateRoutes.mine}
             icon={<Award />}
             tone="gold"
-            title="Certificate"
+            title={t("profile.rows.certificate")}
             details={
               certificate && !certificate.revoked
-                ? `Earned · ${certificate.id}`
-                : `${counts.completed} of ${standardCount} standards completed`
+                ? t("profile.details.certificateEarned", { id: certificate.id })
+                : t("profile.details.certificateProgress", { done: counts.completed, total: standardCount })
             }
           />
           <ListRow
             href={profileRoutes.bookmarks}
             icon={<Bookmark />}
-            title="Bookmarks and notes"
-            details={`${plural(counts.bookmarks, "bookmark")} · ${plural(counts.notes, "note")}`}
+            title={t("profile.rows.bookmarks")}
+            details={t("profile.details.bookmarks", { bookmarks: tn("profile.counts.bookmarks", counts.bookmarks), notes: tn("profile.counts.notes", counts.notes) })}
           />
           <ListRow
             href={profileRoutes.reports}
             icon={<Flag />}
-            title="My reports"
-            details={counts.reports ? plural(counts.reports, "report") : "Problems you reported in lessons"}
+            title={t("profile.rows.reports")}
+            details={counts.reports ? tn("profile.counts.reports", counts.reports) : t("profile.details.reportsNone")}
           />
         </ListGroup>
       </PageSection>
 
-      <PageSection id="badges-friends" title="Badges and friends">
+      <PageSection id="badges-friends" title={t("profile.sections.badgesAndFriends")}>
         <ListGroup>
           <ListRow
             href={profileRoutes.badges}
             icon={<Medal />}
             tone="gold"
-            title="Badges"
-            details={`${counts.badges} of ${BADGES.length} earned`}
+            title={t("profile.rows.badges")}
+            details={t("profile.details.badges", { earned: counts.badges, total: BADGES.length })}
           />
           <ListRow
             href={profileRoutes.friends}
             icon={<UsersRound />}
-            title="Friends"
+            title={t("profile.rows.friends")}
             details={[
-              plural(counts.friends, "friend"),
-              counts.friendRequests ? plural(counts.friendRequests, "request") : null,
+              tn("profile.counts.friends", counts.friends),
+              counts.friendRequests ? tn("profile.counts.requests", counts.friendRequests) : null,
             ]
               .filter(Boolean)
               .join(" · ")}
@@ -181,8 +179,8 @@ async function Profile() {
             <ListRow
               href={profileRoutes.publicProfile(user.username)}
               icon={<UserRound />}
-              title="My public profile"
-              details={`Visible to: ${PROFILE_VISIBILITY_LABELS[user.profileVisibility].label}`}
+              title={t("profile.rows.publicProfile")}
+              details={t("profile.details.visibleTo", { audience })}
             />
           ) : null}
         </ListGroup>
@@ -190,86 +188,92 @@ async function Profile() {
 
       {/* Reviewers and admins only (each admin page checks the role again). */}
       {isStaffRole(user.role) ? (
-        <PageSection id="admin" title="Admin">
+        <PageSection id="admin" title={t("profile.sections.admin")}>
           <ListGroup>
             <ListRow
               href="/admin"
               icon={<ShieldCheck />}
               tone="primary"
-              title="Admin"
+              title={t("profile.rows.admin")}
               details={
                 isAdminRole(user.role)
-                  ? "Reports, inbox, users, content and stats"
-                  : "Reports, inbox and content"
+                  ? t("profile.details.adminAll")
+                  : t("profile.details.adminStaff")
               }
             />
           </ListGroup>
         </PageSection>
       ) : null}
 
-      <PageSection id="settings" title="Settings">
+      <PageSection id="settings" title={t("profile.sections.settings")}>
         <ListGroup>
           <ListRow
             href={profileRoutes.appearance}
             icon={<Palette />}
-            title="Appearance"
+            title={t("profile.rows.appearance")}
             details={<AppearanceDetail />}
           />
           <ListRow
             href={profileRoutes.notifications}
             icon={<BellRing />}
-            title="Notifications"
+            title={t("profile.rows.notifications")}
             details={pushDetail(user.pushPrefs)}
           />
           <ListRow
             href={profileRoutes.league}
             icon={<Trophy />}
-            title="Weekly league"
-            details={user.leagueHidden ? "Hidden from the leaderboard" : "Shown on the leaderboard"}
+            title={t("profile.rows.league")}
+            details={user.leagueHidden ? t("profile.details.leagueHidden") : t("profile.details.leagueShown")}
           />
           <ListRow
             href={profileRoutes.privacy}
             icon={<Shield />}
-            title="Privacy"
-            details={`Profile: ${PROFILE_VISIBILITY_LABELS[user.profileVisibility].label}${user.showCertificate ? " · certificate shown" : ""}`}
+            title={t("profile.rows.privacy")}
+            details={t(user.showCertificate ? "profile.details.privacyWithCertificate" : "profile.details.privacy", { audience })}
+          />
+          <ListRow
+            href={profileRoutes.language}
+            icon={<Languages />}
+            title={t("profile.rows.language")}
+            details={LOCALE_INFO[user.language].nativeName}
           />
           <ListRow
             href={profileRoutes.account}
             icon={<UserCog />}
-            title="Account"
-            details="Email, password, your data"
+            title={t("profile.rows.account")}
+            details={t("profile.details.account")}
           />
         </ListGroup>
       </PageSection>
 
-      <PageSection id="help" title="Help and support">
+      <PageSection id="help" title={t("profile.sections.help")}>
         <ListGroup>
-          <ListRow href={profileRoutes.help} icon={<CircleHelp />} title="Help and FAQ" details="Lessons, quizzes, streaks, your data" />
-          <ListRow href={profileRoutes.contact()} icon={<Mail />} title="Contact us" details="Questions, problems, partnerships" />
+          <ListRow href={profileRoutes.help} icon={<CircleHelp />} title={t("profile.rows.helpFaq")} details={t("profile.details.helpFaq")} />
+          <ListRow href={profileRoutes.contact()} icon={<Mail />} title={t("profile.rows.contact")} details={t("profile.details.contact")} />
           <ListRow
             href={profileRoutes.contact("feature")}
             icon={<Lightbulb />}
-            title="Request a feature"
-            details="Tell us what would help you study"
+            title={t("profile.rows.requestFeature")}
+            details={t("profile.details.requestFeature")}
           />
-          <ListRow href={profileRoutes.messages} icon={<MessagesSquare />} title="My messages" details={messagesDetail} />
-          <ListRow href={profileRoutes.whatsNew} icon={<Megaphone />} title="What's new" details="Announcements from the team" />
+          <ListRow href={profileRoutes.messages} icon={<MessagesSquare />} title={t("profile.rows.messages")} details={messagesDetail} />
+          <ListRow href={profileRoutes.whatsNew} icon={<Megaphone />} title={t("profile.rows.whatsNew")} details={t("profile.details.whatsNew")} />
           <ShareRow />
         </ListGroup>
       </PageSection>
 
-      <PageSection id="about" title="About">
+      <PageSection id="about" title={t("profile.sections.about")}>
         <ListGroup>
-          <ListRow href={profileRoutes.about} icon={<Info />} title="About StudyHub" details="Who we are and our disclaimer" />
-          <ListRow href="/privacy" icon={<ShieldCheck />} title="Privacy" details="What we store and why" />
-          <ListRow href="/terms" icon={<FileText />} title="Terms" details="Using StudyHub" />
+          <ListRow href={profileRoutes.about} icon={<Info />} title={t("profile.rows.about")} details={t("profile.details.about")} />
+          <ListRow href="/privacy" icon={<ShieldCheck />} title={t("profile.rows.privacyPolicy")} details={t("profile.details.privacyPolicy")} />
+          <ListRow href="/terms" icon={<FileText />} title={t("profile.rows.terms")} details={t("profile.details.terms")} />
         </ListGroup>
       </PageSection>
 
       <form action={logOut} className="mt-10">
         <Button type="submit" variant="outline" size="lg" className="w-full">
           <LogOut aria-hidden />
-          Sign out
+          {t("profile.signOut")}
         </Button>
       </form>
       <p className="mt-4 text-center text-sm text-muted-foreground">{versionLine()}</p>
@@ -279,5 +283,9 @@ async function Profile() {
 
 function pushDetail(prefs: PushPrefs): string {
   const on = PUSH_SWITCHES.filter((s) => prefs[s.key]).length;
-  return on === 0 ? "All off" : on === PUSH_SWITCHES.length ? "All on" : `${on} of ${PUSH_SWITCHES.length} on`;
+  return on === 0
+    ? t("profile.details.pushAllOff")
+    : on === PUSH_SWITCHES.length
+      ? t("profile.details.pushAllOn")
+      : t("profile.details.pushSome", { on, total: PUSH_SWITCHES.length });
 }

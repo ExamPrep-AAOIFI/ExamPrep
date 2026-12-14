@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { checkMyBadges, type NewBadge } from "@/app/badges/actions";
 import { BADGE_CHECK_EVERY_MS, BADGE_FIRST_DELAY_MS, BADGE_TOAST_MS, badgeById } from "@/lib/badges/settings";
 import { isHeld } from "@/lib/focus-routes";
+import { t, tn } from "@/lib/i18n";
 import { profileRoutes } from "@/lib/profile/routes";
 import { createClient } from "@/lib/supabase/client";
 import { getSupabaseEnv } from "@/lib/supabase/env";
@@ -75,16 +76,16 @@ export function BadgeToast() {
           className="min-w-0 flex-1 rounded-md py-1"
         >
           <span className="block text-sm text-muted-foreground">
-            {single ? "Badge earned" : `${current.length} badges earned`}
+            {single ? t("badges.earned") : tn("badges.earnedMany", current.length)}
           </span>
           <span className="block truncate font-medium text-heading">
-            {single ? single.name : "See them in Profile → Badges"}
+            {single ? single.name : t("badges.seeAll")}
           </span>
         </Link>
         <button
           type="button"
           onClick={() => setQueue((q) => q.slice(1))}
-          aria-label="Dismiss"
+          aria-label={t("badges.dismiss")}
           className="flex size-11 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-secondary"
         >
           <X aria-hidden className="size-4" />

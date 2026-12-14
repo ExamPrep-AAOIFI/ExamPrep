@@ -13,6 +13,7 @@ export const profileRoutes = {
   badges: "/profile/badges",
   friends: "/profile/friends",
   privacy: "/profile/privacy",
+  language: "/profile/language",
   /** A student's public profile. */
   publicProfile: (username: string) => `/u/${encodeURIComponent(username)}`,
   account: "/profile/account",
