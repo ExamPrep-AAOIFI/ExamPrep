@@ -5,18 +5,18 @@ order: 3
 title: Possession in currency exchange
 covers: ["2/6", "2/6/1", "2/6/2", "2/6/3", "2/6/4", "2/6/5"]
 status: published
-estimated_minutes: 18
+estimated_minutes: 24
 goals:
-  - Explain why possession of the whole amount is required, and the effect of partial possession
-  - Distinguish actual and constructive possession
+  - Explain why the whole amount must be received, and what happens when only part is
+  - Distinguish actual and constructive possession, and the test behind them
   - Recognise the forms of constructive possession accepted in SS 1
-  - Apply the conditions for account credits, cheques and card payment slips
+  - Apply the conditions for account credits, transfers, cheques and card payment slips
 ---
 
 <!-- card: overview -->
 
 > [!link]
-> This lesson explains **Lesson 1: Basic conditions**, Condition 1 in detail: both countervalues must be received before the parties part (SS 1, clause 2/1/1).
+> This lesson explains **Lesson 1: Basic conditions**, Condition 1 in detail: both amounts must be received before the parties part (SS 1, clause 2/1/1).
 
 > [!exam] Exam focus
 > Expect questions on: possession of the **whole amount** (clause 2/6/1); the effect of **one-sided or partial possession** (clause 2/6/2); the definitions of **actual** and **constructive** possession (clauses 2/6/3 to 2/6/5); the three **account-credit** situations and the rule on **transfer delays**; and the conditions for **cheques** and **card payment slips**.
@@ -26,9 +26,9 @@ goals:
 ## Case study
 
 > [!case] Khalid at the exchange counter
-> Khalid agrees with a money changer to exchange **RM 4,700 for USD 1,000** (USD 1 = RM 4.70). He hands over the full RM 4,700 in cash. The counter has only **USD 600** available and gives him that amount. The clerk suggests: "Collect the remaining USD 400 tomorrow."
+> Khalid agrees with a money changer to exchange **RM 4,700 for USD 1,000** (USD 1 = RM 4.70). He hands over the full RM 4,700 in cash. The counter has only **USD 600** and gives him that. The clerk says: "Come back for the other USD 400 tomorrow."
 >
-> **Question:** What is the status of this exchange, and what should happen to the remaining part?
+> **Question:** What is the status of this exchange, and what should happen to the rest?
 
 <!-- card: content -->
 
@@ -36,9 +36,11 @@ goals:
 
 *SS 1, clauses 2/6 and 2/6/1*
 
-In currency exchange, **possession** (qabḍ, قبض) is what separates a valid spot exchange from a prohibited deferred one.
+In a currency exchange, **possession** (qabḍ, قبض) is the line between a valid spot deal and a prohibited deferred one.
 
-When a contract is concluded for the sale of an amount of currency, possession must be taken of the **whole amount** that is the subject of the contract **at the closing of the transaction**.
+The rule: when a deal is made for an amount of currency, the **entire** amount in the deal must be received **when the deal closes**. Not most of it, not the first instalment: all of it.
+
+**Why the whole amount?** Any part left for later is a part exchanged with delay, which is exactly what the hand-to-hand rule forbids. If "nearly all" were enough, deferment could creep back in one small slice at a time.
 
 <!-- card: content -->
 
@@ -46,14 +48,19 @@ When a contract is concluded for the sale of an amount of currency, possession m
 
 *SS 1, clause 2/6/2*
 
-Clause 2/6/2 sets out three rules:
+Three rules follow:
 
-1. **One-sided possession is not enough.** If one party takes possession and the other does not, the transaction is not permissible.
-2. **Partial possession is not enough** for the whole transaction.
-3. **The part received is valid; the remainder is not.** Where only part of a countervalue is received, the exchange is valid **only for that part**. The remaining part of the transaction is invalid.
+1. **Only one side received is not enough.** If one party gets their money and the other does not, the deal is not permitted.
+2. **Part received is not enough** for the whole deal.
+3. **What was received counts; the rest does not.** If only part is received, the exchange is valid **for that part only**, and invalid for the remainder.
 
-> [!example]
-> In a contract of **RM 4,700 for USD 1,000**, if only USD 600 is received, the exchange stands for USD 600 against RM 2,820. The remaining USD 400 and RM 1,880 do not form a valid exchange, and the RM 1,880 should be returned.
+> [!example] Working it out
+> Deal: **RM 4,700 for USD 1,000** at USD 1 = RM 4.70. Only USD 600 is received.
+>
+> - Valid part: USD 600 against 600 × 4.70 = **RM 2,820**.
+> - Invalid part: USD 400 and RM 1,880 (4,700 − 2,820). This part is not an exchange at all, so the RM 1,880 goes back to the customer.
+
+**Why split it instead of cancelling everything?** The part that was exchanged hand to hand did nothing wrong. Only the delayed part breaks the rule, so only that part fails.
 
 <!-- card: content -->
 
@@ -61,12 +68,14 @@ Clause 2/6/2 sets out three rules:
 
 *SS 1, clauses 2/6/3 and 2/6/4*
 
-Possession may be **actual** (physical) or **constructive**. The form of possession differs according to the **nature of the asset** and **customary business practice** (clause 2/6/3).
+Possession can be **actual** (physical) or **constructive**. Which form applies depends on the **type of asset** and on **business custom** (clause 2/6/3).
 
 > [!plain] Custom ('urf, عرف)
-> The accepted practice among people or in a market. Here, what the business world treats as having received the money.
+> What people or a market normally accept. Here: what the business world treats as "having received the money".
 
-**Actual possession** (qabḍ ḥaqīqī, قبض حقيقي) takes place by **simultaneous delivery by hand**, such as cash handed over at a counter (clause 2/6/4).
+**Actual possession** (qabḍ ḥaqīqī, قبض حقيقي) is **handing over by hand, at the same time**, such as cash passed across a counter (clause 2/6/4).
+
+**Why does custom matter?** The Shari'ah does not fix a single method of receiving. In the time of the Prophet ﷺ, receiving meant coins in hand. Today, most money is a balance in an account. Custom tells us when today's methods give the same control as coins in hand.
 
 <!-- card: content -->
 
@@ -74,19 +83,28 @@ Possession may be **actual** (physical) or **constructive**. The form of possess
 
 *SS 1, clause 2/6/5*
 
-**Constructive possession** (qabḍ ḥukmī, قبض حكمي) is deemed to take place when the seller **enables the other party to take delivery and to dispose of** the asset, even without physical handover.
+**Constructive possession** (qabḍ ḥukmī, قبض حكمي) happens when one party **puts the other in a position to take the money and use it**, even though nothing is physically handed over.
 
 > [!plain] Disposal (taṣarruf, تصرّف)
-> The ability to use something as you wish: spend it, transfer it or withdraw it.
+> The freedom to use something as you wish: spend it, transfer it, withdraw it.
 
-The practical test is: **does the receiver have control, and can they use the amount now?** Clause 2/6/5 then lists forms of constructive possession accepted by both Shari'ah and business custom: (a) crediting an account, (b) receiving a cheque, and (c) a card payment slip.
+**The two-part test:** Does the receiver **control** the money? Can they **use it now**? If both answers are yes, they have received it.
+
+| Situation | Control? | Use now? | Possession? |
+| --- | --- | --- | --- |
+| Instant credit, available balance | Yes | Yes | Yes |
+| Credit shown as "pending", cannot be used | No | No | No |
+| Cheque with funds blocked for it | Yes | Yes | Yes |
+| Cheque, funds not blocked | No | Not guaranteed | No |
+
+Clause 2/6/5 then lists forms accepted by both Shari'ah and business custom: **(a)** crediting an account, **(b)** receiving a cheque, and **(c)** a card payment slip.
 
 <!-- card: checkpoint -->
 
 ```checkpoint
 question: "A customer hands over RM 4,700 in cash. The bank shows a USD 1,000 credit in his account, marked 'pending' for two days, during which he cannot use it. Before he leaves, what is the position?"
 options:
-  - text: "Valid, because one countervalue was fully received"
+  - text: "Valid, because one side was fully received"
     correct: false
   - text: "Valid, because the bank has recorded the USD"
     correct: false
@@ -94,7 +112,23 @@ options:
     correct: true
   - text: "Valid for half the amount"
     correct: false
-explanation: "Possession of one countervalue without the other does not make the exchange permissible (clause 2/6/2). Constructive possession requires the ability to dispose of the amount (clause 2/6/5)."
+explanation: "One side received without the other does not make the exchange permissible (clause 2/6/2). Constructive possession needs the ability to use the amount (clause 2/6/5)."
+```
+
+<!-- card: checkpoint -->
+
+```checkpoint
+question: "A deal is RM 9,400 for USD 2,000. The customer pays RM 9,400 but receives only USD 1,500 before leaving. How much RM should be returned?"
+options:
+  - text: "None; the customer should collect USD 500 later"
+    correct: false
+  - text: "RM 2,350"
+    correct: true
+  - text: "RM 9,400; the whole deal is cancelled"
+    correct: false
+  - text: "RM 500"
+    correct: false
+explanation: "The exchange stands only for the USD 1,500 received, worth RM 7,050 at 4.70. The remaining RM 2,350 is not part of any valid exchange and goes back (clause 2/6/2)."
 ```
 
 <!-- card: content -->
@@ -103,14 +137,17 @@ explanation: "Possession of one countervalue without the other does not make the
 
 *SS 1, clause 2/6/5 (a)*
 
-Crediting a sum to a customer's account counts as constructive possession in three situations:
+A credit to a customer's account counts as constructive possession in three situations:
 
-1. **Deposit or transfer to the account.** The Institution credits the customer's account with a sum, directly or through a bank transfer.
-2. **Spot exchange against a balance in the account.** The customer buys one currency against another currency **already deposited in their account**, in a spot contract with the Institution.
-3. **Transfer to an account in another currency.** On the customer's order, the Institution debits the customer's account and credits another account **in a different currency**, at the same or another Institution, for the customer or another payee. The Institution must observe the Shari'ah rules of currency exchange in doing so.
+1. **Money paid or transferred into the account.** The Institution credits the customer's account, directly or by bank transfer.
+2. **An exchange against money already in the account.** The customer buys one currency with another currency **already in their account**, in a spot deal with the Institution.
+3. **A transfer to an account in another currency.** On the customer's order, the Institution takes money from the customer's account and credits another account **in a different currency**, at the same or another Institution, for the customer or someone else. The Institution must follow the Shari'ah rules of currency exchange when doing this.
 
 > [!valid]
-> Mariam holds RM in her account. In the bank's app she buys USD 500 at the spot rate; the RM is debited and the USD credited at once, and she can use it immediately.
+> Mariam has RM in her account. In the bank's app she buys USD 500 at the spot rate. The RM leaves and the USD arrives at the same moment, and she can spend it straight away.
+
+> [!invalid]
+> The app takes Mariam's RM immediately but shows the USD as "processing" until the next day, with no way to use it meanwhile.
 
 <!-- card: content -->
 
@@ -118,12 +155,14 @@ Crediting a sum to a customer's account counts as constructive possession in thr
 
 *SS 1, clause 2/6/5 (a)*
 
-A **delay in completing a transfer** is tolerated, in line with the prevailing practice of currency markets on how long it takes for the payee to receive the funds.
+Transfers between banks take time. SS 1 accepts a **delay in completing a transfer** that matches normal market practice for how long it takes the payee to receive the money.
 
-However, the payee **may not dispose of the currency during the transfer period**. They may do so only once the transfer has taken effect, so that they are able to deliver the currency to a third party.
+But there is a limit: during that time, the payee **may not use the money**. They may use it only once the transfer has actually arrived and they can pass it on to someone else.
+
+**Why allow the delay at all?** The delay comes from the payment system, not from the parties choosing to postpone. Treating every system delay as deferment would make legitimate transfers impossible. Banning use until arrival keeps the rule honest: no one benefits from money they have not yet really received.
 
 > [!mistake]
-> A tolerated delay does not give the payee the right to use the money before the transfer takes effect.
+> An accepted delay does not let the payee use the money before the transfer takes effect.
 
 <!-- card: content -->
 
@@ -131,15 +170,23 @@ However, the payee **may not dispose of the currency during the transfer period*
 
 *SS 1, clause 2/6/5 (b) and (c)*
 
-**(b) Receipt of a cheque** constitutes constructive possession, provided that:
+**(b) Receiving a cheque** counts as constructive possession if **both** of these are true:
 
-- the amount is **available** in the issuer's account, **in the currency of the cheque**, and
-- the Institution has **blocked** that amount for payment of the cheque.
+- the money is **available** in the issuer's account, **in the cheque's currency**, and
+- the Institution has **blocked** that amount to pay the cheque.
 
 > [!plain] Blocked balance
 > An amount set aside in an account so it cannot be used for anything else.
 
-**(c) A card payment slip.** When a merchant receives a payment slip (voucher) **signed by the credit card holder**, the merchant has constructive possession of the amount on the slip, **provided the card-issuing Institution pays the merchant without deferment**.
+**Why both?** Available funds can still be spent before the cheque is cashed. Blocking them guarantees the money is reserved for the receiver, which is what gives them real control.
+
+**(c) A card payment slip.** When a merchant receives a payment slip **signed by the cardholder**, the merchant has constructive possession of the amount on it, **as long as the card-issuing Institution pays the merchant without deferment**.
+
+> [!valid]
+> A tourist pays a shop with a card. The slip is signed, and the issuing bank pays the merchant without deferment.
+
+> [!invalid]
+> A trader accepts a USD cheque in exchange for RM cash, but the bank has not blocked the funds for the cheque.
 
 <!-- card: checkpoint -->
 
@@ -157,6 +204,40 @@ options:
 explanation: "Clause 2/6/5 (b) requires the balance to be available in the cheque's currency and blocked by the Institution for payment."
 ```
 
+<!-- card: checkpoint -->
+
+```checkpoint
+question: "True or false: while a transfer is still on its way, the payee may already spend the money, because SS 1 accepts the delay."
+options:
+  - text: "True"
+    correct: false
+  - text: "False"
+    correct: true
+explanation: "The delay itself is accepted, but the payee may not use the money until the transfer takes effect (clause 2/6/5 (a))."
+```
+
+<!-- card: content -->
+
+## In practice: possession in modern banking
+
+*SS 1, clause 2/6*
+
+| Channel | When the customer has "received" | Watch out for |
+| --- | --- | --- |
+| **Branch counter** | Notes handed over | Running out of one currency and promising the rest later |
+| **Mobile app or internet banking** | Credit shows as available balance | "Pending" or "processing" credits that cannot be used |
+| **Interbank transfer** | When the transfer takes effect | Using the money before it has arrived |
+| **Cheque** | Funds available and blocked | Accepting an unblocked cheque |
+| **Card abroad** | Merchant: signed slip, issuer pays without deferment | Settlement arrangements that defer payment to the merchant |
+
+> [!example] A design choice for app teams
+> An Islamic bank building a currency feature in its app has two options: show the converted amount only once it is really available, or block the currency exchange when the system cannot credit it at once. Showing "converted" while holding the money back fails the test of constructive possession.
+
+> [!link] Related standards
+> - **SS 2** (Debit Card, Charge Card and Credit Card) and **SS 61** (Payment Cards): more on card settlement.
+> - **SS 16** (Commercial Papers): more on cheques.
+> - **SS 38** (Online Financial Dealings): contracts and payments made online.
+
 <!-- card: content -->
 
 ## Summary table and Shari'ah basis
@@ -167,32 +248,36 @@ explanation: "Clause 2/6/5 (b) requires the balance to be available in the chequ
 | Only one side received | No | SS 1, clause 2/6/2 |
 | Only part received | Only for the part received | SS 1, clause 2/6/2 |
 | Instant, usable account credit | Yes, constructive | SS 1, clause 2/6/5 (a) |
-| Transfer still in progress | Delay tolerated; no use until it takes effect | SS 1, clause 2/6/5 (a) |
+| Transfer still on its way | Delay accepted; no use until it takes effect | SS 1, clause 2/6/5 (a) |
 | Cheque, funds available and blocked | Yes | SS 1, clause 2/6/5 (b) |
 | Signed card slip, issuer pays without deferment | Yes | SS 1, clause 2/6/5 (c) |
 
 > [!basis]
-> **Constructive possession equals actual possession.** The Shari'ah did not prescribe one method of possession, so reference is made to the custom of the business community. What matters is that the receiver is able to **dispose of the currency** for the intended purpose and that its **risk** (ḍamān, ضمان) has passed to the receiver (SS 1, Appendix B).
+> **Constructive possession equals actual possession.** The Shari'ah did not set one method of receiving, so the custom of the business community decides. What matters is that the receiver can **use the currency** for its purpose and that its **risk** (ḍamān, ضمان) has passed to them (SS 1, Appendix B).
 
 > [!deeper] Sources for the forms of constructive possession
-> The forms of constructive possession were set out by the **International Islamic Fiqh Academy, Resolution No. 53 (3/6)**. Fatwa committees added others, such as the card settlement slip: **Al Baraka Seminar No. 12, Fatwa (12/6)** treats a slip signed by the cardholder like receipt by cheque, and stronger, because it binds the merchant and discharges the cardholder's debt immediately.
+> The forms of constructive possession were set out by the **International Islamic Fiqh Academy, Resolution No. 53 (3/6)**. Fatwa bodies added others, such as the card slip: **Al Baraka Seminar No. 12, Fatwa (12/6)** treats a slip signed by the cardholder like receiving a cheque, and even stronger, because it binds the merchant and clears the cardholder's debt immediately.
 
 <!-- card: summary -->
 
 ## Case study resolved, and summary
 
 > [!case] Khalid at the exchange counter: the answer
-> The exchange is **valid only for the USD 600** received, against RM 2,820 of Khalid's money (clause 2/6/2). It is **invalid for the remaining USD 400**. Khalid should receive back **RM 1,880** now; leaving USD 400 "to collect tomorrow" would be a deferred exchange.
+> The exchange is **valid only for the USD 600** Khalid received, against RM 2,820 of his money (clause 2/6/2). It is **invalid for the remaining USD 400**. Khalid should get **RM 1,880** back now. Leaving USD 400 "to collect tomorrow" would be a deferred exchange. If he still wants the USD 400 tomorrow, he can make a new, complete exchange then.
 
 > [!mistake]
-> "Without cash in hand, nothing was received." Constructive possession counts when the receiver has control and can use the amount.
+> "Without cash in hand, nothing was received." Constructive possession counts when the receiver controls the money and can use it.
 
 > [!mistake]
 > "Any cheque counts as received." Only if the funds are available in the cheque's currency and blocked.
 
+> [!mistake]
+> "If part was delayed, the whole deal is void." The part received hand to hand stays valid; only the rest fails.
+
 **Summary**
 
-- The whole contracted amount must be received at the closing of the transaction (2/6/1).
+- The whole amount in the deal must be received when it closes (2/6/1).
 - One-sided or partial possession is not enough; a part received is valid for that part only (2/6/2).
-- Possession may be actual (simultaneous delivery by hand) or constructive, depending on the asset and custom (2/6/3, 2/6/4).
-- Constructive possession: enabling the other party to take delivery and dispose of it (2/6/5), including account credits, cheques with blocked funds, and signed card slips paid without deferment.
+- Possession may be actual (handed over at the same time) or constructive, depending on the asset and custom (2/6/3, 2/6/4).
+- Constructive possession means the receiver can take the money and use it (2/6/5), including account credits, cheques with blocked funds, and signed card slips paid without deferment.
+- Transfer delays from the payment system are accepted, but the money may not be used until it arrives.
