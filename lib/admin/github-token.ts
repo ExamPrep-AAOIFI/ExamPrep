@@ -76,6 +76,8 @@ export function warningFor(record: TokenRecord, now = new Date()): TokenWarning 
  * (`refresh`) when the saved record is missing, stale or for another token.
  */
 export async function getTokenWarning(refresh: () => Promise<void>): Promise<TokenWarning | null> {
+  // The GitHub App's keys never expire, so there is nothing to warn about.
+  if (process.env.GITHUB_APP_ID && process.env.GITHUB_APP_PRIVATE_KEY) return null;
   const token = process.env.GITHUB_CONTENT_TOKEN;
   if (!token) return null;
   const fingerprint = tokenFingerprint(token);

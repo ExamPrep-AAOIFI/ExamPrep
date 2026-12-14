@@ -257,12 +257,16 @@ Code:
   A trigger notifies the author when an edit is approved (not by
   themselves), merged, rejected or in conflict.
 - Every edit is a GitHub pull request on `ExamPrep-AAOIFI/ExamPrep`, made
-  with the server-only `GITHUB_CONTENT_TOKEN` (`lib/admin/github.ts`;
+  as the "StudyHub Content Editor" GitHub App when `GITHUB_APP_ID` and
+  `GITHUB_APP_PRIVATE_KEY` are set (`lib/admin/github-app.ts`: an RS256 JWT
+  signed with node:crypto, exchanged for a one-hour installation token that
+  is cached and renewed; it never expires), else with the server-only
+  `GITHUB_CONTENT_TOKEN` (`lib/admin/github.ts`;
   `hasGithubToken()` / `MISSING_TOKEN_MESSAGE`). Without it the editor is
   read-only and the build still passes. Repo, branch, merge method,
   `ALLOW_ADMIN_SELF_APPROVAL` and the copyright reminder live in
   `lib/admin/settings.ts`.
-- Token expiry: every GitHub response carries
+- Token expiry (personal token only; with the GitHub App there is no warning): every GitHub response carries
   `github-authentication-token-expiration`; `noteTokenResponse()`
   (`lib/admin/github-token.ts`) saves it in `app_status` (`github_token`,
   with a fingerprint of the token, never the token). The admin home re-checks
