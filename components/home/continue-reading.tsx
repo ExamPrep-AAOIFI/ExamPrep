@@ -1,11 +1,10 @@
 "use client";
 
-import { BookOpen } from "lucide-react";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { LAST_LESSON_KEY } from "@/components/study/card-deck";
-import { Button } from "@/components/ui/button";
+
+import { ContinueCard } from "./continue-card";
 
 type Lesson = { path: string; title: string; detail?: string };
 
@@ -24,18 +23,13 @@ export function ContinueReading({ fallback }: { fallback: Lesson | null }) {
   const lesson = last ?? fallback;
   if (!lesson) return null;
   return (
-    <section aria-labelledby="continue-reading" className="surface mt-8 p-4 md:p-5">
-      <p id="continue-reading" className="text-xs font-semibold tracking-[0.12em] text-primary uppercase">
-        {last ? "Continue reading" : "Start reading"}
-      </p>
-      <h2 className="mt-1 text-xl font-semibold">{lesson.title}</h2>
-      {lesson.detail && !last ? <p className="mt-0.5 text-sm text-muted-foreground">{lesson.detail}</p> : null}
-      <Button asChild size="lg" className="mt-4 w-full sm:w-auto">
-        <Link href={lesson.path}>
-          <BookOpen aria-hidden />
-          {last ? "Continue" : "Start"}
-        </Link>
-      </Button>
-    </section>
+    <ContinueCard
+      className="mt-8"
+      eyebrow={last ? "Continue reading" : "Start reading"}
+      title={lesson.title}
+      detail={lesson.detail && !last ? lesson.detail : undefined}
+      href={lesson.path}
+      action={last ? "Continue" : "Start"}
+    />
   );
 }

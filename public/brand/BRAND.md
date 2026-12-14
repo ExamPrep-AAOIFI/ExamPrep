@@ -49,6 +49,10 @@ lesson, quiz or exam pages).
 - Page titles: a small tracked capital eyebrow, then a large, light Fraunces
   title.
 - Segmented controls: a rounded track with the chosen option raised.
+- Home opens with the weekday and the Hijri date in small capitals, a large
+  light greeting, then one hero card with a filled "Continue" pill. Progress
+  is shown as thin rings (accent, gold, heading colour) with the numbers
+  always written beside them.
 - The main menu floats: a glass pill above the bottom edge on phones and
   tablets (the current section in a filled circle, small labels under the
   icons), and a glass pill in the header on laptops.
