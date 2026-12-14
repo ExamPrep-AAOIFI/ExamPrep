@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, ScrollText } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ScrollText } from "lucide-react";
 import Link from "next/link";
 import {
   createContext,
@@ -380,12 +380,43 @@ export function ViewSwitch() {
   );
 }
 
-/** Back / Next under the card. On the last card, Next opens the next lesson. */
+/** Statuses whose quiz the student should take before moving on. */
+const QUIZ_TO_TAKE = new Set(["ready", "in_progress"]);
+
+/**
+ * True while the lesson quiz panel (streamed in on the summary card) says
+ * the quiz is still to be passed. Watches for the panel, since it arrives
+ * after the deck has rendered.
+ */
+function useQuizToTake(active: boolean): boolean {
+  const [toTake, setToTake] = useState(false);
+  useEffect(() => {
+    if (!active) return;
+    const read = () => {
+      const status = document.getElementById("lesson-quiz")?.getAttribute("data-quiz-status");
+      setToTake(status ? QUIZ_TO_TAKE.has(status) : false);
+      return Boolean(status);
+    };
+    if (read()) return;
+    const observer = new MutationObserver(() => {
+      if (read()) observer.disconnect();
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [active]);
+  return active && toTake;
+}
+
+/**
+ * Back / Next under the card. On the last card, Next goes to the lesson
+ * quiz while it is still to be passed, and otherwise opens the next lesson.
+ */
 export function CardNav() {
   const { cards, index, mode, next, go } = useCardDeck();
+  const last = index === cards.length - 1;
+  const quizToTake = useQuizToTake(mode === "cards" && last);
   if (mode !== "cards") return null;
   const first = index === 0;
-  const last = index === cards.length - 1;
 
   return (
     <nav
@@ -409,7 +440,20 @@ export function CardNav() {
           <span className="sr-only">Card </span>
           {index + 1} of {cards.length}
         </span>
-        {last ? (
+        {last && quizToTake ? (
+          <Button
+            size="lg"
+            className="min-w-28"
+            onClick={() => {
+              const panel = document.getElementById("lesson-quiz");
+              panel?.scrollIntoView({ behavior: "smooth", block: "start" });
+              panel?.querySelector<HTMLElement>("a, button")?.focus({ preventScroll: true });
+            }}
+          >
+            Quiz
+            <ArrowDown aria-hidden />
+          </Button>
+        ) : last ? (
           <Button asChild size="lg" className="min-w-28">
             <Link href={next.href}>
               {next.label}

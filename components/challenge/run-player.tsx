@@ -45,6 +45,8 @@ export function RunPlayer({
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [next, setNext] = useState<typeof initial | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // The option tapped, shown at once while the server checks it.
+  const [picked, setPicked] = useState<number | null>(null);
   const [pending, startTransition] = useTransition();
   const [offset] = useState(() => serverNow - Date.now());
   const [left, setLeft] = useState<number | null>(() => (deadline ? (deadline - serverNow) / 1000 : null));
@@ -72,12 +74,14 @@ export function RunPlayer({
   }, [deadline, offset, finish]);
 
   function choose(display: number) {
-    if (pending || feedback || finishing.current) return;
+    if (pending || feedback || picked !== null || finishing.current) return;
     setError(null);
+    setPicked(display);
     startTransition(async () => {
       const result = await answerRunQuestion(runId, current.position, display);
       if (!result.ok) {
         setError(result.message);
+        setPicked(null);
         if (result.ended) finish();
         return;
       }
@@ -95,6 +99,7 @@ export function RunPlayer({
         setFeedback(fb);
         window.setTimeout(() => {
           setFeedback(null);
+          setPicked(null);
           setCurrent(result.next!);
         }, 450);
         return;
@@ -110,6 +115,7 @@ export function RunPlayer({
     setCurrent(next);
     setNext(null);
     setFeedback(null);
+    setPicked(null);
   }
 
   const q = current.question;
@@ -160,7 +166,7 @@ export function RunPlayer({
         </legend>
         <div role="radiogroup" aria-label="Options" className="mt-6 grid gap-3">
           {q.options.map((text, i) => {
-            const isChosen = feedback?.chosen === i;
+            const isChosen = feedback ? feedback.chosen === i : picked === i;
             const isAnswer = feedback?.correctIndex === i;
             return (
               <button
@@ -168,7 +174,7 @@ export function RunPlayer({
                 type="button"
                 role="radio"
                 aria-checked={isChosen}
-                disabled={pending || !!feedback}
+                disabled={pending || !!feedback || picked !== null}
                 onClick={() => choose(i)}
                 className={cn(
                   "flex min-h-14 w-full items-start gap-3 rounded-xl border px-4 py-3.5 text-left text-[1.0625rem] leading-snug transition-colors duration-150",
@@ -178,7 +184,9 @@ export function RunPlayer({
                       : isChosen
                         ? "border-invalid bg-invalid-soft text-invalid-strong"
                         : "border-border bg-card text-muted-foreground"
-                    : "border-border bg-card hover:border-primary/40",
+                    : isChosen
+                      ? "border-primary bg-secondary ring-1 ring-primary"
+                      : "border-border bg-card hover:border-primary/40",
                 )}
               >
                 <span aria-hidden className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border border-current/40 text-xs font-semibold">

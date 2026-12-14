@@ -92,8 +92,11 @@ export async function LessonQuizPanel({ slug, position }: { slug: string; positi
 
   return (
     <section
+      id="lesson-quiz"
+      // Read by CardNav: on the last card, "Next" goes to the quiz until it is passed.
+      data-quiz-status={progress.user ? lesson.status : "signed-out"}
       aria-labelledby="lesson-quiz-heading"
-      className="mt-10 rounded-xl border border-border bg-card p-5 shadow-soft md:p-6"
+      className="mt-10 scroll-mt-28 rounded-xl border border-border bg-card p-5 shadow-soft md:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="lesson-quiz-heading" className="text-xl font-semibold tracking-tight">
