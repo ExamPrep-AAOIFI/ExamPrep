@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-import { CatalogueBrowser, type CatalogueItem } from "@/components/learn/catalogue-browser";
+import {
+  CatalogueBrowser,
+  type CatalogueItem,
+  type StandardProgress,
+} from "@/components/learn/catalogue-browser";
+import { LearnTitle } from "@/components/learn/learn-title";
 import { PageShell, PageTitle } from "@/components/ui/page";
 import { getCurrentUser } from "@/lib/auth/profile";
 import { getCatalogue } from "@/lib/content/catalogue";
 import { getPathway, pathwayRank } from "@/lib/content/pathway";
 import { routes } from "@/lib/content/routes";
 import { getLearningOverview } from "@/lib/learning/overview";
-import type { StandardStatus } from "@/lib/learning/types";
 
 export const metadata: Metadata = {
   title: "Learn",
@@ -39,13 +43,13 @@ export default function LearnPage() {
   return (
     <PageShell>
       <PageTitle
-        eyebrow="The standards"
-        title="Learn"
+        eyebrow={<LearnTitle cpss="Your CPSS route" normal="The standards" />}
+        title={<LearnTitle cpss="Pathway" normal="Learn" />}
         description={`All ${items.length} AAOIFI Shari'ah Standards · ${available} available now`}
       />
       <div className="mt-8">
         {/* Each standard's status is per student, so it streams in. */}
-        <Suspense fallback={<CatalogueBrowser items={items} statuses={null} signedIn={null} />}>
+        <Suspense fallback={<CatalogueBrowser items={items} progress={null} signedIn={null} />}>
           <CatalogueWithProgress items={items} />
         </Suspense>
       </div>
@@ -57,10 +61,20 @@ async function CatalogueWithProgress({ items }: { items: CatalogueItem[] }) {
   const user = await getCurrentUser();
   const overview = await getLearningOverview(user);
   const numbers = new Map(getCatalogue().map((e) => [e.slug, e.number]));
-  const statuses: Record<number, StandardStatus> | null = overview
-    ? Object.fromEntries(overview.map((o) => [numbers.get(o.slug) ?? 0, o.status]))
-    : user
-      ? null
-      : {};
-  return <CatalogueBrowser items={items} statuses={statuses} signedIn={Boolean(user)} />;
+  const progress: Record<number, StandardProgress> | null = overview
+    ? Object.fromEntries(
+        overview.map((o) => [
+          numbers.get(o.slug) ?? 0,
+          {
+            status: o.status,
+            passed: o.passed,
+            total: o.total,
+            nextHref: o.next ? routes.lesson(o.slug, o.next.position) : null,
+            nextPosition: o.next?.position ?? null,
+            open: o.open,
+          },
+        ]),
+      )
+    : null;
+  return <CatalogueBrowser items={items} progress={progress} signedIn={Boolean(user)} />;
 }
