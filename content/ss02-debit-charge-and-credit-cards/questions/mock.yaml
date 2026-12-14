@@ -283,3 +283,95 @@ questions:
     prompt: "According to Appendix B of SS 2, a charge card may become prohibited because of conditions incorporated in its contract or because of the cardholder's dealings that contravene the Shari'ah."
     answer: true
     explanation: "SS 2, Appendix B, item 2 names these two possible causes of prohibition."
+
+  - id: SS02-MOCK-Q16
+    paper: 6
+    lesson: 4
+    type: mcq
+    difficulty: medium
+    clause: "4/5/2"
+    section: cash-fee
+    prompt: "Under SS 2, which cash withdrawal fee may the issuing Institution charge the cardholder?"
+    options:
+      - text: "A flat service fee, proportionate to the service, that does not vary with the amount withdrawn"
+        correct: true
+        why: "This is clause 4/5/2."
+      - text: "A fee calculated as a percentage of the amount withdrawn"
+        correct: false
+        why: "A fee that varies with the amount is not permitted."
+      - text: "A fee that increases with the time the amount remains unpaid"
+        correct: false
+        why: "A charge for time on a debt is interest."
+      - text: "No fee of any kind"
+        correct: false
+        why: "Clause 4/5/2 permits a flat service fee."
+    explanation: "SS 2, clause 4/5/2: the issuer may charge a flat service fee for cash withdrawal, proportionate to the service offered, but not a fee that varies with the amount withdrawn."
+
+  - id: SS02-MOCK-Q17
+    paper: 7
+    lesson: 4
+    type: true_false
+    difficulty: medium
+    clause: "4/4"
+    section: gold-currency
+    prompt: "Under SS 2, a cardholder may purchase gold with a charge card where the issuing Institution is able to settle the amount due to the seller without any delay."
+    answer: true
+    explanation: "SS 2, clause 4/4 permits buying gold, silver or currency with a debit card or a charge card on this condition."
+
+  - id: SS02-MOCK-Q18
+    paper: 8
+    lesson: 4
+    type: mcq
+    difficulty: hard
+    clause: "4/6/1, 4/6/2"
+    section: privileges-no
+    prompt: "Which of the following privileges is it NOT permissible for an Institution to grant its cardholders under SS 2?"
+    options:
+      - text: "Conventional life insurance"
+        correct: true
+        why: "Clause 4/6/1 names it as a prohibited privilege."
+      - text: "A priority right to services"
+        correct: false
+        why: "Clause 4/6/2 permits this."
+      - text: "Discounts on airline reservations"
+        correct: false
+        why: "Clause 4/6/2 permits this."
+      - text: "Discounts on hotel reservations"
+        correct: false
+        why: "Clause 4/6/2 permits this."
+    explanation: "SS 2, clause 4/6/1 prohibits privileges such as conventional life insurance, entrance to prohibited places and prohibited gifts; clause 4/6/2 permits priority rights and discounts."
+
+  - id: SS02-MOCK-Q19
+    paper: 9
+    lesson: 4
+    type: true_false
+    difficulty: medium
+    clause: "4/1/2"
+    section: org-fees
+    prompt: "Under SS 2, an Institution may pay an international card organisation a service charge that has been increased to cater for credit granted."
+    answer: false
+    explanation: "SS 2, clause 4/1/2: fees to card organisations are permitted only if they include no interest, even indirectly; increasing the service charge to cater for granted credit is the standard's example of indirect interest."
+
+  - id: SS02-MOCK-Q20
+    paper: 10
+    lesson: 4
+    type: mcq
+    difficulty: easy
+    clause: "4/3"
+    section: cardholder-fees
+    shuffle_options: false
+    prompt: "Which of the following fees may the issuing Institution charge the cardholder under SS 2?"
+    options:
+      - text: "Membership fees"
+        correct: false
+        why: "Permitted, but not the only correct answer."
+      - text: "Renewal fees"
+        correct: false
+        why: "Permitted, but not the only correct answer."
+      - text: "Replacement fees"
+        correct: false
+        why: "Permitted, but not the only correct answer."
+      - text: "All of the above"
+        correct: true
+        why: "Clause 4/3 permits all three."
+    explanation: "SS 2, clause 4/3: the issuer may charge the cardholder membership fees, renewal fees and replacement fees. Appendix B, item 6: they are paid for the right to carry the card and benefit from its services."
