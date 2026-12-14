@@ -1,6 +1,6 @@
 "use client";
 
-import { Monitor, Moon, Sun, SunMedium, type LucideIcon } from "lucide-react";
+import { Monitor, Moon, MoonStar, Sun, SunMedium, type LucideIcon } from "lucide-react";
 import { RadioGroup } from "radix-ui";
 import { useSyncExternalStore } from "react";
 
@@ -17,6 +17,7 @@ const OPTIONS: Record<Theme, { label: string; icon: LucideIcon; swatch: string }
   ivory: { label: "Ivory", icon: SunMedium, swatch: "bg-swatch-ivory text-swatch-ink" },
   white: { label: "White", icon: Sun, swatch: "bg-swatch-white text-swatch-ink" },
   dark: { label: "Dark", icon: Moon, swatch: "bg-swatch-dark text-swatch-ivory" },
+  night: { label: "Night", icon: MoonStar, swatch: "bg-swatch-night text-swatch-cream" },
   system: {
     label: "System",
     icon: Monitor,
@@ -25,7 +26,7 @@ const OPTIONS: Record<Theme, { label: string; icon: LucideIcon; swatch: string }
   },
 };
 
-/** Ivory / White / Dark / System. Saved on this device. */
+/** Ivory / White / Dark / Night / System. Saved on this device. */
 export function ThemePicker({ id = "theme" }: { id?: string }) {
   // The server has no theme; "" shows nothing selected until hydrated.
   const theme = useSyncExternalStore(subscribeTheme, readTheme, () => "");
@@ -47,7 +48,7 @@ export function ThemePicker({ id = "theme" }: { id?: string }) {
             <RadioGroup.Item
               key={value}
               value={value}
-              className="flex min-h-12 items-center gap-2.5 rounded-lg border border-border bg-card px-3 text-left text-sm font-medium transition-colors hover:border-primary/40 hover:bg-secondary/50 data-[state=checked]:border-primary data-[state=checked]:bg-secondary data-[state=checked]:text-secondary-foreground data-[state=checked]:ring-1 data-[state=checked]:ring-primary"
+              className="flex min-h-12 items-center last:col-span-2 gap-2.5 rounded-lg border border-border bg-card px-3 text-left text-sm font-medium transition-colors hover:border-primary/40 hover:bg-secondary/50 data-[state=checked]:border-primary data-[state=checked]:bg-secondary data-[state=checked]:text-secondary-foreground data-[state=checked]:ring-1 data-[state=checked]:ring-primary"
             >
               <span
                 aria-hidden

@@ -3,6 +3,7 @@ import { Fraunces, Inter, Noto_Naskh_Arabic } from "next/font/google";
 import { Suspense } from "react";
 
 import { AnnouncementSheet } from "@/components/announcements/announcement-sheet";
+import { AmbientGlow } from "@/components/appearance/ambient-glow";
 import { BadgeToast } from "@/components/badges/badge-toast";
 import { DEFAULT_LOCALE, LOCALE_INFO } from "@/lib/i18n";
 import { BottomNav } from "@/components/main-nav";
@@ -12,6 +13,7 @@ import { SiteHeader } from "@/components/site-header";
 import { InstallInvite } from "@/components/offline/install-invite";
 import { OfflineSupport } from "@/components/offline/offline-support";
 import { UpdateNotice } from "@/components/update-notice";
+import { accentScript } from "@/lib/accent";
 import { modeScript } from "@/lib/mode";
 import { getMainNav } from "@/lib/navigation";
 import { textSizeScript } from "@/lib/text-size";
@@ -54,6 +56,7 @@ export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f6f1e7" },
     { media: "(prefers-color-scheme: dark)", color: "#12241e" },
+    // Night ("#18130e") is set by the theme script (lib/theme.ts).
   ],
 };
 
@@ -72,10 +75,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Run before first paint, so there is no flash of the wrong theme
             or text size. */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: accentScript }} />
         <script dangerouslySetInnerHTML={{ __html: textSizeScript }} />
         <script dangerouslySetInnerHTML={{ __html: modeScript }} />
       </head>
       <body className="flex min-h-dvh flex-col">
+        {/* Reads the URL, like the bottom menu. */}
+        <Suspense fallback={null}>
+          <AmbientGlow />
+        </Suspense>
         <Suspense fallback={null}>
           <OfflineSupport />
         </Suspense>

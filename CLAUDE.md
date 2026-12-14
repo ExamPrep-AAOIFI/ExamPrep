@@ -401,18 +401,39 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   (`font-arabic`). Show Arabic with `<Arabic>` or `<WithArabic>` from
   `components/study/arabic.tsx` (RTL, slightly larger).
 - Themes: Ivory (brand light, `:root`), White (`.theme-white`: pure white
-  surfaces, same brand colours), Dark (`.dark`) and System (Ivory or Dark,
-  following the device). `lib/theme.ts` holds the inline `<head>` script that
-  sets the classes before first paint, and `setTheme()`. The choice is saved
-  in `localStorage` (`theme`). Any new colour token needs a value in all
-  three blocks that passes WCAG AA.
+  surfaces, same brand colours), Dark (`.dark`), Night (`.dark.theme-night`:
+  warm brown-black, cream text, bronze glow; a dark theme, so `dark:`
+  styles apply) and System (Ivory or Dark, following the device).
+  `lib/theme.ts` holds the inline `<head>` script that sets the classes
+  before first paint, and `setTheme()`. The choice is saved in
+  `localStorage` (`theme`). Any new colour token needs a value in every
+  block (`:root`, `.theme-white`, `.dark`, `.theme-night`) that passes WCAG
+  AA: run `node scripts/check-contrast.mjs` (our own OKLCH → sRGB checker;
+  every theme × accent; exits 1 on a failure).
+- Look tokens (every theme): `--surface-raised`, `--hairline`, `--pill` /
+  `--pill-foreground` (filled pill button: the accent, cream in Night),
+  `--glow`, `--glow-strength`, `--glow-top`. The `ambient-glow` utility,
+  drawn by `AmbientGlow` (`components/appearance/ambient-glow.tsx`, root
+  layout), shows only on `/`, `/learn`, `/practice`, `/challenge`,
+  `/profile`: never behind lesson text, checkpoints, quizzes or exams.
+- Accents (`lib/accent.ts`, `AccentPicker`): StudyHub (default), Daily (one
+  per weekday: Dawn, Sea, Olive, Sky, Jumu'ah, Date palm, Mint) or one
+  accent always; with Daily, optional special days (Ramadan through the
+  month, Eid on 1 Shawwal and 10 Dhul Hijjah, from
+  `Intl` `islamic-umalqura`, moved by the Hijri adjustment −2…+2). The
+  inline `accentScript` sets `data-accent` on `<html>` before first paint
+  (device time zone) and again when the tab returns. Accent blocks
+  (`html[data-accent]`, `html.dark[data-accent]`) change only `--primary`,
+  `--primary-foreground`, `--ring`, `--secondary(-foreground)` and `--glow`;
+  content-box colours never change. Saved in `localStorage`
+  (`studyhub:accent`, `studyhub:special-days`, `studyhub:hijri-offset`).
 - Text size: Small, Default, Large, Extra large. `lib/text-size.ts` sets
   `data-text-size` on `<html>` before first paint (saved as
   `studyhub:text-size`); `app/globals.css` scales the root font size. So use
   rem-based sizes (Tailwind's defaults or `text-[1.0625rem]`), not px, for
   any text that should scale.
 - Appearance settings (`components/appearance/`): `AppearanceSettings`
-  (text size + theme) is shown in Profile → Appearance and in the lesson top
+  (text size + theme + accent and Hijri adjustment) is shown in Profile → Appearance and in the lesson top
   bar's "Aa" menu (`AppearanceMenu`).
 - Lesson text: 17px on mobile, 18px from `md`, line height 1.7, about 65–70
   characters per line.

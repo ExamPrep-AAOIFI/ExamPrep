@@ -9,6 +9,7 @@ const THEME_LABELS: Record<Theme, string> = {
   ivory: "Ivory",
   white: "White",
   dark: "Dark",
+  night: "Night",
   system: "System",
 };
 

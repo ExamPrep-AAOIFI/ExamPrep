@@ -1,10 +1,11 @@
 import { cn } from "@/lib/utils";
 
+import { AccentPicker } from "./accent-picker";
 import { TextSizePicker } from "./text-size-picker";
 import { ThemePicker } from "./theme-picker";
 
 /**
- * Text size and theme, saved on this device. Shown in Profile → Appearance
+ * Text size, theme and accent, saved on this device (each saves itself). Shown in Profile → Appearance
  * and in the lesson "Aa" menu.
  */
 export function AppearanceSettings({
@@ -18,6 +19,7 @@ export function AppearanceSettings({
     <div className={cn("grid gap-6", className)}>
       <TextSizePicker id={`${idPrefix}-text-size`} />
       <ThemePicker id={`${idPrefix}-theme`} />
+      <AccentPicker id={`${idPrefix}-accent`} />
     </div>
   );
 }

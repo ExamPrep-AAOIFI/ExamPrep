@@ -1,21 +1,23 @@
 /*
  * Theme choice: Ivory (the brand's light theme), White (pure white
- * surfaces, same brand colours), Dark, or System (Ivory or Dark, following
- * the device). Saved on the device in localStorage.
+ * surfaces, same brand colours), Dark, Night (warm brown-black with cream
+ * text; a dark theme, so <html> gets both `dark` and `theme-night`), or
+ * System (Ivory or Dark, following the device). Saved on the device in
+ * localStorage.
  *
  * The inline script below runs in <head> before first paint, so the page
  * never flashes the wrong theme. Client components use the helpers.
  */
 
 export const THEME_STORAGE_KEY = "theme";
-export const THEMES = ["ivory", "white", "dark", "system"] as const;
+export const THEMES = ["ivory", "white", "dark", "night", "system"] as const;
 export type Theme = (typeof THEMES)[number];
 
 /** Browser bar colour for each resolved theme (matches --background). */
-const THEME_COLORS = { ivory: "#f6f1e7", white: "#ffffff", dark: "#12241e" };
+const THEME_COLORS = { ivory: "#f6f1e7", white: "#ffffff", dark: "#12241e", night: "#18130e" };
 
 /**
- * Sets the classes on <html> for a choice: `dark`, `theme-white`, the
+ * Sets the classes on <html> for a choice: `dark`, `theme-white`, `theme-night`, the
  * colour scheme, `data-theme` and the browser bar colour. Self-contained,
  * because the inline script embeds its source.
  */
@@ -23,12 +25,14 @@ function applyChoice(choice: string, colors: Record<string, string>): void {
   const d = document.documentElement;
   // Older builds saved "light"; it was the Ivory theme.
   let s = choice === "light" ? "ivory" : choice;
-  if (s !== "ivory" && s !== "white" && s !== "dark") s = "system";
+  if (s !== "ivory" && s !== "white" && s !== "dark" && s !== "night") s = "system";
   const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
   const resolved = s === "system" ? (dark ? "dark" : "ivory") : s;
-  d.classList.toggle("dark", resolved === "dark");
+  const isDark = resolved === "dark" || resolved === "night";
+  d.classList.toggle("dark", isDark);
   d.classList.toggle("theme-white", resolved === "white");
-  d.style.colorScheme = resolved === "dark" ? "dark" : "light";
+  d.classList.toggle("theme-night", resolved === "night");
+  d.style.colorScheme = isDark ? "dark" : "light";
   d.setAttribute("data-theme", s);
   document
     .querySelectorAll('meta[name="theme-color"]')
