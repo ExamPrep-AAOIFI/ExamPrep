@@ -13,16 +13,20 @@ import { DEFAULT_REVIEW_SIZE, REVIEW_SIZES, type ReviewSize } from "@/lib/practi
 import {
   DAILY_GOALS,
   DEFAULT_PROFILE_VISIBILITY,
+  LEARNER_ROLES,
   PROFILE_VISIBILITIES,
   ROLES,
+  STUDY_TIMES,
   type DailyGoal,
   type Goal,
+  type LearnerRole,
   type ProfileVisibility,
   type Role,
+  type StudyTime,
 } from "./profile-types";
 
 export { DAILY_GOALS, GOALS, ROLES } from "./profile-types";
-export type { DailyGoal, Goal, Role } from "./profile-types";
+export type { DailyGoal, Goal, LearnerRole, Role, StudyTime } from "./profile-types";
 
 
 /** Signs a suspended user out, then shows /suspended. */
@@ -56,6 +60,12 @@ export type CurrentUser = {
   country: string | null;
   /** Interface language (Profile → Settings → Language). */
   language: Locale;
+  /** "What brings you to StudyHub?", or null until chosen. */
+  learnerRole: LearnerRole | null;
+  /** When they plan to study, or null. */
+  studyTime: StudyTime | null;
+  /** Finished the welcome steps (or had an account before them). */
+  onboarded: boolean;
   /** False when the profile row is missing (for example, the migration has not been run). */
   hasProfile: boolean;
 };
@@ -132,6 +142,10 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
     showCertificate: profile?.show_certificate === true,
     country: typeof profile?.country === "string" && /^[A-Z]{2}$/.test(profile.country) ? profile.country : null,
     language: isLocale(profile?.language) ? profile.language : DEFAULT_LOCALE,
+    learnerRole: LEARNER_ROLES.includes(profile?.learner_role as LearnerRole) ? (profile?.learner_role as LearnerRole) : null,
+    studyTime: STUDY_TIMES.includes(profile?.study_time as StudyTime) ? (profile?.study_time as StudyTime) : null,
+    // Missing column (migration not run yet) counts as onboarded.
+    onboarded: !profile || !("onboarded_at" in profile) || Boolean(profile.onboarded_at),
     hasProfile: Boolean(profile),
   };
 }

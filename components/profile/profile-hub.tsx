@@ -24,6 +24,7 @@ import {
   UsersRound,
   Languages,
   Settings,
+  Compass,
 } from "lucide-react";
 import { BADGES } from "@/lib/badges/settings";
 import { LOCALE_INFO, t, tn } from "@/lib/i18n";
@@ -268,6 +269,7 @@ export async function ProfileView({ group }: { group?: ProfileGroup }) {
       <PageSection id="help" title={t("profile.sections.help")}>
         <ListGroup>
           <ListRow href={profileRoutes.help} icon={<CircleHelp />} title={t("profile.rows.helpFaq")} details={t("profile.details.helpFaq")} />
+          <ListRow href="/guide" icon={<Compass />} title="A quick tour" details="What StudyHub does, in five short screens" />
           <ListRow href={profileRoutes.contact()} icon={<Mail />} title={t("profile.rows.contact")} details={t("profile.details.contact")} />
           <ListRow
             href={profileRoutes.contact("feature")}

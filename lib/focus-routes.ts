@@ -14,14 +14,17 @@ const PRACTICE = /^\/practice\/(?:review|flashcards|quiz\/[^/]+|mock\/[^/]+)\/?$
 /** A challenge being played: a solo run or a live match (not results). */
 const CHALLENGE = /^\/challenge\/(?:run|match)\/[^/]+\/?$/;
 
+/** First launch: the welcome, the guide and the after-sign-up steps. */
+const FIRST_LAUNCH = /^\/(?:welcome|guide|onboarding)\/?$/;
+
 /** Lesson reading pages: they have their own top and bottom bars. */
 export function hidesBottomNav(pathname: string): boolean {
-  return LESSON.test(pathname) || QUIZ.test(pathname) || TEST.test(pathname) || PRACTICE.test(pathname) || CHALLENGE.test(pathname);
+  return FIRST_LAUNCH.test(pathname) || LESSON.test(pathname) || QUIZ.test(pathname) || TEST.test(pathname) || PRACTICE.test(pathname) || CHALLENGE.test(pathname);
 }
 
 /** Quizzes and practice sessions: never interrupt them with notices. */
 export function holdsUpdates(pathname: string): boolean {
-  return QUIZ.test(pathname) || TEST.test(pathname) || PRACTICE.test(pathname) || CHALLENGE.test(pathname);
+  return FIRST_LAUNCH.test(pathname) || QUIZ.test(pathname) || TEST.test(pathname) || PRACTICE.test(pathname) || CHALLENGE.test(pathname);
 }
 
 /**

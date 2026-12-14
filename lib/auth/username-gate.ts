@@ -19,3 +19,17 @@ export const USERNAME_EXEMPT_PATHS = [
   "/status",
   "/suspended",
 ];
+
+/*
+ * First launch (round 2, Step B). Signed-in users who have not finished the
+ * welcome steps (profiles.onboarded_at) are sent to /onboarding after
+ * choosing a username. Signed-out visitors opening Home for the first time
+ * see /welcome; the WELCOMED_COOKIE remembers that they have.
+ */
+export const ONBOARDING_PATH = "/onboarding";
+export const WELCOME_PATH = "/welcome";
+export const GUIDE_PATH = "/guide";
+export const WELCOMED_COOKIE = "sh-welcomed";
+
+/** Pages a user may open before finishing the welcome steps. */
+export const ONBOARDING_EXEMPT_PATHS = [...USERNAME_EXEMPT_PATHS, ONBOARDING_PATH, WELCOME_PATH, GUIDE_PATH];

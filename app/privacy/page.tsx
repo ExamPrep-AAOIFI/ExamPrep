@@ -10,132 +10,140 @@ export default function PrivacyPage() {
   return (
     <LegalPage title="Privacy" updated="December 2026">
       <p>
-        StudyHub is a study app made by students. We keep only what we need to
-        run it, and we never sell your data.
+        StudyHub is a free study app for AAOIFI&apos;s Shari&apos;ah Standards, made by a small team of students. This page
+        explains what we collect, why, who can see it, and the choices you have. In short: we keep only what the app
+        needs to work, we never sell your data, and we never use it for advertising.
       </p>
 
-      <h2>What we store</h2>
+      <h2>1. What we collect</h2>
+      <p>
+        <strong>Your account.</strong> Your email address and password (stored encrypted by our login provider,
+        Supabase), your name, username, and profile photo and country if you add them.
+      </p>
+      <p>
+        <strong>How you study.</strong> What brings you to StudyHub (studying, working, teaching or curious), your goal
+        (CPSS or learning), your exam date, daily goal, the time of day you plan to study, your daily review size, app
+        language and time zone. You give these during sign-up and can change them in Profile.
+      </p>
+      <p>
+        <strong>Your learning.</strong> Lessons passed; answers and scores in lesson quizzes, practice, daily review,
+        flashcards, standard tests and mock exams; your review schedule; the minutes you study each day; your
+        bookmarks and notes; the badges you earn; and, if you earn it, your completion certificate (its ID, the name
+        printed on it and the date).
+      </p>
+      <p>
+        <strong>Challenges and friends.</strong> Daily challenges, speed rounds, duels and team challenges (questions,
+        answers, points), the teams you create or join, your friends, friend requests and the people you block, and
+        your weekly league points.
+      </p>
+      <p>
+        <strong>When you contact us.</strong> Problems you report (with where in the app), messages you send from
+        Contact us (with the app version and any screenshot you attach), and our replies. Screenshots are kept in
+        private storage.
+      </p>
+      <p>
+        <strong>Notifications.</strong> Your in-app notifications and which announcements you have seen. If you turn on
+        push notifications: for each browser, the push address and keys it gives us and its user agent. Turning them
+        off on a device deletes them.
+      </p>
+      <p>
+        <strong>Admin records.</strong> If an admin suspends an account: when and why. For reviewers and admins: a log
+        of the actions they take in the admin area.
+      </p>
+
+      <h2>2. What stays only on your device</h2>
       <ul>
-        <li>Your email address and password (the password is stored encrypted by our login provider, Supabase).</li>
-        <li>Your name, username and profile photo, if you add one.</li>
-        <li>Your goals: your study goal, exam date, daily goal, daily review size and time zone.</li>
-        <li>Your progress: lessons passed, quiz answers and scores, and the minutes you spend on lessons, quizzes and practice.</li>
+        <li>Your theme and text size.</li>
         <li>
-          Your practice: your review schedule (which questions and flashcards
-          are due, and when), your daily review answers and flashcard
-          ratings, and your practice quiz answers and scores.
+          Lessons you open or download for offline reading. They never go to our servers, they are removed when you
+          sign out, and you can remove them any time from the standard&apos;s page.
+        </li>
+        <li>Study minutes counted while offline, until you are back online and they are added to your progress.</li>
+        <li>Your answers in the welcome screens, until you create an account.</li>
+      </ul>
+
+      <h2>3. Why we use it</h2>
+      <ul>
+        <li>To let you sign in and keep your progress on every device.</li>
+        <li>To build your learning path, study plan, reviews, streak and statistics.</li>
+        <li>To run challenges, the weekly league, friends and your public profile.</li>
+        <li>To send the reminders and notifications you choose.</li>
+        <li>To fix mistakes you report, answer your messages and keep the app safe.</li>
+        <li>To improve the lessons and questions, using totals without names.</li>
+      </ul>
+
+      <h2>4. Who can see what</h2>
+      <ul>
+        <li>
+          <strong>Only you:</strong> your email, goals, progress, answers, notes, bookmarks, review schedule and study
+          time.
         </li>
         <li>
-          Your mock exams: the questions drawn, each answer and flag as you
-          save it, when you started and finished, and your score.
+          <strong>Your public profile</strong> (/u/your-username): photo, name, username, country, badges, current
+          streak and lessons passed, and your certificate only if you choose to show it. By default only your friends
+          see it; you can choose Everyone or Only me in Profile → Privacy. People you block always see it as private.
         </li>
         <li>
-          Your challenges: daily challenges and speed rounds (questions,
-          answers, points), and the duels and team challenges you host, join
-          or are invited to, with your answers and score. The other players
-          in a duel or team challenge see your name, username, photo and
-          score in that challenge. The teams you create or join (name,
-          members, who invited whom); team members see each other&apos;s
-          name, username and photo.
+          <strong>Other players:</strong> in a duel or team challenge, the players see your name, username, photo and
+          score; team members see each other&apos;s name, username and photo.
         </li>
         <li>
-          Your standard tests (questions drawn, answers, score) and the
-          standards you completed. If you earn the completion certificate:
-          its ID, the name printed on it and the completion date. Anyone with
-          its link or ID can check whether it is valid and see that name and
-          date, nothing else.
+          <strong>The weekly league:</strong> other students see your name, username, photo, country flag and points,
+          unless you choose &ldquo;Hide me from the league&rdquo;.
         </li>
         <li>
-          Your badges and when you earned them. Your friends, friend requests
-          (sent, accepted or declined) and the people you blocked.
+          <strong>Certificate checks:</strong> anyone with its link or ID sees only whether it is valid, the name on it
+          and the date.
         </li>
         <li>
-          Your public profile (/u/your-username): your photo, name, username,
-          country (if you chose one), badges, current streak and lessons
-          passed, and your certificate only if you choose to show it. By
-          default only your friends see it; you can change this to Everyone
-          or Only me in Profile → Privacy. People you block always see it as
-          private.
-        </li>
-        <li>
-          The weekly league: your points are worked out from your challenges.
-          Other students see your name, username, photo, country flag (if
-          you chose a country) and points on the leaderboard (and among last week&apos;s top 3), unless you choose
-          &ldquo;Hide me from the league&rdquo; in Profile.
-        </li>
-        <li>
-          Push notifications, only if you turn them on: for each browser, the
-          push address and keys the browser gives us, and its user agent. We
-          use them only to send the notifications you chose in Profile →
-          Notifications, through your browser&apos;s push service (for
-          example Google, Mozilla or Apple). Turning them off on a device
-          deletes them.
-        </li>
-        <li>
-          Your country, only if you choose one in Edit profile (shown as a
-          flag), and the app language you choose in Profile → Language.
-        </li>
-        <li>Your bookmarks and notes.</li>
-        <li>Problems you report to us, with where in the app you reported them.</li>
-        <li>
-          Messages you send us from Contact us (topic, subject, message, the
-          app version, and a screenshot if you attach one), and our replies.
-          Screenshots are kept in private storage.
-        </li>
-        <li>Your notifications, and which announcements you have already seen.</li>
-        <li>
-          If an admin suspends your account: when and why. For reviewers and
-          admins: a log of the actions they take in the admin area.
+          <strong>The StudyHub team:</strong> reviewers and admins read the reports and messages you send. Admins can
+          see your email, username, role, sign-up date, last activity and lessons passed, to run the app and keep it
+          safe, and totals such as daily activity and how often each question is answered correctly. Admin downloads
+          of this information are logged.
         </li>
       </ul>
 
-      <h2>Why</h2>
+      <h2>5. Services we rely on</h2>
+      <p>
+        Supabase (database, sign-in and file storage) and Vercel (hosting) process data on our behalf. Push
+        notifications pass through your browser&apos;s push service (for example Google, Mozilla or Apple). We share
+        your data with no one else.
+      </p>
+
+      <h2>6. How long we keep it</h2>
+      <p>
+        We keep your data while your account exists. When you delete your account, your profile, photo, progress,
+        practice, mock exam and challenge history, notes, bookmarks, reports, messages and screenshots are deleted
+        straight away. This cannot be undone.
+      </p>
+
+      <h2>7. Your choices and rights</h2>
       <ul>
-        <li>To let you log in and keep your progress across devices.</li>
-        <li>To show your streak, stats and learning path.</li>
-        <li>To fix mistakes you report, and tell you when we have.</li>
-        <li>To answer your messages and requests.</li>
+        <li>
+          See and download everything we store about you, or delete your account, in{" "}
+          <Link href="/profile/account">Profile → Account</Link>.
+        </li>
+        <li>Correct your details in Profile at any time.</li>
+        <li>Choose who sees your profile, hide from the league, and turn notifications on or off.</li>
+        <li>Ask us anything about your data at the address below.</li>
       </ul>
+
+      <h2>8. Security</h2>
       <p>
-        Your profile, progress and notes are private: other students cannot see
-        them. Reviewers and admins can read the reports and messages you send
-        (with your username, and any screenshot), so they can check, fix and
-        answer them. Admins can see your email,
-        username, role, sign-up date, last activity and how many lessons you
-        have passed, to run the app and keep it safe. Admins also see totals
-        (such as how many people studied each day) and how often each quiz
-        question is answered correctly, without names, to improve the
-        content; they can download these details, including your quiz
-        results, as a file, and every download is logged. Your username may be shown to others in future features, such as
-        challenges. Your theme and text size are saved only on your device.
-      </p>
-      <p>
-        <strong>Offline reading.</strong> Lessons you open or download are saved
-        on your own device, never on our servers, so you can read them without
-        internet. They are removed when you sign out, and you can remove them
-        any time from the standard&apos;s page. Study minutes counted while
-        offline wait on your device and are added to your progress once you are
-        back online.
+        Data travels encrypted (HTTPS). Each person can reach only their own records, enforced in the database
+        itself, and our secret keys never reach your browser. No system is perfect: please use a strong, unique
+        password.
       </p>
 
-      <h2>Who we share it with</h2>
+      <h2>9. Changes to this page</h2>
       <p>
-        No one, except the services that run the app: Supabase (database,
-        login and file storage) and Vercel (hosting). We never sell your data
-        or use it for advertising.
+        When we start storing something new, we update this page first and change the date at the top. For important
+        changes we also tell you in the app.
       </p>
 
-      <h2>Download or delete your data</h2>
+      <h2>10. Contact</h2>
       <p>
-        In <Link href="/profile/account">Profile → Account → My data</Link> you can download all
-        your data as a file, or delete your account. Deleting your account
-        removes your profile, photo, progress, practice, mock exam and challenge history, notes, bookmarks, reports,
-        messages and screenshots straight away, and it cannot be undone.
-      </p>
-
-      <h2>Questions</h2>
-      <p>
-        Write to us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+        Questions or requests: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </p>
     </LegalPage>
   );

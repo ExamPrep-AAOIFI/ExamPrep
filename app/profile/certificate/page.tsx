@@ -19,6 +19,7 @@ import { routes } from "@/lib/content/routes";
 import { readStandardAccess } from "@/lib/learning/standard-access";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
+import { CelebrateOnce } from "@/components/celebrate/celebrate-once";
 
 export const metadata: Metadata = { title: "Certificate" };
 
@@ -50,6 +51,7 @@ async function Certificate() {
   if (certificate) {
     return (
       <div className="grid gap-6">
+        <CelebrateOnce id={`certificate:${certificate.id}`} title="Your certificate is ready" line="Every standard, completed. MashaAllah." />
         <CertificateCard
           id={certificate.id}
           name={certificate.name}
