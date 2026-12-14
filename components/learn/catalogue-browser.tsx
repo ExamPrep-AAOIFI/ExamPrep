@@ -1,6 +1,6 @@
 "use client";
 
-import { Lock, Search, SearchX, X } from "lucide-react";
+import { ChevronDown, Info, Lock, Search, SearchX, X } from "lucide-react";
 import { useDeferredValue, useMemo, useRef, useState } from "react";
 
 import { Arabic } from "@/components/study/arabic";
@@ -11,12 +11,11 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { ListGroup, ListRow } from "@/components/ui/list-row";
+import { IconTile, ListGroup, ListRow } from "@/components/ui/list-row";
 import {
   STANDARD_STATUS_LABELS,
   type StandardStatus,
 } from "@/lib/learning/types";
-import { SegmentedControl } from "@/components/ui/segmented-control";
 import { cn } from "@/lib/utils";
 
 import { useAppMode } from "../mode/use-app-mode";
@@ -84,11 +83,23 @@ export function CatalogueBrowser({
 }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
-  // Normal mode: all 61 in AAOIFI number order. CPSS mode: the pathway's
-  // themed modules first, with a switch back to number order.
+  // One layout per mode: normal mode lists all 61 in AAOIFI number order;
+  // CPSS mode groups them into the pathway's themed modules.
   const mode = useAppMode();
-  const [viewChoice, setView] = useState<"number" | "pathway" | null>(null);
-  const view = mode === "cpss" ? (viewChoice ?? "pathway") : "number";
+  const view = mode === "cpss" ? "pathway" : "number";
+  // Modules start open when they hold a standard you can study now.
+  const [expanded, setExpanded] = useState<Set<number>>(
+    () => new Set(items.filter((i) => i.href && i.module).map((i) => i.module!.index)),
+  );
+  // "Why modules?" is shown only when asked for.
+  const [why, setWhy] = useState(false);
+  const toggle = (index: number) =>
+    setExpanded((prev) => {
+      const next = new Set(prev);
+      if (next.has(index)) next.delete(index);
+      else next.add(index);
+      return next;
+    });
   const [open, setOpen] = useState<CatalogueItem | null>(null);
   const deferred = useDeferredValue(query);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -186,24 +197,6 @@ export function CatalogueBrowser({
 
   return (
     <div className="space-y-4">
-      {mode === "cpss" ? (
-        <SegmentedControl
-          label="How to list the standards"
-          options={[
-            { value: "number", label: "By number" },
-            { value: "pathway", label: "CPSS pathway" },
-          ]}
-          value={view}
-          onChange={setView}
-        />
-      ) : null}
-      {view === "pathway" ? (
-        <p className="-mt-2 text-sm text-muted-foreground">
-          Your CPSS pathway: the standards in 11 themed modules, foundations
-          first. Each opens once you pass the one before.
-        </p>
-      ) : null}
-
       <div className="relative">
         <Search
           aria-hidden
@@ -266,61 +259,89 @@ export function CatalogueBrowser({
         ))}
       </div>
 
-      <p aria-live="polite" className="px-1 text-sm text-muted-foreground">
+      <div className="flex min-h-11 items-center justify-between gap-3 px-1">
+        <p aria-live="polite" className="text-sm text-muted-foreground">
         {shown.length} {shown.length === 1 ? "standard" : "standards"}
         {(filter === "in_progress" || filter === "completed") &&
         signedIn === false
           ? " · log in to see your progress"
           : ""}
-      </p>
+        </p>
+        {view === "pathway" && grouped ? (
+          <button
+            type="button"
+            aria-expanded={why}
+            aria-controls="why-modules"
+            onClick={() => setWhy((w) => !w)}
+            className="-mr-2 inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-2 text-sm font-medium text-primary hover:underline"
+          >
+            <Info aria-hidden className="size-4" />
+            Why modules?
+          </button>
+        ) : null}
+      </div>
+      {view === "pathway" && grouped && why ? (
+        <p
+          id="why-modules"
+          className="surface px-4 py-3 text-sm leading-relaxed text-muted-foreground"
+        >
+          The CPSS pathway puts the 61 standards into 11 themed modules,
+          foundations first, so each one builds on what you learned before. A
+          standard opens once you pass the one before it.
+        </p>
+      ) : null}
 
       {shown.length > 0 ? (
         grouped ? (
-          <div className="grid gap-8">
-            <nav aria-label="Modules">
-              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-                {groups.map((group) => {
-                  const openCount = group.items.filter((i) => i.href).length;
-                  return (
-                    <li key={group.title}>
-                      <a
-                        href={`#module-${group.index}`}
-                        className="surface flex aspect-square h-full flex-col justify-between p-4 transition-colors hover:border-primary/40 hover:bg-secondary/40"
-                      >
-                        <span className="font-serif text-[2rem] leading-none text-heading tabular-nums">
-                          {group.index}
+          <div className="grid gap-3">
+            {groups.map((group) => {
+              const openCount = group.items.filter((i) => i.href).length;
+              const isOpen = filter !== "all" || expanded.has(group.index);
+              const panel = `module-${group.index}`;
+              return (
+                <section key={group.title} className="surface overflow-hidden">
+                  <h2 className="font-sans">
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={panel}
+                      onClick={() => toggle(group.index)}
+                      className="flex min-h-16 w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-secondary/40"
+                    >
+                      <IconTile tone={openCount ? "gold" : "muted"} className="font-serif text-base">
+                        {group.index}
+                      </IconTile>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-[0.9375rem] leading-snug font-medium text-heading">
+                          {group.title}
                         </span>
-                        <span>
-                          <span className="line-clamp-3 block text-sm leading-snug font-medium text-heading">
-                            {group.title}
-                          </span>
-                          <span className="mt-1 block text-xs text-muted-foreground">
-                            {group.items.length} {group.items.length === 1 ? "standard" : "standards"}
-                            {openCount ? ` · ${openCount} open` : ""}
-                          </span>
+                        <span className="mt-0.5 block text-sm font-normal text-muted-foreground">
+                          Module {group.index} · {group.items.length}{" "}
+                          {group.items.length === 1 ? "standard" : "standards"}
+                          {openCount ? ` · ${openCount} open` : ""}
                         </span>
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
-            {groups.map((group) => (
-              <section
-                key={group.title}
-                aria-labelledby={`module-${group.index}`}
-              >
-                <h2
-                  id={`module-${group.index}`}
-                  className="mb-3 scroll-mt-20 px-1 font-sans text-sm font-semibold text-muted-foreground"
-                >
-                  Module {group.index} · {group.title}
-                </h2>
-                <ListGroup label={group.title}>
-                  {group.items.map(renderRow)}
-                </ListGroup>
-              </section>
-            ))}
+                      </span>
+                      <ChevronDown
+                        aria-hidden
+                        className={cn(
+                          "size-5 shrink-0 text-muted-foreground transition-transform duration-200",
+                          isOpen && "rotate-180",
+                        )}
+                      />
+                    </button>
+                  </h2>
+                  {isOpen ? (
+                    <ul
+                      id={panel}
+                      aria-label={group.title}
+                      className="divide-y divide-hairline border-t border-hairline"
+                    >
+                      {group.items.map(renderRow)}
+                    </ul>
+                  ) : null}
+                </section>
+              );
+            })}
           </div>
         ) : (
           <ListGroup label="Standards">
