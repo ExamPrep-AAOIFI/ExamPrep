@@ -61,6 +61,11 @@ export async function GET() {
     .select("*")
     .or(`requester_id.eq.${user.id},addressee_id.eq.${user.id}`);
   tables.friendships = friendships.error ? { error: "Not available" } : friendships.data;
+  const partners = await supabase
+    .from("study_partners")
+    .select("*")
+    .or(`requester_id.eq.${user.id},addressee_id.eq.${user.id}`);
+  tables.study_partners = partners.error ? { error: "Not available" } : partners.data;
 
   const body = {
     exported_at: new Date().toISOString(),

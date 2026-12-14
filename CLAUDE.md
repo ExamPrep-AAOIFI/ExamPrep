@@ -161,8 +161,9 @@ Code:
   and quiz pages) counts seconds while the tab is visible and calls
   `recordActivity` every 60. It writes `daily_activity` with the admin client
   through `record_activity_minute`, which adds at most 1 minute per 55
-  seconds. The day is in the user's `time_zone`. A day counts towards the
-  streak when its minutes reach that day's goal. Date and streak helpers are
+  seconds. The day is in the user's `time_zone`. Kinder streaks: any study
+  (`STREAK_MIN_MINUTES`) keeps the streak; the daily goal is a separate
+  target (`goalMetToday`). Date and streak helpers are
   in `lib/profile/dates.ts`.
 - Bookmarks and notes: `lesson_bookmarks` and `lesson_notes` (one note per
   card), keyed by standard, lesson and the card's `key` (see Study content).
@@ -210,7 +211,7 @@ Code:
   Profile → My reports (`/profile/reports`) lists them.
 - Notifications: `notifications` rows are added only by database triggers
   (a report becoming `fixed` or `rejected`, challenge invites and results)
-  and, for the two cron reminders, by `add_reminder_notification()`
+  and, for reminders, the weekly recap and study partners, by `add_reminder_notification()`
   (service role only). Users read theirs and may set
   only `read_at`. `components/notification-bell.tsx` in the header (the header row is full width, so the bell sits at the right edge);
   `/notifications` (protected) marks them read when opened and fires
@@ -743,9 +744,12 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   for permission only after "Turn on notifications"; on iPhone/iPad it
   first explains adding StudyHub to the home screen.
 - Cron (vercel.json, behind `isCronRequest()`): `/api/cron/daily-ready`
-  (00:02 Malaysia time: saves last week's winners, "daily challenge ready")
-  and `/api/cron/streak-reminder` (20:07 Malaysia time: students below
-  today's goal in their own time zone). Both in `lib/push/reminders.ts`.
+  (00:02 Malaysia time: saves last week's winners, "daily challenge ready",
+  CPSS registration reminders and, on Mondays, the weekly recap) and
+  `/api/cron/study-reminder?utc=H` (24 daily jobs, one per UTC hour, since
+  Hobby allows only daily jobs: `runStudyReminder` reminds students at
+  their study time, `STUDY_TIME_HOURS` in `lib/push/settings.ts`, in their
+  own time zone, when today's goal isn't met). All in `lib/push/reminders.ts`.
 
 ## Standard tests and the certificate
 
@@ -920,6 +924,30 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   (`startDailyReview(…, "mistakes")`, graded by the daily review code). A
   wrong answer puts a question in box 1, so two right answers in a row take
   it out. Only study and exam questions: challenges never add to it.
+
+## Keeping learners coming back (Step D)
+
+- Migration `20270102000000_retention.sql`: `push_partner` and
+  `push_weekly_recap` switches, `study_partners` (server writes; each person
+  reads their rows) and more types for `add_reminder_notification()`
+  (`weekly_recap`, `partner_request`, `partner_accepted`, `partner_nudge`).
+- Kinder streaks and "30 Days with the Standards": `summariseStreaks`
+  counts any day with study; `journeyOf()` / `gapBeforeToday()`
+  (`lib/retention/journey.ts`, numbers in `lib/progress/settings.ts`) give
+  the 30-day journey (study days, so a missed day only adds a day;
+  milestones 7, 14, 30) and the gap for "Welcome back". Home shows
+  `JourneyCard` and, after `WELCOME_BACK_AFTER_DAYS` away,
+  `WelcomeBackCard` (the last lesson's key points as a 3-minute refresher).
+- Study partner (`lib/partners/`, `/profile/partner`, Server Functions in
+  `app/profile/partner/actions.ts`): one friend at a time; each sees the
+  other's last 7 days and streak, and may nudge once every
+  `NUDGE_EVERY_HOURS`. A partnership ends by itself when the friendship
+  ends or either blocks the other. Home shows a row when there is one.
+- Weekly recap (`/recap`, `lib/recap/data.ts`): last Monday–Sunday in the
+  student's time zone (minutes, days, quizzes, lessons passed, mistakes
+  mastered = questions that reached box 3 that week) and what's next from
+  the plan or the path. The Monday notification links there.
+- Nothing is ever locked for being inactive.
 
 ## Exam rules
 

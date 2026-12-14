@@ -1,10 +1,12 @@
-import { BookOpen, CalendarRange, ChartColumn, Library, Trophy } from "lucide-react";
+import { BookOpen, CalendarRange, ChartColumn, HeartHandshake, Library, Trophy } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 
 import { AccountDeletedNotice } from "@/components/account-deleted-notice";
 import { TodayCard } from "@/components/home/today-card";
 import { ExamCountdown } from "@/components/profile/exam-countdown";
+import { JourneyCard } from "@/components/retention/journey-card";
+import { WelcomeBackCard } from "@/components/retention/welcome-back-card";
 import { Button } from "@/components/ui/button";
 import { ListGroup, ListRow } from "@/components/ui/list-row";
 import { PageSection, PageShell } from "@/components/ui/page";
@@ -21,6 +23,10 @@ import { countDue } from "@/lib/practice/review";
 import { practiceRoutes } from "@/lib/practice/routes";
 import { todayIn } from "@/lib/profile/dates";
 import { getStreak } from "@/lib/profile/data";
+import { partnerState } from "@/lib/partners/data";
+import { profileRoutes } from "@/lib/profile/routes";
+import { gapBeforeToday, journeyOf } from "@/lib/retention/journey";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
 /*
@@ -72,6 +78,9 @@ async function SignedInHome({ user }: { user: CurrentUser }) {
     countDue(db, user.id, today).catch(() => null),
   ]);
   const name = firstName(user);
+  const journey = journeyOf(streak.activeDays, today);
+  const gap = gapBeforeToday(streak.activeDays, today);
+  const last = gap !== null ? await lastLesson(db, user.id) : null;
 
   return (
     <>
@@ -79,11 +88,21 @@ async function SignedInHome({ user }: { user: CurrentUser }) {
         Assalamu alaikum{name ? `, ${name}` : ""}
       </h1>
       <p className="mt-2 text-[0.9375rem] text-muted-foreground">
-        {streak.metToday ? "You've met today's goal. Well done." : "A few minutes today keeps your streak going."}
+        {streak.goalMetToday ? "You've met today's goal. Well done." : streak.metToday ? "Your streak is safe today. Keep going for your goal." : "Even a few minutes today keeps your streak going."}
       </p>
 
       {user.goal === "cpss" && user.examDate ? (
         <ExamCountdown examDate={user.examDate} today={today} className="mt-8" />
+      ) : null}
+
+      {last ? (
+        <div className="mt-8">
+          <WelcomeBackCard
+            title={last.title}
+            refresherHref={routes.lessonKeyPoints(last.slug, last.position)}
+            lessonHref={routes.lesson(last.slug, last.position)}
+          />
+        </div>
       ) : null}
 
       {user.goal === "cpss" ? <PlanRow user={user} today={today} db={db} /> : null}
@@ -101,8 +120,58 @@ async function SignedInHome({ user }: { user: CurrentUser }) {
         />
       </PageSection>
 
+      {journey.show ? (
+        <div className="mt-4">
+          <JourneyCard journey={journey} />
+        </div>
+      ) : null}
+
+      <PartnerRow userId={user.id} />
+
       <OverallSection overview={overview} />
     </>
+  );
+}
+
+/** The lesson the student touched last (for "Welcome back"), if it is still published. */
+async function lastLesson(db: Awaited<ReturnType<typeof createClient>>, userId: string) {
+  const { data } = await db
+    .from("lesson_progress")
+    .select("standard, lesson, updated_at")
+    .eq("user_id", userId)
+    .order("updated_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (!data) return null;
+  const lesson = getLessons(String(data.standard))[Number(data.lesson) - 1];
+  return lesson ? { slug: String(data.standard), position: Number(data.lesson), title: lesson.title } : null;
+}
+
+/** Study partner: their week at a glance, or nothing when there is no partner. */
+async function PartnerRow({ userId }: { userId: string }) {
+  const admin = createAdminClient();
+  if (!admin) return null;
+  let state;
+  try {
+    state = await partnerState(admin, userId);
+  } catch {
+    return null;
+  }
+  if (state.kind === "none" || state.kind === "outgoing") return null;
+  const details =
+    state.kind === "incoming"
+      ? "Asked to be your study partner"
+      : `Studied on ${state.theirs.studiedDays} of the last 7 days · ${state.theirs.streak}-day streak`;
+  return (
+    <ListGroup className="mt-4">
+      <ListRow
+        href={profileRoutes.partner}
+        icon={<HeartHandshake />}
+        tone={state.kind === "incoming" ? "gold" : "soft"}
+        title={`Study partner: ${state.person.name}`}
+        details={details}
+      />
+    </ListGroup>
   );
 }
 

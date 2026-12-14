@@ -40,8 +40,8 @@ export type BadgeRule = {
 export const BADGES: readonly BadgeRule[] = [
   { id: "first_lesson", name: "First lesson passed", description: "Pass your first lesson quiz.", icon: GraduationCap, fact: "lessons_passed", min: 1 },
   { id: "perfect_score", name: "Perfect score", description: "Score 100% on a lesson quiz, practice quiz or standard test.", icon: Sparkles, fact: "perfect_scores", min: 1 },
-  { id: "streak_7", name: "7-day streak", description: "Reach your daily goal 7 days in a row.", icon: Flame, fact: "best_streak", min: 7 },
-  { id: "streak_30", name: "30-day streak", description: "Reach your daily goal 30 days in a row.", icon: Mountain, fact: "best_streak", min: 30 },
+  { id: "streak_7", name: "7-day streak", description: "Study 7 days in a row.", icon: Flame, fact: "best_streak", min: 7 },
+  { id: "streak_30", name: "30-day streak", description: "Study 30 days in a row.", icon: Mountain, fact: "best_streak", min: 30 },
   { id: "standard_completed", name: "Standard completed", description: "Pass a standard test.", icon: Award, fact: "standards_completed", min: 1 },
   { id: "review_100", name: "100 review cards", description: "Answer 100 daily review questions or cards.", icon: Layers, fact: "review_answers", min: 100 },
   { id: "first_duel_win", name: "First duel win", description: "Win a live duel.", icon: Swords, fact: "duel_wins", min: 1 },

@@ -15,6 +15,7 @@ export const profileRoutes = {
   league: "/profile/league",
   badges: "/profile/badges",
   friends: "/profile/friends",
+  partner: "/profile/partner",
   privacy: "/profile/privacy",
   language: "/profile/language",
   /** A student's public profile. */

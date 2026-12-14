@@ -76,6 +76,7 @@ export const en = {
       reports: "My reports",
       badges: "Badges",
       friends: "Friends",
+      partner: "Study partner",
       publicProfile: "My public profile",
       admin: "Admin",
       appearance: "Appearance",
