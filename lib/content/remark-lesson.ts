@@ -11,6 +11,7 @@ import type {
 } from "mdast";
 
 import { CARD_MARKER, parseCheckpoint, toCardType } from "./cards";
+import { parseDiagram } from "./diagram";
 import { headingIds, headingShift } from "./markdown";
 
 export const CALLOUT_TYPES = [
@@ -49,7 +50,9 @@ export function remarkLesson() {
     for (const node of tree.children) {
       if (node.type === "heading") headings.push(node);
       if (node.type === "blockquote") transformCallout(node);
-      if (node.type === "code" && node.lang === "checkpoint") {
+      if (node.type === "code" && node.lang === "diagram") {
+        transformDiagram(node);
+      } else if (node.type === "code" && node.lang === "checkpoint") {
         transformCheckpoint(node);
       }
     }
@@ -109,6 +112,17 @@ function transformCheckpoint(node: Code) {
   replacement.data = {
     hName: "div",
     hProperties: { dataCheckpoint: data ? JSON.stringify(data) : "invalid" },
+  };
+}
+
+function transformDiagram(node: Code) {
+  const data = parseDiagram(node.value);
+  const replacement = node as unknown as Blockquote;
+  replacement.type = "blockquote";
+  replacement.children = [];
+  replacement.data = {
+    hName: "div",
+    hProperties: { dataDiagram: data ? JSON.stringify(data) : "invalid" },
   };
 }
 

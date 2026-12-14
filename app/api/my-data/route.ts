@@ -16,6 +16,7 @@ const TABLES = [
   ["daily_activity", "user_id"],
   ["lesson_bookmarks", "user_id"],
   ["lesson_notes", "user_id"],
+  ["lesson_highlights", "user_id"],
   ["reports", "user_id"],
   ["notifications", "user_id"],
   ["announcement_reads", "user_id"],

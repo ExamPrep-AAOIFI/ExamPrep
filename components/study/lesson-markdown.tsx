@@ -2,6 +2,7 @@ import Markdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 
 import { toCardType, type CheckpointData } from "@/lib/content/cards";
+import type { DiagramData } from "@/lib/content/diagram";
 import {
   CALLOUT_TYPES,
   remarkLesson,
@@ -12,6 +13,7 @@ import { cn } from "@/lib/utils";
 import { Callout } from "./callout";
 import { LessonCard } from "./card-deck";
 import { Checkpoint } from "./checkpoint";
+import { Diagram } from "./diagram";
 
 function textOf(children: React.ReactNode): string {
   if (typeof children === "string") return children;
@@ -166,6 +168,16 @@ const components: Components = {
   div({ node, children, ...props }) {
     void node;
     const p = props as Record<string, unknown>;
+    const diagram = p["data-diagram"] as string | undefined;
+    if (diagram !== undefined) {
+      let data: DiagramData | null = null;
+      try {
+        data = diagram === "invalid" ? null : (JSON.parse(diagram) as DiagramData);
+      } catch {
+        data = null;
+      }
+      return <Diagram data={data} />;
+    }
     const raw = p["data-checkpoint"] as string | undefined;
     if (raw === undefined) return <div {...props}>{children}</div>;
     let data: CheckpointData | null = null;

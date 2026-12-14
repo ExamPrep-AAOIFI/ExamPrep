@@ -94,6 +94,33 @@ options:
 explanation: "..."
 ```
 
+Add `type:` for other kinds (the default is multiple choice, as above):
+
+| `type` | Fields |
+| --- | --- |
+| `scenario` | `scenario:` (a short case shown above), then `question` and `options` as above |
+| `true_false` | `question` (a statement) and `answer: true` or `false` |
+| `fill_blank` | `question` with `___` where the blank goes, and `options` (the words to choose from) |
+| `matching` | `question` and 2–6 `pairs`, each with `left` and `right` |
+| `short_answer` | `question` and `model_answer`: the student writes theirs, then compares; nothing is marked or saved |
+
+Several checkpoints may sit in one checkpoint card. Add new ones to an existing checkpoint card rather than a new card, so card numbers (and the bookmarks on them) don't shift.
+
+### Diagrams
+
+A fenced ```` ```diagram ```` YAML block inside a content card, drawn in the app's own style (it follows the theme). Use them only where they explain better than text.
+
+```yaml
+type: flow            # steps in order (2–7)
+title: "One sitting, start to finish"
+steps:
+  - label: "Agree the rate"
+    note: "e.g. RM 4.70 for USD 1"
+caption: "... (SS 1, clause 2/1/1)"
+```
+
+`type: compare` takes 2–3 `columns`, each with `title`, `tone` (`valid`, `invalid`, `info` or `gold`) and `items`.
+
 Checkpoints are ungraded practice inside the lesson: the student picks an option and sees the explanation. Because they are not graded, their answers may be sent to the browser. Quiz questions in `questions/` must never be.
 
 Every lesson follows the AAOIFI standard's order: every section and clause, including sub-items, appears in sequence. `estimated_minutes` in the front matter is the suggested time.

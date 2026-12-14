@@ -83,7 +83,7 @@ export function LessonTopBar({
           </div>
           <div className="px-2">{tabs}</div>
         </div>
-        {deck?.mode === "cards" ? <CardProgress /> : null}
+        {deck && deck.mode !== "page" ? <CardProgress /> : null}
         {deck?.mode === "page" && articleId ? <ReadingProgress targetId={articleId} /> : null}
         {toc.length > 0 ? (
           <CollapsibleContent className="absolute inset-x-0 top-full overflow-hidden border-b border-border/70 bg-background shadow-soft data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 lg:hidden">

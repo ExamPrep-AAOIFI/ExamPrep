@@ -146,6 +146,19 @@ An Institution may protect itself against a currency falling by arranging **two 
 3. Separately, the partner lends the Malaysian bank **USD 1 million** as qarḍ.
 4. At maturity, each repays **exactly** what it borrowed, **in the same currency**: RM 4.7 million back, USD 1 million back.
 
+```diagram
+type: flow
+title: Back-to-back loans at a glance
+steps:
+  - label: Bank A lends RM
+    note: "RM 4.7 million, interest free"
+  - label: Bank B lends USD
+    note: "USD 1 million, a separate loan"
+  - label: Each repays the same
+    note: "RM back in RM, USD back in USD, nothing extra"
+caption: "The rate can move freely in between: neither loan changes (SS 1, clause 2/4/1)."
+```
+
 **Why it removes the risk.** Each bank gets the currency it needs **now**, so it never has to buy it later at an unknown rate. And because each loan is repaid in its own currency and amount, a change in the exchange rate affects neither loan.
 
 **Two conditions, and why:**

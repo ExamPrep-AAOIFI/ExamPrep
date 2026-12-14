@@ -164,6 +164,19 @@ Both sides must **receive what is due to them before they separate**. The deal i
 > [!plain] Parting (tafarruq, تفرّق)
 > The end of the contract session: the parties leave the counter, end the call, or close the exchange.
 
+```diagram
+type: flow
+title: One sitting, start to finish
+steps:
+  - label: Agree the rate
+    note: "e.g. RM 4.70 for USD 1"
+  - label: Both sides receive
+    note: "Each party takes its amount, by hand or by instant credit"
+  - label: Then part
+    note: "Only now may the session end"
+caption: "If anyone parts while still waiting for their amount, the exchange is not valid (SS 1, clause 2/1/1)."
+```
+
 "Receiving" (qabḍ, قبض) can happen in two ways:
 
 - **actual possession** (qabḍ ḥaqīqī, قبض حقيقي): the money is physically handed over, such as cash at a counter
@@ -187,6 +200,25 @@ When both sides are in the **same currency**, the amounts must be **exactly equa
 
 **Why?** Any difference between two amounts of the same currency is a pure excess: one party gets more money for the same money. That is riba al-faḍl. Different currencies are different kinds, so there the rate is free (see the comparison table later in this lesson).
 
+```diagram
+type: compare
+title: Equal amounts or a free rate?
+columns:
+  - title: Same currency
+    tone: gold
+    items:
+      - "RM for RM, USD for USD"
+      - "Amounts must be exactly equal"
+      - "Any difference is riba al-faḍl"
+  - title: Different currencies
+    tone: valid
+    items:
+      - "RM for USD, USD for EUR"
+      - "Any rate the parties agree"
+      - "Still hand to hand, before parting"
+caption: "In both cases Condition 1 applies: each side receives its amount before the parties part (SS 1, clauses 2/1/1 and 2/1/2)."
+```
+
 > [!valid]
 > An **RM 50 note** exchanged for **RM 50 in coins**.
 
@@ -209,6 +241,34 @@ options:
   - text: "Yes, but only if the RM and USD amounts are equal"
     correct: false
 explanation: "Possession may be actual or constructive (clause 2/1/1). The last option is wrong because the currencies differ, so the amounts need not be equal."
+```
+
+```checkpoint
+type: fill_blank
+question: "When RM notes are exchanged for RM coins, the two amounts must be ___."
+options:
+  - text: "exactly equal"
+    correct: true
+  - text: "within a 2% fee"
+    correct: false
+  - text: "set by the money changer"
+    correct: false
+explanation: "Same currency, same kind: any difference is an excess, which is riba al-faḍl (clause 2/1/2). A fee is allowed only for a real, separate service."
+```
+
+```checkpoint
+type: matching
+question: "Match each term to its meaning."
+pairs:
+  - left: "Qabḍ ḥaqīqī"
+    right: "Cash handed over in person"
+  - left: "Qabḍ ḥukmī"
+    right: "An instant credit you can use at once"
+  - left: "Tafarruq"
+    right: "The end of the contract session"
+  - left: "Countervalues"
+    right: "The two amounts being exchanged"
+explanation: "These four terms come back in every lesson of SS 1."
 ```
 
 <!-- card: content -->
