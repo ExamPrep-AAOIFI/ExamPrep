@@ -3,9 +3,18 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-import { ContentsView, ContentsWithProgress } from "@/components/learn/standard-contents";
-import { StandardPath, StandardPathView } from "@/components/learning/standard-path";
-import { StandardTestSection, StandardTestView } from "@/components/learning/standard-test-section";
+import {
+  ContentsView,
+  ContentsWithProgress,
+} from "@/components/learn/standard-contents";
+import {
+  StandardPath,
+  StandardPathView,
+} from "@/components/learning/standard-path";
+import {
+  StandardTestSection,
+  StandardTestView,
+} from "@/components/learning/standard-test-section";
 import { Arabic } from "@/components/study/arabic";
 import { BackLink } from "@/components/study/back-link";
 import { standardDetails } from "@/components/study/standard-card";
@@ -23,6 +32,7 @@ import { atLeastOne } from "@/lib/content/lesson-page";
 import { routes } from "@/lib/content/routes";
 import { checkQuestionBanks } from "@/lib/learning/questions";
 import { OfflineDownload } from "@/components/offline/offline-download";
+import { StandardTabs } from "@/components/learn/standard-tabs";
 
 export function generateStaticParams() {
   return atLeastOne(
@@ -63,9 +73,13 @@ export default async function StandardPage({
           {standard.title}
         </h1>
         {standard.arabicTitle ? (
-          <Arabic className="mt-1 block text-left text-lg text-muted-foreground">{standard.arabicTitle}</Arabic>
+          <Arabic className="mt-1 block text-left text-lg text-muted-foreground">
+            {standard.arabicTitle}
+          </Arabic>
         ) : null}
-        <p className="mt-1.5 text-sm text-muted-foreground">{standardDetails(slug, true)}</p>
+        <p className="mt-1.5 text-sm text-muted-foreground">
+          {standardDetails(slug, true)}
+        </p>
       </div>
     </div>
   );
@@ -73,60 +87,109 @@ export default async function StandardPage({
   return (
     <PageShell>
       <BackLink href="/learn">Learn</BackLink>
-      <div className="mt-3">
-        {/* Progress and statuses are per student, so they stream in. */}
-        <Suspense fallback={<StandardPathView slug={slug} lessons={lessons} header={header} loading />}>
-          <StandardPath slug={slug} lessons={lessons} header={header} />
-        </Suspense>
-      </div>
+      <StandardTabs
+        tabs={[
+          {
+            id: "lessons",
+            label: "Lessons",
+            panel: (
+              <>
+                <div className="mt-3">
+                  {/* Progress and statuses are per student, so they stream in. */}
+                  <Suspense
+                    fallback={
+                      <StandardPathView
+                        slug={slug}
+                        lessons={lessons}
+                        header={header}
+                        loading
+                      />
+                    }
+                  >
+                    <StandardPath
+                      slug={slug}
+                      lessons={lessons}
+                      header={header}
+                    />
+                  </Suspense>
+                </div>
 
-      <Suspense fallback={<StandardTestView slug={slug} total={lessons.length} />}>
-        <StandardTestSection slug={slug} total={lessons.length} />
-      </Suspense>
+                <Suspense
+                  fallback={
+                    <StandardTestView slug={slug} total={lessons.length} />
+                  }
+                >
+                  <StandardTestSection slug={slug} total={lessons.length} />
+                </Suspense>
 
-      <Suspense fallback={<ContentsView slug={slug} contents={contents} />}>
-        <ContentsWithProgress slug={slug} contents={contents} />
-      </Suspense>
-
-      <PageSection id="offline" title="Offline">
-        <OfflineDownload
-          paths={[
-            routes.standard(slug),
-            ...lessons.flatMap((_, i) => [
-              routes.lesson(slug, i + 1),
-              routes.lessonKeyPoints(slug, i + 1),
-              routes.lessonTerms(slug, i + 1),
-            ]),
-            ...(keyPoints ? [routes.keyPoints(slug)] : []),
-            ...(terms.length > 0 ? [routes.terms(slug)] : []),
-          ]}
-        />
-      </PageSection>
-
-      {keyPoints || terms.length > 0 ? (
-        <PageSection id="revise" title="Revise">
-          <ListGroup>
-            {keyPoints ? (
-              <ListRow
-                href={routes.keyPoints(slug)}
-                icon={<ListChecks />}
-                tone="gold"
-                title="Key points"
-                details={`The whole standard on one page · ${keyPoints.sections.length} sections`}
-              />
-            ) : null}
-            {terms.length > 0 ? (
-              <ListRow
-                href={routes.terms(slug)}
-                icon={<Languages />}
-                tone="gold"
-                title="Terms"
-                details={`${terms.length} Arabic and finance terms`}
-              />
-            ) : null}
-          </ListGroup>
-        </PageSection>
-      ) : null}
+                <PageSection id="offline" title="Offline">
+                  <OfflineDownload
+                    paths={[
+                      routes.standard(slug),
+                      ...lessons.flatMap((_, i) => [
+                        routes.lesson(slug, i + 1),
+                        routes.lessonKeyPoints(slug, i + 1),
+                        routes.lessonTerms(slug, i + 1),
+                      ]),
+                      ...(keyPoints ? [routes.keyPoints(slug)] : []),
+                      ...(terms.length > 0 ? [routes.terms(slug)] : []),
+                    ]}
+                  />
+                </PageSection>
+              </>
+            ),
+          },
+          {
+            id: "contents",
+            label: "Contents",
+            panel: (
+              <>
+                <Suspense
+                  fallback={<ContentsView slug={slug} contents={contents} />}
+                >
+                  <ContentsWithProgress slug={slug} contents={contents} />
+                </Suspense>
+              </>
+            ),
+          },
+          ...(keyPoints || terms.length > 0
+            ? [
+                {
+                  id: "revise",
+                  label: "Key points and terms",
+                  panel: (
+                    <>
+                      {keyPoints || terms.length > 0 ? (
+                        <PageSection id="revise" title="Revise">
+                          <ListGroup>
+                            {keyPoints ? (
+                              <ListRow
+                                href={routes.keyPoints(slug)}
+                                icon={<ListChecks />}
+                                tone="gold"
+                                title="Key points"
+                                details={`The whole standard on one page · ${keyPoints.sections.length} sections`}
+                              />
+                            ) : null}
+                            {terms.length > 0 ? (
+                              <ListRow
+                                href={routes.terms(slug)}
+                                icon={<Languages />}
+                                tone="gold"
+                                title="Terms"
+                                details={`${terms.length} Arabic and finance terms`}
+                              />
+                            ) : null}
+                          </ListGroup>
+                        </PageSection>
+                      ) : null}
+                    </>
+                  ),
+                },
+              ]
+            : []),
+        ]}
+      />
     </PageShell>
   );
 }

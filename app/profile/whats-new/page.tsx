@@ -9,12 +9,14 @@ import { PageSection } from "@/components/ui/page";
 import { formatDate } from "@/lib/admin/format";
 import { getCurrentUser } from "@/lib/auth/profile";
 import { getWhatsNew, type WhatsNewItem } from "@/lib/profile/data";
+import { InboxTabs } from "@/components/notifications/inbox-tabs";
 
 export const metadata: Metadata = { title: "What's new" };
 
 export default function WhatsNewPage() {
   return (
     <ProfileSubPage title="What's new" description="Announcements from the StudyHub team.">
+      <InboxTabs active="news" className="mb-6" />
       <WhatsNew />
     </ProfileSubPage>
   );

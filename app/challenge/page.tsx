@@ -116,7 +116,20 @@ async function ChallengeHome() {
         </PageSection>
       ) : null}
 
-      <PageSection id="solo" title="On your own">
+      <PageSection id="mine" title="League">
+        <ListGroup>
+          <ListRow
+            href={challengeRoutes.league}
+            icon={<Trophy />}
+            tone="gold"
+            title="Weekly league"
+            details={league?.me ? `${ordinalRank(league.me.rank)} this week · ${league.me.points} points` : "Earn points from every challenge"}
+          />
+          <ListRow href={challengeRoutes.mine} icon={<History />} tone="muted" title="My challenges" details="Scores, duels and team results" />
+        </ListGroup>
+      </PageSection>
+
+      <PageSection id="solo" title="Solo">
         <ListGroup>
           <ListRow
             href={today?.submitted_at ? challengeRoutes.runResults(today.id) : challengeRoutes.daily}
@@ -139,7 +152,7 @@ async function ChallengeHome() {
         </ListGroup>
       </PageSection>
 
-      <PageSection id="live" title="Live">
+      <PageSection id="live" title="With others">
         <ListGroup>
           <ListRow
             href={challengeRoutes.duel}
@@ -159,19 +172,6 @@ async function ChallengeHome() {
                 : `Make a team of ${TEAM_MIN_MEMBERS}–${TEAM_MAX_MEMBERS} · team vs team, live`
             }
           />
-        </ListGroup>
-      </PageSection>
-
-      <PageSection id="mine" title="League and history">
-        <ListGroup>
-          <ListRow
-            href={challengeRoutes.league}
-            icon={<Trophy />}
-            tone="gold"
-            title="Weekly league"
-            details={league?.me ? `${ordinalRank(league.me.rank)} this week · ${league.me.points} points` : "Earn points from every challenge"}
-          />
-          <ListRow href={challengeRoutes.mine} icon={<History />} tone="muted" title="My challenges" details="Scores, duels and team results" />
         </ListGroup>
         <p className="mt-3 px-1 text-sm text-muted-foreground">
           Challenges count towards your daily minutes and streak, never your lesson progress.

@@ -2,6 +2,9 @@
 export const profileRoutes = {
   home: "/profile",
   edit: "/profile/edit",
+  learning: "/profile/learning",
+  settings: "/profile/settings",
+  support: "/profile/support",
   goal: "/profile/goal",
   dailyGoal: "/profile/daily-goal",
   dailyReview: "/profile/daily-review",

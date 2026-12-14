@@ -58,6 +58,8 @@ export const en = {
     loading: "Loading your profile…",
     editProfile: "Edit profile",
     sections: {
+      yourAccount: "Your StudyHub",
+      legal: "Privacy and terms",
       myLearning: "My learning",
       badgesAndFriends: "Badges and friends",
       admin: "Admin",
@@ -92,6 +94,10 @@ export const en = {
       terms: "Terms",
     },
     details: {
+      settingsGroup: "Appearance, notifications, privacy, account",
+      groupLearning: "Your goal, daily habits, certificate and notes.",
+      groupSettings: "How StudyHub looks, notifies and shares.",
+      groupSupport: "Answers, messages, news, and our privacy and terms.",
       goalCpssCountdown: "CPSS · {countdown}",
       goalCpssNoDate: "CPSS · set your exam date",
       goalLearn: "Learn at my own pace",
