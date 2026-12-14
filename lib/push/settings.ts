@@ -1,0 +1,48 @@
+/** Push notification rules (safe for server and browser code). */
+
+/** The switches in Profile → Notifications, with their profile column and default. */
+export const PUSH_SWITCHES = [
+  { key: "challengeInvites", column: "push_challenge_invites", label: "Challenge invites", detail: "A friend challenges you, or your team is challenged", defaultOn: true },
+  { key: "teamInvites", column: "push_team_invites", label: "Team invites", detail: "Someone invites you to their team", defaultOn: true },
+  { key: "results", column: "push_results", label: "Results ready", detail: "A duel or team challenge you played has finished", defaultOn: true },
+  { key: "dailyReady", column: "push_daily_ready", label: "Daily challenge ready", detail: "Each day when the new daily challenge opens", defaultOn: false },
+  { key: "streakReminder", column: "push_streak_reminder", label: "Evening streak reminder", detail: "When you haven't reached your daily goal yet", defaultOn: false },
+] as const;
+
+export type PushSwitchKey = (typeof PUSH_SWITCHES)[number]["key"];
+export type PushPrefs = Record<PushSwitchKey, boolean>;
+
+/** A profile row's switches. Pure. */
+export function prefsOf(row: Record<string, unknown> | null | undefined): PushPrefs {
+  return Object.fromEntries(
+    PUSH_SWITCHES.map((s) => [s.key, typeof row?.[s.column] === "boolean" ? (row[s.column] as boolean) : s.defaultOn]),
+  ) as PushPrefs;
+}
+
+/** Which switch a notification type belongs to (other types are never pushed). */
+export const PUSH_TYPE_SWITCH: Record<string, PushSwitchKey> = {
+  duel_invite: "challengeInvites",
+  team_challenge: "challengeInvites",
+  team_invite: "teamInvites",
+  challenge_result: "results",
+  daily_ready: "dailyReady",
+  streak_reminder: "streakReminder",
+};
+
+/** Notifications older than this when they are delivered are not pushed (only shown in the bell). */
+export const PUSH_MAX_AGE_MINUTES = 30;
+/** How long a push service keeps trying to deliver (seconds). Invites go stale quickly. */
+export const PUSH_TTL_SECONDS: Record<PushSwitchKey, number> = {
+  challengeInvites: 120,
+  teamInvites: 24 * 3600,
+  results: 6 * 3600,
+  dailyReady: 6 * 3600,
+  streakReminder: 3 * 3600,
+};
+/** At most this many notifications per delivery run. */
+export const PUSH_BATCH = 200;
+/** Browsers (subscriptions) one student may have. */
+export const PUSH_MAX_DEVICES = 10;
+
+/** The evening reminder's cron hour is in vercel.json; it is sent to everyone whose day is not done. */
+export const REMINDER_TIME_LABEL = "8 pm Malaysia time";

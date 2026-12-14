@@ -21,6 +21,8 @@ import {
 } from "@/lib/challenge/settings";
 import { bestSpeed, getTodayRun } from "@/lib/challenge/solo";
 import { listMyTeams } from "@/lib/challenge/teams";
+import { leagueTable } from "@/lib/league/data";
+import { leagueWeek } from "@/lib/league/week";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
@@ -68,13 +70,14 @@ async function ChallengeHome() {
 
   const supabase = await createClient();
   const admin = createAdminClient();
-  let today, best, invites, teams;
+  let today, best, invites, teams, league;
   try {
-    [today, best, invites, teams] = await Promise.all([
+    [today, best, invites, teams, league] = await Promise.all([
       getTodayRun(supabase, user.id),
       bestSpeed(supabase, user.id),
       admin ? pendingInvites(admin, user.id) : Promise.resolve([]),
       admin ? listMyTeams(admin, user.id) : Promise.resolve([]),
+      myLeagueRow(supabase, user.id),
     ]);
   } catch (error) {
     console.error("[challenge] home failed", { error });
@@ -159,8 +162,15 @@ async function ChallengeHome() {
         </ListGroup>
       </PageSection>
 
-      <PageSection id="mine" title="Your history">
+      <PageSection id="mine" title="League and history">
         <ListGroup>
+          <ListRow
+            href={challengeRoutes.league}
+            icon={<Trophy />}
+            tone="gold"
+            title="Weekly league"
+            details={league?.me ? `${ordinalRank(league.me.rank)} this week · ${league.me.points} points` : "Earn points from every challenge"}
+          />
           <ListRow href={challengeRoutes.mine} icon={<History />} tone="muted" title="My challenges" details="Scores, duels and team results" />
         </ListGroup>
         <p className="mt-3 px-1 text-sm text-muted-foreground">
@@ -169,4 +179,20 @@ async function ChallengeHome() {
       </PageSection>
     </>
   );
+}
+
+/** My place this week (null if no points yet, or the league can't be read). */
+async function myLeagueRow(supabase: Awaited<ReturnType<typeof createClient>>, userId: string) {
+  try {
+    const table = await leagueTable(supabase, leagueWeek(), userId);
+    return { me: table.find((r) => r.isMe) ?? null };
+  } catch {
+    return { me: null };
+  }
+}
+
+function ordinalRank(n: number): string {
+  const v = n % 100;
+  const suffix = v >= 11 && v <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" } as Record<number, string>)[n % 10] ?? "th";
+  return `${n}${suffix}`;
 }

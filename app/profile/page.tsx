@@ -15,7 +15,16 @@ import {
   Timer,
   UserCog,
   FileText,
+  BellRing,
+  Trophy,
+  Award,
+  Medal,
+  Shield,
+  UserRound,
+  UsersRound,
 } from "lucide-react";
+import { BADGES } from "@/lib/badges/settings";
+import { PROFILE_VISIBILITY_LABELS } from "@/lib/auth/profile-types";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -33,8 +42,11 @@ import { isAdminRole, isStaffRole } from "@/lib/admin/roles";
 import { getCurrentUser } from "@/lib/auth/profile";
 import { versionLine } from "@/lib/legal";
 import { getProfileSummary } from "@/lib/profile/data";
+import { certificateRoutes } from "@/lib/certificates/routes";
+import { getStandards } from "@/lib/content/load";
 import { countdownLabel, daysBetween } from "@/lib/profile/dates";
 import { profileRoutes } from "@/lib/profile/routes";
+import { PUSH_SWITCHES, type PushPrefs } from "@/lib/push/settings";
 
 export const metadata: Metadata = {
   title: "Profile",
@@ -63,7 +75,8 @@ async function Profile() {
   // redirects signed-out visitors; this check is a second line of defence.
   const user = await getCurrentUser();
   if (!user) redirect("/login");
-  const { today, streak, stats, counts } = await getProfileSummary(user);
+  const { today, streak, stats, counts, certificate } = await getProfileSummary(user);
+  const standardCount = getStandards().length;
 
   const goalDetail =
     user.goal === "cpss"
@@ -119,6 +132,17 @@ async function Profile() {
             details={`${user.dailyReviewSize} items a day`}
           />
           <ListRow
+            href={certificateRoutes.mine}
+            icon={<Award />}
+            tone="gold"
+            title="Certificate"
+            details={
+              certificate && !certificate.revoked
+                ? `Earned · ${certificate.id}`
+                : `${counts.completed} of ${standardCount} standards completed`
+            }
+          />
+          <ListRow
             href={profileRoutes.bookmarks}
             icon={<Bookmark />}
             title="Bookmarks and notes"
@@ -130,6 +154,37 @@ async function Profile() {
             title="My reports"
             details={counts.reports ? plural(counts.reports, "report") : "Problems you reported in lessons"}
           />
+        </ListGroup>
+      </PageSection>
+
+      <PageSection id="badges-friends" title="Badges and friends">
+        <ListGroup>
+          <ListRow
+            href={profileRoutes.badges}
+            icon={<Medal />}
+            tone="gold"
+            title="Badges"
+            details={`${counts.badges} of ${BADGES.length} earned`}
+          />
+          <ListRow
+            href={profileRoutes.friends}
+            icon={<UsersRound />}
+            title="Friends"
+            details={[
+              plural(counts.friends, "friend"),
+              counts.friendRequests ? plural(counts.friendRequests, "request") : null,
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+          />
+          {user.username ? (
+            <ListRow
+              href={profileRoutes.publicProfile(user.username)}
+              icon={<UserRound />}
+              title="My public profile"
+              details={`Visible to: ${PROFILE_VISIBILITY_LABELS[user.profileVisibility].label}`}
+            />
+          ) : null}
         </ListGroup>
       </PageSection>
 
@@ -159,6 +214,24 @@ async function Profile() {
             icon={<Palette />}
             title="Appearance"
             details={<AppearanceDetail />}
+          />
+          <ListRow
+            href={profileRoutes.notifications}
+            icon={<BellRing />}
+            title="Notifications"
+            details={pushDetail(user.pushPrefs)}
+          />
+          <ListRow
+            href={profileRoutes.league}
+            icon={<Trophy />}
+            title="Weekly league"
+            details={user.leagueHidden ? "Hidden from the leaderboard" : "Shown on the leaderboard"}
+          />
+          <ListRow
+            href={profileRoutes.privacy}
+            icon={<Shield />}
+            title="Privacy"
+            details={`Profile: ${PROFILE_VISIBILITY_LABELS[user.profileVisibility].label}${user.showCertificate ? " · certificate shown" : ""}`}
           />
           <ListRow
             href={profileRoutes.account}
@@ -202,4 +275,9 @@ async function Profile() {
       <p className="mt-4 text-center text-sm text-muted-foreground">{versionLine()}</p>
     </>
   );
+}
+
+function pushDetail(prefs: PushPrefs): string {
+  const on = PUSH_SWITCHES.filter((s) => prefs[s.key]).length;
+  return on === 0 ? "All off" : on === PUSH_SWITCHES.length ? "All on" : `${on} of ${PUSH_SWITCHES.length} on`;
 }

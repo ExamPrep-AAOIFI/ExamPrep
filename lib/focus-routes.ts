@@ -6,6 +6,8 @@
  */
 const LESSON = /^\/standards\/[^/]+\/lessons\/[^/]+(?:\/(?:key-points|terms))?\/?$/;
 const QUIZ = /^\/standards\/[^/]+\/(?:lessons\/[^/]+\/)?quiz(?:\/|$)/;
+/** A standard test being taken (not its results). */
+const TEST = /^\/standards\/[^/]+\/test\/?$/;
 /** Practice sessions: the daily review, flashcards, a practice quiz and a mock exam (not their results). */
 const PRACTICE = /^\/practice\/(?:review|flashcards|quiz\/[^/]+|mock\/[^/]+)\/?$/;
 
@@ -14,12 +16,12 @@ const CHALLENGE = /^\/challenge\/(?:run|match)\/[^/]+\/?$/;
 
 /** Lesson reading pages: they have their own top and bottom bars. */
 export function hidesBottomNav(pathname: string): boolean {
-  return LESSON.test(pathname) || QUIZ.test(pathname) || PRACTICE.test(pathname) || CHALLENGE.test(pathname);
+  return LESSON.test(pathname) || QUIZ.test(pathname) || TEST.test(pathname) || PRACTICE.test(pathname) || CHALLENGE.test(pathname);
 }
 
 /** Quizzes and practice sessions: never interrupt them with notices. */
 export function holdsUpdates(pathname: string): boolean {
-  return QUIZ.test(pathname) || PRACTICE.test(pathname) || CHALLENGE.test(pathname);
+  return QUIZ.test(pathname) || TEST.test(pathname) || PRACTICE.test(pathname) || CHALLENGE.test(pathname);
 }
 
 /**

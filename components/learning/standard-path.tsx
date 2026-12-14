@@ -9,6 +9,7 @@ import { Progress } from "@/components/ui/progress";
 import type { LessonMeta } from "@/lib/content/types";
 import { routes } from "@/lib/content/routes";
 import { getPathProgress, nextLesson, type LessonProgress } from "@/lib/learning/progress";
+import { previousStandard } from "@/lib/learning/standard-access";
 
 /*
  * A standard's learning path: the header card (title, counts, progress and
@@ -40,6 +41,9 @@ export async function StandardPath({
     );
   } else if (!progress.available) {
     hint = "Your progress could not be loaded right now.";
+  } else if (!progress.open) {
+    const previous = previousStandard(slug);
+    hint = `Pass the ${previous?.label ?? "previous"} standard test to unlock these lessons. You can read them now in Preview.`;
   }
   return (
     <StandardPathView

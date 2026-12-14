@@ -38,6 +38,39 @@ export default function PrivacyPage() {
           members, who invited whom); team members see each other&apos;s
           name, username and photo.
         </li>
+        <li>
+          Your standard tests (questions drawn, answers, score) and the
+          standards you completed. If you earn the completion certificate:
+          its ID, the name printed on it and the completion date. Anyone with
+          its link or ID can check whether it is valid and see that name and
+          date, nothing else.
+        </li>
+        <li>
+          Your badges and when you earned them. Your friends, friend requests
+          (sent, accepted or declined) and the people you blocked.
+        </li>
+        <li>
+          Your public profile (/u/your-username): your photo, name, username,
+          country (if you chose one), badges, current streak and lessons
+          passed, and your certificate only if you choose to show it. By
+          default only your friends see it; you can change this to Everyone
+          or Only me in Profile → Privacy. People you block always see it as
+          private.
+        </li>
+        <li>
+          The weekly league: your points are worked out from your challenges.
+          Other students see your name, username, photo and points on the
+          leaderboard (and among last week&apos;s top 3), unless you choose
+          &ldquo;Hide me from the league&rdquo; in Profile.
+        </li>
+        <li>
+          Push notifications, only if you turn them on: for each browser, the
+          push address and keys the browser gives us, and its user agent. We
+          use them only to send the notifications you chose in Profile →
+          Notifications, through your browser&apos;s push service (for
+          example Google, Mozilla or Apple). Turning them off on a device
+          deletes them.
+        </li>
         <li>Your bookmarks and notes.</li>
         <li>Problems you report to us, with where in the app you reported them.</li>
         <li>

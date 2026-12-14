@@ -48,17 +48,43 @@ export function difficultyQuotas(total: number): Record<Difficulty, number> {
 }
 
 export function drawAttempt(pool: Question[], previousIds: string[] = []): DrawnAttempt {
+  return drawMixed(pool, QUESTION_MIX, previousIds);
+}
+
+/** QUESTION_MIX scaled to `total` questions (largest remainder). Pure. */
+export function scaledMix(total: number): Record<QuestionType, number> {
+  const entries = Object.entries(QUESTION_MIX) as [QuestionType, number][];
+  const exact = entries.map(([t, n]) => [t, (n / QUESTIONS_PER_ATTEMPT) * total] as const);
+  const mix = Object.fromEntries(exact.map(([t, x]) => [t, Math.floor(x)])) as Record<QuestionType, number>;
+  let left = total - Object.values(mix).reduce((a, b) => a + b, 0);
+  for (const [t] of [...exact].sort((a, b) => (b[1] % 1) - (a[1] % 1))) {
+    if (left-- <= 0) break;
+    mix[t] += 1;
+  }
+  return mix;
+}
+
+/**
+ * Draws `mix` (questions per type) from the pool, close to the difficulty
+ * target, unseen questions first. With `fill`, a type the pool is short of
+ * is made up with other questions, so the total is reached when possible.
+ */
+export function drawMixed(
+  pool: Question[],
+  mix: Readonly<Record<QuestionType, number>>,
+  previousIds: string[] = [],
+  fill = false,
+): DrawnAttempt {
   const seen = new Set(previousIds);
-  const quotas = difficultyQuotas(QUESTIONS_PER_ATTEMPT);
+  const total = Object.values(mix).reduce((a, b) => a + b, 0);
+  const quotas = difficultyQuotas(total);
   const taken: Record<Difficulty, number> = { easy: 0, medium: 0, hard: 0 };
   const picked: Question[] = [];
 
   // Fill the scarcest types first, so they get first say on difficulty.
-  const types = (Object.keys(QUESTION_MIX) as QuestionType[]).sort(
-    (a, b) =>
-      pool.filter((q) => q.type === a).length / QUESTION_MIX[a] -
-      pool.filter((q) => q.type === b).length / QUESTION_MIX[b],
-  );
+  const types = (Object.keys(mix) as QuestionType[])
+    .filter((t) => mix[t] > 0)
+    .sort((a, b) => pool.filter((q) => q.type === a).length / mix[a] - pool.filter((q) => q.type === b).length / mix[b]);
 
   for (const type of types) {
     // Unseen questions first (in random order), then seen ones if needed.
@@ -68,7 +94,7 @@ export function drawAttempt(pool: Question[], previousIds: string[] = []): Drawn
       ...shuffle(ofType.filter((q) => seen.has(q.id))),
     ];
 
-    for (let n = 0; n < QUESTION_MIX[type] && candidates.length > 0; n++) {
+    for (let n = 0; n < mix[type] && candidates.length > 0; n++) {
       // Prefer unseen questions while any remain for this type.
       const fresh = candidates.filter((q) => !seen.has(q.id));
       const usable = fresh.length > 0 ? fresh : candidates;
@@ -79,6 +105,14 @@ export function drawAttempt(pool: Question[], previousIds: string[] = []): Drawn
       taken[best.difficulty] += 1;
       candidates = candidates.filter((q) => q !== best);
     }
+  }
+
+  if (fill && picked.length < total) {
+    const rest = [
+      ...shuffle(pool.filter((q) => !picked.includes(q) && !seen.has(q.id))),
+      ...shuffle(pool.filter((q) => !picked.includes(q) && seen.has(q.id))),
+    ];
+    picked.push(...rest.slice(0, total - picked.length));
   }
 
   const ordered = shuffle(picked);

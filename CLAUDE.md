@@ -203,7 +203,9 @@ Code:
   `admin_note`. A trigger allows 10 reports per user per 24 hours.
   Profile → My reports (`/profile/reports`) lists them.
 - Notifications: `notifications` rows are added only by database triggers
-  (a report becoming `fixed` or `rejected`). Users read theirs and may set
+  (a report becoming `fixed` or `rejected`, challenge invites and results)
+  and, for the two cron reminders, by `add_reminder_notification()`
+  (service role only). Users read theirs and may set
   only `read_at`. `components/notification-bell.tsx` in the header (the header row is full width, so the bell sits at the right edge);
   `/notifications` (protected) marks them read when opened and fires
   `NOTIFICATIONS_EVENT`.
@@ -638,6 +640,113 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   `/challenge/run/[run]` (+ `/results`), `/challenge/match/[match]` (lobby,
   live, final), `/challenge/mine`. Runs and matches are focus routes with an
   `ActivityTracker`; Server Functions in `app/challenge/actions.ts`.
+
+## Weekly league and push notifications
+
+- Migration `20261225000000_league_push.sql`: `profiles.league_hidden` and
+  the five `push_*` switches (users may update them), `league_week(from,
+  to)` (definer: raw counts per student for a week, public profile fields
+  only, hidden students left out except the caller), `league_winners` (each
+  week's top 3, written only by the server; read through
+  `league_winners_for(week)`), `push_subscriptions` (server writes),
+  `notifications.pushed_at`, the `challenge_result` trigger and
+  `add_reminder_notification()`.
+- League: points and the week (Monday 00:00 Malaysia time) in
+  `lib/league/settings.ts` and `lib/league/week.ts`; `leaguePoints()` turns
+  the counts into points; `getLeague()` / `saveWinners()` in
+  `lib/league/data.ts`. Page `/challenge/league` (own rank always shown,
+  last week's winners); Profile → Weekly league (`/profile/league`) has
+  "Hide me from the league".
+- Push: every push is first a row in `notifications` (the bell list).
+  `deliverPush()` (`lib/push/deliver.ts`) claims unpushed rows of the types
+  in `PUSH_TYPE_SWITCH` (`lib/push/settings.ts`), checks the student's
+  switches and sends to each device; gone subscriptions are deleted. Call
+  it with `after()` after anything that adds such notifications (challenge
+  actions do). Encryption and VAPID are our own (`lib/push/webpush.ts`,
+  RFC 8291/8292, node:crypto; the npm package is MPL-2.0).
+- Keys: `NEXT_PUBLIC_VAPID_PUBLIC_KEY` (public) and `VAPID_PRIVATE_KEY`
+  (server only), from `node scripts/generate-vapid-keys.mjs`; optional
+  `VAPID_SUBJECT`. Without them push is off and everything else works.
+- Browser: `public/sw.js` (push and notification click only; no offline
+  cache; never redirected by the proxy, served no-cache). Profile →
+  Notifications (`/profile/notification-settings`, `PushSettings`) asks
+  for permission only after "Turn on notifications"; on iPhone/iPad it
+  first explains adding StudyHub to the home screen.
+- Cron (vercel.json, behind `isCronRequest()`): `/api/cron/daily-ready`
+  (00:02 Malaysia time: saves last week's winners, "daily challenge ready")
+  and `/api/cron/streak-reminder` (20:07 Malaysia time: students below
+  today's goal in their own time zone). Both in `lib/push/reminders.ts`.
+
+## Standard tests and the certificate
+
+- Migration `20261226000000_standard_tests.sql`: `standard_test_attempts`
+  (questions `[{lesson,id}]` with their option order, answers, score),
+  `standard_completions` (one row per standard passed: best score, first
+  completion), `certificate_settings` (one row, `enabled` off by default;
+  written only by `admin_set_certificates_enabled`, logged
+  `certificates_enabled`), `certificates` (`SH-XXXX-XXXX` id, one per
+  student, name snapshot, `completed_on`, `revoked_*`). Students read their
+  own rows; the server writes with the admin client. `verify_certificate(id)`
+  (anon too) returns only valid, name and date; `admin_certificates()` and
+  `admin_revoke_certificate(id, reason)` (admins, logged
+  `certificate_revoke`).
+- Standard order and locking: `lib/learning/standard-access.ts`. The first
+  published standard is open; each later one opens when the previous one is
+  Completed, or once the student has progress in it. A closed standard's
+  lessons are Locked (Preview reading only): `computeStatuses(total, rows,
+  open)`, used by `getPathProgress`, `isLessonUnlocked`, the quiz page,
+  `getLearningOverview` and `/progress`. Without the table nothing is gated.
+- The test (`lib/learning/standard-test.ts`): opens when every published
+  lesson is passed; drawn from all the lesson pools with `drawMixed` and
+  `scaledMix(STANDARD_TEST_QUESTIONS)` (the lesson mix scaled, the same
+  difficulty target, topped up when a type runs short); pass mark
+  `STANDARD_TEST_PASS_MARK` (`lib/learning/settings.ts`). Graded like a
+  lesson quiz; wrong answers join the daily review. A standard is Completed
+  only by its test (`standardStatus`). Routes `/standards/[s]/test`
+  (`?attempt=`, focus route, protected) and `.../test/results/[attempt]`;
+  Server Functions in `app/standards/[standard]/test/actions.ts`; the card
+  on the standard page is `StandardTestSection`.
+- Certificate (`lib/certificates/`): only for completing every published
+  standard, only while enabled (`issueCertificateIfEligible`, after a passed
+  test, or "Get my certificate" for those who finished earlier). Wording,
+  course name and id format in `settings.ts`. Profile → My learning →
+  Certificate (`/profile/certificate`): the certificate, "Download PDF"
+  (`/profile/certificate/pdf`, our own one-page PDF writer in `pdf.ts`:
+  standard fonts, Latin-1 only, so other scripts fall back to @username) and
+  "Share" (the public link). Public check `/certificates/[id]`. Admin →
+  Certificates (`/admin/certificates`): the switch, the list, Revoke with a
+  reason (a revoked certificate is never reissued).
+
+## Badges, friends and the public profile
+
+- Migration `20261227000000_badges_friends.sql`: `user_badges` (server
+  writes; students read theirs and set `seen_at`), `badge_facts(user)`
+  (service role only: the counts the rules need), `friendships` (one row
+  per pair: pending, accepted, declined), `blocks`, `is_blocked_between()`
+  (service role), triggers that notify `friend_request` and
+  `friend_accepted`, `profiles.profile_visibility` (everyone | friends |
+  private, default friends), `show_certificate` (default off), `country`,
+  and `public_profile(username)` (anon and signed in).
+- Badges: every rule in `lib/badges/settings.ts` (id, name, description,
+  lucide icon, fact, minimum; never rename an id). `checkBadges()`
+  (`lib/badges/check.ts`) checks them on the server; the streak uses
+  `summariseStreaks`. `BadgeToast` (in the root layout) calls
+  `checkMyBadges()` between pages (throttled, never while `isHeld()`), and
+  shows a calm toast for each new badge (one summary toast for several).
+  Profile → Badges (`/profile/badges`) shows all of them.
+- Friends (`lib/friends/`; limits in `settings.ts`): add by username
+  (accepts theirs if they already asked), accept or decline, cancel,
+  remove, block (ends any friendship or request), unblock. Server Functions
+  in `app/profile/friends/actions.ts`, admin client after
+  `getCurrentUser()`. Blocked people can't send requests, challenge or
+  invite to a team (`duelOptions`, `inviteToTeam`). Profile → Friends
+  (`/profile/friends`): requests, friends with Challenge (opens the duel
+  with `?username=`), sent requests, blocked.
+- Public profile `/u/[username]` (not protected): only through
+  `public_profile()`, which applies blocks and "Who can see my profile"
+  first (Only me / Friends only / Everyone); otherwise "This profile is
+  private". The server reads the streak with the admin client only once the
+  profile is visible. Profile → Settings → Privacy (`/profile/privacy`).
 
 ## Progress
 

@@ -120,7 +120,7 @@ async function Results({ params }: Pick<Props, "params">) {
           {passed
             ? found.next
               ? `Lesson ${position + 1} is now ready.`
-              : `You have passed every lesson in ${standard.label}.`
+              : `You have passed every lesson in ${standard.label}. Its standard test is now open.`
             : "Re-read the sections below, then try a new set of questions."}
         </p>
 
@@ -129,6 +129,14 @@ async function Results({ params }: Pick<Props, "params">) {
             <Button asChild size="lg">
               <Link href={routes.lesson(slug, position + 1)}>
                 Start Lesson {position + 1}
+                <ArrowRight aria-hidden />
+              </Link>
+            </Button>
+          ) : null}
+          {passed && !found.next ? (
+            <Button asChild size="lg">
+              <Link href={routes.standardTest(slug)}>
+                Take the standard test
                 <ArrowRight aria-hidden />
               </Link>
             </Button>

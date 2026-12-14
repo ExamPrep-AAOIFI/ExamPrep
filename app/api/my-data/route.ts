@@ -32,6 +32,13 @@ const TABLES = [
   ["match_answers", "user_id"],
   ["teams", "creator_id"],
   ["team_members", "user_id"],
+  ["league_winners", "user_id"],
+  ["push_subscriptions", "user_id"],
+  ["standard_test_attempts", "user_id"],
+  ["standard_completions", "user_id"],
+  ["certificates", "user_id"],
+  ["user_badges", "user_id"],
+  ["blocks", "blocker_id"],
 ] as const;
 
 export async function GET() {
@@ -47,6 +54,12 @@ export async function GET() {
     const { data, error } = await supabase.from(table).select("*").eq(column, user.id);
     tables[table] = error ? { error: "Not available" } : data;
   }
+  // Friend requests you sent or received.
+  const friendships = await supabase
+    .from("friendships")
+    .select("*")
+    .or(`requester_id.eq.${user.id},addressee_id.eq.${user.id}`);
+  tables.friendships = friendships.error ? { error: "Not available" } : friendships.data;
 
   const body = {
     exported_at: new Date().toISOString(),

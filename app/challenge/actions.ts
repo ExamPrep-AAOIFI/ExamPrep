@@ -1,6 +1,7 @@
 "use server";
 
 import { refresh, revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { redirect } from "next/navigation";
 
 import { getCurrentUser } from "@/lib/auth/profile";
@@ -30,6 +31,7 @@ import {
   respondToTeam,
 } from "@/lib/challenge/teams";
 import { answerRun, getRun, settleRun, startRun, type RunAnswerResult, type RunKind } from "@/lib/challenge/solo";
+import { deliverPush } from "@/lib/push/deliver";
 import { createAdminClient, MISSING_SECRET_MESSAGE } from "@/lib/supabase/admin";
 
 /*
@@ -39,6 +41,21 @@ import { createAdminClient, MISSING_SECRET_MESSAGE } from "@/lib/supabase/admin"
  */
 
 export type FormState = { error?: string; done?: string };
+
+/**
+ * After the response: push any new notifications (invites, results) to the
+ * students' devices. Never delays the person who acted.
+ */
+function pushLater(db: ReturnType<typeof createAdminClient>) {
+  if (!db) return;
+  after(async () => {
+    try {
+      await deliverPush(db);
+    } catch (error) {
+      console.error("[push] delivery failed", { error });
+    }
+  });
+}
 
 function revalidateChallenges() {
   revalidatePath(challengeRoutes.home, "layout");
@@ -157,6 +174,7 @@ export async function createDuelAction(_prev: FormState, formData: FormData): Pr
     });
     if (!result.ok) return { error: result.message };
     target = challengeRoutes.match(result.matchId);
+    pushLater(db);
   } catch (error) {
     console.error("[challenge] duel failed", { error });
     return { error: "The duel could not be created. Please try again." };
@@ -179,6 +197,7 @@ async function teamAction(fn: (db: Db, userId: string) => Promise<Simple>): Prom
     return { ok: false, message: "Something went wrong. Please try again." };
   }
   if (result.ok) {
+    pushLater(db);
     revalidateChallenges();
     refresh();
   }
@@ -263,6 +282,7 @@ export async function challengeTeamAction(homeTeamId: string, _prev: FormState, 
     });
     if (!result.ok) return { error: result.message };
     target = challengeRoutes.match(result.matchId);
+    pushLater(db);
   } catch (error) {
     console.error("[challenge] team match failed", { error });
     return { error: "The team challenge could not be created. Please try again." };
@@ -314,6 +334,7 @@ export async function rematchAction(matchId: string): Promise<Simple> {
     const result = await rematch(db, user.id, String(matchId));
     if (!result.ok) return result;
     target = challengeRoutes.match(result.matchId);
+    pushLater(db);
   } catch (error) {
     console.error("[challenge] rematch failed", { error });
     return { ok: false, message: "The rematch could not be created. Please try again." };
@@ -327,7 +348,10 @@ export async function getMatchState(matchId: string): Promise<MatchView | null> 
   const { user, db } = await signedIn();
   if (!user || !db) return null;
   try {
-    return await matchView(db, user.id, String(matchId));
+    const view = await matchView(db, user.id, String(matchId));
+    // The match may have just finished (time up): push "results ready".
+    if (view?.status === "finished") pushLater(db);
+    return view;
   } catch (error) {
     console.error("[challenge] state failed", { error });
     return null;
@@ -340,7 +364,9 @@ export async function answerLiveQuestion(matchId: string, position: number, disp
   if (!db) return { ok: false, message: MISSING_SECRET_MESSAGE };
   if (!Number.isInteger(position) || !Number.isInteger(display)) return { ok: false, message: "That option isn't valid." };
   try {
-    return await answerLive(db, user.id, String(matchId), position, display);
+    const result = await answerLive(db, user.id, String(matchId), position, display);
+    pushLater(db);
+    return result;
   } catch (error) {
     console.error("[challenge] live answer failed", { error });
     return { ok: false, message: "Your answer wasn't saved. Please try again." };

@@ -8,6 +8,13 @@ export const profileRoutes = {
   bookmarks: "/profile/bookmarks",
   reports: "/profile/reports",
   appearance: "/profile/appearance",
+  notifications: "/profile/notification-settings",
+  league: "/profile/league",
+  badges: "/profile/badges",
+  friends: "/profile/friends",
+  privacy: "/profile/privacy",
+  /** A student's public profile. */
+  publicProfile: (username: string) => `/u/${encodeURIComponent(username)}`,
   account: "/profile/account",
   help: "/profile/help",
   contact: (topic?: string) => (topic ? `/profile/contact?topic=${encodeURIComponent(topic)}` : "/profile/contact"),

@@ -13,6 +13,10 @@ export const routes = {
     `/standards/${slug}/lessons/${position}/terms`,
   quizResults: (slug: string, position: number, attemptId: string) =>
     `/standards/${slug}/lessons/${position}/quiz/results/${attemptId}`,
+  /** The standard test (signed in; opens once every lesson is passed). */
+  standardTest: (slug: string, attemptId?: string) =>
+    `/standards/${slug}/test${attemptId ? `?attempt=${attemptId}` : ""}`,
+  standardTestResults: (slug: string, attemptId: string) => `/standards/${slug}/test/results/${attemptId}`,
   keyPoints: (slug: string) => `/standards/${slug}/key-points`,
   terms: (slug: string) => `/standards/${slug}/terms`,
 };
