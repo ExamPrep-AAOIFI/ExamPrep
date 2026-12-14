@@ -472,7 +472,11 @@ export function PageModeOnly({ children }: { children: React.ReactNode }) {
 
 // ---- Progress dots, view switch and Back / Next -------------------------
 
-/** One thin line under the top bar: how far through the cards you are. */
+/**
+ * One thin line along the top edge of the Back / Next bar: how far through
+ * the cards you are. (Kept away from the tab underline in the top bar, so
+ * the two never stack.)
+ */
 export function CardProgress({ className }: { className?: string }) {
   const { cards, index } = useCardDeck();
   const done = cards.length ? (index + 1) / cards.length : 0;
@@ -484,7 +488,7 @@ export function CardProgress({ className }: { className?: string }) {
       aria-valuemax={cards.length}
       aria-valuenow={index + 1}
       aria-valuetext={`Card ${index + 1} of ${cards.length}: ${cards[index]?.title ?? ""}`}
-      className={cn("absolute inset-x-0 bottom-0 h-[3px]", className)}
+      className={cn("absolute inset-x-0 -top-px h-[3px] overflow-hidden lg:rounded-t-xl", className)}
     >
       <div
         className="h-full origin-left bg-primary transition-transform duration-300 ease-out"
@@ -584,6 +588,7 @@ export function CardNav() {
       data-bottom-bar=""
       className="sticky bottom-0 z-20 -mx-4 mt-10 border-t border-border/70 bg-background px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:-mx-6 sm:px-6 lg:mx-0 lg:rounded-t-xl lg:border-x lg:px-4"
     >
+      <CardProgress />
       <div className="flex items-center gap-3">
         <Button
           variant="outline"

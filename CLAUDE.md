@@ -617,10 +617,10 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   id, or `card-N`), used in links (`lesson#key`) and for bookmarks and notes. `components/study/card-deck.tsx` has three
   reading modes (`ViewSwitch` in the top bar's "Aa" menu; saved in
   `localStorage` as `studyhub:lesson-view`): Slides (`cards`, default: one
-  card at a time, progress line, Back/Next, swipe, arrow keys), Book
+  card at a time, progress line along the top of the Back/Next bar, swipe, arrow keys), Book
   (`book`: one page at a time, "Page n of N" and a Contents list; reopens
   the last page, `studyhub:book:<path>`) and Scroll (`page`: the whole
-  lesson, reading progress bar, position kept in `studyhub:scroll:<path>`).
+  lesson, reading progress line along the top of the lesson bar, position kept in `studyhub:scroll:<path>`).
   `isPaged(mode)` is true for Slides and Book. Each card section carries
   `data-key`; its tools and the quiz sit in `[data-no-annotate]`.
   Checkpoints are ungraded and checked in the browser (kinds: multiple
@@ -645,7 +645,8 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   lesson routes).
 - Lesson pages share `LessonTabBar` (`components/study/lesson-tab-bar.tsx`):
   back arrow, lesson title, a grey line ("SS 1 · Lesson 2 of 6"), the "Aa"
-  menu, and the tabs Learn · Key points · Terms · Quiz (Quiz only when the
+  menu, and the tabs Learn · Key points · Terms · Quiz (no progress line
+  under them: it would stack on the tab underline) (Quiz only when the
   lesson is unlocked: `LessonQuizTab`, inside `<Suspense>`). The lesson's
   Key points and Terms tabs show the parts whose clauses overlap the
   lesson's `covers` (`lib/content/lesson-scope.ts`). These routes are in

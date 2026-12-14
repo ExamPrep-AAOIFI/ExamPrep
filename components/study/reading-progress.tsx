@@ -43,7 +43,7 @@ export function ReadingProgress({ targetId }: { targetId: string }) {
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={0}
-      className="absolute inset-x-0 bottom-0 h-[3px] bg-transparent"
+      className="absolute inset-x-0 top-0 h-[3px] bg-transparent"
     >
       <div
         ref={bar}
