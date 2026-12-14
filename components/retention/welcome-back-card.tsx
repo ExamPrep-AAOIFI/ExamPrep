@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 export function WelcomeBackCard({ title, refresherHref, lessonHref }: { title: string; refresherHref: string; lessonHref: string }) {
   return (
     <section aria-labelledby="welcome-back-heading" className="surface p-4 md:p-5">
-      <h2 id="welcome-back-heading" className="text-lg font-semibold">
+      <h2 id="welcome-back-heading" className="text-xl font-normal text-heading">
         Welcome back
       </h2>
       <p className="mt-1 text-[0.9375rem] text-muted-foreground">

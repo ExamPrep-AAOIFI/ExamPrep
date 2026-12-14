@@ -460,6 +460,7 @@ html.dark[data-accent="eid"] {
   --animate-fade-in: fade-in 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-grow-x: grow-x 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-grow-y: grow-y 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-ring: ring 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
   /* Celebrations (components/celebrate/celebration.tsx): big moments only. */
   --animate-bloom: bloom 700ms cubic-bezier(0.65, 0, 0.35, 1) both;
   --animate-draw: draw 1100ms 350ms cubic-bezier(0.4, 0, 0.2, 1) both;
@@ -518,6 +519,12 @@ html.dark[data-accent="eid"] {
     }
     to {
       transform: scaleX(1);
+    }
+  }
+  /* Progress rings (components/home/ring.tsx): the arc draws in. */
+  @keyframes ring {
+    from {
+      stroke-dashoffset: var(--ring-length);
     }
   }
   @keyframes grow-y {

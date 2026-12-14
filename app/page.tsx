@@ -3,18 +3,23 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { AccountDeletedNotice } from "@/components/account-deleted-notice";
+import { ContinueCard } from "@/components/home/continue-card";
 import { ContinueReading } from "@/components/home/continue-reading";
+import { DateEyebrow } from "@/components/home/date-eyebrow";
+import { ReadingWeekCard } from "@/components/home/reading-week-card";
 import { TodayCard } from "@/components/home/today-card";
+import { WeekGrid } from "@/components/home/week-grid";
 import { ExamCountdown } from "@/components/profile/exam-countdown";
 import { JourneyCard } from "@/components/retention/journey-card";
 import { WelcomeBackCard } from "@/components/retention/welcome-back-card";
 import { Button } from "@/components/ui/button";
 import { ListGroup, ListRow } from "@/components/ui/list-row";
-import { PageSection, PageShell } from "@/components/ui/page";
+import { PageSection, PageShell, PageTitle } from "@/components/ui/page";
 import { getCurrentUser, type CurrentUser } from "@/lib/auth/profile";
 import { getCatalogue } from "@/lib/content/catalogue";
 import { getLessons, getStandards } from "@/lib/content/load";
 import { routes } from "@/lib/content/routes";
+import { getWeekActivity } from "@/lib/home/week";
 import { getLearningOverview, type StandardOverview } from "@/lib/learning/overview";
 import { isOnPathway } from "@/lib/learning/progress";
 import { LESSON_STATUS_LABELS } from "@/lib/learning/types";
@@ -32,8 +37,8 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
 /*
- * Home. Signed-in students: a greeting, Continue learning, Today and
- * Overall progress. Signed-out visitors: the banner and a way in. Who is
+ * Home. Signed-in students: the weekday and Hijri date, a greeting, the
+ * Continue card, Today's rings, This week and Overall progress. Signed-out visitors: the banner and a way in. Who is
  * signed in is only known per request, so everything streams in.
  */
 
@@ -76,11 +81,14 @@ function firstName(user: CurrentUser): string {
 async function SignedInHome({ user }: { user: CurrentUser }) {
   const today = todayIn(user.timeZone);
   const db = await createClient();
-  const [overview, { streak }, due] = await Promise.all([
+  const [overview, { streak }, due, week] = await Promise.all([
     getLearningOverview(user),
     getStreak(user),
     countDue(db, user.id, today).catch(() => null),
+    getWeekActivity(db, user.id, user.timeZone).catch(() => null),
   ]);
+  const lessonsTotal = overview ? overview.reduce((n, o) => n + o.total, 0) : null;
+  const lessonsPassed = overview ? overview.reduce((n, o) => n + o.passed, 0) : null;
   const name = firstName(user);
   const journey = journeyOf(streak.activeDays, today);
   const gap = gapBeforeToday(streak.activeDays, today);
@@ -88,12 +96,17 @@ async function SignedInHome({ user }: { user: CurrentUser }) {
 
   return (
     <>
-      <h1 className="text-[2rem] leading-[1.15] font-semibold tracking-tight [overflow-wrap:anywhere] md:text-[2.25rem]">
-        Assalamu alaikum{name ? `, ${name}` : ""}
-      </h1>
-      <p className="mt-2 text-[0.9375rem] text-muted-foreground">
-        {streak.goalMetToday ? "You've met today's goal. Well done." : streak.metToday ? "Your streak is safe today. Keep going for your goal." : "Even a few minutes today keeps your streak going."}
-      </p>
+      <PageTitle
+        eyebrow={<DateEyebrow />}
+        title={`Assalamu alaikum${name ? `, ${name}` : ""}`}
+        description={
+          streak.goalMetToday
+            ? "You've met today's goal. Well done."
+            : streak.metToday
+              ? "Your streak is safe today. Keep going for your goal."
+              : "Even a few minutes today keeps your streak going."
+        }
+      />
 
       {user.goal === "cpss" && user.examDate ? (
         <ExamCountdown examDate={user.examDate} today={today} className="mt-8" />
@@ -119,10 +132,20 @@ async function SignedInHome({ user }: { user: CurrentUser }) {
           goal={user.dailyGoalMinutes}
           streak={streak.current}
           reviewsDue={due ? due.questions + due.terms : null}
+          reviewsDone={week ? week.reviewsToday : null}
+          lessonsPassed={lessonsPassed}
+          lessonsTotal={lessonsTotal}
           reviewHref={practiceRoutes.review}
           progressHref="/progress"
+          lessonsHref="/learn"
         />
       </PageSection>
+
+      {week ? (
+        <PageSection id="week" title="This week">
+          <WeekGrid days={week.days} />
+        </PageSection>
+      ) : null}
 
       {journey.show ? (
         <div className="mt-4">
@@ -219,27 +242,27 @@ function ContinueSection({ overview }: { overview: StandardOverview[] | null }) 
   if (!overview || overview.length === 0) return null;
   const pick = pickNext(overview);
   const lesson = pick?.next ? getLessons(pick.slug)[pick.next.position - 1] : undefined;
+  if (pick?.next && lesson) {
+    return (
+      <ContinueCard
+        className="mt-8"
+        eyebrow="Continue learning"
+        title={lesson.title}
+        detail={`${pick.label} · Lesson ${pick.next.position} · ${LESSON_STATUS_LABELS[pick.next.status]}`}
+        href={routes.lesson(pick.slug, pick.next.position)}
+        action={pick.next.status === "ready" ? "Start" : "Continue"}
+      />
+    );
+  }
   return (
-    <PageSection id="continue" title="Continue learning">
-      <ListGroup>
-        {pick?.next && lesson ? (
-          <ListRow
-            href={routes.lesson(pick.slug, pick.next.position)}
-            icon={pick.next.position}
-            tone="primary"
-            title={lesson.title}
-            details={`${pick.label} · Lesson ${pick.next.position} · ${LESSON_STATUS_LABELS[pick.next.status]}`}
-          />
-        ) : (
-          <ListRow
-            icon={<Trophy />}
-            tone="valid"
-            title="You've passed every lesson available"
-            details="New standards appear in Learn as they're written."
-          />
-        )}
-      </ListGroup>
-    </PageSection>
+    <ListGroup className="mt-8">
+      <ListRow
+        icon={<Trophy />}
+        tone="valid"
+        title="You've passed every lesson available"
+        details="New standards appear in Learn as they're written."
+      />
+    </ListGroup>
   );
 }
 
@@ -280,7 +303,7 @@ function SignedOutHome() {
     <div className="md:pt-6">
       <section className="space-y-3">
         <p className="text-sm font-semibold tracking-[0.14em] text-primary uppercase">AAOIFI CPSS exam prep</p>
-        <h1 className="text-[2.25rem] leading-[1.1] font-semibold tracking-tight md:text-[2.75rem]">
+        <h1 className="text-[2.5rem] leading-[1.05] font-normal tracking-tight text-heading md:text-[3.25rem]">
           Shari&apos;ah Standards, made clear.
         </h1>
         <p className="max-w-xl text-lg leading-relaxed text-muted-foreground">
@@ -314,15 +337,18 @@ function SignedOutHome() {
  * Home in normal mode: read the standards freely and study the terms. No
  * streaks, quizzes or plans here; those belong to the CPSS mode.
  */
-function ReadingHome({ user }: { user: CurrentUser }) {
+async function ReadingHome({ user }: { user: CurrentUser }) {
   const first = getStandards()[0];
   const name = firstName(user);
+  const db = await createClient();
+  const week = await getWeekActivity(db, user.id, user.timeZone, { minutesOnly: true }).catch(() => null);
   return (
     <>
-      <h1 className="text-[1.75rem] leading-tight font-semibold tracking-tight md:text-[2rem]">
-        Assalamu alaikum{name ? `, ${name}` : ""}
-      </h1>
-      <p className="mt-1.5 text-[0.9375rem] text-muted-foreground">Read any standard, at your own pace.</p>
+      <PageTitle
+        eyebrow={<DateEyebrow />}
+        title={`Assalamu alaikum${name ? `, ${name}` : ""}`}
+        description="Read any standard, at your own pace."
+      />
 
       <ContinueReading
         fallback={
@@ -331,6 +357,12 @@ function ReadingHome({ user }: { user: CurrentUser }) {
             : null
         }
       />
+
+      {week ? (
+        <div className="mt-4">
+          <ReadingWeekCard days={week.studyDays} minutes={week.minutes} />
+        </div>
+      ) : null}
 
       <ListGroup className="mt-6">
         <ListRow href="/learn" icon={<Library />} tone="soft" title="All standards" details="By number, every lesson open to read" />
@@ -343,7 +375,7 @@ function ReadingHome({ user }: { user: CurrentUser }) {
         />
       </ListGroup>
 
-      <section aria-labelledby="cpss-invite" className="mt-10 rounded-xl border-l-4 border-gold bg-gold-soft/50 px-4 py-4">
+      <section aria-labelledby="cpss-invite" className="surface mt-10 border-l-4 border-l-gold p-4 md:p-5">
         <h2 id="cpss-invite" className="text-lg font-semibold">
           Preparing for the CPSS exam?
         </h2>

@@ -437,7 +437,8 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   bar's "Aa" menu (`AppearanceMenu`).
 - Lesson text: 17px on mobile, 18px from `md`, line height 1.7, about 65–70
   characters per line.
-- Motion: `animate-fade-in` for page entry, `animate-grow-x` for bars. A
+- Motion: `animate-fade-in` for page entry, `animate-grow-x` for bars,
+  `animate-ring` for progress rings. A
   global `prefers-reduced-motion` rule turns animation off.
 - Icons: lucide-react only. Contrast: WCAG AA in both themes.
 - Reusable study components are in `components/study/` (page header,
@@ -486,10 +487,19 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   in tabs (`StandardTabs`, `components/learn/standard-tabs.tsx`: Lessons
   with the path, test and offline download · Contents · Key points and
   terms; the open tab is kept in the hash).
-- Home (`app/page.tsx`): signed-in students see "Assalamu alaikum, <first
-  name>", Continue learning, Today (`TodayCard`: minutes vs daily goal,
-  streak, reviews due) and Overall progress; the big banner is only for
-  signed-out visitors. No standards list on Home.
+- Home (`app/page.tsx`): signed-in students see `DateEyebrow` (weekday ·
+  Hijri date on the device's clock with the Hijri adjustment; `lib/hijri.ts`
+  has our own month names), a big "Assalamu alaikum, <first name>"
+  (`PageTitle`), and the hero `ContinueCard` (`surface-raised`, "Continue"
+  pill). CPSS mode: `TodayCard` (three `Ring`s with written numbers and
+  links: minutes vs goal, reviews done/due today, lessons passed; the
+  streak on top) and `WeekGrid` (This week, Monday–Sunday in the student's
+  time zone, a real table: study from `daily_activity`, review from
+  `review_answers`, quizzes from submitted `quiz_attempts` and
+  `practice_attempts`; `getWeekActivity()` in `lib/home/week.ts`). Normal
+  mode: `ReadingWeekCard` (one ring: days read this week). Plan, partner,
+  journey, welcome back and Overall progress stay. The big banner is only
+  for signed-out visitors. No standards list on Home.
   Practice and Challenge are described in their own sections below.
   `components/main-nav.tsx` shows them below `lg` as a floating glass pill
   (`BottomNav`: the current item in a raised `--pill` circle, labels kept

@@ -11,7 +11,7 @@ export function JourneyCard({ journey }: { journey: Journey }) {
     <section aria-labelledby="journey-heading" className={cn("surface p-4 md:p-5", done && "border-gold bg-gold-soft/40")}>
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 id="journey-heading" className="text-lg font-semibold">
+          <h2 id="journey-heading" className="text-xl font-normal text-heading">
             30 Days with the Standards
           </h2>
           <p className="mt-0.5 text-[0.9375rem] text-muted-foreground">
