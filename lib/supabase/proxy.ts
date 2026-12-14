@@ -3,8 +3,12 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import {
   CHOOSE_USERNAME_PATH,
+  ONBOARDING_EXEMPT_PATHS,
+  ONBOARDING_PATH,
   USERNAME_COOKIE,
   USERNAME_EXEMPT_PATHS,
+  WELCOME_PATH,
+  WELCOMED_COOKIE,
 } from "@/lib/auth/username-gate";
 
 import { getSupabaseEnv } from "./env";
@@ -52,6 +56,11 @@ export async function updateSession(request: NextRequest) {
   const signedIn = Boolean(data?.claims);
   const { pathname } = request.nextUrl;
 
+  // First visit, signed out: the welcome and guide come before Home.
+  if (!signedIn && pathname === "/" && request.method === "GET" && !request.cookies.get(WELCOMED_COOKIE)) {
+    return redirectWithCookies(request, WELCOME_PATH, supabaseResponse);
+  }
+
   // Signed-out visitors cannot open protected pages.
   if (!signedIn && PROTECTED_PATHS.some((path) => matches(pathname, path))) {
     return redirectWithCookies(request, "/login", supabaseResponse);
@@ -73,7 +82,7 @@ export async function updateSession(request: NextRequest) {
   ) {
     const { data: profile, error } = await supabase
       .from("profiles")
-      .select("username")
+      .select("username, onboarded_at")
       .eq("id", userId)
       .maybeSingle();
     // On an error (for example, the profile migration has not been run)
@@ -82,7 +91,16 @@ export async function updateSession(request: NextRequest) {
       const target = `${CHOOSE_USERNAME_PATH}?next=${encodeURIComponent(pathname + request.nextUrl.search)}`;
       return redirectWithCookies(request, target, supabaseResponse);
     }
-    if (!error && profile?.username) {
+    // Then the welcome steps (exam date, daily goal, study time, hold to begin).
+    if (
+      !error &&
+      profile?.username &&
+      !profile.onboarded_at &&
+      !ONBOARDING_EXEMPT_PATHS.some((path) => matches(pathname, path))
+    ) {
+      return redirectWithCookies(request, ONBOARDING_PATH, supabaseResponse);
+    }
+    if (!error && profile?.username && profile.onboarded_at) {
       supabaseResponse.cookies.set(USERNAME_COOKIE, userId, {
         httpOnly: true,
         sameSite: "lax",

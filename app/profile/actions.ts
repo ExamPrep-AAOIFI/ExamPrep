@@ -7,7 +7,14 @@ import { redirect } from "next/navigation";
 import { updateUsername } from "@/app/auth/username-actions";
 import { friendlyAuthError } from "@/lib/auth/errors";
 import { DAILY_GOALS, getCurrentUser, type DailyGoal } from "@/lib/auth/profile";
-import { PROFILE_VISIBILITIES, type ProfileVisibility } from "@/lib/auth/profile-types";
+import {
+  LEARNER_ROLES,
+  PROFILE_VISIBILITIES,
+  STUDY_TIMES,
+  type LearnerRole,
+  type ProfileVisibility,
+  type StudyTime,
+} from "@/lib/auth/profile-types";
 import { isLocale } from "@/lib/i18n/config";
 import { isCountryCode } from "@/lib/profile/country";
 import { REVIEW_SIZES } from "@/lib/practice/settings";
@@ -58,6 +65,18 @@ export async function setExamDate(date: string | null): Promise<string | null> {
 export async function setDailyGoal(minutes: number): Promise<string | null> {
   if (!DAILY_GOALS.includes(minutes as DailyGoal)) return "Please choose 5, 10, 15 or 20 minutes.";
   return updateProfile({ daily_goal_minutes: minutes });
+}
+
+/** Profile → Goal: "What brings you to StudyHub?" */
+export async function setLearnerRole(role: string): Promise<string | null> {
+  if (!LEARNER_ROLES.includes(role as LearnerRole)) return "Please choose one option.";
+  return updateProfile({ learner_role: role });
+}
+
+/** Profile → Goal: when the student plans to study (null clears it). */
+export async function setStudyTime(time: string | null): Promise<string | null> {
+  if (time !== null && !STUDY_TIMES.includes(time as StudyTime)) return "Please choose a time.";
+  return updateProfile({ study_time: time });
 }
 
 /** Profile → Daily review: how many items a day (5, 10, 20 or 30). */

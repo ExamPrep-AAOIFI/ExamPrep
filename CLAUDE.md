@@ -149,8 +149,7 @@ Code:
   pages that show it (and `refresh()` when staying on the page) before any
   `redirect`. Most settings save themselves (daily goal and exam date have a button): `useSavedValue()`
   (`components/profile/use-saved-value.tsx`): the chosen value stays,
-  reverts only on an error, and shows "Saving…"/"Saved". The exam date saves
-  700 ms after the last change, once it is a whole date (and on leaving).
+  reverts only on an error, and shows "Saving…"/"Saved".
 - Account: email, change password (`changePassword`: checks the current
   password with `signInWithPassword`, then `auth.updateUser`), download my
   data, delete account.

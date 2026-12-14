@@ -1,0 +1,149 @@
+"use client";
+
+import { ArrowRight, BookOpenText, GraduationCap, Presentation, Sparkles, Landmark } from "lucide-react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+
+import { BrandMark } from "@/components/brand-mark";
+import { Button } from "@/components/ui/button";
+import { LEARNER_ROLE_LABELS, type Goal, type LearnerRole } from "@/lib/auth/profile-types";
+import { DISCLAIMER_SHORT } from "@/lib/legal";
+import { markWelcomed, readWelcome, saveWelcome } from "@/lib/welcome";
+
+import { ChoiceList } from "./choice-list";
+import { GuidePlayer } from "./guide-player";
+import { GUIDE_SLIDES } from "./guide-slides";
+
+const ROLE_ICONS: Record<LearnerRole, React.ReactNode> = {
+  studying: <GraduationCap />,
+  working: <Landmark />,
+  teaching: <Presentation />,
+  curious: <Sparkles />,
+};
+
+type Step = "welcome" | "guide" | "role" | "goal" | "account";
+
+/**
+ * The first visit, before sign-up: welcome, the showcase guide, "What
+ * brings you to StudyHub?", the goal, then create an account (or log in).
+ * Answers wait on the device (lib/welcome.ts) until /onboarding saves them.
+ */
+export function WelcomeFlow() {
+  const [step, setStep] = useState<Step>("welcome");
+  const [role, setRole] = useState<LearnerRole | null>(null);
+  const [goal, setGoal] = useState<Goal | null>(null);
+
+  useEffect(() => {
+    markWelcomed();
+    const saved = readWelcome();
+    /* eslint-disable react-hooks/set-state-in-effect -- reads storage once, after hydration */
+    if (saved.role) setRole(saved.role);
+    if (saved.goal) setGoal(saved.goal);
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, []);
+
+  if (step === "welcome") {
+    return (
+      <div className="flex flex-1 animate-fade-in flex-col items-center justify-center text-center">
+        <BrandMark className="size-20" />
+        <h1 className="mt-8 text-[2.25rem] leading-tight font-semibold">StudyHub</h1>
+        <p className="mt-2 font-serif text-xl text-gold-strong">Shari&apos;ah Standards, made clear</p>
+        <p className="mt-6 max-w-sm text-lg text-muted-foreground">
+          Learn Islamic finance through AAOIFI&apos;s Shari&apos;ah Standards, one clear lesson at a time, and prepare
+          for the CPSS exam if you wish.
+        </p>
+        <div className="mt-10 grid w-full max-w-sm gap-3">
+          <Button size="lg" onClick={() => setStep("guide")}>
+            Get started
+            <ArrowRight aria-hidden />
+          </Button>
+          <Button asChild variant="ghost" size="lg">
+            <Link href="/login">I already have an account</Link>
+          </Button>
+        </div>
+        <p className="mt-10 max-w-sm text-xs text-muted-foreground">{DISCLAIMER_SHORT}</p>
+      </div>
+    );
+  }
+
+  if (step === "guide") {
+    return <GuidePlayer slides={GUIDE_SLIDES} doneLabel="Continue" onDone={() => setStep("role")} />;
+  }
+
+  if (step === "role") {
+    return (
+      <Question title="What brings you to StudyHub?" line="We'll shape your path around it. You can change it any time.">
+        <ChoiceList
+          label="What brings you to StudyHub?"
+          value={role}
+          onChange={(v) => {
+            setRole(v);
+            saveWelcome({ role: v });
+          }}
+          options={(Object.keys(LEARNER_ROLE_LABELS) as LearnerRole[]).map((r) => ({
+            value: r,
+            label: LEARNER_ROLE_LABELS[r].label,
+            description: LEARNER_ROLE_LABELS[r].description,
+            icon: ROLE_ICONS[r],
+          }))}
+        />
+        <Button size="lg" className="mt-6 w-full" disabled={!role} onClick={() => setStep("goal")}>
+          Continue
+          <ArrowRight aria-hidden />
+        </Button>
+      </Question>
+    );
+  }
+
+  if (step === "goal") {
+    return (
+      <Question title="What's your goal?" line="Both paths use the same lessons. The CPSS path adds an exam plan.">
+        <ChoiceList
+          label="What's your goal?"
+          value={goal}
+          onChange={(v) => {
+            setGoal(v);
+            saveWelcome({ goal: v });
+          }}
+          options={[
+            { value: "cpss", label: "Pass the CPSS exam", description: "A study plan to your exam date", icon: <GraduationCap /> },
+            { value: "learn", label: "Learn Islamic finance", description: "At your own pace", icon: <BookOpenText /> },
+          ]}
+        />
+        <Button size="lg" className="mt-6 w-full" disabled={!goal} onClick={() => setStep("account")}>
+          Continue
+          <ArrowRight aria-hidden />
+        </Button>
+      </Question>
+    );
+  }
+
+  return (
+    <Question title="Create your free account" line="Your progress, streak and plan are saved to your account, on every device.">
+      <div className="grid gap-3">
+        <Button asChild size="lg">
+          <Link href="/signup">
+            Create account
+            <ArrowRight aria-hidden />
+          </Link>
+        </Button>
+        <Button asChild variant="outline" size="lg">
+          <Link href="/login">Log in</Link>
+        </Button>
+        <Button asChild variant="ghost" size="lg">
+          <Link href="/standards/ss01/lessons/1">Read Lesson 1 first</Link>
+        </Button>
+      </div>
+    </Question>
+  );
+}
+
+function Question({ title, line, children }: { title: string; line: string; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-1 animate-fade-in flex-col justify-center py-6">
+      <h1 className="text-[1.75rem] leading-tight font-semibold">{title}</h1>
+      <p className="mt-2 text-lg text-muted-foreground">{line}</p>
+      <div className="mt-8">{children}</div>
+    </div>
+  );
+}
