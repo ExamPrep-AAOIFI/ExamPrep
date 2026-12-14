@@ -1,8 +1,9 @@
-import { BookOpen, CalendarRange, ChartColumn, HeartHandshake, Library, Trophy } from "lucide-react";
+import { BookOpen, CalendarRange, ChartColumn, HeartHandshake, Library, LibraryBig, Trophy } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 
 import { AccountDeletedNotice } from "@/components/account-deleted-notice";
+import { ContinueReading } from "@/components/home/continue-reading";
 import { TodayCard } from "@/components/home/today-card";
 import { ExamCountdown } from "@/components/profile/exam-countdown";
 import { JourneyCard } from "@/components/retention/journey-card";
@@ -12,9 +13,10 @@ import { ListGroup, ListRow } from "@/components/ui/list-row";
 import { PageSection, PageShell } from "@/components/ui/page";
 import { getCurrentUser, type CurrentUser } from "@/lib/auth/profile";
 import { getCatalogue } from "@/lib/content/catalogue";
-import { getLessons } from "@/lib/content/load";
+import { getLessons, getStandards } from "@/lib/content/load";
 import { routes } from "@/lib/content/routes";
 import { getLearningOverview, type StandardOverview } from "@/lib/learning/overview";
+import { isOnPathway } from "@/lib/learning/progress";
 import { LESSON_STATUS_LABELS } from "@/lib/learning/types";
 import { getPlanPage } from "@/lib/plan/data";
 import { PLAN_STATUS } from "@/lib/plan/labels";
@@ -60,7 +62,9 @@ function HomeLoading() {
 
 async function HomeBody() {
   const user = await getCurrentUser();
-  return user ? <SignedInHome user={user} /> : <SignedOutHome />;
+  if (!user) return <SignedOutHome />;
+  // Two modes: the CPSS exam pathway gets "Today"; everyone else reads freely.
+  return isOnPathway(user) ? <SignedInHome user={user} /> : <ReadingHome user={user} />;
 }
 
 /** "Aisha Rahman" → "Aisha"; falls back to the username. */
@@ -303,5 +307,54 @@ function SignedOutHome() {
         />
       </ListGroup>
     </div>
+  );
+}
+
+/**
+ * Home in normal mode: read the standards freely and study the terms. No
+ * streaks, quizzes or plans here; those belong to the CPSS mode.
+ */
+function ReadingHome({ user }: { user: CurrentUser }) {
+  const first = getStandards()[0];
+  const name = firstName(user);
+  return (
+    <>
+      <h1 className="text-[1.75rem] leading-tight font-semibold tracking-tight md:text-[2rem]">
+        Assalamu alaikum{name ? `, ${name}` : ""}
+      </h1>
+      <p className="mt-1.5 text-[0.9375rem] text-muted-foreground">Read any standard, at your own pace.</p>
+
+      <ContinueReading
+        fallback={
+          first
+            ? { path: routes.lesson(first.slug, 1), title: getLessons(first.slug)[0]?.title ?? first.title, detail: `${first.label} · Lesson 1` }
+            : null
+        }
+      />
+
+      <ListGroup className="mt-6">
+        <ListRow href="/learn" icon={<Library />} tone="soft" title="All standards" details="By number, every lesson open to read" />
+        <ListRow
+          href="/practice/flashcards?mode=browse"
+          icon={<LibraryBig />}
+          tone="soft"
+          title="Flashcards"
+          details="Arabic and finance terms, with meanings and examples"
+        />
+      </ListGroup>
+
+      <section aria-labelledby="cpss-invite" className="mt-10 rounded-xl border-l-4 border-gold bg-gold-soft/50 px-4 py-4">
+        <h2 id="cpss-invite" className="text-lg font-semibold">
+          Preparing for the CPSS exam?
+        </h2>
+        <p className="mt-1 text-[0.9375rem] text-muted-foreground">
+          Switch to CPSS mode for themed modules, quizzes, practice, mock exams, challenges and a study plan to your exam
+          date.
+        </p>
+        <Button asChild variant="outline" size="lg" className="mt-3">
+          <Link href={profileRoutes.goal}>Switch to CPSS mode</Link>
+        </Button>
+      </section>
+    </>
   );
 }

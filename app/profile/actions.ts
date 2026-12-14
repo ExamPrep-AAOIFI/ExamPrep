@@ -17,6 +17,8 @@ import {
 } from "@/lib/auth/profile-types";
 import { isLocale } from "@/lib/i18n/config";
 import { isCountryCode } from "@/lib/profile/country";
+import { modeFromGoal } from "@/lib/mode";
+import { setModeCookie } from "@/lib/mode-server";
 import { planRoutes } from "@/lib/plan/routes";
 import { REVIEW_SIZES } from "@/lib/practice/settings";
 import { PUSH_MAX_DEVICES, PUSH_SWITCHES } from "@/lib/push/settings";
@@ -71,6 +73,8 @@ export async function saveGoalAndDate(goal: "learn" | "cpss", date: string | nul
   }
   const problem = await updateProfile(goal === "cpss" ? { goal, exam_date: date } : { goal });
   if (!problem) {
+    await setModeCookie(modeFromGoal(goal));
+    revalidatePath("/", "layout");
     revalidatePath(planRoutes.plan);
     revalidatePath("/learn");
     revalidatePath("/standards", "layout");
@@ -186,6 +190,8 @@ export async function recordActivity(browserTimeZone: string): Promise<void> {
   if (!getSupabaseEnv()) return;
   const user = await getCurrentUser();
   if (!user) return;
+  // Minutes and streaks belong to CPSS mode.
+  if (user.goal !== "cpss") return;
   const db = createAdminClient();
   if (!db) return;
 
@@ -213,6 +219,8 @@ export async function recordOfflineMinutes(entries: { day: string; minutes: numb
   if (!getSupabaseEnv() || !Array.isArray(entries)) return 0;
   const user = await getCurrentUser();
   if (!user) return 0;
+  // Not counted outside CPSS mode; 0 also clears the device's queue.
+  if (user.goal !== "cpss") return entries.length;
   const db = createAdminClient();
   if (!db) return 0;
   const today = todayIn(user.timeZone);

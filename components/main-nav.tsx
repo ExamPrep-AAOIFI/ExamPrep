@@ -5,6 +5,7 @@ import {
   CircleUser,
   Dumbbell,
   House,
+  LibraryBig,
   Trophy,
   type LucideIcon,
 } from "lucide-react";
@@ -13,13 +14,17 @@ import { usePathname } from "next/navigation";
 
 import { hidesBottomNav } from "@/lib/focus-routes";
 import { t } from "@/lib/i18n";
+import type { AppMode } from "@/lib/mode";
 import type { NavItem, NavKey } from "@/lib/navigation";
+
+import { useAppMode } from "./mode/use-app-mode";
 import { cn } from "@/lib/utils";
 
 const ICONS: Record<NavKey, LucideIcon> = {
   home: House,
   learn: BookOpen,
   practice: Dumbbell,
+  flashcards: LibraryBig,
   challenge: Trophy,
   profile: CircleUser,
 };
@@ -27,6 +32,7 @@ const ICONS: Record<NavKey, LucideIcon> = {
 /** Whether `item` is the section the reader is in. */
 function isActive(item: NavItem, pathname: string): boolean {
   if (item.key === "home") return pathname === "/";
+  if (item.key === "flashcards") return pathname.startsWith("/practice/flashcards");
   if (item.key === "learn") {
     // The standards list and everything inside a standard.
     return (
@@ -45,8 +51,9 @@ function isActive(item: NavItem, pathname: string): boolean {
  * `data-bottom-nav` adds matching padding to <body> and raises notices
  * above the bar (see "Bottom bars" in app/globals.css).
  */
-export function BottomNav({ items }: { items: NavItem[] }) {
+export function BottomNav({ navs }: { navs: Record<AppMode, NavItem[]> }) {
   const pathname = usePathname();
+  const items = navs[useAppMode()];
   if (hidesBottomNav(pathname)) return null;
 
   return (
@@ -97,8 +104,9 @@ export function BottomNav({ items }: { items: NavItem[] }) {
 }
 
 /** The same links inline in the header, from `lg` up. */
-export function HeaderNav({ items }: { items: NavItem[] }) {
+export function HeaderNav({ navs }: { navs: Record<AppMode, NavItem[]> }) {
   const pathname = usePathname();
+  const items = navs[useAppMode()];
   return (
     <nav aria-label={t("nav.main")} className="hidden lg:block">
       <ul className="flex items-center gap-1">

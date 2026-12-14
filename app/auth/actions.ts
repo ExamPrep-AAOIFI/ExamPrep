@@ -6,6 +6,8 @@ import { redirect } from "next/navigation";
 import { friendlyAuthError, NOT_CONFIGURED_ERROR } from "@/lib/auth/errors";
 import { usernameProblem } from "@/lib/auth/username";
 import { USERNAME_COOKIE } from "@/lib/auth/username-gate";
+import { modeFromGoal } from "@/lib/mode";
+import { setModeCookie } from "@/lib/mode-server";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 
@@ -134,6 +136,12 @@ export async function logIn(
     return { error: friendlyAuthError(error), values, needsConfirm: error.code === "email_not_confirmed" };
   }
 
+  // The app's mode follows the goal: set it now so the menu is right at once.
+  const { data: signedIn } = await supabase.auth.getUser();
+  if (signedIn.user) {
+    const { data: profile } = await supabase.from("profiles").select("goal").eq("id", signedIn.user.id).maybeSingle();
+    await setModeCookie(modeFromGoal(profile?.goal));
+  }
   redirect("/profile");
 }
 
@@ -201,6 +209,7 @@ export async function logOut() {
     await supabase.auth.signOut();
   }
   (await cookies()).delete(USERNAME_COOKIE);
+  await setModeCookie("normal");
   redirect("/");
 }
 

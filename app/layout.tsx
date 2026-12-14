@@ -7,10 +7,12 @@ import { BadgeToast } from "@/components/badges/badge-toast";
 import { DEFAULT_LOCALE, LOCALE_INFO } from "@/lib/i18n";
 import { BottomNav } from "@/components/main-nav";
 import { SiteFooter } from "@/components/site-footer";
+import { ModeSync } from "@/components/mode/mode-sync";
 import { SiteHeader } from "@/components/site-header";
 import { InstallInvite } from "@/components/offline/install-invite";
 import { OfflineSupport } from "@/components/offline/offline-support";
 import { UpdateNotice } from "@/components/update-notice";
+import { modeScript } from "@/lib/mode";
 import { getMainNav } from "@/lib/navigation";
 import { textSizeScript } from "@/lib/text-size";
 import { themeScript } from "@/lib/theme";
@@ -71,10 +73,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             or text size. */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: textSizeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: modeScript }} />
       </head>
       <body className="flex min-h-dvh flex-col">
         <Suspense fallback={null}>
           <OfflineSupport />
+        </Suspense>
+        {/* Keeps the CPSS mode (menu and look) in step with the goal. */}
+        <Suspense fallback={null}>
+          <ModeSync />
         </Suspense>
         <SiteHeader nav={nav} />
         {children}
@@ -84,7 +91,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* They read the URL: on pages whose path is only known per request
             (quiz results), it streams in. */}
         <Suspense fallback={null}>
-          <BottomNav items={nav} />
+          <BottomNav navs={nav} />
         </Suspense>
         <Suspense fallback={null}>
           <InstallInvite />
