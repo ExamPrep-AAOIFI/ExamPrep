@@ -51,7 +51,7 @@ export function PageSection({
 }) {
   return (
     <section aria-labelledby={`${id}-title`} className={cn("mt-10", className)}>
-      <div className="mb-3 flex items-baseline justify-between gap-3 px-1">
+      <div className="mb-3 flex items-center justify-between gap-3 px-1">
         <h2 id={`${id}-title`} className="font-sans text-[0.9375rem] font-semibold text-heading">
           {title}
         </h2>

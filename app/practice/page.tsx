@@ -1,4 +1,4 @@
-import { CalendarCheck, CircleX, ClipboardCheck, Clock, Dumbbell, Layers, LibraryBig, Lightbulb, LogIn } from "lucide-react";
+import { CalendarCheck, CircleX, ClipboardCheck, Dumbbell, Layers, LibraryBig, LogIn } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -6,7 +6,8 @@ import { Suspense } from "react";
 import { ContinueCard } from "@/components/home/continue-card";
 import { Notice } from "@/components/learning/notice";
 import { Button } from "@/components/ui/button";
-import { IconTile, ListGroup, ListNote, ListRow } from "@/components/ui/list-row";
+import { InfoButton, InfoLine } from "@/components/ui/info-button";
+import { IconTile, ListGroup, ListRow } from "@/components/ui/list-row";
 import { PageSection, PageShell, PageTitle } from "@/components/ui/page";
 import { CpssOnly } from "@/components/mode/cpss-only";
 import { getCurrentUser } from "@/lib/auth/profile";
@@ -97,13 +98,14 @@ async function PracticeHome() {
         }
       />
 
-      <p className="mt-8 px-1 text-[0.9375rem] text-muted-foreground">
-        Your routine, in order. Do the first one that has something waiting; the step above already picks it for you.
-      </p>
-
-      <PageSection id="review" title="1 · Daily review and mistakes">
+      <PageSection
+        id="review"
+        title="1 · Daily review"
+        action={
+          <Guide title="Daily review" when="Every day, about 5 minutes." why="Spaced review brings back each question and term just before you'd forget it. Wrong answers wait in My mistakes until you get them right twice in a row." />
+        }
+      >
         <ListGroup>
-          <Guide when="Every day, about 5 minutes" why="Spaced review brings back each question and term just before you'd forget it." />
           <ListRow
             href={due > 0 ? practiceRoutes.review : undefined}
             icon={<CalendarCheck />}
@@ -111,8 +113,8 @@ async function PracticeHome() {
             title={due > 0 ? "Start today's review" : "Nothing due today"}
             details={
               due > 0
-                ? `${plural(today, "item")} today · ${plural(s.dueQuestions, "question")} and ${plural(s.dueTerms, "card")} due`
-                : "Questions you get wrong in a quiz come back here"
+                ? `${plural(today, "item")} · about 5 minutes`
+                : "You're all caught up"
             }
           />
           <ListRow
@@ -122,8 +124,8 @@ async function PracticeHome() {
             title="My mistakes"
             details={
               mistakes > 0
-                ? `${plural(mistakes, "question")} to get right twice in a row`
-                : "Wrong answers from quizzes and mock exams land here"
+                ? plural(mistakes, "question")
+                : "None right now"
             }
           />
           <ListRow
@@ -136,28 +138,30 @@ async function PracticeHome() {
         </ListGroup>
       </PageSection>
 
-      <PageSection id="flashcards" title="2 · Flashcards">
+      <PageSection
+        id="flashcards"
+        title="2 · Flashcards"
+        action={<Guide title="Flashcards" when="Whenever you have a few spare minutes." why="Short rounds make the Arabic terms and their meanings stick." />}
+      >
         {s.deckSize > 0 ? (
           <ListGroup>
-            <Guide when="Whenever you have a few spare minutes" why="Short rounds make the Arabic terms and their meanings stick." />
             <ListRow
               href={practiceRoutes.flashcards()}
               icon={<LibraryBig />}
               tone={s.deckDue > 0 ? "primary" : "soft"}
               title={s.deckDue > 0 ? "Study due cards" : "All cards reviewed"}
-              details={`${plural(s.deckDue, "card")} due · ${plural(s.deckSize, "term")} from ${plural(s.startedLessons, "lesson")}`}
+              details={`${plural(s.deckDue, "card")} due · ${plural(s.deckSize, "term")}`}
             />
             <ListRow
               href={practiceRoutes.flashcards("browse")}
               icon={<Layers />}
               tone="muted"
               title="Browse all"
-              details="Flip through every card, without scheduling"
+              details="Every card, no schedule"
             />
           </ListGroup>
         ) : (
           <ListGroup>
-            <Guide when="Whenever you have a few spare minutes" why="Short rounds make the Arabic terms and their meanings stick." />
             <ListRow
               href="/learn"
               icon={<LibraryBig />}
@@ -169,16 +173,21 @@ async function PracticeHome() {
         )}
       </PageSection>
 
-      <PageSection id="quiz" title="3 · Practice quiz">
+      <PageSection
+        id="quiz"
+        title="3 · Practice quiz"
+        action={
+          <Guide title="Practice quiz" when="About once a week, after you've passed some lessons." why="Mixed questions from several lessons show what you really remember. Practice never changes your lesson progress." />
+        }
+      >
         <ListGroup>
-          <Guide when="About once a week, after you've passed some lessons" why="Mixed questions from several lessons show what you really remember." />
           {s.passedLessons > 0 ? (
             <ListRow
               href={practiceRoutes.setup()}
               icon={<Dumbbell />}
               tone="primary"
               title="New practice quiz"
-              details={`Choose from ${plural(s.passedLessons, "passed lesson")} · 10, 15 or 20 questions`}
+              details={`${plural(s.passedLessons, "passed lesson")} to choose from`}
             />
           ) : (
             <ListRow
@@ -186,22 +195,26 @@ async function PracticeHome() {
               icon={<Dumbbell />}
               tone="muted"
               title="Pass a lesson quiz first"
-              details="Practice quizzes use lessons you have passed"
+              details="Uses the lessons you have passed"
             />
           )}
-          <ListNote className="bg-transparent">Practice never changes your lesson progress.</ListNote>
         </ListGroup>
       </PageSection>
 
-      <PageSection id="mock" title="4 · Mock exams">
+      <PageSection
+        id="mock"
+        title="4 · Mock exams"
+        action={
+          <Guide title="Mock exams" when="In the last 2–3 weeks before your CPSS exam (your plan suggests dates)." why="Timed papers across every standard rehearse the real exam." />
+        }
+      >
         <ListGroup>
-          <Guide when="In the last 2–3 weeks before your CPSS exam (your plan suggests dates)" why="Timed papers across every standard rehearse the real exam." />
           <ListRow
             href={practiceRoutes.mock}
             icon={<ClipboardCheck />}
             tone="gold"
             title="Mock exams"
-            details="Mock 1 to Mock 10, plus a mixed mock · graded at the end"
+            details="10 papers and a mixed mock"
           />
         </ListGroup>
       </PageSection>
@@ -210,29 +223,13 @@ async function PracticeHome() {
   );
 }
 
-/** "When" and "Why", at the top of each practice card. */
-function Guide({ when, why }: { when: string; why: string }) {
-  const line = "flex gap-2.5";
-  const term = "flex w-16 shrink-0 items-center gap-1.5 self-start font-medium text-heading [&_svg]:size-4 [&_svg]:text-gold-strong";
+/** "When" and "Why" for a practice section, shown only when the "i" is tapped. */
+function Guide({ title, when, why }: { title: string; when: string; why: string }) {
   return (
-    <li className="bg-muted/40 px-4 py-3.5">
-      <dl className="grid gap-1.5 text-sm leading-relaxed text-muted-foreground">
-        <div className={line}>
-          <dt className={term}>
-            <Clock aria-hidden />
-            When
-          </dt>
-          <dd>{when}</dd>
-        </div>
-        <div className={line}>
-          <dt className={term}>
-            <Lightbulb aria-hidden />
-            Why
-          </dt>
-          <dd>{why}</dd>
-        </div>
-      </dl>
-    </li>
+    <InfoButton title={title}>
+      <InfoLine label="When">{when}</InfoLine>
+      <InfoLine label="Why">{why}</InfoLine>
+    </InfoButton>
   );
 }
 

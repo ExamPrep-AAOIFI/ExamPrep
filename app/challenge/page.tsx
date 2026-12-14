@@ -6,7 +6,8 @@ import { Suspense } from "react";
 import { InviteListener } from "@/components/challenge/invite-listener";
 import { Notice } from "@/components/learning/notice";
 import { Button } from "@/components/ui/button";
-import { IconTile, ListGroup, ListNote, ListRow } from "@/components/ui/list-row";
+import { InfoButton, InfoLine } from "@/components/ui/info-button";
+import { IconTile, ListGroup, ListRow } from "@/components/ui/list-row";
 import { PageSection, PageShell, PageTitle } from "@/components/ui/page";
 import { CpssOnly } from "@/components/mode/cpss-only";
 import { getCurrentUser } from "@/lib/auth/profile";
@@ -121,9 +122,16 @@ async function ChallengeHome() {
         </PageSection>
       ) : null}
 
-      <PageSection id="mine" title="League">
+      <PageSection
+        id="mine"
+        title="League"
+        action={
+          <InfoButton title="The weekly league">
+            <p>Points from every challenge add up each week. Check it on Mondays to see where you finished.</p>
+          </InfoButton>
+        }
+      >
         <ListGroup>
-          <ListNote>Points from everything below add up each week. Check it on Mondays to see where you finished.</ListNote>
           <ListRow
             href={challengeRoutes.league}
             icon={<Trophy />}
@@ -135,13 +143,20 @@ async function ChallengeHome() {
         </ListGroup>
       </PageSection>
 
-      <PageSection id="solo" title="Solo">
+      <PageSection
+        id="solo"
+        title="Solo"
+        action={
+          <InfoButton title="Solo challenges">
+            <InfoLine label="Daily challenge">
+              Once a day, a quick warm-up. Everyone gets the same {DAILY_QUESTIONS} questions; a new set comes at
+              midnight {CHALLENGE_TIME_ZONE_LABEL}.
+            </InfoLine>
+            <InfoLine label="Speed round">When you have a spare minute and want to test your recall.</InfoLine>
+          </InfoButton>
+        }
+      >
         <ListGroup>
-          <ListNote>
-            <span className="font-medium text-foreground">Daily challenge:</span> once a day, a quick warm-up (same
-            questions for everyone). <span className="font-medium text-foreground">Speed round:</span> when you have a
-            spare minute and want to test your recall.
-          </ListNote>
           <ListRow
             href={today?.submitted_at ? challengeRoutes.runResults(today.id) : challengeRoutes.daily}
             icon={<CalendarDays />}
@@ -150,7 +165,7 @@ async function ChallengeHome() {
             details={
               today?.submitted_at
                 ? `Done today · ${today.correct} of ${today.questions.length} · ${today.points} points`
-                : `${DAILY_QUESTIONS} questions · new at midnight ${CHALLENGE_TIME_ZONE_LABEL}`
+                : `${DAILY_QUESTIONS} questions · new every day`
             }
           />
           <ListRow
@@ -163,9 +178,17 @@ async function ChallengeHome() {
         </ListGroup>
       </PageSection>
 
-      <PageSection id="live" title="With others">
+      <PageSection
+        id="live"
+        title="With others"
+        action={
+          <InfoButton title="Challenges with others">
+            <p>With friends or classmates, for fun and motivation. Questions only come from lessons every player has passed.</p>
+            <p>Challenges count towards your daily minutes and streak, never your lesson progress.</p>
+          </InfoButton>
+        }
+      >
         <ListGroup>
-          <ListNote>With friends or classmates, for fun and motivation. Questions only come from lessons every player has passed.</ListNote>
           <ListRow
             href={challengeRoutes.duel}
             icon={<Swords />}
@@ -180,13 +203,10 @@ async function ChallengeHome() {
             title="Team challenge"
             details={
               myTeams.length > 0
-                ? `${myTeams.length === 1 ? myTeams[0].name : `${myTeams.length} teams`} · team vs team, live`
-                : `Make a team of ${TEAM_MIN_MEMBERS}–${TEAM_MAX_MEMBERS} · team vs team, live`
+                ? `${myTeams.length === 1 ? myTeams[0].name : `${myTeams.length} teams`} · team vs team`
+                : `Teams of ${TEAM_MIN_MEMBERS}–${TEAM_MAX_MEMBERS} · team vs team`
             }
           />
-          <ListNote className="bg-transparent">
-            Challenges count towards your daily minutes and streak, never your lesson progress.
-          </ListNote>
         </ListGroup>
       </PageSection>
     </>
