@@ -53,6 +53,9 @@ lesson, quiz or exam pages).
   light greeting, then one hero card with a filled "Continue" pill. Progress
   is shown as thin rings (accent, gold, heading colour) with the numbers
   always written beside them.
+- First launch: the logo in a raised rounded tile, a large light headline,
+  and a soft arc of the theme's glow rising from the bottom. Each step has a
+  round back button, "n / N" and gold progress segments.
 - The main menu floats: a glass pill above the bottom edge on phones and
   tablets (the current section in a filled circle, small labels under the
   icons), and a glass pill in the header on laptops.

@@ -461,6 +461,8 @@ html.dark[data-accent="eid"] {
   --animate-grow-x: grow-x 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-grow-y: grow-y 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-ring: ring 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-arc-rise: arc-rise 1400ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-nudge-up: nudge-up 1.8s ease-in-out infinite;
   /* Celebrations (components/celebrate/celebration.tsx): big moments only. */
   --animate-bloom: bloom 700ms cubic-bezier(0.65, 0, 0.35, 1) both;
   --animate-draw: draw 1100ms 350ms cubic-bezier(0.4, 0, 0.2, 1) both;
@@ -521,6 +523,23 @@ html.dark[data-accent="eid"] {
       transform: scaleX(1);
     }
   }
+  /* The welcome splash's glow arc rises into place. */
+  @keyframes arc-rise {
+    from {
+      opacity: 0;
+      transform: translate(-50%, 18%);
+    }
+  }
+  /* "Swipe up to begin": the chevron nudges upward. */
+  @keyframes nudge-up {
+    0%,
+    100% {
+      transform: none;
+    }
+    50% {
+      transform: translateY(-4px);
+    }
+  }
   /* Progress rings (components/home/ring.tsx): the arc draws in. */
   @keyframes ring {
     from {
@@ -564,6 +583,34 @@ html.dark[data-accent="eid"] {
     background-color: color-mix(in oklab, var(--surface-raised) 72%, transparent);
     -webkit-backdrop-filter: blur(16px) saturate(1.2);
     backdrop-filter: blur(16px) saturate(1.2);
+  }
+}
+
+/* The welcome splash: a wide arc of the theme's glow rising from the
+   bottom (decorative, behind the content; fixed, so it never widens the
+   page). */
+@utility welcome-arc {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  &::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -12rem;
+    width: 52rem;
+    height: 30rem;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in oklch, var(--glow) calc(var(--glow-strength) * 1.6), transparent),
+      transparent
+    );
+    border-top: 1px solid color-mix(in oklch, var(--glow) 45%, transparent);
+    animation: var(--animate-arc-rise);
   }
 }
 

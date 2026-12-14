@@ -25,9 +25,11 @@ export function ChoiceList<T extends string>({
         <RadioGroup.Item
           key={o.value}
           value={o.value}
-          className="flex min-h-16 items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 text-left transition-colors hover:border-primary/40 data-[state=checked]:border-primary data-[state=checked]:bg-secondary data-[state=checked]:ring-1 data-[state=checked]:ring-primary"
+          className="flex min-h-16 items-center gap-3.5 rounded-2xl border border-hairline bg-card px-4 py-3 text-left shadow-soft transition-colors outline-none hover:border-primary/40 focus-visible:ring-[3px] focus-visible:ring-ring/40 data-[state=checked]:border-primary data-[state=checked]:bg-secondary data-[state=checked]:ring-1 data-[state=checked]:ring-primary"
         >
-          {o.icon ? <span className="shrink-0 text-primary [&_svg]:size-6">{o.icon}</span> : null}
+          {o.icon ? (
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-muted text-primary [&_svg]:size-5">{o.icon}</span>
+          ) : null}
           <span>
             <span className="block font-semibold text-heading">{o.label}</span>
             {o.description ? <span className="block text-sm text-muted-foreground">{o.description}</span> : null}

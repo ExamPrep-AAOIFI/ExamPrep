@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  ArrowLeft,
   ArrowRight,
   BookOpenText,
   CalendarClock,
@@ -23,6 +22,7 @@ import { Celebration } from "@/components/celebrate/celebration";
 import { HoldToBegin } from "@/components/celebrate/hold-to-begin";
 import { Button } from "@/components/ui/button";
 import { ChoiceList } from "@/components/welcome/choice-list";
+import { StepHeader } from "@/components/welcome/step-header";
 import { recoverFromStaleBuild } from "@/lib/offline/stale-build";
 import {
   DAILY_GOALS,
@@ -140,18 +140,26 @@ export function OnboardingFlow({
 
   return (
     <div className="flex flex-1 flex-col">
-      <div className="flex items-center gap-3">
-        {index > 0 && step !== "begin" ? (
-          <Button variant="ghost" size="icon" aria-label="Back" onClick={back} className="-ml-2">
-            <ArrowLeft aria-hidden />
-          </Button>
-        ) : null}
-        <div className="flex flex-1 gap-1" role="img" aria-label={`Step ${index + 1} of ${order.length}`}>
-          {order.map((s, i) => (
-            <span key={s} className={`h-1 flex-1 rounded-full ${i <= index ? "bg-primary" : "bg-border"}`} />
-          ))}
-        </div>
-      </div>
+      <StepHeader
+        index={index}
+        total={order.length}
+        onBack={index > 0 && step !== "begin" ? back : undefined}
+        // Only the steps that could already be skipped: the exam date ("Not
+        // sure yet") and the study time.
+        onSkip={
+          step === "exam"
+            ? () => {
+                setExamDate(null);
+                next();
+              }
+            : step === "time"
+              ? () => {
+                  setStudyTime(null);
+                  next();
+                }
+              : undefined
+        }
+      />
 
       <div key={step} className="flex flex-1 animate-fade-in flex-col justify-center py-8">
         {step === "role" ? (
@@ -235,13 +243,14 @@ export function OnboardingFlow({
               onChange={setStudyTime}
               options={STUDY_TIMES.map((s) => ({ value: s, label: STUDY_TIME_LABELS[s], icon: TIME_ICONS[s] }))}
             />
-            <Continue onClick={next} label={studyTime ? "Continue" : "Skip for now"} />
+            {/* "Skip for now" is in the header. */}
+            <Continue onClick={next} />
           </Step>
         ) : null}
 
         {step === "begin" ? (
           <div className="text-center">
-            <h1 className="text-[1.75rem] leading-tight font-semibold">You&apos;re ready</h1>
+            <h1 className="text-[2.25rem] leading-[1.1] font-normal text-heading">You&apos;re ready</h1>
             <p className="mx-auto mt-3 max-w-sm text-lg text-muted-foreground">
               {daily} minutes a day{studyTime ? `, ${STUDY_TIME_LABELS[studyTime].toLowerCase()}` : ""}
               {goal === "cpss" && examDate ? `, towards your exam on ${longDate(examDate)}` : ""}.
@@ -266,8 +275,8 @@ export function OnboardingFlow({
 function Step({ title, line, children }: { title: string; line: string; children: React.ReactNode }) {
   return (
     <>
-      <h1 className="text-[1.75rem] leading-tight font-semibold">{title}</h1>
-      <p className="mt-2 text-lg text-muted-foreground">{line}</p>
+      <h1 className="text-[2rem] leading-[1.1] font-normal text-heading [overflow-wrap:anywhere]">{title}</h1>
+      <p className="mt-3 text-lg text-muted-foreground">{line}</p>
       <div className="mt-8">{children}</div>
     </>
   );

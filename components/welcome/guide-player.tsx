@@ -46,20 +46,19 @@ export function GuidePlayer({
     >
       <div key={slide.id} className="flex flex-1 animate-fade-in flex-col justify-center py-6" aria-live="polite">
         {slide.preview}
-        <h2 className="mt-10 text-center text-[1.75rem] leading-tight font-semibold">{slide.title}</h2>
+        <h2 className="mt-10 text-center text-[2rem] leading-[1.1] font-normal text-heading">{slide.title}</h2>
         <p className="mx-auto mt-3 max-w-sm text-center text-lg text-muted-foreground">{slide.line}</p>
       </div>
 
       <div className="flex justify-center gap-1.5" aria-label={`Screen ${index + 1} of ${slides.length}`} role="img">
         {slides.map((s, i) => (
-          <span key={s.id} className={cn("h-1.5 rounded-full transition-all", i === index ? "w-6 bg-primary" : "w-1.5 bg-border")} />
+          <span key={s.id} className={cn("h-1.5 rounded-full transition-all", i === index ? "w-6 bg-gold" : "w-1.5 bg-border")} />
         ))}
       </div>
 
       <div className="mt-6 flex gap-3">
-        <Button variant="outline" size="lg" onClick={() => go(index - 1)} disabled={index === 0} className="min-w-28">
+        <Button variant="outline" size="icon" onClick={() => go(index - 1)} disabled={index === 0} aria-label="Back" className="size-14">
           <ArrowLeft aria-hidden />
-          Back
         </Button>
         <Button size="lg" onClick={() => (last ? onDone() : go(index + 1))} className="flex-1">
           {last ? doneLabel : "Next"}
