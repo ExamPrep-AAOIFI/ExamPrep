@@ -45,11 +45,16 @@ function isActive(item: NavItem, pathname: string): boolean {
 }
 
 /**
- * Bottom tab bar for phones and tablets. Hidden from `lg` up (the header
- * shows the links) and on lesson pages, which have their own bars.
+ * The floating menu for phones and tablets: a glass pill above the bottom
+ * edge, the current section in a raised circle, labels under the icons.
+ * Hidden from `lg` up (the header shows the links) and on focus routes
+ * (lessons, quizzes, exams), which have their own bars.
  *
- * `data-bottom-nav` adds matching padding to <body> and raises notices
- * above the bar (see "Bottom bars" in app/globals.css).
+ * `data-bottom-nav` gives <body> matching padding, so nothing hides under
+ * the pill, and raises notices above it (see "Bottom bars" in
+ * app/globals.css). The pill keeps clear of the iPhone home bar with
+ * env(safe-area-inset-bottom). Labels stop growing at 12px so five of
+ * them fit on a 320px phone at the largest text size.
  */
 export function BottomNav({ navs }: { navs: Record<AppMode, NavItem[]> }) {
   const pathname = usePathname();
@@ -60,40 +65,35 @@ export function BottomNav({ navs }: { navs: Record<AppMode, NavItem[]> }) {
     <nav
       aria-label={t("nav.main")}
       data-bottom-nav=""
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-border/70 bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md supports-[backdrop-filter]:bg-background/80 lg:hidden"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-30 px-2 pb-[var(--bottom-nav-gap)] min-[400px]:px-3 lg:hidden"
     >
-      <ul className="mx-auto flex h-[var(--bottom-nav-bar)] max-w-2xl items-stretch px-1">
+      <ul
+        data-bottom-nav-pill=""
+        className="glass pointer-events-auto mx-auto flex h-[var(--bottom-nav-pill)] max-w-md items-stretch rounded-full border border-hairline p-1 shadow-lift"
+      >
         {items.map((item) => {
           const Icon = ICONS[item.key];
           const active = isActive(item, pathname);
           return (
-            <li key={item.key} className="flex-1">
+            <li key={item.key} className="min-w-0 flex-1">
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative flex h-full min-h-14 flex-col items-center justify-center gap-1 rounded-lg text-[0.6875rem] font-medium transition-colors",
-                  active
-                    ? "text-primary"
-                    : "text-muted-foreground hover:text-foreground",
+                  "flex h-full min-h-11 flex-col items-center justify-center gap-0.5 rounded-full text-[min(0.6875rem,12px)] leading-tight font-medium tracking-[-0.01em] outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/40",
+                  active ? "text-heading" : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 <span
                   aria-hidden
                   className={cn(
-                    "absolute top-0 h-[3px] w-8 rounded-b-full bg-gold transition-opacity duration-200",
-                    active ? "opacity-100" : "opacity-0",
-                  )}
-                />
-                <span
-                  className={cn(
-                    "grid h-7 w-12 place-items-center rounded-full transition-colors duration-200",
-                    active && "bg-secondary",
+                    "grid size-9 shrink-0 place-items-center rounded-full transition-[background-color,color,box-shadow] duration-200",
+                    active && "bg-pill text-pill-foreground shadow-soft",
                   )}
                 >
-                  <Icon aria-hidden className="size-5" strokeWidth={active ? 2.25 : 2} />
+                  <Icon className="size-5" strokeWidth={active ? 2.25 : 2} />
                 </span>
-                {item.label}
+                <span className="max-w-full truncate">{item.label}</span>
               </Link>
             </li>
           );
@@ -109,7 +109,7 @@ export function HeaderNav({ navs }: { navs: Record<AppMode, NavItem[]> }) {
   const items = navs[useAppMode()];
   return (
     <nav aria-label={t("nav.main")} className="hidden lg:block">
-      <ul className="flex items-center gap-1">
+      <ul className="glass flex items-center gap-1 rounded-full border border-hairline p-1">
         {items.map((item) => {
           const active = isActive(item, pathname);
           return (
@@ -118,9 +118,9 @@ export function HeaderNav({ navs }: { navs: Record<AppMode, NavItem[]> }) {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex min-h-11 items-center rounded-lg px-3 text-sm font-medium transition-colors",
+                  "flex min-h-10 items-center rounded-full px-4 text-sm font-medium transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40",
                   active
-                    ? "bg-secondary text-secondary-foreground"
+                    ? "bg-pill text-pill-foreground shadow-soft"
                     : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground",
                 )}
               >

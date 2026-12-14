@@ -491,10 +491,15 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   streak, reviews due) and Overall progress; the big banner is only for
   signed-out visitors. No standards list on Home.
   Practice and Challenge are described in their own sections below.
-  `components/main-nav.tsx` shows them as a bottom tab bar below `lg` and
-  inline in the header from `lg` up. The bottom bar is hidden on lesson and
+  `components/main-nav.tsx` shows them below `lg` as a floating glass pill
+  (`BottomNav`: the current item in a raised `--pill` circle, labels kept
+  and capped at 12px, `shadow-lift`, kept above the iPhone home bar with
+  `--bottom-nav-gap`) and from `lg` as a glass pill in the header
+  (`HeaderNav`). Each mode keeps its own items. The bottom bar is hidden on lesson and
   quiz pages (`lib/focus-routes.ts`).
-- Bottom bars: the main nav carries `data-bottom-nav`, which pads `<body>`.
+- Bottom bars: the main nav carries `data-bottom-nav`, which pads `<body>`
+  by the pill (`--bottom-nav-pill`), the gap under it and a little room, so
+  nothing hides under it.
   Any other bar stuck to the bottom carries `data-bottom-bar`. Notices sit
   `var(--bottom-bar-height)` above the bottom edge (see `app/globals.css`).
 - "New version" notice: `next.config.ts` inlines `NEXT_PUBLIC_BUILD_ID`
