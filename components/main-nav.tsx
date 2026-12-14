@@ -12,6 +12,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { hidesBottomNav } from "@/lib/focus-routes";
+import { t } from "@/lib/i18n";
 import type { NavItem, NavKey } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
@@ -50,7 +51,7 @@ export function BottomNav({ items }: { items: NavItem[] }) {
 
   return (
     <nav
-      aria-label="Main"
+      aria-label={t("nav.main")}
       data-bottom-nav=""
       className="fixed inset-x-0 bottom-0 z-30 border-t border-border/70 bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md supports-[backdrop-filter]:bg-background/80 lg:hidden"
     >
@@ -99,7 +100,7 @@ export function BottomNav({ items }: { items: NavItem[] }) {
 export function HeaderNav({ items }: { items: NavItem[] }) {
   const pathname = usePathname();
   return (
-    <nav aria-label="Main" className="hidden lg:block">
+    <nav aria-label={t("nav.main")} className="hidden lg:block">
       <ul className="flex items-center gap-1">
         {items.map((item) => {
           const active = isActive(item, pathname);

@@ -8,6 +8,8 @@ import { updateUsername } from "@/app/auth/username-actions";
 import { friendlyAuthError } from "@/lib/auth/errors";
 import { DAILY_GOALS, getCurrentUser, type DailyGoal } from "@/lib/auth/profile";
 import { PROFILE_VISIBILITIES, type ProfileVisibility } from "@/lib/auth/profile-types";
+import { isLocale } from "@/lib/i18n/config";
+import { isCountryCode } from "@/lib/profile/country";
 import { REVIEW_SIZES } from "@/lib/practice/settings";
 import { PUSH_MAX_DEVICES, PUSH_SWITCHES } from "@/lib/push/settings";
 import { USERNAME_COOKIE } from "@/lib/auth/username-gate";
@@ -245,6 +247,23 @@ export async function setShowCertificate(show: boolean): Promise<string | null> 
   const problem = await updateProfile({ show_certificate: Boolean(show) });
   if (!problem) revalidatePath("/u", "layout");
   return problem;
+}
+
+/** Edit profile → Country (optional): an ISO code, or null to remove it. */
+export async function setCountry(code: string | null): Promise<string | null> {
+  if (code !== null && !isCountryCode(code)) return "Please choose a country from the list.";
+  const problem = await updateProfile({ country: code });
+  if (!problem) {
+    revalidatePath("/u", "layout");
+    revalidatePath("/challenge", "layout");
+  }
+  return problem;
+}
+
+/** Profile → Settings → Language. */
+export async function setLanguage(locale: string): Promise<string | null> {
+  if (!isLocale(locale)) return "Please choose a language from the list.";
+  return updateProfile({ language: locale });
 }
 
 /** Profile → Notifications: one switch. */

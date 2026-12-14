@@ -14,13 +14,13 @@ import {
 } from "@/components/friends/friend-buttons";
 import { Notice } from "@/components/learning/notice";
 import { Avatar } from "@/components/profile/avatar";
+import { CountryFlag } from "@/components/profile/country-flag";
 import { Button } from "@/components/ui/button";
 import { PageSection, PageShell } from "@/components/ui/page";
 import { getCurrentUser } from "@/lib/auth/profile";
 import { PROFILE_VISIBILITY_LABELS } from "@/lib/auth/profile-types";
 import { certificateRoutes } from "@/lib/certificates/routes";
 import { formatCertificateDate } from "@/lib/certificates/settings";
-import { flagEmoji } from "@/lib/profile/country";
 import { getPublicProfile, type PublicProfile } from "@/lib/profile/public";
 import { profileRoutes } from "@/lib/profile/routes";
 import { getSupabaseEnv } from "@/lib/supabase/env";
@@ -91,8 +91,6 @@ async function Profile({ params }: Pick<Props, "params">) {
   }
 
   const self = profile.relation === "self";
-  const flag = flagEmoji(profile.country);
-
   return (
     <div className="animate-fade-in">
       <header className="flex flex-col items-center gap-3 text-center sm:flex-row sm:items-center sm:text-left">
@@ -100,11 +98,7 @@ async function Profile({ params }: Pick<Props, "params">) {
         <div className="min-w-0">
           <h1 className="text-[1.75rem] leading-tight font-semibold tracking-tight break-words">
             {profile.name}
-            {flag ? (
-              <span role="img" aria-label={`Country: ${profile.country}`} title={profile.country ?? undefined} className="ml-2 align-middle text-2xl">
-                {flag}
-              </span>
-            ) : null}
+            <CountryFlag code={profile.country} className="ml-2 align-middle text-2xl" />
           </h1>
           <p className="text-muted-foreground">@{profile.username}</p>
         </div>

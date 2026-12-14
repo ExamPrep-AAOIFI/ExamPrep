@@ -4,6 +4,7 @@ import { Suspense } from "react";
 
 import { AnnouncementSheet } from "@/components/announcements/announcement-sheet";
 import { BadgeToast } from "@/components/badges/badge-toast";
+import { DEFAULT_LOCALE, LOCALE_INFO } from "@/lib/i18n";
 import { BottomNav } from "@/components/main-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -56,7 +57,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   const nav = getMainNav();
   return (
     <html
-      lang="en"
+      lang={DEFAULT_LOCALE}
+      dir={LOCALE_INFO[DEFAULT_LOCALE].dir}
       // The head scripts set the theme classes and text size before React
       // hydrates.
       suppressHydrationWarning

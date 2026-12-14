@@ -7,6 +7,7 @@ import { Suspense } from "react";
 import { ChallengeHeader } from "@/components/challenge/challenge-header";
 import { Notice } from "@/components/learning/notice";
 import { Avatar } from "@/components/profile/avatar";
+import { CountryFlag } from "@/components/profile/country-flag";
 import { PageSection, PageShell } from "@/components/ui/page";
 import { getCurrentUser } from "@/lib/auth/profile";
 import { getLeague, type LeagueRow } from "@/lib/league/data";
@@ -113,7 +114,10 @@ async function League() {
                 <Avatar url={w.avatarUrl} name={w.name} seed={w.userId} size={40} />
                 <span className="min-w-0 flex-1">
                   <span className="sr-only">{ordinal(w.place)}: </span>
-                  <span className="block truncate font-medium">{w.name}</span>
+                  <span className="block truncate font-medium">
+                    {w.name}
+                    <CountryFlag code={w.country} className="ml-1.5 align-[-0.1em]" />
+                  </span>
                   <span className="block text-sm text-muted-foreground">{w.points} points</span>
                 </span>
               </li>
@@ -148,6 +152,7 @@ function Row({ row }: { row: LeagueRow }) {
       <span className="min-w-0 flex-1">
         <span className="block truncate font-medium">
           {row.name}
+          <CountryFlag code={row.country} className="ml-1.5 align-[-0.1em]" />
           {row.isMe ? <span className="ml-1 text-sm font-normal text-muted-foreground">(you)</span> : null}
         </span>
         {row.username ? <span className="block truncate text-sm text-muted-foreground">@{row.username}</span> : null}

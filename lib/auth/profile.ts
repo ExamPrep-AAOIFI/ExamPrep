@@ -4,6 +4,7 @@ import "server-only";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 
+import { DEFAULT_LOCALE, isLocale, type Locale } from "@/lib/i18n/config";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 
@@ -53,6 +54,8 @@ export type CurrentUser = {
   showCertificate: boolean;
   /** ISO 3166-1 alpha-2 code, e.g. "MY", or null. */
   country: string | null;
+  /** Interface language (Profile → Settings → Language). */
+  language: Locale;
   /** False when the profile row is missing (for example, the migration has not been run). */
   hasProfile: boolean;
 };
@@ -128,6 +131,7 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
       : DEFAULT_PROFILE_VISIBILITY,
     showCertificate: profile?.show_certificate === true,
     country: typeof profile?.country === "string" && /^[A-Z]{2}$/.test(profile.country) ? profile.country : null,
+    language: isLocale(profile?.language) ? profile.language : DEFAULT_LOCALE,
     hasProfile: Boolean(profile),
   };
 }

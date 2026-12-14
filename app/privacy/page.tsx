@@ -59,8 +59,8 @@ export default function PrivacyPage() {
         </li>
         <li>
           The weekly league: your points are worked out from your challenges.
-          Other students see your name, username, photo and points on the
-          leaderboard (and among last week&apos;s top 3), unless you choose
+          Other students see your name, username, photo, country flag (if
+          you chose a country) and points on the leaderboard (and among last week&apos;s top 3), unless you choose
           &ldquo;Hide me from the league&rdquo; in Profile.
         </li>
         <li>
@@ -70,6 +70,10 @@ export default function PrivacyPage() {
           Notifications, through your browser&apos;s push service (for
           example Google, Mozilla or Apple). Turning them off on a device
           deletes them.
+        </li>
+        <li>
+          Your country, only if you choose one in Edit profile (shown as a
+          flag), and the app language you choose in Profile → Language.
         </li>
         <li>Your bookmarks and notes.</li>
         <li>Problems you report to us, with where in the app you reported them.</li>

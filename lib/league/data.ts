@@ -13,11 +13,20 @@ export type LeagueRow = {
   name: string;
   username: string | null;
   avatarUrl: string | null;
+  /** ISO code for the flag, or null. */
+  country: string | null;
   points: number;
   isMe: boolean;
 };
 
-type WeekRow = LeagueCounts & { user_id: string; display_name: string | null; username: string | null; avatar_url: string | null };
+type WeekRow = LeagueCounts & {
+  user_id: string;
+  display_name: string | null;
+  username: string | null;
+  avatar_url: string | null;
+  /** Missing until migration 20261228000000 is run. */
+  country?: string | null;
+};
 
 const nameOf = (r: { display_name: string | null; username: string | null }) =>
   r.display_name?.trim() || (r.username ? `@${r.username}` : "Student");
@@ -43,6 +52,7 @@ export async function leagueTable(db: Db, week: LeagueWeek, meId: string | null)
       name: nameOf(x.r),
       username: x.r.username,
       avatarUrl: x.r.avatar_url,
+      country: x.r.country ?? null,
       points: x.points,
       isMe: x.r.user_id === meId,
     };
@@ -54,7 +64,15 @@ export type League = {
   top: LeagueRow[];
   me: LeagueRow | null;
   total: number;
-  winners: { place: number; name: string; username: string | null; avatarUrl: string | null; points: number; userId: string }[];
+  winners: {
+    place: number;
+    name: string;
+    username: string | null;
+    avatarUrl: string | null;
+    country: string | null;
+    points: number;
+    userId: string;
+  }[];
 };
 
 /** This week's table (top rows plus my own row) and last week's winners. */
@@ -72,8 +90,24 @@ export async function getLeague(db: Db, meId: string, admin: Db | null): Promise
     me: table.find((r) => r.isMe) ?? null,
     total: table.length,
     winners: (
-      (winners ?? []) as { place: number; user_id: string; display_name: string | null; username: string | null; avatar_url: string | null; points: number }[]
-    ).map((w) => ({ place: w.place, userId: w.user_id, name: nameOf(w), username: w.username, avatarUrl: w.avatar_url, points: w.points })),
+      (winners ?? []) as {
+        place: number;
+        user_id: string;
+        display_name: string | null;
+        username: string | null;
+        avatar_url: string | null;
+        country?: string | null;
+        points: number;
+      }[]
+    ).map((w) => ({
+      place: w.place,
+      userId: w.user_id,
+      name: nameOf(w),
+      username: w.username,
+      avatarUrl: w.avatar_url,
+      country: w.country ?? null,
+      points: w.points,
+    })),
   };
 }
 
