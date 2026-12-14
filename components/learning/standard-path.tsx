@@ -85,7 +85,7 @@ export function StandardPathView({
     <>
       <section aria-label="Your progress" className="surface p-4 md:p-5">
         {header}
-        <div className="mt-5 space-y-2">
+        <div className={header ? "mt-5 space-y-2" : "space-y-2"}>
           <div className="flex items-baseline justify-between gap-4 text-sm">
             <span id="path-progress" className="font-medium text-heading">
               Progress

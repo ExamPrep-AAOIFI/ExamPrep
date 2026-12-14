@@ -87,6 +87,8 @@ export default async function StandardPage({
   return (
     <PageShell>
       <BackLink href="/learn">Learn</BackLink>
+      {/* The standard's title first, then its tabs. */}
+      <div className="mt-3">{header}</div>
       <StandardTabs
         tabs={[
           {
@@ -101,7 +103,7 @@ export default async function StandardPage({
                       <StandardPathView
                         slug={slug}
                         lessons={lessons}
-                        header={header}
+                        header={null}
                         loading
                       />
                     }
@@ -109,7 +111,7 @@ export default async function StandardPage({
                     <StandardPath
                       slug={slug}
                       lessons={lessons}
-                      header={header}
+                      header={null}
                     />
                   </Suspense>
                 </div>
@@ -156,7 +158,7 @@ export default async function StandardPage({
             ? [
                 {
                   id: "revise",
-                  label: "Key points and terms",
+                  label: "Revise",
                   panel: (
                     <>
                       {keyPoints || terms.length > 0 ? (
