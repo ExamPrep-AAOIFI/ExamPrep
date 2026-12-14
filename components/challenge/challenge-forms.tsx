@@ -64,7 +64,24 @@ export function StartRunForm({ kind, label }: { kind: "daily" | "speed"; label: 
   );
 }
 
-function UsernameInput({ id, defaultValue, onChange }: { id: string; defaultValue?: string; onChange?: () => void }) {
+/**
+ * Pass `value` and `onValueChange` to keep what was typed after the form's
+ * action runs (React resets uncontrolled fields of an action form).
+ */
+function UsernameInput({
+  id,
+  defaultValue,
+  onChange,
+  value,
+  onValueChange,
+}: {
+  id: string;
+  defaultValue?: string;
+  onChange?: () => void;
+  value?: string;
+  onValueChange?: (value: string) => void;
+}) {
+  const controlled = value !== undefined;
   return (
     <Input
       id={id}
@@ -74,8 +91,11 @@ function UsernameInput({ id, defaultValue, onChange }: { id: string; defaultValu
       autoCapitalize="none"
       spellCheck={false}
       placeholder="e.g. aisha_k"
-      defaultValue={defaultValue}
-      onChange={onChange}
+      {...(controlled ? { value } : { defaultValue })}
+      onChange={(e) => {
+        onValueChange?.(e.target.value);
+        onChange?.();
+      }}
       className="h-11 sm:max-w-64"
     />
   );
@@ -138,8 +158,7 @@ export function DuelForm({ initialUsername }: { initialUsername?: string }) {
   const [state, action] = useActionState<FormState, FormData>(createDuelAction, {});
 
   function find(formData: FormData) {
-    const name = String(formData.get("username") ?? "");
-    setUsername(name);
+    const name = String(formData.get("username") ?? "").trim();
     startFinding(async () => {
       const result = await duelOptionsAction(name);
       setOptions(result);
@@ -157,7 +176,12 @@ export function DuelForm({ initialUsername }: { initialUsername?: string }) {
           Their username
         </label>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <UsernameInput id="duel-username" defaultValue={username} onChange={() => setOptions(null)} />
+          <UsernameInput
+            id="duel-username"
+            value={username}
+            onValueChange={setUsername}
+            onChange={() => setOptions(null)}
+          />
           <Button type="submit" size="lg" variant={ready ? "outline" : "default"} disabled={finding}>
             <Search aria-hidden />
             {finding ? "Looking…" : "Find"}
@@ -262,14 +286,20 @@ export function CreateTeamForm() {
 }
 
 export function InviteToTeamForm({ teamId }: { teamId: string }) {
-  const [state, action] = useActionState<FormState, FormData>(inviteToTeamAction.bind(null, teamId), {});
+  // The typed name stays after an error; it clears once the invite is sent.
+  const [username, setUsername] = useState("");
+  const [state, action] = useActionState<FormState, FormData>(async (prev, formData) => {
+    const result = await inviteToTeamAction(teamId, prev, formData);
+    if (result.done) setUsername("");
+    return result;
+  }, {});
   return (
     <form action={action} className="grid gap-3">
       <label htmlFor="invite-username" className="text-sm font-medium text-heading">
         Invite by username
       </label>
       <div className="flex flex-col gap-3 sm:flex-row">
-        <UsernameInput id="invite-username" />
+        <UsernameInput id="invite-username" value={username} onValueChange={setUsername} />
         <StartQuizButton pendingLabel="Sending…" variant="outline">
           <UserPlus aria-hidden />
           Invite

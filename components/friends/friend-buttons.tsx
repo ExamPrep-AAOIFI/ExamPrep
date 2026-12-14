@@ -6,6 +6,7 @@ import { useActionState, useState, useTransition } from "react";
 
 import {
   addFriendAction,
+  type FriendState,
   addFriendByUsername,
   blockAction,
   cancelFriendRequest,
@@ -42,7 +43,16 @@ function Message({ message }: { message: { ok: boolean; text: string } | null })
 
 /** "Add a friend" by username. */
 export function AddFriendForm() {
-  const [state, action, pending] = useActionState(addFriendAction, undefined);
+  // The typed name stays after an error; it clears once the request is sent.
+  const [username, setUsername] = useState("");
+  const [state, action, pending] = useActionState(
+    async (prev: FriendState, formData: FormData) => {
+      const result = await addFriendAction(prev, formData);
+      if (result?.ok) setUsername("");
+      return result;
+    },
+    undefined,
+  );
   return (
     <form action={action} className="surface grid gap-3 p-4 md:p-5">
       <label htmlFor="friend-username" className="font-medium text-heading">
@@ -57,6 +67,8 @@ export function AddFriendForm() {
           autoCapitalize="none"
           spellCheck={false}
           maxLength={40}
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
           className="h-11 min-w-0 flex-1"
           required
         />
