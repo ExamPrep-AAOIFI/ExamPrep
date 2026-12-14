@@ -75,9 +75,17 @@ export function HoldToBegin({
       type="button"
       disabled={disabled}
       onPointerDown={(e) => {
-        e.currentTarget.setPointerCapture(e.pointerId);
+        // Only the main button of a mouse or trackpad; any touch or pen.
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        e.preventDefault();
+        try {
+          e.currentTarget.setPointerCapture(e.pointerId);
+        } catch {
+          // Some browsers refuse capture: the hold still works while over the button.
+        }
         start();
       }}
+      onLostPointerCapture={stop}
       onPointerUp={stop}
       onPointerCancel={stop}
       onContextMenu={(e) => e.preventDefault()}
@@ -90,6 +98,7 @@ export function HoldToBegin({
       onKeyUp={(e) => {
         if (e.key === " " || e.key === "Enter") stop();
       }}
+      onBlur={stop}
       aria-label={`${label}. Press and hold.`}
       className={cn(
         "group relative mx-auto grid size-40 touch-none place-items-center rounded-full select-none outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40",

@@ -20,8 +20,13 @@ export async function GET(request: NextRequest) {
   const tokenHash = searchParams.get("token_hash");
   const type = searchParams.get("type") as EmailOtpType | null;
 
+  // Where to go after signing in (only our own pages), e.g. /reset-password.
+  const nextParam = searchParams.get("next");
+  const next = nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : "/profile";
+  const isReset = next === "/reset-password" || type === "recovery";
+
   const loginWith = (error: string) =>
-    NextResponse.redirect(new URL(`/login?error=${error}`, request.url));
+    NextResponse.redirect(new URL(isReset ? `/forgot-password?error=${error}` : `/login?error=${error}`, request.url));
 
   // Supabase adds these when the link has expired or was already used.
   if (searchParams.get("error") || searchParams.get("error_code")) {
@@ -40,7 +45,7 @@ export async function GET(request: NextRequest) {
       type,
     });
     if (!error) {
-      return NextResponse.redirect(new URL("/profile", request.url));
+      return NextResponse.redirect(new URL(type === "recovery" ? "/reset-password" : next, request.url));
     }
     return loginWith("link_expired");
   }
@@ -48,11 +53,12 @@ export async function GET(request: NextRequest) {
   if (code) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
-      return NextResponse.redirect(new URL("/profile", request.url));
+      return NextResponse.redirect(new URL(next, request.url));
     }
-    // Usually the link was opened in a different browser from the one used to
-    // sign up. Supabase has still confirmed the email, so logging in works.
-    return loginWith("confirm_failed");
+    // Usually the link was opened in a different browser or app from the one
+    // used to sign up. Supabase has still confirmed the email, so logging in
+    // works; a reset link has to be opened where it was asked for.
+    return loginWith(isReset ? "reset_other_device" : "confirmed_elsewhere");
   }
 
   return loginWith("confirm_failed");
