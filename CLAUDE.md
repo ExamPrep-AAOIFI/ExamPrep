@@ -530,11 +530,29 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   `remark-lesson.ts` groups the Markdown into `<section data-card>` elements
   and turns ```` ```checkpoint ```` blocks into `<Checkpoint>`; `lib/content/cards.ts`
   holds the shared parsing. Each card has a stable `key` (its first heading
-  id, or `card-N`), used in links (`lesson#key`) and for bookmarks and notes. `components/study/card-deck.tsx` shows one card at
-  a time (a thin progress line, Back/Next, swipe, arrow keys) or the whole
-  lesson with "Read as one page" (in the top bar's "Aa" menu; saved in
-  `localStorage` as `studyhub:lesson-view`). Checkpoints
-  are ungraded and checked in the browser; quizzes never are.
+  id, or `card-N`), used in links (`lesson#key`) and for bookmarks and notes. `components/study/card-deck.tsx` has three
+  reading modes (`ViewSwitch` in the top bar's "Aa" menu; saved in
+  `localStorage` as `studyhub:lesson-view`): Slides (`cards`, default: one
+  card at a time, progress line, Back/Next, swipe, arrow keys), Book
+  (`book`: one page at a time, "Page n of N" and a Contents list; reopens
+  the last page, `studyhub:book:<path>`) and Scroll (`page`: the whole
+  lesson, reading progress bar, position kept in `studyhub:scroll:<path>`).
+  `isPaged(mode)` is true for Slides and Book. Each card section carries
+  `data-key`; its tools and the quiz sit in `[data-no-annotate]`.
+  Checkpoints are ungraded and checked in the browser (kinds: multiple
+  choice, scenario, true/false, fill in the blank, matching, short answer
+  with a model answer; see content/README.md); quizzes never are.
+  ```` ```diagram ```` blocks (`lib/content/diagram.ts`, `Diagram`) draw flow
+  and compare diagrams in the theme's colours.
+- Highlights and terms (`components/study/annotations.tsx`,
+  `LessonAnnotations`, migration `20270103000000_highlights.sql`):
+  `lesson_highlights` (own rows, RLS; at most 300 per lesson) store the
+  card key, the quote, a short prefix and the colour (gold, green, blue);
+  selecting words in one card shows the colour bar. The first mention of
+  each of the standard's terms in each card is underlined; tapping it shows
+  the meaning, example and clauses. Both are painted with the CSS Custom
+  Highlight API (`::highlight(sh-…)` in `app/globals.css`), so the lesson
+  DOM is never changed. `ReadingTip` explains the modes once per device.
 - Routes (see `lib/content/routes.ts`): `/standards/[standard]`,
   `/standards/[standard]/lessons/[n]`, `/standards/[standard]/key-points`,
   `/standards/[standard]/terms`, and the lesson tabs

@@ -1,6 +1,7 @@
 import { parse as parseYaml, parseDocument } from "yaml";
 
-import { CARD_MARKER, CARD_TYPES } from "@/lib/content/cards";
+import { CARD_MARKER, CARD_TYPES, parseCheckpoint } from "@/lib/content/cards";
+import { parseDiagram } from "@/lib/content/diagram";
 import { FIXED_ORDER_MESSAGE, needsFixedOrder } from "@/lib/learning/option-order";
 
 import { DIFFICULTIES, QUESTION_TYPES, type QuestionFields, type TermFields } from "./content-files";
@@ -31,19 +32,42 @@ export function validateCheckpoint(source: string, n: number): string[] {
   } catch (e) {
     return [`${label}: the YAML is not valid (${(e as Error).message.split("\n")[0]}).`];
   }
-  if (!raw || typeof raw !== "object") return [`${label}: expected question, options and explanation.`];
+  if (!raw || typeof raw !== "object") return [`${label}: expected a question and its answer.`];
   const r = raw as Record<string, unknown>;
+  const type = typeof r.type === "string" ? r.type : "mcq";
   const errors: string[] = [];
-  if (typeof r.question !== "string" || !r.question.trim()) errors.push(`${label}: write the question.`);
-  const options = Array.isArray(r.options) ? (r.options as Record<string, unknown>[]) : [];
-  if (options.length !== 4) errors.push(`${label}: needs exactly 4 options (has ${options.length}).`);
-  if (options.some((o) => !o || typeof o.text !== "string" || !o.text.trim())) {
-    errors.push(`${label}: every option needs text.`);
+  if (!["mcq", "scenario", "true_false", "fill_blank", "matching", "short_answer"].includes(type)) {
+    return [`${label}: unknown type “${type}” (use mcq, scenario, true_false, fill_blank, matching or short_answer).`];
   }
-  const correct = options.filter((o) => o?.correct === true).length;
-  if (correct !== 1) errors.push(`${label}: exactly one option must be correct (has ${correct}).`);
-  if (typeof r.explanation !== "string" || !r.explanation.trim()) errors.push(`${label}: write the explanation.`);
+  if (typeof r.question !== "string" || !r.question.trim()) errors.push(`${label}: write the question.`);
+  if (type === "true_false" && typeof r.answer !== "boolean") errors.push(`${label}: add answer: true or answer: false.`);
+  if (type === "matching") {
+    const pairs = Array.isArray(r.pairs) ? r.pairs.length : 0;
+    if (pairs < 2 || pairs > 6) errors.push(`${label}: needs 2 to 6 pairs (has ${pairs}).`);
+  }
+  if (type === "short_answer" && !(typeof r.model_answer === "string" && r.model_answer.trim())) {
+    errors.push(`${label}: write the model_answer.`);
+  }
+  if (["mcq", "scenario", "fill_blank"].includes(type)) {
+    const options = Array.isArray(r.options) ? (r.options as Record<string, unknown>[]) : [];
+    if (options.length < 2 || options.length > 6) errors.push(`${label}: needs 2 to 6 options (has ${options.length}).`);
+    if (options.some((o) => !o || typeof o.text !== "string" || !o.text.trim())) errors.push(`${label}: every option needs text.`);
+    const correct = options.filter((o) => o?.correct === true).length;
+    if (correct !== 1) errors.push(`${label}: exactly one option must be correct (has ${correct}).`);
+    if (type === "fill_blank" && typeof r.question === "string" && !r.question.includes("___")) {
+      errors.push(`${label}: put ___ where the blank goes.`);
+    }
+  }
+  if (type !== "short_answer" && (typeof r.explanation !== "string" || !r.explanation.trim())) {
+    errors.push(`${label}: write the explanation.`);
+  }
+  if (errors.length === 0 && !parseCheckpoint(source)) errors.push(`${label}: this checkpoint can't be shown; check its fields.`);
   return errors;
+}
+
+/** Fenced ```diagram blocks in a card. */
+function diagramBlocks(text: string): string[] {
+  return [...text.matchAll(/^```diagram[ \t]*\r?\n([\s\S]*?)^```[ \t]*$/gm)].map((m) => m[1]);
 }
 
 /** One lesson card: its marker, headings, checkpoints and fences. */
@@ -70,6 +94,9 @@ export function validateCard(text: string): Check {
     check.errors.push("A checkpoint card needs a ```checkpoint block.");
   }
   blocks.forEach((b, i) => check.errors.push(...validateCheckpoint(b, i + 1)));
+  diagramBlocks(text).forEach((b, i) => {
+    if (!parseDiagram(b)) check.errors.push(`Diagram ${i + 1}: needs type flow (2–7 steps) or compare (2–3 columns with items).`);
+  });
   if (type === "content") {
     if (!/^##\s+\S/m.test(text)) check.errors.push("A content card starts with a ## heading.");
     if (!CLAUSE_REF.test(text)) check.warnings.push("No clause reference found (for example “SS 1, clause 2/1/3”).");

@@ -31,12 +31,24 @@ export type CardMeta = {
   key: string;
 };
 
-/** A practice question inside a lesson. Ungraded, so it may reach the browser. */
-export type CheckpointData = {
-  question: string;
-  options: { text: string; correct: boolean }[];
-  explanation: string;
-};
+/**
+ * A practice question inside a lesson. Ungraded, so it may reach the browser.
+ * Kinds: multiple choice (`mcq`, the default; `scenario` adds a short case
+ * above it), `true_false`, `fill_blank` (a sentence with ___ and word
+ * choices), `matching` (pairs to connect) and `short_answer` (write yours,
+ * then compare with the model answer).
+ */
+export type CheckpointData =
+  | {
+      kind: "mcq" | "true_false" | "fill_blank";
+      question: string;
+      /** Scenario text shown above the question. */
+      scenario?: string;
+      options: { text: string; correct: boolean }[];
+      explanation: string;
+    }
+  | { kind: "matching"; question: string; pairs: { left: string; right: string }[]; explanation: string }
+  | { kind: "short_answer"; question: string; model: string; explanation: string };
 
 /** Matches a whole card marker, e.g. `<!-- card: content -->`. */
 export const CARD_MARKER = /^<!--\s*card:\s*([a-z]+)\s*-->$/;
@@ -114,18 +126,53 @@ export function parseCheckpoint(source: string): CheckpointData | null {
   }
   if (!raw || typeof raw !== "object") return null;
   const r = raw as Record<string, unknown>;
+  const text = (v: unknown) => (typeof v === "string" ? v.trim() : typeof v === "number" ? String(v) : "");
+  const question = text(r.question);
+  const explanation = text(r.explanation);
+  const type = text(r.type) || "mcq";
+  if (!question) return null;
+
+  if (type === "true_false") {
+    if (typeof r.answer !== "boolean") return null;
+    return {
+      kind: "true_false",
+      question,
+      options: [
+        { text: "True", correct: r.answer === true },
+        { text: "False", correct: r.answer === false },
+      ],
+      explanation,
+    };
+  }
+  if (type === "matching") {
+    const pairs = Array.isArray(r.pairs)
+      ? r.pairs
+          .filter((p): p is Record<string, unknown> => !!p && typeof p === "object")
+          .map((p) => ({ left: text(p.left), right: text(p.right) }))
+          .filter((p) => p.left && p.right)
+      : [];
+    if (pairs.length < 2 || pairs.length > 6) return null;
+    return { kind: "matching", question, pairs, explanation };
+  }
+  if (type === "short_answer") {
+    const model = text(r.model_answer);
+    return model ? { kind: "short_answer", question, model, explanation } : null;
+  }
+
   const options = Array.isArray(r.options)
     ? r.options
         .filter((o): o is Record<string, unknown> => !!o && typeof o === "object")
-        .map((o) => ({ text: String(o.text ?? "").trim(), correct: o.correct === true }))
+        .map((o) => ({ text: text(o.text), correct: o.correct === true }))
         .filter((o) => o.text)
     : [];
-  const question = typeof r.question === "string" ? r.question.trim() : "";
-  if (!question || options.length < 2) return null;
+  if (options.length < 2) return null;
   if (options.filter((o) => o.correct).length !== 1) return null;
+  if (type === "fill_blank" && !question.includes("___")) return null;
   return {
+    kind: type === "fill_blank" ? "fill_blank" : "mcq",
     question,
+    scenario: type === "scenario" ? text(r.scenario) || undefined : undefined,
     options,
-    explanation: typeof r.explanation === "string" ? r.explanation.trim() : "",
+    explanation,
   };
 }

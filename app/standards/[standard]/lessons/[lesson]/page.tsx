@@ -11,16 +11,29 @@ import {
   CardStage,
   PageModeOnly,
 } from "@/components/study/card-deck";
+import { LessonAnnotations, type AnnotationTerm } from "@/components/study/annotations";
 import { ClauseChip } from "@/components/study/clause-chip";
 import { LessonMarkdown } from "@/components/study/lesson-markdown";
 import { LessonPager } from "@/components/study/lesson-pager";
 import { LessonToc } from "@/components/study/lesson-toc";
 import { LessonMarksProvider } from "@/components/study/lesson-marks";
 import { LessonTabBar } from "@/components/study/lesson-tab-bar";
+import { ReadingTip } from "@/components/study/reading-tip";
 import { lessonParams, loadLessonPage } from "@/lib/content/lesson-page";
+import { getTerms } from "@/lib/content/load";
 import { routes } from "@/lib/content/routes";
 
 const ARTICLE_ID = "lesson-article";
+
+/** The standard's terms, with the words that count as each one in the text (tap a term). */
+function annotationTerms(slug: string): AnnotationTerm[] {
+  return getTerms(slug).map((t) => {
+    const base = t.term.replace(/\s*\(.*\)\s*$/, "").replace(/^['’ʿ]/, "").trim();
+    const inner = /\(([^)]+)\)/.exec(t.term)?.[1]?.trim();
+    const surfaces = [...new Set([base, inner, ...t.search].filter((s): s is string => !!s && s.length >= 4))];
+    return { id: t.id, term: t.term, arabic: t.arabic, meaning: t.meaning, example: t.example, clauses: t.clauses, surfaces };
+  });
+}
 
 export function generateStaticParams() {
   return lessonParams();
@@ -136,9 +149,11 @@ export default async function LessonPage({
             {/* Locked lessons show only their title, objectives and how to unlock. */}
             <Suspense fallback={<LessonLoading />}>
               <LessonGate slug={slug} position={position} total={total} lesson={lesson}>
+            <ReadingTip />
             <CardStage>
               <LessonMarkdown markdown={lesson.body} />
             </CardStage>
+            <LessonAnnotations standard={slug} lesson={position} articleId={ARTICLE_ID} terms={annotationTerms(slug)} />
 
             <PageModeOnly>
               <div className="pb-20">
