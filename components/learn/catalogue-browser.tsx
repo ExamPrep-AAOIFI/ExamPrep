@@ -1,6 +1,7 @@
 "use client";
 
-import { ChevronDown, Info, Lock, Search, SearchX, X } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronRight, Info, Lock, Search, SearchX, X } from "lucide-react";
+import Link from "next/link";
 import { useDeferredValue, useMemo, useRef, useState } from "react";
 
 import { Arabic } from "@/components/study/arabic";
@@ -10,8 +11,10 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { IconTile, ListGroup, ListRow } from "@/components/ui/list-row";
+import { Progress } from "@/components/ui/progress";
 import {
   STANDARD_STATUS_LABELS,
   type StandardStatus,
@@ -21,10 +24,13 @@ import { cn } from "@/lib/utils";
 import { useAppMode } from "../mode/use-app-mode";
 
 /*
- * Learn: every standard in the catalogue. Available ones open their page;
- * "Coming soon" ones open a small sheet and never a lesson. Search by
- * number or title, and filter chips. Statuses come from the server
- * (null while loading or when signed out).
+ * Learn (Pathway in CPSS mode): first what you can study now (CPSS: the
+ * standard to continue as a card with a Continue button), then the rest:
+ * CPSS mode shows the pathway's modules as short rows that open; normal
+ * mode lists "Coming soon" by number. Standards not written yet are one
+ * quiet line ("SS 57 · title") that opens a small sheet, never a lesson.
+ * Searching or a filter chip shows one plain list. Progress comes from the
+ * server (null while loading or when signed out).
  */
 
 export type CatalogueItem = {
@@ -37,6 +43,18 @@ export type CatalogueItem = {
   note: string | null;
   href: string | null;
   lessonCount: number;
+};
+
+/** One student's place in an available standard (from the server). */
+export type StandardProgress = {
+  status: StandardStatus;
+  passed: number;
+  total: number;
+  /** The lesson to continue with, or null when every lesson is passed. */
+  nextHref: string | null;
+  nextPosition: number | null;
+  /** False while the pathway keeps it closed. */
+  open: boolean;
 };
 
 const FILTERS = [
@@ -71,26 +89,46 @@ function numberQuery(q: string): number | null {
   return m ? Number(m[1]) : null;
 }
 
+const lessons = (n: number) => `${n} ${n === 1 ? "lesson" : "lessons"}`;
+
+/** A section title: the same small heading as PageSection. */
+function SectionTitle({
+  id,
+  children,
+  action,
+}: {
+  id: string;
+  children: React.ReactNode;
+  action?: React.ReactNode;
+}) {
+  return (
+    <div className="mb-3 flex min-h-11 items-center justify-between gap-3 px-1">
+      <h2 id={id} className="font-sans text-[0.9375rem] font-semibold text-heading">
+        {children}
+      </h2>
+      {action}
+    </div>
+  );
+}
+
 export function CatalogueBrowser({
   items,
-  statuses,
+  progress,
   signedIn,
 }: {
+  /** In pathway order. */
   items: CatalogueItem[];
   /** By number; null while loading or signed out. */
-  statuses: Record<number, StandardStatus> | null;
+  progress: Record<number, StandardProgress> | null;
   signedIn: boolean | null;
 }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
-  // One layout per mode: normal mode lists all 61 in AAOIFI number order;
-  // CPSS mode groups them into the pathway's themed modules.
+  // One layout per mode: CPSS mode follows the pathway's themed modules;
+  // normal mode keeps AAOIFI's numbers.
   const mode = useAppMode();
-  const view = mode === "cpss" ? "pathway" : "number";
-  // Modules start open when they hold a standard you can study now.
-  const [expanded, setExpanded] = useState<Set<number>>(
-    () => new Set(items.filter((i) => i.href && i.module).map((i) => i.module!.index)),
-  );
+  const cpss = mode === "cpss";
+  const [expanded, setExpanded] = useState<Set<number>>(() => new Set());
   // "Why modules?" is shown only when asked for.
   const [why, setWhy] = useState(false);
   const toggle = (index: number) =>
@@ -104,8 +142,13 @@ export function CatalogueBrowser({
   const deferred = useDeferredValue(query);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const progressOf = (item: CatalogueItem) =>
+    item.href ? (progress?.[item.number] ?? null) : null;
   const statusOf = (item: CatalogueItem): StandardStatus | null =>
-    item.href ? (statuses?.[item.number] ?? null) : null;
+    progressOf(item)?.status ?? null;
+  /** Available and not held closed by the pathway. */
+  const isOpen = (item: CatalogueItem) =>
+    Boolean(item.href) && (!cpss || progressOf(item)?.open !== false);
 
   const matches = (item: CatalogueItem, f: Filter) => {
     if (f === "all") return true;
@@ -117,6 +160,9 @@ export function CatalogueBrowser({
   const counts = Object.fromEntries(
     FILTERS.map((f) => [f, items.filter((i) => matches(i, f)).length]),
   ) as Record<Filter, number>;
+
+  const byMode = (list: CatalogueItem[]) =>
+    cpss ? list : [...list].sort((a, b) => a.number - b.number);
 
   const results = useMemo(() => {
     const q = normalise(deferred);
@@ -132,12 +178,23 @@ export function CatalogueBrowser({
       );
     });
   }, [items, deferred]);
-  const shown = results.filter((i) => matches(i, filter));
-  // Without a search, standards are grouped by pathway module (content/pathway.yaml).
-  const grouped =
-    view === "pathway" && !query.trim() && shown.every((i) => i.module);
+  const shown = byMode(results.filter((i) => matches(i, filter)));
+  // Searching or filtering shows one plain list; otherwise the page is
+  // "Study now" (what you can open today) and then the rest.
+  const browsing = !query.trim() && filter === "all";
+
+  const available = byMode(items.filter(isOpen));
+  // The hero: the standard in progress, else the first one not finished.
+  const hero =
+    cpss && progress
+      ? (available.find((i) => statusOf(i) === "in_progress") ??
+        available.find((i) => statusOf(i) !== "completed"))
+      : undefined;
+  const heroProgress = hero ? progressOf(hero) : null;
+  const studyNow = available.filter((i) => i !== hero);
+
   const groups: { index: number; title: string; items: CatalogueItem[] }[] = [];
-  for (const item of shown) {
+  for (const item of items) {
     if (!item.module) continue;
     const last = groups[groups.length - 1];
     if (last && last.index === item.module.index) last.items.push(item);
@@ -148,9 +205,19 @@ export function CatalogueBrowser({
         items: [item],
       });
   }
+  const grouped = cpss && items.every((i) => i.module);
 
-  const renderRow = (item: CatalogueItem) => {
+  const detailsOf = (item: CatalogueItem) => {
     const status = statusOf(item);
+    if (cpss && item.href && progressOf(item)?.open === false)
+      return `${lessons(item.lessonCount)} · Opens after the standard before it`;
+    return [lessons(item.lessonCount), status ? STANDARD_STATUS_LABELS[status] : null]
+      .filter(Boolean)
+      .join(" · ");
+  };
+
+  /** The full row: number tile, title, Arabic title, details. */
+  const renderRow = (item: CatalogueItem) => {
     const title = (
       <>
         <span className="block">{item.title}</span>
@@ -166,34 +233,48 @@ export function CatalogueBrowser({
         key={item.number}
         href={item.href}
         icon={item.number}
-        tone="primary"
+        tone={isOpen(item) ? "primary" : "soft"}
         title={title}
-        details={[
-          `${item.lessonCount} ${item.lessonCount === 1 ? "lesson" : "lessons"}`,
-          status ? STANDARD_STATUS_LABELS[status] : null,
-        ]
-          .filter(Boolean)
-          .join(" · ")}
+        details={detailsOf(item)}
       />
     ) : (
-      <ListRow
-        key={item.number}
-        onSelect={() => setOpen(item)}
-        icon={item.number}
-        tone="muted"
-        title={title}
-        details="Coming soon"
-        trailing={
-          <Lock
-            aria-label="Not available yet"
-            className="size-4 text-muted-foreground"
-          />
-        }
-        chevron={false}
-        className="opacity-70"
-      />
+      <CompactRow key={item.number} item={item} onSelect={() => setOpen(item)} />
     );
   };
+
+  /** Inside a module: open standards keep two lines, the rest one. */
+  const renderModuleRow = (item: CatalogueItem) =>
+    item.href ? (
+      <li key={item.number} className="min-w-0">
+        <Link
+          href={item.href}
+          className="group flex min-h-14 items-center gap-3 px-4 py-2.5 transition-colors hover:bg-secondary/40"
+        >
+          <span
+            className={cn(
+              "w-12 shrink-0 text-sm font-semibold tabular-nums",
+              isOpen(item) ? "text-primary" : "text-muted-foreground",
+            )}
+          >
+            SS {item.number}
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block leading-snug font-medium text-heading">
+              {item.title}
+            </span>
+            <span className="mt-0.5 block truncate text-sm text-muted-foreground">
+              {detailsOf(item)}
+            </span>
+          </span>
+          <ChevronRight
+            aria-hidden
+            className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5"
+          />
+        </Link>
+      </li>
+    ) : (
+      <CompactRow key={item.number} item={item} onSelect={() => setOpen(item)} />
+    );
 
   return (
     <div className="space-y-4">
@@ -259,100 +340,163 @@ export function CatalogueBrowser({
         ))}
       </div>
 
-      <div className="flex min-h-11 items-center justify-between gap-3 px-1">
-        <p aria-live="polite" className="text-sm text-muted-foreground">
-        {shown.length} {shown.length === 1 ? "standard" : "standards"}
-        {(filter === "in_progress" || filter === "completed") &&
-        signedIn === false
-          ? " · log in to see your progress"
-          : ""}
-        </p>
-        {view === "pathway" && grouped ? (
-          <button
-            type="button"
-            aria-expanded={why}
-            aria-controls="why-modules"
-            onClick={() => setWhy((w) => !w)}
-            className="-mr-2 inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-2 text-sm font-medium text-primary hover:underline"
-          >
-            <Info aria-hidden className="size-4" />
-            Why modules?
-          </button>
-        ) : null}
-      </div>
-      {view === "pathway" && grouped && why ? (
-        <p
-          id="why-modules"
-          className="surface px-4 py-3 text-sm leading-relaxed text-muted-foreground"
-        >
-          The CPSS pathway puts the 61 standards into 11 themed modules,
-          foundations first, so each one builds on what you learned before. A
-          standard opens once you pass the one before it.
-        </p>
-      ) : null}
+      {browsing ? (
+        <>
+          <section aria-labelledby="study-now" className="pt-2">
+            <SectionTitle id="study-now">
+              {cpss ? "Study now" : "Available now"}
+            </SectionTitle>
+            {hero ? (
+              <div className="surface surface-raised mb-3 p-4 md:p-5">
+                <div className="flex items-center gap-3.5">
+                  <IconTile tone="primary">{hero.number}</IconTile>
+                  <div className="min-w-0 flex-1">
+                    <p className="leading-snug font-medium text-heading">
+                      {hero.title}
+                    </p>
+                    <p className="mt-0.5 truncate text-sm text-muted-foreground">
+                      {heroProgress?.nextPosition
+                        ? `Lesson ${heroProgress.nextPosition} of ${heroProgress.total}`
+                        : lessons(hero.lessonCount)}
+                      {heroProgress
+                        ? ` · ${STANDARD_STATUS_LABELS[heroProgress.status]}`
+                        : ""}
+                    </p>
+                  </div>
+                </div>
+                {heroProgress && heroProgress.total > 0 ? (
+                  <Progress
+                    className="mt-4"
+                    value={(heroProgress.passed / heroProgress.total) * 100}
+                    aria-label={`${heroProgress.passed} of ${heroProgress.total} lessons passed`}
+                  />
+                ) : null}
+                <Button asChild className="mt-4 w-full sm:w-auto">
+                  <Link href={heroProgress?.nextHref ?? hero.href!}>
+                    {heroProgress?.status === "in_progress" ? "Continue" : "Start"}
+                    <ArrowRight aria-hidden />
+                  </Link>
+                </Button>
+              </div>
+            ) : null}
+            {studyNow.length > 0 ? (
+              <ListGroup label={cpss ? "Study now" : "Available now"}>
+                {studyNow.map(renderRow)}
+              </ListGroup>
+            ) : null}
+          </section>
 
-      {shown.length > 0 ? (
-        grouped ? (
-          <div className="grid gap-3">
-            {groups.map((group) => {
-              const openCount = group.items.filter((i) => i.href).length;
-              const isOpen = filter !== "all" || expanded.has(group.index);
-              const panel = `module-${group.index}`;
-              return (
-                <section key={group.title} className="surface overflow-hidden">
-                  <h2 className="font-sans">
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      aria-controls={panel}
-                      onClick={() => toggle(group.index)}
-                      className="flex min-h-16 w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-secondary/40"
-                    >
-                      <IconTile tone={openCount ? "gold" : "muted"} className="font-serif text-base">
-                        {group.index}
-                      </IconTile>
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-[0.9375rem] leading-snug font-medium text-heading">
-                          {group.title}
-                        </span>
-                        <span className="mt-0.5 block text-sm font-normal text-muted-foreground">
-                          Module {group.index} · {group.items.length}{" "}
-                          {group.items.length === 1 ? "standard" : "standards"}
-                          {openCount ? ` · ${openCount} open` : ""}
-                        </span>
-                      </span>
-                      <ChevronDown
-                        aria-hidden
-                        className={cn(
-                          "size-5 shrink-0 text-muted-foreground transition-transform duration-200",
-                          isOpen && "rotate-180",
-                        )}
-                      />
-                    </button>
-                  </h2>
-                  {isOpen ? (
-                    <ul
-                      id={panel}
-                      aria-label={group.title}
-                      className="divide-y divide-hairline border-t border-hairline"
-                    >
-                      {group.items.map(renderRow)}
-                    </ul>
-                  ) : null}
-                </section>
-              );
-            })}
-          </div>
-        ) : (
-          <ListGroup label="Standards">
-            {[...shown].sort((a, b) => a.number - b.number).map(renderRow)}
-          </ListGroup>
-        )
+          {grouped ? (
+            <section aria-labelledby="full-pathway" className="pt-4">
+              <SectionTitle
+                id="full-pathway"
+                action={
+                  <button
+                    type="button"
+                    aria-expanded={why}
+                    aria-controls="why-modules"
+                    onClick={() => setWhy((w) => !w)}
+                    className="-mr-2 inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-2 text-sm font-medium text-primary hover:underline"
+                  >
+                    <Info aria-hidden className="size-4" />
+                    Why modules?
+                  </button>
+                }
+              >
+                The full pathway
+              </SectionTitle>
+              {why ? (
+                <p
+                  id="why-modules"
+                  className="surface mb-3 px-4 py-3 text-sm leading-relaxed text-muted-foreground"
+                >
+                  The CPSS pathway puts the 61 standards into 11 themed
+                  modules, foundations first, so each one builds on what you
+                  learned before. A standard opens once you pass the one
+                  before it.
+                </p>
+              ) : null}
+              <div className="surface divide-y divide-hairline overflow-hidden">
+                {groups.map((group) => {
+                  const ready = group.items.filter(isOpen).length;
+                  const shownOpen = expanded.has(group.index);
+                  const panel = `module-${group.index}`;
+                  return (
+                    <section key={group.title}>
+                      <h3 className="font-sans">
+                        <button
+                          type="button"
+                          aria-expanded={shownOpen}
+                          aria-controls={panel}
+                          onClick={() => toggle(group.index)}
+                          className="flex min-h-16 w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-secondary/40"
+                        >
+                          <span className="min-w-0 flex-1">
+                            <span className="block leading-snug font-medium text-heading">
+                              {group.title}
+                            </span>
+                            <span className="mt-0.5 block text-sm font-normal text-muted-foreground">
+                              Module {group.index} · {group.items.length}{" "}
+                              {group.items.length === 1 ? "standard" : "standards"}
+                            </span>
+                          </span>
+                          {ready ? (
+                            <span className="shrink-0 rounded-full border border-gold px-2 py-0.5 text-xs font-medium text-gold-strong">
+                              {ready} ready
+                            </span>
+                          ) : null}
+                          <ChevronDown
+                            aria-hidden
+                            className={cn(
+                              "size-5 shrink-0 text-muted-foreground transition-transform duration-200",
+                              shownOpen && "rotate-180",
+                            )}
+                          />
+                        </button>
+                      </h3>
+                      {shownOpen ? (
+                        <ul
+                          id={panel}
+                          aria-label={group.title}
+                          className="divide-y divide-hairline border-t border-hairline bg-muted/20"
+                        >
+                          {group.items.map(renderModuleRow)}
+                        </ul>
+                      ) : null}
+                    </section>
+                  );
+                })}
+              </div>
+            </section>
+          ) : (
+            <section aria-labelledby="coming-soon" className="pt-4">
+              <SectionTitle id="coming-soon">Coming soon</SectionTitle>
+              <ul aria-label="Coming soon" className="surface divide-y divide-hairline overflow-hidden">
+                {byMode(items.filter((i) => !i.href)).map((item) => (
+                  <CompactRow key={item.number} item={item} onSelect={() => setOpen(item)} />
+                ))}
+              </ul>
+            </section>
+          )}
+        </>
       ) : (
-        <p className="surface flex items-start gap-2 px-4 py-3 text-[0.9375rem] text-muted-foreground">
-          <SearchX aria-hidden className="mt-0.5 size-4 shrink-0" />
-          No standards match. Try a number, such as 8, or part of a title.
-        </p>
+        <>
+          <p aria-live="polite" className="px-1 text-sm text-muted-foreground">
+            {shown.length} {shown.length === 1 ? "standard" : "standards"}
+            {(filter === "in_progress" || filter === "completed") &&
+            signedIn === false
+              ? " · log in to see your progress"
+              : ""}
+          </p>
+          {shown.length > 0 ? (
+            <ListGroup label="Standards">{shown.map(renderRow)}</ListGroup>
+          ) : (
+            <p className="surface flex items-start gap-2 px-4 py-3 text-[0.9375rem] text-muted-foreground">
+              <SearchX aria-hidden className="mt-0.5 size-4 shrink-0" />
+              No standards match. Try a number, such as 8, or part of a title.
+            </p>
+          )}
+        </>
       )}
 
       <Dialog
@@ -375,5 +519,30 @@ export function CatalogueBrowser({
         </DialogContent>
       </Dialog>
     </div>
+  );
+}
+
+/** A standard not written yet: one quiet line that opens a small sheet. */
+function CompactRow({
+  item,
+  onSelect,
+}: {
+  item: CatalogueItem;
+  onSelect: () => void;
+}) {
+  return (
+    <li className="min-w-0">
+      <button
+        type="button"
+        onClick={onSelect}
+        className="flex min-h-12 w-full items-center gap-3 px-4 py-2 text-left text-muted-foreground transition-colors hover:bg-secondary/40"
+      >
+        <span className="w-12 shrink-0 text-sm font-medium tabular-nums">
+          SS {item.number}
+        </span>
+        <span className="min-w-0 flex-1 truncate text-[0.9375rem]">{item.title}</span>
+        <Lock aria-label="Coming soon" className="size-4 shrink-0" />
+      </button>
+    </li>
   );
 }

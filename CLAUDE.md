@@ -484,13 +484,16 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   from `getLearningOverview()` in `lib/learning/overview.ts`, inside
   `<Suspense>`); the rest are greyed "Coming soon" rows that open a small
   sheet and never a lesson. Search by number or title, and filter chips.
-  One layout per mode, no switch: normal mode lists all 61 by number; CPSS
-  mode shows one card per pathway module
-  (gold number tile, title, "Module n · x standards · y open") that opens
-  and closes to show its standards; modules with an open standard start
-  open, and every module opens while a filter chip is on. A small "Why modules?"
-  button by the count shows the explanation only when tapped (explanations
-  are never always on screen).
+  One layout per mode, no switch. CPSS mode (titled "Pathway", as in the
+  nav): "Study now" first (the standard to continue as a card with its
+  progress bar and Continue, then the other open standards), then "The full
+  pathway": the 11 modules as short closed rows ("Money and debts", "Module
+  3 · 8 standards", a gold "n ready" tag) that open to their standards in
+  pathway order. Normal mode: "Available now", then "Coming soon" by
+  number. Standards not written yet are one quiet line ("SS 57 · title",
+  lock) everywhere; numbers always carry "SS". Searching or a filter chip
+  shows one plain list. A small "Why modules?" button shows the
+  explanation only when tapped (explanations are never always on screen).
   Each standard's page holds its lessons, Contents, key points and terms,
   in tabs (`StandardTabs`, `components/learn/standard-tabs.tsx`: Lessons
   with the path, test and offline download · Contents · Key points and
