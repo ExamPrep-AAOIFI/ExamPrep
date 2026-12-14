@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
 
+import { NextLessonGuard } from "@/components/study/card-deck";
 import { cn } from "@/lib/utils";
 
 type PagerLink = { href: string; label: string; title: string };
@@ -9,9 +10,12 @@ type PagerLink = { href: string; label: string; title: string };
 export function LessonPager({
   previous,
   next,
+  lockableNext = false,
 }: {
   previous?: PagerLink;
   next?: PagerLink;
+  /** The next link is a lesson: shown locked until it opens. */
+  lockableNext?: boolean;
 }) {
   return (
     <nav
@@ -19,7 +23,17 @@ export function LessonPager({
       className="mt-16 grid gap-3 border-t border-border pt-8 sm:grid-cols-2 sm:gap-4"
     >
       {previous ? <PagerCard link={previous} direction="previous" /> : <span className="hidden sm:block" />}
-      {next ? <PagerCard link={next} direction="next" /> : null}
+      {next ? (
+        lockableNext ? (
+          <div className="sm:col-start-2">
+            <NextLessonGuard title={next.title}>
+              <PagerCard link={next} direction="next" />
+            </NextLessonGuard>
+          </div>
+        ) : (
+          <PagerCard link={next} direction="next" />
+        )
+      ) : null}
     </nav>
   );
 }

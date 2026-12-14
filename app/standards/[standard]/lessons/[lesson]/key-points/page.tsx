@@ -1,5 +1,8 @@
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
+import { Suspense } from "react";
+
+import { LessonGate } from "@/components/learning/lesson-access";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -50,6 +53,8 @@ export default async function LessonKeyPointsPage({
         active="key-points"
       />
       <main className="mx-auto w-full max-w-[65ch] flex-1 animate-fade-in px-4 pt-8 pb-24 sm:px-6 md:pt-12">
+        <Suspense fallback={null}>
+          <LessonGate slug={slug} position={position} total={total} lesson={lesson} compact>
         <h1 className="text-[1.75rem] leading-tight font-semibold md:text-[2rem]">Key points</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           The points from {standard.label} that this lesson covers.
@@ -82,6 +87,8 @@ export default async function LessonKeyPointsPage({
             <ArrowRight aria-hidden className="size-4" />
           </Link>
         ) : null}
+        </LessonGate>
+        </Suspense>
       </main>
     </>
   );

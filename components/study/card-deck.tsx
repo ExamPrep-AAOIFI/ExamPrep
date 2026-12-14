@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, ArrowLeft, ArrowRight, ScrollText } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, Lock, ScrollText } from "lucide-react";
 import Link from "next/link";
 import {
   createContext,
@@ -266,6 +266,8 @@ export function LessonCard({
 
 function NextLessonCard() {
   const { next } = useCardDeck();
+  const locked = useQuizPanelAttr("data-next-locked") === "true" && next.label === "Next lesson";
+  if (locked) return <LockedNextCard title={next.title} />;
   return (
     <Link
       href={next.href}
@@ -389,18 +391,18 @@ export function ViewSwitch() {
 const QUIZ_TO_TAKE = new Set(["ready", "in_progress"]);
 
 /**
- * True while the lesson quiz panel (streamed in on the summary card) says
- * the quiz is still to be passed. Watches for the panel, since it arrives
- * after the deck has rendered.
+ * An attribute of the lesson quiz panel (streamed in on the summary card),
+ * or null until it arrives. Watches for the panel, since it comes after the
+ * deck has rendered.
  */
-function useQuizToTake(active: boolean): boolean {
-  const [toTake, setToTake] = useState(false);
+export function useQuizPanelAttr(attr: string, active = true): string | null {
+  const [value, setValue] = useState<string | null>(null);
   useEffect(() => {
     if (!active) return;
     const read = () => {
-      const status = document.getElementById("lesson-quiz")?.getAttribute("data-quiz-status");
-      setToTake(status ? QUIZ_TO_TAKE.has(status) : false);
-      return Boolean(status);
+      const v = document.getElementById("lesson-quiz")?.getAttribute(attr) ?? null;
+      setValue(v);
+      return v !== null;
     };
     if (read()) return;
     const observer = new MutationObserver(() => {
@@ -408,8 +410,14 @@ function useQuizToTake(active: boolean): boolean {
     });
     observer.observe(document.body, { childList: true, subtree: true });
     return () => observer.disconnect();
-  }, [active]);
-  return active && toTake;
+  }, [attr, active]);
+  return active ? value : null;
+}
+
+/** True while the lesson quiz is still to be passed. */
+function useQuizToTake(active: boolean): boolean {
+  const status = useQuizPanelAttr("data-quiz-status", active);
+  return status ? QUIZ_TO_TAKE.has(status) : false;
 }
 
 /**
@@ -420,6 +428,8 @@ export function CardNav() {
   const { cards, index, mode, next, go } = useCardDeck();
   const last = index === cards.length - 1;
   const quizToTake = useQuizToTake(mode === "cards" && last);
+  const nextLocked =
+    useQuizPanelAttr("data-next-locked", mode === "cards" && last) === "true" && next.label === "Next lesson";
   if (mode !== "cards") return null;
   const first = index === 0;
 
@@ -445,7 +455,7 @@ export function CardNav() {
           <span className="sr-only">Card </span>
           {index + 1} of {cards.length}
         </span>
-        {last && quizToTake ? (
+        {last && (quizToTake || nextLocked) ? (
           <Button
             size="lg"
             className="min-w-28"
@@ -474,4 +484,24 @@ export function CardNav() {
       </div>
     </nav>
   );
+}
+
+/** The next lesson while it is still closed: no link, and how to open it. */
+export function LockedNextCard({ title }: { title: string }) {
+  return (
+    <div className="mt-10 flex min-h-20 items-center gap-4 rounded-xl border border-dashed border-border px-5 py-4 text-muted-foreground">
+      <Lock aria-hidden className="size-5 shrink-0" />
+      <span className="min-w-0 flex-1">
+        <span className="block text-sm font-semibold tracking-[0.08em] uppercase">Next lesson · locked</span>
+        <span className="mt-0.5 block font-serif text-[1.0625rem] leading-snug font-semibold">{title}</span>
+        <span className="mt-1 block text-sm">Pass this lesson&apos;s quiz to open it.</span>
+      </span>
+    </div>
+  );
+}
+
+/** Wraps the page-mode "Next lesson" link: shown locked until the next lesson opens. */
+export function NextLessonGuard({ title, children }: { title: string; children: React.ReactNode }) {
+  const locked = useQuizPanelAttr("data-next-locked") === "true";
+  return locked ? <LockedNextCard title={title} /> : children;
 }

@@ -43,7 +43,7 @@ export async function StandardPath({
     hint = "Your progress could not be loaded right now.";
   } else if (!progress.open) {
     const previous = previousStandard(slug);
-    hint = `Pass the ${previous?.label ?? "previous"} standard test to unlock these lessons. You can read them now in Preview.`;
+    hint = `Pass the ${previous?.label ?? "previous"} standard test to unlock these lessons.`;
   }
   return (
     <StandardPathView

@@ -495,8 +495,12 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
 
 - Each standard's page (inside Learn) is its learning path: lessons in order,
   each Locked, Ready, In progress or Passed. Lesson 1 starts Ready; passing a
-  lesson's quiz makes the next one Ready. Locked lessons open in Preview
-  (reading never counts towards progress, and their quiz is closed).
+  lesson's quiz (at least the pass mark) makes the next one Ready. Locked
+  lessons are closed: `LessonGate` (`components/learning/lesson-access.tsx`,
+  inside `<Suspense>`) shows only the title, objectives and how to unlock,
+  on the Learn, Key points and Terms tabs. Signed-out visitors may read
+  Lesson 1 only. "Next lesson" links show locked (`data-next-locked` on the
+  quiz panel, read by `useQuizPanelAttr`) until the next lesson opens.
 - Rules (pass mark, question mix, difficulty target) live only in
   `lib/learning/settings.ts`.
 - `lib/learning/` (server only, except `types.ts`):
