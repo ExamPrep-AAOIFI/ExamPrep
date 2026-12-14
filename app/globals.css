@@ -71,6 +71,18 @@
   --note: oklch(0.6 0.02 80); /* example: neutral stone */
   --note-soft: oklch(0.93 0.014 82);
   --note-strong: oklch(0.42 0.02 70);
+
+  /* The look (see BRAND.md): a raised surface for hero cards, a hairline
+     border, the filled "pill" button and the ambient glow. --glow is the
+     glow's colour; --glow-strength (bottom) and --glow-top are how much of
+     it shows. Lesson, quiz and exam pages never show the glow. */
+  --surface-raised: oklch(0.99 0.006 85);
+  --hairline: oklch(0.33 0.05 170 / 0.11);
+  --pill: var(--primary);
+  --pill-foreground: var(--primary-foreground);
+  --glow: oklch(0.86 0.07 78);
+  --glow-strength: 38%;
+  --glow-top: 22%;
 }
 
 /*
@@ -98,6 +110,12 @@
   --invalid-soft: oklch(0.962 0.018 25);
   --warning-soft: oklch(0.962 0.034 78);
   --note-soft: oklch(0.955 0.008 82);
+
+  --surface-raised: oklch(1 0 0);
+  --hairline: oklch(0.33 0.05 170 / 0.1);
+  --glow: oklch(0.9 0.05 82);
+  --glow-strength: 30%;
+  --glow-top: 16%;
 }
 
 .dark {
@@ -140,6 +158,213 @@
   --note: oklch(0.62 0.02 120);
   --note-soft: oklch(0.29 0.02 170);
   --note-strong: oklch(0.86 0.015 85);
+
+  --surface-raised: oklch(0.3 0.032 170);
+  --hairline: oklch(1 0 0 / 0.08);
+  --pill: var(--primary);
+  --pill-foreground: var(--primary-foreground);
+  --glow: oklch(0.55 0.09 168);
+  --glow-strength: 22%;
+  --glow-top: 10%;
+}
+
+/*
+ * Night theme: warm brown-black with cream text and a bronze glow, in
+ * StudyHub's own colours (emerald and gold). It is a dark theme: <html>
+ * carries both `dark` and `theme-night`, so every dark: style applies and
+ * this block only changes what differs from Dark. The filled pill button
+ * is cream with dark text.
+ */
+.theme-night {
+  --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.35), 0 8px 24px -10px oklch(0 0 0 / 0.55);
+
+  --background: oklch(0.19 0.012 60); /* warm brown-black */
+  --foreground: oklch(0.92 0.025 85); /* cream */
+  --heading: oklch(0.96 0.035 88);
+  --card: oklch(0.225 0.014 62);
+  --muted: oklch(0.25 0.015 62);
+  --muted-foreground: oklch(0.77 0.022 78);
+  --border: oklch(0.34 0.02 65);
+  --input: oklch(0.43 0.022 65);
+
+  --primary: oklch(0.765 0.115 168.3); /* light emerald */
+  --primary-foreground: oklch(0.2 0.035 170);
+  --secondary: oklch(0.29 0.04 168);
+  --secondary-foreground: oklch(0.89 0.06 168);
+  --ring: oklch(0.765 0.115 168.3);
+
+  --gold: oklch(0.8 0.13 79.5);
+  --gold-soft: oklch(0.28 0.04 75);
+  --gold-strong: oklch(0.87 0.11 83);
+
+  --info-soft: oklch(0.27 0.035 240);
+  --valid-soft: oklch(0.27 0.04 155);
+  --invalid-soft: oklch(0.27 0.045 25);
+  --warning-soft: oklch(0.28 0.045 72);
+  --note-soft: oklch(0.26 0.014 70);
+  --note-strong: oklch(0.87 0.02 85);
+
+  --surface-raised: oklch(0.255 0.017 64);
+  --hairline: oklch(0.95 0.03 85 / 0.1);
+  --pill: oklch(0.91 0.05 85); /* cream */
+  --pill-foreground: oklch(0.21 0.02 60);
+  --glow: oklch(0.6 0.11 62); /* bronze */
+  --glow-strength: 40%;
+  --glow-top: 14%;
+}
+
+/*
+ * Accents (Profile → Appearance → Accent; lib/accent.ts). StudyHub's own
+ * emerald is the default and has no block. A daily or chosen accent sets
+ * data-accent on <html> and changes only the main accent and the glow:
+ * the base theme and the content-box colours (valid, invalid, warning…)
+ * never change. The light values serve Ivory and White; the .dark values
+ * serve Dark and Night. Every pair passes WCAG AA
+ * (scripts/check-contrast.mjs).
+ */
+html[data-accent="dawn"] {
+  --primary: oklch(0.5 0.12 12);
+  --primary-foreground: oklch(0.985 0.006 12);
+  --ring: oklch(0.5 0.12 12);
+  --secondary: oklch(0.935 0.03 12);
+  --secondary-foreground: oklch(0.38 0.08 12);
+  --glow: oklch(0.86 0.07 12);
+}
+html.dark[data-accent="dawn"] {
+  --primary: oklch(0.79 0.085 12);
+  --primary-foreground: oklch(0.21 0.035 12);
+  --ring: oklch(0.79 0.085 12);
+  --secondary: oklch(0.31 0.045 12);
+  --secondary-foreground: oklch(0.89 0.06 12);
+  --glow: oklch(0.6 0.1 12);
+}
+html[data-accent="sea"] {
+  --primary: oklch(0.48 0.08 205);
+  --primary-foreground: oklch(0.985 0.006 205);
+  --ring: oklch(0.48 0.08 205);
+  --secondary: oklch(0.935 0.03 205);
+  --secondary-foreground: oklch(0.38 0.08 205);
+  --glow: oklch(0.86 0.07 205);
+}
+html.dark[data-accent="sea"] {
+  --primary: oklch(0.79 0.09 205);
+  --primary-foreground: oklch(0.21 0.035 205);
+  --ring: oklch(0.79 0.09 205);
+  --secondary: oklch(0.31 0.045 205);
+  --secondary-foreground: oklch(0.89 0.06 205);
+  --glow: oklch(0.6 0.1 205);
+}
+html[data-accent="olive"] {
+  --primary: oklch(0.47 0.085 120);
+  --primary-foreground: oklch(0.985 0.006 120);
+  --ring: oklch(0.47 0.085 120);
+  --secondary: oklch(0.935 0.03 120);
+  --secondary-foreground: oklch(0.38 0.08 120);
+  --glow: oklch(0.86 0.07 120);
+}
+html.dark[data-accent="olive"] {
+  --primary: oklch(0.8 0.1 120);
+  --primary-foreground: oklch(0.21 0.035 120);
+  --ring: oklch(0.8 0.1 120);
+  --secondary: oklch(0.31 0.045 120);
+  --secondary-foreground: oklch(0.89 0.06 120);
+  --glow: oklch(0.6 0.1 120);
+}
+html[data-accent="sky"] {
+  --primary: oklch(0.49 0.12 250);
+  --primary-foreground: oklch(0.985 0.006 250);
+  --ring: oklch(0.49 0.12 250);
+  --secondary: oklch(0.935 0.03 250);
+  --secondary-foreground: oklch(0.38 0.08 250);
+  --glow: oklch(0.86 0.07 250);
+}
+html.dark[data-accent="sky"] {
+  --primary: oklch(0.79 0.095 250);
+  --primary-foreground: oklch(0.21 0.035 250);
+  --ring: oklch(0.79 0.095 250);
+  --secondary: oklch(0.31 0.045 250);
+  --secondary-foreground: oklch(0.89 0.06 250);
+  --glow: oklch(0.6 0.1 250);
+}
+html[data-accent="jumuah"] {
+  --primary: oklch(0.48 0.095 72);
+  --primary-foreground: oklch(0.985 0.006 72);
+  --ring: oklch(0.48 0.095 72);
+  --secondary: oklch(0.935 0.03 72);
+  --secondary-foreground: oklch(0.38 0.08 72);
+  --glow: oklch(0.86 0.07 72);
+}
+html.dark[data-accent="jumuah"] {
+  --primary: oklch(0.83 0.12 72);
+  --primary-foreground: oklch(0.21 0.035 72);
+  --ring: oklch(0.83 0.12 72);
+  --secondary: oklch(0.31 0.045 72);
+  --secondary-foreground: oklch(0.89 0.06 72);
+  --glow: oklch(0.6 0.1 72);
+}
+html[data-accent="date-palm"] {
+  --primary: oklch(0.47 0.075 50);
+  --primary-foreground: oklch(0.985 0.006 50);
+  --ring: oklch(0.47 0.075 50);
+  --secondary: oklch(0.935 0.03 50);
+  --secondary-foreground: oklch(0.38 0.08 50);
+  --glow: oklch(0.86 0.07 50);
+}
+html.dark[data-accent="date-palm"] {
+  --primary: oklch(0.79 0.07 50);
+  --primary-foreground: oklch(0.21 0.035 50);
+  --ring: oklch(0.79 0.07 50);
+  --secondary: oklch(0.31 0.045 50);
+  --secondary-foreground: oklch(0.89 0.06 50);
+  --glow: oklch(0.6 0.1 50);
+}
+html[data-accent="mint"] {
+  --primary: oklch(0.49 0.09 158);
+  --primary-foreground: oklch(0.985 0.006 158);
+  --ring: oklch(0.49 0.09 158);
+  --secondary: oklch(0.935 0.03 158);
+  --secondary-foreground: oklch(0.38 0.08 158);
+  --glow: oklch(0.86 0.07 158);
+}
+html.dark[data-accent="mint"] {
+  --primary: oklch(0.82 0.1 158);
+  --primary-foreground: oklch(0.21 0.035 158);
+  --ring: oklch(0.82 0.1 158);
+  --secondary: oklch(0.31 0.045 158);
+  --secondary-foreground: oklch(0.89 0.06 158);
+  --glow: oklch(0.6 0.1 158);
+}
+html[data-accent="ramadan"] {
+  --primary: oklch(0.48 0.12 285);
+  --primary-foreground: oklch(0.985 0.006 285);
+  --ring: oklch(0.48 0.12 285);
+  --secondary: oklch(0.935 0.03 285);
+  --secondary-foreground: oklch(0.38 0.08 285);
+  --glow: oklch(0.86 0.07 285);
+}
+html.dark[data-accent="ramadan"] {
+  --primary: oklch(0.79 0.09 285);
+  --primary-foreground: oklch(0.21 0.035 285);
+  --ring: oklch(0.79 0.09 285);
+  --secondary: oklch(0.31 0.045 285);
+  --secondary-foreground: oklch(0.89 0.06 285);
+  --glow: oklch(0.6 0.1 285);
+}
+html[data-accent="eid"] {
+  --primary: oklch(0.49 0.13 335);
+  --primary-foreground: oklch(0.985 0.006 335);
+  --ring: oklch(0.49 0.13 335);
+  --secondary: oklch(0.935 0.03 335);
+  --secondary-foreground: oklch(0.38 0.08 335);
+  --glow: oklch(0.86 0.07 335);
+}
+html.dark[data-accent="eid"] {
+  --primary: oklch(0.8 0.1 335);
+  --primary-foreground: oklch(0.21 0.035 335);
+  --ring: oklch(0.8 0.1 335);
+  --secondary: oklch(0.31 0.045 335);
+  --secondary-foreground: oklch(0.89 0.06 335);
+  --glow: oklch(0.6 0.1 335);
 }
 
 @theme inline {
@@ -187,6 +412,12 @@
   --color-note-soft: var(--note-soft);
   --color-note-strong: var(--note-strong);
 
+  --color-surface-raised: var(--surface-raised);
+  --color-hairline: var(--hairline);
+  --color-pill: var(--pill);
+  --color-pill-foreground: var(--pill-foreground);
+  --color-glow: var(--glow);
+
   --radius-sm: calc(var(--radius) - 6px);
   --radius-md: calc(var(--radius) - 4px);
   --radius-lg: var(--radius);
@@ -199,6 +430,18 @@
   --color-swatch-white: #ffffff;
   --color-swatch-dark: #12241e;
   --color-swatch-ink: #0f3d30;
+  --color-swatch-night: oklch(0.19 0.012 60);
+  --color-swatch-cream: oklch(0.92 0.025 85);
+  /* Accent swatches: each accent's light value, fixed in every theme. */
+  --color-swatch-brand: oklch(0.481 0.091 170.1);
+  --color-swatch-dawn: oklch(0.5 0.12 12);
+  --color-swatch-sea: oklch(0.48 0.08 205);
+  --color-swatch-olive: oklch(0.47 0.085 120);
+  --color-swatch-sky: oklch(0.49 0.12 250);
+  --color-swatch-jumuah: oklch(0.48 0.095 72);
+  --color-swatch-date-palm: oklch(0.47 0.075 50);
+  --color-swatch-mint: oklch(0.49 0.09 158);
+  --color-swatch-gold: oklch(0.704 0.13 80.8);
 
   /* Motion: small and smooth */
   --animate-fade-in: fade-in 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -287,6 +530,30 @@
   border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
   background-color: var(--card);
   box-shadow: var(--shadow-soft);
+}
+
+/*
+ * The ambient glow behind Home and the main tab pages
+ * (components/appearance/ambient-glow.tsx): a faint warm wash at the top
+ * and a soft radial light low on the screen. It never moves, and it is
+ * never shown on lesson, quiz or exam pages.
+ */
+@utility ambient-glow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      120% 55% at 50% 108%,
+      color-mix(in oklch, var(--glow) var(--glow-strength), transparent),
+      transparent 72%
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklch, var(--glow) var(--glow-top), transparent),
+      transparent 32%
+    );
 }
 
 @layer base {
