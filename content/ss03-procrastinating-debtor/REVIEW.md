@@ -1,32 +1,46 @@
-# SS 3 review sheet (for the owner; never shown to students)
+# SS 3 review sheet (for lecturers; never shown to students)
 
-About 20 minutes. Each point names the clause and the PDF page (book numbering).
+Source: AAOIFI Shari'ah Standards, English, 2015 edition, SS 3 (book pp. 85–101).
+Five lessons, 125 quiz questions (25 per lesson), 20 mock questions (two in each of
+papers 1–10). About 20 minutes to check.
 
-## 10 rules worth checking
+## The 10 points most worth an expert's check
 
-1. **Scope (Section 1, p. 88).** Lesson 1 says SS 3 covers solvent debtors and guarantors, and a late contractor or concessionaire who becomes a debtor under a penalty clause; insolvent/bankrupt debtors and those with an established Shari'ah reason are out.
-2. **2/1/2 (p. 88).** Taught as: no compensation for delay, cash or in kind, fixed or not, including opportunity loss and currency loss.
-3. **2/1/4 (p. 88).** Taught as "legal and other expenses the creditor incurs to recover the debt". We do not say whether a fixed recovery fee is allowed (see question 2 below).
-4. **2/1/6 (p. 89).** Force majeure exception; notice and reasonable time "preferable". The IIFA Res. 51 condition (debtor's consent at the time of contract) comes from Appendix B (p. 96) and is shown in a diagram step.
-5. **2/1/7 (p. 89).** The clause says Murabahah; Appendix B (p. 97) says "Murabahah or another sales contract". The lesson teaches the clause and mentions the wider Appendix B wording.
-6. **2/1/8 (p. 89).** Taught exactly as written: donation spent on charitable causes through the Institution. We add no rule on whether the Institution may benefit from it (see question 1 below).
-7. **2/3 and Appendix B (pp. 89, 98).** "Penalty clauses only for non-financial obligations" is from Appendix B. Lesson 4 adds: once due, the penalty is a debt, so it cannot grow for late payment. That follows from 2/3 + 2/1/2. Please confirm.
-8. **2/5/1 (p. 90).** Has square-bracketed words in the English text. The lesson says only that they are bracketed and does not explain why.
-9. **2/5/3 vs Appendix B (d) (pp. 90, 100).** The clause allows the set-off "by stipulation"; Appendix B says the right needs no consent but is better documented in the contract. Both are taught.
-10. **2/6 (p. 90).** Taught as: the debtor must prove insolvency; default is established after a normal demand and a missed due date.
+| # | Clause (page) | What we teach | Why check |
+| --- | --- | --- | --- |
+| 1 | Section 1 (p. 88) | SS 3 covers solvent debtors and guarantors, and a late contractor or concessionaire who becomes a debtor under a penalty clause. Insolvent or bankrupt debtors, and those delayed by an established Shari'ah reason, are outside it. | The scope sentence is long; please confirm our split into "covered" and "not covered" (L1, Q1–Q8). |
+| 2 | 2/1/2 (p. 88) | No compensation for delay, in cash or in kind, fixed in advance or not, including opportunity loss and loss from a fall in the currency's value. | Central rule of the standard; many questions rest on it (L2, mock papers 1–3). |
+| 3 | 2/1/4 (p. 88), App. B (p. 96) | The procrastinating debtor bears the legal and other expenses the creditor incurs to recover the debt. | We do **not** say whether a fixed recovery fee set in advance is allowed. The text speaks only of expenses incurred because of the default. Open question 2 below. |
+| 4 | 2/1/5 (p. 89), App. B (p. 96) | The creditor may apply for the sale of the mortgaged asset, and may stipulate a mandate to sell without court. App. B: it may also seek the sale of other property belonging to the debtor. | App. B says the other property is "in his possession". It is not clear whether "his" is the debtor or the creditor. The lesson says only "other property belonging to the debtor". |
+| 5 | 2/1/6 (p. 89), App. B (p. 96) | All instalments may fall due when one is missed, except in force majeure; giving notice and a reasonable time first is preferable. The debtor's consent at the time of contract (IIFA Resolution 51) is from App. B. | The consent condition is from App. B, not from the clause. It is shown as a diagram step in L3. |
+| 6 | 2/1/7 (p. 89), App. B (p. 97) | In Murabahah, the seller may take the asset back instead of seeking a bankruptcy order, if the asset is still as it was sold. | The clause says Murabahah; App. B says "Murabahah or another sales contract". The lesson teaches the clause and mentions App. B's wider wording; no question depends on the wider wording. |
+| 7 | 2/1/8 (p. 89), App. B (p. 97) | The debtor may undertake to give an amount or percentage of the debt to charitable causes, through the Institution, if he pays late. The amount is in addition to the debt. | We add no rule on whether the Institution may benefit from it. App. B says it is spent on charitable causes but does not say "the Institution may not benefit". Open question 1 below. |
+| 8 | 2/3 and App. B (pp. 89, 98) | Penalty clauses are allowed in construction, Istiṣnā' and supply contracts; only for non-financial obligations. L4 adds: once due, the penalty is a debt, so it cannot grow for late payment. | The last sentence is our reasoning from 2/3 with 2/1/2, not words of the standard. Please confirm (L4 Q22). |
+| 9 | 2/5/2 (p. 90), App. B (p. 99) | The Institution may accept an extra paid at settlement only if there was no condition (written or spoken), custom or agreement about it. | We give the standard's reason (the extra must be voluntary and unstipulated) and do not call a customary extra "riba" ourselves. Please confirm the wording in L5. |
+| 10 | 2/5/3 and App. B (d) (pp. 90, 100) | The Institution may stipulate set-off from the customer's current or investment accounts: same currency without further consent; another currency at the then prevailing rate. App. B: the right needs no consent but is better written into the contract. | Both statements are taught side by side; we do not try to reconcile them further. |
 
-## Left out
+## Left out because the text was unclear
 
-- Most dates of the intermediate committee meetings in Appendix A (summarised only).
-- Footnote sources in Appendix B (book editions, page numbers).
+- **2/5/1 square brackets** (p. 90): part of the English clause is in square brackets. The lesson says only that it is bracketed and does not explain why.
+- **"In his possession"** (App. B, p. 96): see point 4.
+- **Most dates of the committee meetings in Appendix A** (pp. 91–92): summarised only.
+- **Footnote sources in Appendix B** (book editions and page numbers): not taught.
 
-## Ambiguities in the PDF
+## Where the standard itself is ambiguous or inconsistent
 
-- Board meeting No. (4): Adoption page says 29-31 May 2000; Appendix A says 26-28 May 2000 (both 25-27 Safar 1421). The lesson gives only the Hijri date.
-- Public hearing: "29-30 Dhul-Hajjah 1421 A.H. = 4-5 April 2000": 1421 looks like it should be 1420. The lesson says only "April 2000".
-- Appendix A gives "11 Dhul-Qa'dah 1419 A.H." for both 27 February 1998 and 27 February 1999.
+- **Board meeting No. (4)**: the adoption page says 29–31 May 2000; Appendix A says 26–28 May 2000 (both 25–27 Ṣafar 1421). The lesson gives the issue date (27 Ṣafar 1421 AH, 31 May 2000) only.
+- **Public hearing**: "29–30 Dhul-Ḥijjah 1421 AH = 4–5 April 2000"; 1421 looks like it should be 1420. The lesson says only "April 2000".
+- **Appendix A** gives "11 Dhul-Qa'dah 1419 AH" for both 27 February 1998 and 27 February 1999.
+
+## Open questions for the lecturers
+
+1. **2/1/8**: may the Institution benefit in any way from the donation the debtor undertakes to pay (for example by using it before passing it on)? We teach only that it goes to charitable causes through the Institution.
+2. **2/1/4**: may the Institution charge a **fixed** recovery fee set in advance, or only the actual expenses incurred? We teach only "the expenses the creditor incurs".
+3. **2/1/5, App. B**: whose possession is meant in "other properties belonging to a debtor which are in his possession"?
 
 ## Other notes
 
-- The Arabic title (المدين المماطل) and the Arabic of some terms (e.g. التزام بالتبرع) are from our own knowledge, not from the English PDF.
-- A one-line code change adds "Appendix (c): Definitions" to the Contents parts (`lib/content/contents.ts`).
+- **Arabic title** (standard.yaml): المدين المماطل, and the Arabic of some terms (for example التزام بالتبرع) are not in the English PDF; they come from our knowledge of AAOIFI's Arabic edition. Please confirm.
+- **Terms**: Kafālah, Rahn and Istiṣnā' have their own cards here. Shared terms from SS 1 and SS 2 (for example Riba) now also show in SS 3's Terms tab through `appears_in`.
+- **Code**: "Appendix (c): Definitions" was added to the Contents parts (`lib/content/contents.ts`).
+- **Part 2 re-check (December 2026)**: all five lessons and 145 questions re-checked against the PDF (coverage, accuracy, questions). Two wordings were changed: L3 (point 4) and L5 (point 9). No answer key changed.

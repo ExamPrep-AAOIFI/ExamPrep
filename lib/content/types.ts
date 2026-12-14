@@ -78,4 +78,6 @@ export type Term = {
   clauses: string[];
   /** Resolved names of related terms. */
   related: { id: string; term: string }[];
+  /** For a term shared from another standard's terms.yaml: that standard's slug. */
+  home?: string;
 };

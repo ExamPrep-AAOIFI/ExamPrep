@@ -53,7 +53,7 @@ The creditor may also stipulate that the debtor gives it a **mandate** (authorit
 > [!plain] Mandate (wakālah, وكالة)
 > Authority given by one person to another to act on his behalf, here to sell an asset.
 
-**Why?** Appendix B explains that selling the asset is a right the creditor already has, and a mandate simply **speeds up** the sale. Appendix B adds that the creditor may ask for the sale of the mortgaged asset and other property of the debtor in its possession, to recover the debt.
+**Why?** Appendix B explains that selling the asset is a right the creditor already has, and a mandate simply **speeds up** the sale. Appendix B adds that the creditor may ask for the sale of the mortgaged asset, and of other property belonging to the debtor, to recover the debt.
 
 > [!valid]
 > A home financing contract in which the customer authorises the bank to sell the mortgaged house without a court order if he defaults.

@@ -584,6 +584,12 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   `getStandards()`, `getStandard(slug)`, `getLessons()`, `getLesson()`,
   `getKeyPoints()`, `getTerms()`. The URL slug is the folder name's first
   part (`ss01-trading-in-currencies` → `ss01`).
+- Shared terms: each term card lives in one `terms.yaml` only. `getTerms(slug)`
+  returns the standard's own terms plus other published standards' cards whose
+  `appears_in` names it (with `home`, the slug of the file that holds them), so
+  they show in its Terms tabs, underlines and flashcards. Reports and
+  flashcards file a shared term under its `home`; `getAllTerms()` (staff) is
+  the standard's own file only.
 - It never reads `questions/`. Don't pass question data to Client Components.
 - Publishing: `isVisibleToStudents(status)` is `status === "published"`.
   The plain loaders return only what students may see; staff pages use

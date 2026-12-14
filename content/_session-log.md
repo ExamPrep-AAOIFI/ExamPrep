@@ -33,8 +33,6 @@ Appendix B pp.80–82. No Appendix C. No Arabic title in the PDF.
 - Lesson 1: pass 1 ✓; pass 2 ✓ (fixed 4: an "invalid" box that clashed with 4/5/1 became a neutral example; the 2/1/3 "Why?" no longer assumes one reading; a diagram caption made precise; the SS 1 link reworded); pass 3 ✓ (fixed 2 difficulty labels).
 - Lesson 2: pass 1 ✓ (2/2/1 "means of repayment" left out, logged); pass 2 ✓ (fixed 1: the "Why?" for non-revolving credit now follows App. B item 2); pass 3 ✓ (fixed 1 option "why" that relied on the 2/3/4 mapping; 2 difficulty labels).
 - Lesson 3: pass 1 ✓; pass 2 ✓ (fixed 2: riba definition narrowed to this context; "authentic Hadith" → "clear and definite Hadith", closer to App. B); pass 3 ✓ (fixed 1 "why" that cited a later lesson; 2 difficulty labels).
-- Lesson 4: pass 1 ✓ (2/2 a–b, 2/3, 2/4 and App. B on guarantor, contractor, non-material penalties); pass 2 ✓ (fixed 3: "Council of Eminent Scholars" as in the PDF; 2/2 (b) bullet no longer implies every Lesson 3 protection fits a guarantor; "advice it is a duty to give" as in App. B); pass 3 ✓ (3 difficulty labels).
-- Lesson 5: pass 1 ✓ (2/5/1–2/5/3, 2/6, App. B general provisions a–d); pass 2 ✓ (fixed 3: removed my claim that the brackets in 2/5/1 mark 2014 additions, as the PDF does not say so; removed "profit-sharing" from the investment account note; the 2/6 "Why?" no longer adds a rule about black-listing); pass 3 ✓ (replaced a trivia question about the brackets; 1 difficulty label).
 - Lesson 4: pass 1 ✓; pass 2 ✓ (fixed 4: 4/1/2 example and case no longer say who grants the credit; 4/4 "Why?" no longer says SS 1 covers gold; 4/5/2 "Why?" softened); pass 3 ✓ (4 difficulty labels).
 - Contents vs clause map: every clause from the Preface to Appendix B item 9 has an entry pointing to the right card (validator: 0 problems).
 - Modal-word sweep (always/never/only/must not): fixed 1 ("issued only to a customer with funds" → "issued to a customer with funds").
@@ -63,21 +61,27 @@ pp.94–100; Appendix C (Definitions) p.101. No Arabic title in the PDF.
 - [x] Lesson 1 – [x] Lesson 2 – [x] Lesson 3 – [x] Lesson 4 – [x] Lesson 5
 - [x] mock (20, 2 per paper), key-points (6 sections), terms (12 new; SS03 added to SS 1's murabahah, dayn, daman, muqassah, wakalah, urf and SS 2's riba), standard.yaml + contents (39 entries, new appendix_c part), REVIEW.md
 - [x] statuses set to published; local lint and build pass
-- [ ] PR, preview build, merge, production check (owner asked to pause and merge now; review sheet kept short)
+- [x] PR, preview build, merge, production check: PR #49 merged 14 Dec 2026 (the owner asked to pause and merge; the review sheet was kept short then and redone in Part 2). SS 3 is live.
 
 ### Check log
 
 - Lesson 1: pass 1 ✓ (Preface, Section 1, App. C's three definitions, 2/1/1, Section 3, Adoption, App. A); pass 2 ✓ (fixed 1: "Institution" described for SS 3 only, as its footnote says); pass 3 ✓ (removed an unused section key).
 - Lesson 2: pass 1 ✓ (2/1/2 incl. cash/other, predetermined or not, opportunity and currency loss; 2/1/3; 2/1/4; App. B on compensation and expenses); pass 2 ✓ (fixed 1: a diagram title needed quoting); pass 3 ✓ (rewrote 1 muddled scenario prompt; 3 difficulty labels).
 - Lesson 3: pass 1 ✓ (2/1/5–2/1/8 and their App. B items; SS 5 item 5/1 cross-reference kept as a link only); pass 2 ✓ (fixed 0; kept 2/1/8 to what the text says: no rule added on whether the Institution may benefit, logged as a question); pass 3 ✓ (removed an unused section key; 2 difficulty labels).
+- Lesson 4: pass 1 ✓ (2/2 a–b, 2/3, 2/4 and App. B on guarantor, contractor, non-material penalties); pass 2 ✓ (fixed 3: "Council of Eminent Scholars" as in the PDF; 2/2 (b) bullet no longer implies every Lesson 3 protection fits a guarantor; "advice it is a duty to give" as in App. B); pass 3 ✓ (3 difficulty labels).
+- Lesson 5: pass 1 ✓ (2/5/1–2/5/3, 2/6, App. B general provisions a–d); pass 2 ✓ (fixed 3: removed my claim that the brackets in 2/5/1 mark 2014 additions, as the PDF does not say so; removed "profit-sharing" from the investment account note; the 2/6 "Why?" no longer adds a rule about black-listing); pass 3 ✓ (replaced a trivia question about the brackets; 1 difficulty label).
+
+## Part 2: full-quality re-check (December 2026)
+
+- Check-log fix: SS 3's Lesson 4 and 5 entries had been filed under SS 2; moved to SS 3.
+- SS 3: all five lessons re-checked against the PDF (pass 1 coverage, pass 2 accuracy, pass 3 questions; all 125 lesson questions and 20 mock questions). Fixed 2 wordings: L3 "other property of the debtor in its possession" → "other property belonging to the debtor" (App. B's "in his possession" is ambiguous, logged); L5 no longer calls a customary extra "riba" in our own words, but gives the standard's reason (2/5/2). No answer key changed. Counts: 25 questions per lesson; mock 2 per paper, papers 1–10; 12 terms; 6 key-point sections; 39 Contents entries.
+- SS 3 REVIEW.md redone in full in SS 2's format (source, counts, 10-point table with pages, left out, ambiguities, open questions).
+- SS 2: re-checked against the PDF (see the SS 2 check log above for the original passes).
+- Open question 1 (shared terms) fixed in code: a standard's terms now also include other standards' cards whose `appears_in` names it.
 
 ## Open questions for the owner
 
-1. Terms are read per standard (`getAllTerms` only reads the standard's own
-   terms.yaml), so a shared term such as Qarḍ that lives in SS 1's file does not
-   show in SS 2's Terms tab or get underlined in SS 2 lessons, even with SS02 in
-   its `appears_in`. Following the rule (no duplicates), SS 2's file has only new
-   terms and SS 1's shared cards got an `appears_in` entry. Should the loader also
-   pick up other standards' cards whose `appears_in` names this standard?
+1. ~~Shared terms did not show in other standards' Terms tabs.~~ Fixed in Part 2
+   (the loader now picks up cards whose `appears_in` names the standard).
 2. SS 3 clause 2/1/8: may the Institution itself benefit from the donated amount, or must all of it go to charity? The PDF says only "spent for charitable causes through the Institution"; the lesson says no more.
 3. SS 3 clause 2/1/4: may a contract set a fixed "recovery fee", or only expenses actually incurred? Not addressed in the lesson.

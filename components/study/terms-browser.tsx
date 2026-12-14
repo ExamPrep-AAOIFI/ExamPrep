@@ -263,7 +263,7 @@ export function TermCard({
           <ReportButton
             className="-mr-2"
             where={term.term}
-            location={{ kind: "term", standard, termId: term.id }}
+            location={{ kind: "term", standard: term.home ?? standard, termId: term.id }}
           />
         </div>
       )}
