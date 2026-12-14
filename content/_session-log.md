@@ -58,7 +58,7 @@ pp.94–100; Appendix C (Definitions) p.101. No Arabic title in the PDF.
 
 ### Progress
 
-- [x] Lesson 1 – [x] Lesson 2 – [ ] Lesson 3 – [ ] Lesson 4 – [ ] Lesson 5
+- [x] Lesson 1 – [x] Lesson 2 – [x] Lesson 3 – [ ] Lesson 4 – [ ] Lesson 5
 - [ ] key-points, terms, standard.yaml + contents, REVIEW.md
 - [ ] PR, preview build, publish, merge
 
@@ -66,6 +66,7 @@ pp.94–100; Appendix C (Definitions) p.101. No Arabic title in the PDF.
 
 - Lesson 1: pass 1 ✓ (Preface, Section 1, App. C's three definitions, 2/1/1, Section 3, Adoption, App. A); pass 2 ✓ (fixed 1: "Institution" described for SS 3 only, as its footnote says); pass 3 ✓ (removed an unused section key).
 - Lesson 2: pass 1 ✓ (2/1/2 incl. cash/other, predetermined or not, opportunity and currency loss; 2/1/3; 2/1/4; App. B on compensation and expenses); pass 2 ✓ (fixed 1: a diagram title needed quoting); pass 3 ✓ (rewrote 1 muddled scenario prompt; 3 difficulty labels).
+- Lesson 3: pass 1 ✓ (2/1/5–2/1/8 and their App. B items; SS 5 item 5/1 cross-reference kept as a link only); pass 2 ✓ (fixed 0; kept 2/1/8 to what the text says: no rule added on whether the Institution may benefit, logged as a question); pass 3 ✓ (removed an unused section key; 2 difficulty labels).
 
 ## Open questions for the owner
 

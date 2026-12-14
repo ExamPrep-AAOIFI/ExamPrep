@@ -9,5 +9,6 @@ status: draft   # draft | in_review | approved | published
 lessons:
   - lesson-01.md
   - lesson-02.md
+  - lesson-03.md
 key_points: key-points.md
 terms: terms.yaml
