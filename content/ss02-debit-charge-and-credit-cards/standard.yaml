@@ -1,0 +1,8 @@
+id: SS02
+series: SS
+number: 2
+title: Debit Card, Charge Card and Credit Card
+status: draft   # draft | in_review | approved | published
+lessons:
+  - lesson-01.md
+  - lesson-02.md
