@@ -34,6 +34,7 @@ Appendix B pp.80–82. No Appendix C. No Arabic title in the PDF.
 - Lesson 2: pass 1 ✓ (2/2/1 "means of repayment" left out, logged); pass 2 ✓ (fixed 1: the "Why?" for non-revolving credit now follows App. B item 2); pass 3 ✓ (fixed 1 option "why" that relied on the 2/3/4 mapping; 2 difficulty labels).
 - Lesson 3: pass 1 ✓; pass 2 ✓ (fixed 2: riba definition narrowed to this context; "authentic Hadith" → "clear and definite Hadith", closer to App. B); pass 3 ✓ (fixed 1 "why" that cited a later lesson; 2 difficulty labels).
 - Lesson 4: pass 1 ✓ (2/2 a–b, 2/3, 2/4 and App. B on guarantor, contractor, non-material penalties); pass 2 ✓ (fixed 3: "Council of Eminent Scholars" as in the PDF; 2/2 (b) bullet no longer implies every Lesson 3 protection fits a guarantor; "advice it is a duty to give" as in App. B); pass 3 ✓ (3 difficulty labels).
+- Lesson 5: pass 1 ✓ (2/5/1–2/5/3, 2/6, App. B general provisions a–d); pass 2 ✓ (fixed 3: removed my claim that the brackets in 2/5/1 mark 2014 additions, as the PDF does not say so; removed "profit-sharing" from the investment account note; the 2/6 "Why?" no longer adds a rule about black-listing); pass 3 ✓ (replaced a trivia question about the brackets; 1 difficulty label).
 - Lesson 4: pass 1 ✓; pass 2 ✓ (fixed 4: 4/1/2 example and case no longer say who grants the credit; 4/4 "Why?" no longer says SS 1 covers gold; 4/5/2 "Why?" softened); pass 3 ✓ (4 difficulty labels).
 - Contents vs clause map: every clause from the Preface to Appendix B item 9 has an entry pointing to the right card (validator: 0 problems).
 - Modal-word sweep (always/never/only/must not): fixed 1 ("issued only to a customer with funds" → "issued to a customer with funds").
@@ -59,7 +60,7 @@ pp.94–100; Appendix C (Definitions) p.101. No Arabic title in the PDF.
 
 ### Progress
 
-- [x] Lesson 1 – [x] Lesson 2 – [x] Lesson 3 – [x] Lesson 4 – [ ] Lesson 5
+- [x] Lesson 1 – [x] Lesson 2 – [x] Lesson 3 – [x] Lesson 4 – [x] Lesson 5
 - [ ] key-points, terms, standard.yaml + contents, REVIEW.md
 - [ ] PR, preview build, publish, merge
 
