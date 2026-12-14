@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-import { cn } from "@/lib/utils";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 
 export type StandardTab = { id: string; label: string; panel: React.ReactNode };
 
@@ -32,27 +32,13 @@ export function StandardTabs({ tabs }: { tabs: StandardTab[] }) {
 
   return (
     <div className="mt-6">
-      <div role="tablist" aria-label="Standard" className="flex border-b border-border">
-        {tabs.map((tab) => (
-          <button
-            key={tab.id}
-            id={`tab-${tab.id}`}
-            type="button"
-            role="tab"
-            aria-selected={tab.id === active}
-            aria-controls={`panel-${tab.id}`}
-            onClick={() => choose(tab.id)}
-            className={cn(
-              "-mb-px min-h-11 flex-1 border-b-2 px-2 text-[0.9375rem] font-medium whitespace-nowrap transition-colors sm:flex-none sm:px-4",
-              tab.id === active
-                ? "border-primary text-primary"
-                : "border-transparent text-muted-foreground hover:text-foreground",
-            )}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
+      <SegmentedControl
+        label="Standard"
+        options={tabs.map((t) => ({ value: t.id, label: t.label, id: `tab-${t.id}` }))}
+        value={active ?? ""}
+        onChange={choose}
+        panelId={(id) => `panel-${id}`}
+      />
       {tabs.map((tab) => (
         <div
           key={tab.id}

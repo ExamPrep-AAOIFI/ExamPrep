@@ -16,6 +16,7 @@ import {
   STANDARD_STATUS_LABELS,
   type StandardStatus,
 } from "@/lib/learning/types";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { cn } from "@/lib/utils";
 
 import { useAppMode } from "../mode/use-app-mode";
@@ -186,34 +187,15 @@ export function CatalogueBrowser({
   return (
     <div className="space-y-4">
       {mode === "cpss" ? (
-        <div
-          role="tablist"
-          aria-label="How to list the standards"
-          className="grid grid-cols-2 gap-1 rounded-xl bg-muted p-1"
-        >
-          {(
-            [
-              ["number", "By number"],
-              ["pathway", "CPSS pathway"],
-            ] as const
-          ).map(([v, label]) => (
-            <button
-              key={v}
-              type="button"
-              role="tab"
-              aria-selected={view === v}
-              onClick={() => setView(v)}
-              className={cn(
-                "min-h-11 rounded-lg px-3 text-sm font-medium transition-colors",
-                view === v
-                  ? "bg-card text-foreground shadow-soft"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+        <SegmentedControl
+          label="How to list the standards"
+          options={[
+            { value: "number", label: "By number" },
+            { value: "pathway", label: "CPSS pathway" },
+          ]}
+          value={view}
+          onChange={setView}
+        />
       ) : null}
       {view === "pathway" ? (
         <p className="-mt-2 text-sm text-muted-foreground">

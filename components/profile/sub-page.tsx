@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 
 import { BackLink } from "@/components/study/back-link";
-import { PageShell } from "@/components/ui/page";
+import { PageShell, PageTitle } from "@/components/ui/page";
 
 /**
  * A Profile sub-page: back to Profile, a title and one grey line, then the
@@ -22,8 +22,7 @@ export function ProfileSubPage({
   return (
     <PageShell width="narrow">
       <BackLink href={back.href}>{back.label}</BackLink>
-      <h1 className="mt-3 text-[1.75rem] leading-tight font-semibold tracking-tight md:text-[2rem]">{title}</h1>
-      {description ? <p className="mt-1.5 text-[0.9375rem] text-muted-foreground">{description}</p> : null}
+      <PageTitle size="md" title={title} description={description} className="mt-3" />
       <div className="mt-6">
         <Suspense
           fallback={

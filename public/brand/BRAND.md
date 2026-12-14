@@ -38,6 +38,19 @@ accent in Ivory, White and Dark; cream in Night), `--glow`, `--glow-strength`
 and `--glow-top` (the soft glow behind Home and the main tab pages; never on
 lesson, quiz or exam pages).
 
+### Shapes and components
+
+- Cards: 24px corners, a hairline border with a faint highlight on the top
+  edge, soft shadow. The one hero card of a screen is a little lighter, 28px.
+- Buttons are pills. The main action is filled (accent; cream in Night), the
+  second action is glass (see-through with a blur, solid where blur isn't
+  supported). The big call to action is 56px tall. Icon buttons are round.
+- Fields are 48px tall with soft round corners.
+- Page titles: a small tracked capital eyebrow, then a large, light Fraunces
+  title.
+- Segmented controls: a rounded track with the chosen option raised.
+- List rows: 44px icon tiles with rounded corners, rows at least 64px tall.
+
 ### Accents
 
 The default accent is StudyHub's emerald and gold. Students may choose

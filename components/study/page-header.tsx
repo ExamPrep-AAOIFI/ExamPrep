@@ -19,7 +19,7 @@ export function PageHeader({
       {eyebrow ? (
         <div className="flex flex-wrap items-center gap-2">{eyebrow}</div>
       ) : null}
-      <h1 className="text-[2rem] leading-[1.15] font-semibold tracking-tight md:text-[2.25rem]">
+      <h1 className="text-[2.25rem] leading-[1.1] font-normal tracking-tight text-heading md:text-[2.75rem]">
         {title}
       </h1>
       {subtitle ? <div className="text-muted-foreground">{subtitle}</div> : null}

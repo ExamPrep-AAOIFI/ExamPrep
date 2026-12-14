@@ -61,3 +61,54 @@ export function PageSection({
     </section>
   );
 }
+
+/**
+ * The big title of a main page (Learn, Practice, Challenge, Profile, the
+ * settings pages): a small tracked eyebrow, a large light serif title, one
+ * grey line, and optional actions on the right.
+ */
+export function PageTitle({
+  eyebrow,
+  title,
+  description,
+  actions,
+  size = "lg",
+  className,
+}: {
+  eyebrow?: React.ReactNode;
+  title: React.ReactNode;
+  description?: React.ReactNode;
+  actions?: React.ReactNode;
+  /** "md" for sub-pages (Settings, Badges…). */
+  size?: "lg" | "md";
+  className?: string;
+}) {
+  return (
+    <header className={cn("flex items-start justify-between gap-4", className)}>
+      <div className="min-w-0">
+        {eyebrow ? (
+          <p className="text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+            {eyebrow}
+          </p>
+        ) : null}
+        <h1
+          className={cn(
+            "font-normal tracking-tight text-heading [overflow-wrap:anywhere]",
+            eyebrow ? "mt-2" : null,
+            size === "lg"
+              ? "text-[2.5rem] leading-[1.05] md:text-[3rem]"
+              : "text-[2rem] leading-[1.1] md:text-[2.375rem]",
+          )}
+        >
+          {title}
+        </h1>
+        {description ? (
+          <p className="mt-2.5 max-w-prose text-[0.9375rem] leading-relaxed text-muted-foreground">
+            {description}
+          </p>
+        ) : null}
+      </div>
+      {actions ? <div className="flex shrink-0 items-center gap-2">{actions}</div> : null}
+    </header>
+  );
+}

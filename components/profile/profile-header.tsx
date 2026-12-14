@@ -30,8 +30,11 @@ export function ProfileHeader({
     <header className="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-center sm:text-left">
       <Avatar url={avatarUrl} name={name} seed={id} size={88} />
       <div className="min-w-0 flex-1">
+        <p className="mb-1.5 text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+          Your profile
+        </p>
         <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
-          <h1 className="text-[1.75rem] leading-tight font-semibold tracking-tight [overflow-wrap:anywhere] md:text-[2rem]">
+          <h1 className="text-[2.25rem] leading-[1.1] font-normal tracking-tight text-heading [overflow-wrap:anywhere] md:text-[2.5rem]">
             {name}
           </h1>
           {badge ? (
