@@ -7,10 +7,11 @@ import { startMock, type StartMockState } from "@/app/practice/mock/actions";
 import { StartQuizButton } from "@/components/learning/start-quiz-button";
 
 /** "Start the mock exam" / "Continue": the server draws the questions. */
-export function StartMockForm({ label }: { label: string }) {
-  const [state, action] = useActionState<StartMockState>(startMock, {});
+export function StartMockForm({ label, paper }: { label: string; paper?: number }) {
+  const [state, action] = useActionState<StartMockState, FormData>(startMock, {});
   return (
     <form action={action} className="flex flex-col items-start gap-3">
+      {paper ? <input type="hidden" name="paper" value={paper} /> : null}
       <StartQuizButton>
         <Play aria-hidden />
         {label}

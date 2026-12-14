@@ -1,0 +1,64 @@
+# The learning pathway: AAOIFI's Shari'ah Standards grouped into themed
+# modules, foundations first. Students follow the modules in this order, and
+# the standards in each module in the order listed; lessons inside a
+# standard always follow AAOIFI's clause order.
+#
+# Every standard number 1–61 appears exactly once (checked at build time).
+# Only published standards are shown; each one drops into its place here.
+# DRAFT for review by the StudyHub team (Dec 2026).
+
+modules:
+  - id: foundations
+    title: Foundations of contracts
+    description: Possession, uncertainty, promises and rights that every later standard relies on.
+    standards: [18, 31, 49, 25, 42, 36]
+
+  - id: options
+    title: Options and earnest money
+    description: When a party may confirm, cancel or reconsider a contract.
+    standards: [48, 51, 52, 54, 53]
+
+  - id: money-debts
+    title: Money and debts
+    description: Currency, gold, loans and how debts are settled, transferred and enforced.
+    standards: [1, 57, 19, 4, 7, 59, 3, 43]
+
+  - id: sales
+    title: Sale-based financing
+    description: Murabahah, Salam, Istisna'a and the markets built on sales.
+    standards: [8, 10, 11, 30, 20, 58]
+
+  - id: leasing
+    title: Leasing and services
+    description: Leasing assets, hiring people and paying for results.
+    standards: [9, 34, 15, 22]
+
+  - id: partnerships
+    title: Partnerships and investment
+    description: Sharing profit and loss, managing investments and protecting capital.
+    standards: [12, 13, 40, 46, 23, 50, 47, 45, 56]
+
+  - id: guarantees
+    title: Guarantees and security
+    description: Guarantees and mortgages that support financing.
+    standards: [5, 39]
+
+  - id: banking
+    title: Banking services and cards
+    description: Cards, letters of credit, commercial papers and everyday banking.
+    standards: [2, 61, 14, 16, 28, 37, 24, 38, 44]
+
+  - id: markets
+    title: Capital markets
+    description: Sukuk, shares and indices.
+    standards: [17, 21, 27]
+
+  - id: takaful-social
+    title: Takaful and social finance
+    description: Islamic insurance, zakah, waqf and competitions.
+    standards: [26, 41, 35, 33, 60, 55]
+
+  - id: institutions
+    title: Institutions and disputes
+    description: Becoming an Islamic bank, issuing fatwas, and settling disputes.
+    standards: [6, 29, 32]

@@ -8,6 +8,7 @@ import { DEFAULT_LOCALE, isLocale, type Locale } from "@/lib/i18n/config";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 
+import { DEFAULT_REST_DAY } from "@/lib/plan/settings";
 import { DEFAULT_REVIEW_SIZE, REVIEW_SIZES, type ReviewSize } from "@/lib/practice/settings";
 
 import {
@@ -46,6 +47,8 @@ export type CurrentUser = {
   examDate: string | null;
   /** IANA time zone, e.g. "Asia/Tashkent"; saved from the browser on first activity. */
   timeZone: string | null;
+  /** Weekly rest day for the study plan: 0 = Sunday … 6 = Saturday. */
+  restDay: number;
   /** Items in the daily review (5, 10, 20 or 30). */
   dailyReviewSize: ReviewSize;
   /** "Hide me from the league" (still earns points). */
@@ -131,6 +134,10 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
       : 10,
     examDate: typeof profile?.exam_date === "string" ? profile.exam_date : null,
     timeZone: typeof profile?.time_zone === "string" ? profile.time_zone : null,
+    restDay:
+      Number.isInteger(Number(profile?.rest_day)) && Number(profile?.rest_day) >= 0 && Number(profile?.rest_day) <= 6 && profile?.rest_day != null
+        ? Number(profile.rest_day)
+        : DEFAULT_REST_DAY,
     dailyReviewSize: REVIEW_SIZES.includes(Number(profile?.daily_review_size) as ReviewSize)
       ? (Number(profile?.daily_review_size) as ReviewSize)
       : DEFAULT_REVIEW_SIZE,

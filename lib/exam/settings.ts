@@ -34,3 +34,10 @@ export const MOCK_HISTORY_LIMIT = 20;
 
 /** Wrong answers listed per standard in the results breakdown. */
 export const MOCK_REREAD_LINKS = 3;
+
+/**
+ * Fixed mock papers (Mock 1 … Mock 10). A mock question joins a paper with
+ * `paper: N` in mock.yaml; a paper with no questions shows as "Being written".
+ * Every paper can be taken as often as the student likes.
+ */
+export const MOCK_PAPERS = 10;

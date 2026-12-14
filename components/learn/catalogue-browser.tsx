@@ -4,10 +4,18 @@ import { Lock, Search, SearchX, X } from "lucide-react";
 import { useDeferredValue, useMemo, useRef, useState } from "react";
 
 import { Arabic } from "@/components/study/arabic";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { ListGroup, ListRow } from "@/components/ui/list-row";
-import { STANDARD_STATUS_LABELS, type StandardStatus } from "@/lib/learning/types";
+import {
+  STANDARD_STATUS_LABELS,
+  type StandardStatus,
+} from "@/lib/learning/types";
 import { cn } from "@/lib/utils";
 
 /*
@@ -18,6 +26,8 @@ import { cn } from "@/lib/utils";
  */
 
 export type CatalogueItem = {
+  /** Pathway module (1-based), or null. */
+  module: { index: number; title: string } | null;
   number: number;
   label: string;
   title: string;
@@ -27,7 +37,13 @@ export type CatalogueItem = {
   lessonCount: number;
 };
 
-const FILTERS = ["all", "available", "in_progress", "completed", "coming_soon"] as const;
+const FILTERS = [
+  "all",
+  "available",
+  "in_progress",
+  "completed",
+  "coming_soon",
+] as const;
 type Filter = (typeof FILTERS)[number];
 const FILTER_LABELS: Record<Filter, string> = {
   all: "All",
@@ -79,10 +95,9 @@ export function CatalogueBrowser({
     return statusOf(item) === f;
   };
 
-  const counts = Object.fromEntries(FILTERS.map((f) => [f, items.filter((i) => matches(i, f)).length])) as Record<
-    Filter,
-    number
-  >;
+  const counts = Object.fromEntries(
+    FILTERS.map((f) => [f, items.filter((i) => matches(i, f)).length]),
+  ) as Record<Filter, number>;
 
   const results = useMemo(() => {
     const q = normalise(deferred);
@@ -92,10 +107,73 @@ export function CatalogueBrowser({
       if (!q) return true;
       if (n != null) return item.number === n;
       const hay = normalise(`${item.label} ${item.title}`);
-      return words.every((w) => hay.includes(w)) || (item.arabicTitle?.includes(deferred.trim()) ?? false);
+      return (
+        words.every((w) => hay.includes(w)) ||
+        (item.arabicTitle?.includes(deferred.trim()) ?? false)
+      );
     });
   }, [items, deferred]);
   const shown = results.filter((i) => matches(i, filter));
+  // Without a search, standards are grouped by pathway module (content/pathway.yaml).
+  const grouped = !query.trim() && shown.every((i) => i.module);
+  const groups: { index: number; title: string; items: CatalogueItem[] }[] = [];
+  for (const item of shown) {
+    if (!item.module) continue;
+    const last = groups[groups.length - 1];
+    if (last && last.index === item.module.index) last.items.push(item);
+    else
+      groups.push({
+        index: item.module.index,
+        title: item.module.title,
+        items: [item],
+      });
+  }
+
+  const renderRow = (item: CatalogueItem) => {
+    const status = statusOf(item);
+    const title = (
+      <>
+        <span className="block">{item.title}</span>
+        {item.arabicTitle ? (
+          <Arabic className="mt-0.5 block text-left text-base font-normal text-muted-foreground">
+            {item.arabicTitle}
+          </Arabic>
+        ) : null}
+      </>
+    );
+    return item.href ? (
+      <ListRow
+        key={item.number}
+        href={item.href}
+        icon={item.number}
+        tone="primary"
+        title={title}
+        details={[
+          `${item.lessonCount} ${item.lessonCount === 1 ? "lesson" : "lessons"}`,
+          status ? STANDARD_STATUS_LABELS[status] : null,
+        ]
+          .filter(Boolean)
+          .join(" · ")}
+      />
+    ) : (
+      <ListRow
+        key={item.number}
+        onSelect={() => setOpen(item)}
+        icon={item.number}
+        tone="muted"
+        title={title}
+        details="Coming soon"
+        trailing={
+          <Lock
+            aria-label="Not available yet"
+            className="size-4 text-muted-foreground"
+          />
+        }
+        chevron={false}
+        className="opacity-70"
+      />
+    );
+  };
 
   return (
     <div className="space-y-4">
@@ -149,61 +227,51 @@ export function CatalogueBrowser({
             )}
           >
             {FILTER_LABELS[f]}
-            <span className={cn("text-xs tabular-nums", filter === f ? "opacity-80" : "")}>{counts[f]}</span>
+            <span
+              className={cn(
+                "text-xs tabular-nums",
+                filter === f ? "opacity-80" : "",
+              )}
+            >
+              {counts[f]}
+            </span>
           </button>
         ))}
       </div>
 
       <p aria-live="polite" className="px-1 text-sm text-muted-foreground">
         {shown.length} {shown.length === 1 ? "standard" : "standards"}
-        {(filter === "in_progress" || filter === "completed") && signedIn === false
+        {(filter === "in_progress" || filter === "completed") &&
+        signedIn === false
           ? " · log in to see your progress"
           : ""}
       </p>
 
       {shown.length > 0 ? (
-        <ListGroup label="Standards">
-          {shown.map((item) => {
-            const status = statusOf(item);
-            const title = (
-              <>
-                <span className="block">{item.title}</span>
-                {item.arabicTitle ? (
-                  <Arabic className="mt-0.5 block text-left text-base font-normal text-muted-foreground">
-                    {item.arabicTitle}
-                  </Arabic>
-                ) : null}
-              </>
-            );
-            return item.href ? (
-              <ListRow
-                key={item.number}
-                href={item.href}
-                icon={item.number}
-                tone="primary"
-                title={title}
-                details={[
-                  `${item.lessonCount} ${item.lessonCount === 1 ? "lesson" : "lessons"}`,
-                  status ? STANDARD_STATUS_LABELS[status] : null,
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}
-              />
-            ) : (
-              <ListRow
-                key={item.number}
-                onSelect={() => setOpen(item)}
-                icon={item.number}
-                tone="muted"
-                title={title}
-                details="Coming soon"
-                trailing={<Lock aria-label="Not available yet" className="size-4 text-muted-foreground" />}
-                chevron={false}
-                className="opacity-70"
-              />
-            );
-          })}
-        </ListGroup>
+        grouped ? (
+          <div className="grid gap-8">
+            {groups.map((group) => (
+              <section
+                key={group.title}
+                aria-labelledby={`module-${group.index}`}
+              >
+                <h2
+                  id={`module-${group.index}`}
+                  className="mb-3 px-1 font-sans text-sm font-semibold text-muted-foreground"
+                >
+                  Module {group.index} · {group.title}
+                </h2>
+                <ListGroup label={group.title}>
+                  {group.items.map(renderRow)}
+                </ListGroup>
+              </section>
+            ))}
+          </div>
+        ) : (
+          <ListGroup label="Standards">
+            {[...shown].sort((a, b) => a.number - b.number).map(renderRow)}
+          </ListGroup>
+        )
       ) : (
         <p className="surface flex items-start gap-2 px-4 py-3 text-[0.9375rem] text-muted-foreground">
           <SearchX aria-hidden className="mt-0.5 size-4 shrink-0" />
@@ -211,14 +279,22 @@ export function CatalogueBrowser({
         </p>
       )}
 
-      <Dialog open={open != null} onOpenChange={(o) => (o ? null : setOpen(null))}>
+      <Dialog
+        open={open != null}
+        onOpenChange={(o) => (o ? null : setOpen(null))}
+      >
         <DialogContent>
           <DialogTitle>
             {open?.label}: {open?.title}
           </DialogTitle>
-          <DialogDescription>We&apos;re writing this standard. It will appear here when it&apos;s ready.</DialogDescription>
+          <DialogDescription>
+            We&apos;re writing this standard. It will appear here when it&apos;s
+            ready.
+          </DialogDescription>
           {open?.note ? (
-            <p className="mt-4 border-l-2 border-gold pl-3 text-[0.9375rem] leading-relaxed">{open.note}</p>
+            <p className="mt-4 border-l-2 border-gold pl-3 text-[0.9375rem] leading-relaxed">
+              {open.note}
+            </p>
           ) : null}
         </DialogContent>
       </Dialog>

@@ -4,12 +4,13 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
 import { Notice } from "@/components/learning/notice";
+import { MockPaperPicker } from "@/components/practice/mock-paper-picker";
 import { StartMockForm } from "@/components/practice/start-mock-form";
 import { BackLink } from "@/components/study/back-link";
 import { IconTile, ListGroup, ListRow } from "@/components/ui/list-row";
 import { PageSection, PageShell } from "@/components/ui/page";
 import { getCurrentUser } from "@/lib/auth/profile";
-import { isPastDeadline, listMockAttempts, mockCoverage } from "@/lib/exam/attempts";
+import { isPastDeadline, listMockAttempts, mockCoverage, mockPapers } from "@/lib/exam/attempts";
 import { readExamSettings } from "@/lib/exam/config";
 import { MOCK_HISTORY_LIMIT } from "@/lib/exam/settings";
 import { practiceRoutes } from "@/lib/practice/routes";
@@ -25,7 +26,8 @@ export default function MockExamPage() {
       <BackLink href={practiceRoutes.home}>Practice</BackLink>
       <h1 className="mt-3 text-[1.75rem] leading-tight font-semibold tracking-tight md:text-[2rem]">Mock exam</h1>
       <p className="mt-1.5 text-[0.9375rem] text-muted-foreground">
-        A practice run across every standard you can study, graded only at the end.
+        Ten fixed papers, Mock 1 to Mock 10, plus a mixed mock with new questions each time. Take any of them as often as
+        you like; each is graded only at the end.
       </p>
       <Suspense fallback={<p className="mt-6 text-muted-foreground" role="status">Loading…</p>}>
         <MockStart />
@@ -57,10 +59,14 @@ async function MockStart() {
       </Notice>
     );
   }
-  const count = Math.min(settings.questionCount, available);
-  const mini = available < settings.questionCount;
   const open = history.find((a) => !a.submitted_at && !isPastDeadline(a));
   const done = history.filter((a) => a.submitted_at);
+  const papers = mockPapers().map((p) => {
+    const scores = done.filter((a) => a.paper === p.paper).map((a) => Math.round(Number(a.score ?? 0) * 100));
+    return { ...p, best: scores.length ? Math.max(...scores) : null };
+  });
+  const largest = Math.max(available, ...papers.map((p) => p.questions));
+  const mini = largest < settings.questionCount;
 
   return (
     <>
@@ -71,19 +77,20 @@ async function MockStart() {
           </IconTile>
           <div className="min-w-0">
             <h2 id="mock-heading" className="text-xl font-semibold">
-              {mini ? "Mini mock" : "Full mock exam"}
+              {open ? "Your mock exam is waiting" : "Choose a mock exam"}
             </h2>
             <p className="mt-0.5 text-[0.9375rem] text-muted-foreground">
-              {plural(count, "question")} · {settings.durationMinutes ? `${settings.durationMinutes} minutes` : "No time limit"}
+              Up to {plural(settings.questionCount, "question")} ·{" "}
+              {settings.durationMinutes ? `${settings.durationMinutes} minutes` : "No time limit"}
               {settings.passMark ? ` · Pass mark ${settings.passMark}%` : ""}
             </p>
           </div>
         </div>
         {mini ? (
           <p className="mt-4 rounded-lg border-l-4 border-gold bg-gold-soft px-4 py-3 text-[0.9375rem] leading-relaxed">
-            <span className="font-semibold text-gold-strong">Mini mock. </span>
-            There are {plural(available, "question")} in the mock banks so far, fewer than the {settings.questionCount} of a
-            full mock, so this exam uses all of them.
+            <span className="font-semibold text-gold-strong">Mini mocks for now. </span>
+            The papers are still being written, so each one has fewer than the {settings.questionCount} questions of the
+            real exam. They grow as each standard is published.
           </p>
         ) : null}
         <ul className="mt-4 list-disc space-y-1 pl-5 text-[0.9375rem] leading-relaxed text-foreground/90">
@@ -95,7 +102,11 @@ async function MockStart() {
           <li>Mock exams count towards your daily minutes and streak, never your lesson progress.</li>
         </ul>
         <div className="mt-5">
-          <StartMockForm label={open ? "Continue the mock exam" : "Start the mock exam"} />
+          {open ? (
+            <StartMockForm label={open.paper ? `Continue Mock ${open.paper}` : "Continue the mock exam"} />
+          ) : (
+            <MockPaperPicker papers={papers} mixedQuestions={available} />
+          )}
         </div>
       </section>
 
@@ -113,7 +124,7 @@ async function MockStart() {
           ))}
         </ListGroup>
         <p className="mt-3 px-1 text-sm text-muted-foreground">
-          Questions are spread evenly across these standards, with at least one from each.
+          A mixed mock spreads its questions evenly across these standards, with at least one from each.
         </p>
       </PageSection>
 
@@ -136,8 +147,9 @@ async function MockStart() {
                   tone={a.passed === false ? "muted" : a.passed ? "valid" : "soft"}
                   title={`${percent}% · ${a.correct} of ${a.total}`}
                   details={[
+                    a.paper ? `Mock ${a.paper}` : "Mixed",
                     when,
-                    a.mini ? "Mini mock" : null,
+                    a.mini ? "Mini" : null,
                     a.passed === null ? null : a.passed ? "Passed" : "Not passed",
                     a.auto_submitted ? "Timed out" : null,
                   ]

@@ -64,7 +64,7 @@ async function Attempt({ params }: Pick<Props, "params">) {
       <ActivityTracker />
       <BackLink href={practiceRoutes.mock}>Mock exam</BackLink>
       <p className="mt-3 text-sm font-semibold tracking-[0.12em] text-primary uppercase">
-        {attempt.mini ? "Mini mock" : "Mock exam"}
+        {attempt.paper ? `Mock ${attempt.paper}${attempt.mini ? " (mini)" : ""}` : attempt.mini ? "Mini mock" : "Mock exam"}
       </p>
       <div className="mt-4 flex flex-1 flex-col">
         <MockExamPlayer

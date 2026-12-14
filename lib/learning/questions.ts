@@ -6,6 +6,7 @@ import { cache } from "react";
 import { parse as parseYaml } from "yaml";
 
 import { getAllStandards, getAnyStandard, getLessons, isVisibleToStudents } from "@/lib/content/load";
+import { MOCK_PAPERS } from "@/lib/exam/settings";
 
 import { FIXED_ORDER_MESSAGE, needsFixedOrder } from "./option-order";
 import type { Difficulty, QuestionType } from "./types";
@@ -39,6 +40,8 @@ export type Question = {
   shuffleOptions: boolean;
   /** The lesson to re-read (mock questions; lesson pools use their own number). */
   lesson?: number;
+  /** Mock questions only: the fixed paper (1–MOCK_PAPERS) it belongs to, if any. */
+  paper?: number;
 };
 
 const TYPES: QuestionType[] = ["true_false", "mcq", "which_clause", "scenario"];
@@ -95,6 +98,7 @@ function parseQuestions(raw: Raw, headingFor: (section: string, lesson?: number)
         options,
         shuffleOptions: q.shuffle_options !== false,
         lesson,
+        paper: Number.isInteger(Number(q.paper)) && Number(q.paper) > 0 ? Number(q.paper) : undefined,
       },
     ];
   });
@@ -157,6 +161,9 @@ export function checkQuestionBanks(): void {
         }
         if (file.endsWith("mock.yaml") && (!q.lesson || q.lesson > standard.lessonFiles.length)) {
           problems.push(`${where}: a mock question needs \`lesson:\` (a lesson of this standard).`);
+        }
+        if (q.paper !== undefined && q.paper > MOCK_PAPERS) {
+          problems.push(`${where}: \`paper:\` must be 1 to ${MOCK_PAPERS}.`);
         }
       }
     }

@@ -22,12 +22,12 @@ export default function PrivacyPage() {
       </p>
       <p>
         <strong>How you study.</strong> What brings you to StudyHub (studying, working, teaching or curious), your goal
-        (CPSS or learning), your exam date, daily goal, the time of day you plan to study, your daily review size, app
+        (CPSS or learning), your exam date, daily goal, the time of day you plan to study, your weekly rest day, your daily review size, app
         language and time zone. You give these during sign-up and can change them in Profile.
       </p>
       <p>
         <strong>Your learning.</strong> Lessons passed; answers and scores in lesson quizzes, practice, daily review,
-        flashcards, standard tests and mock exams; your review schedule; the minutes you study each day; your
+        flashcards, standard tests and mock exams (including which mock paper); your review schedule and which standards you have opened; the minutes you study each day; your
         bookmarks and notes; the badges you earn; and, if you earn it, your completion certificate (its ID, the name
         printed on it and the date).
       </p>

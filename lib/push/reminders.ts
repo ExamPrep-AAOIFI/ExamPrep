@@ -3,10 +3,12 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { challengeRoutes } from "@/lib/challenge/routes";
-import { DAILY_QUESTIONS } from "@/lib/challenge/settings";
+import { CHALLENGE_TIME_ZONE, DAILY_QUESTIONS } from "@/lib/challenge/settings";
 import { saveWinners } from "@/lib/league/data";
 import { leagueWeek } from "@/lib/league/week";
-import { todayIn } from "@/lib/profile/dates";
+import { REGISTRATION_REMINDER_DAYS } from "@/lib/plan/settings";
+import { planRoutes } from "@/lib/plan/routes";
+import { daysBetween, todayIn } from "@/lib/profile/dates";
 
 import { deliverPush } from "./deliver";
 
@@ -36,10 +38,17 @@ async function remind(db: Db, userId: string, type: string, title: string, body:
  * league winners (on Mondays the week has just ended), then tells students
  * who asked for it that the new daily challenge is ready.
  */
-export async function runDailyReady(db: Db): Promise<{ reminded: number }> {
+export async function runDailyReady(db: Db): Promise<{ reminded: number; registration: number }> {
   await saveWinners(db, leagueWeek(Date.now(), 1));
+  const registration = await runRegistrationReminders(db).catch((error) => {
+    console.error("[reminders] registration failed", { error });
+    return 0;
+  });
   const people = await audience(db, "push_daily_ready");
-  if (people.length === 0) return { reminded: 0 };
+  if (people.length === 0) {
+    if (registration > 0) await deliverPush(db);
+    return { reminded: 0, registration };
+  }
   // Only students who can play (a passed lesson).
   const { data: passed } = await db
     .from("lesson_progress")
@@ -54,7 +63,46 @@ export async function runDailyReady(db: Db): Promise<{ reminded: number }> {
     reminded++;
   }
   await deliverPush(db);
-  return { reminded };
+  return { reminded, registration };
+}
+
+/**
+ * CPSS registration reminders (part of the daily run, Malaysia time):
+ * REGISTRATION_REMINDER_DAYS before a window's registration deadline, every
+ * CPSS student whose exam date is that window gets a bell notification
+ * (pushed if "CPSS reminders" is on). Returns how many were added.
+ */
+export async function runRegistrationReminders(db: Db, now = new Date()): Promise<number> {
+  const today = todayIn(CHALLENGE_TIME_ZONE, now);
+  const { data: windows } = await db
+    .from("exam_windows")
+    .select("label, exam_date, registration_deadline")
+    .eq("exam", "cpss")
+    .not("registration_deadline", "is", null);
+  let added = 0;
+  for (const w of (windows ?? []) as { label: string; exam_date: string; registration_deadline: string }[]) {
+    const days = daysBetween(today, w.registration_deadline);
+    if (!(REGISTRATION_REMINDER_DAYS as readonly number[]).includes(days)) continue;
+    const { data: students } = await db
+      .from("profiles")
+      .select("id")
+      .eq("goal", "cpss")
+      .eq("exam_date", w.exam_date)
+      .is("suspended_at", null);
+    const when = days === 1 ? "tomorrow" : `in ${days} days`;
+    for (const s of (students ?? []) as { id: string }[]) {
+      await remind(
+        db,
+        s.id,
+        "exam_reminder",
+        `CPSS registration closes ${when}`,
+        `Registration for the ${w.label} sitting closes ${when}. Register with AAOIFI if you haven't yet.`,
+        planRoutes.plan,
+      );
+      added++;
+    }
+  }
+  return added;
 }
 
 /** Runs in the evening (vercel.json): reminds students whose daily goal isn't met yet. */

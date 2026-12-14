@@ -2,6 +2,7 @@
 export const practiceRoutes = {
   home: "/practice",
   review: "/practice/review",
+  mistakes: "/practice/mistakes",
   flashcards: (mode?: "browse") => (mode ? `/practice/flashcards?mode=${mode}` : "/practice/flashcards"),
   setup: (query?: Record<string, string | undefined>) => {
     const params = new URLSearchParams();

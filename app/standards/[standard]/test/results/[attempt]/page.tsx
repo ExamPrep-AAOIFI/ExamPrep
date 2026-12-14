@@ -21,6 +21,7 @@ import { getTest, testResults } from "@/lib/learning/standard-test";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
 import { CelebrateOnce } from "@/components/celebrate/celebrate-once";
+import { inPathwayOrder } from "@/lib/content/pathway";
 
 export const metadata: Metadata = {
   title: "Standard test results",
@@ -71,7 +72,7 @@ async function Results({ params }: Pick<Props, "params">) {
   const percent = Math.round((correct / Math.max(1, items.length)) * 100);
   const passed = test.passed === true;
 
-  const list = getStandards();
+  const list = inPathwayOrder(getStandards());
   const next = list[list.findIndex((s) => s.slug === slug) + 1];
   const certificate = passed && !next ? await getMyCertificate(supabase, user.id) : null;
 

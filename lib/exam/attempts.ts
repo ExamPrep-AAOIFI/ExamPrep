@@ -6,10 +6,11 @@ import { getLessons, getStandard, getStandards } from "@/lib/content/load";
 import { resultItem, type ResultItem } from "@/lib/learning/attempts";
 import { getMockQuestions, type Question } from "@/lib/learning/questions";
 import type { QuizQuestionView } from "@/lib/learning/types";
+import { addToReview } from "@/lib/practice/review";
 
 import type { ExamSettings } from "./config";
-import { planMock, type MockBank, type MockPick } from "./draw";
-import { MOCK_GRACE_SECONDS } from "./settings";
+import { paperQuestions, planMock, planPaper, type MockBank, type MockPick } from "./draw";
+import { MOCK_GRACE_SECONDS, MOCK_PAPERS } from "./settings";
 
 /*
  * Mock exam attempts: drawing, saving answers as the student goes, the
@@ -30,6 +31,8 @@ export type MockAttemptRow = {
   duration_minutes: number | null;
   pass_mark: number | null;
   true_false_share: number;
+  /** Fixed paper number (1–MOCK_PAPERS), or null for a mixed mock. */
+  paper: number | null;
   started_at: string;
   deadline_at: string | null;
   submitted_at: string | null;
@@ -41,7 +44,7 @@ export type MockAttemptRow = {
 };
 
 const COLUMNS =
-  "id, user_id, questions, question_count, mini, duration_minutes, pass_mark, true_false_share, started_at, deadline_at, submitted_at, auto_submitted, correct, total, score, passed";
+  "id, user_id, questions, question_count, mini, duration_minutes, pass_mark, true_false_share, paper, started_at, deadline_at, submitted_at, auto_submitted, correct, total, score, passed";
 
 export type MockAnswerRow = { position: number; answer: number | boolean | null; flagged: boolean };
 
@@ -57,6 +60,12 @@ export function mockBanks(): MockBank[] {
       questions: getMockQuestions(s.slug).filter((q) => q.lesson != null && q.lesson <= visible),
     };
   });
+}
+
+/** Mock 1 … Mock 10: how many questions each fixed paper holds (0 = being written). */
+export function mockPapers(): { paper: number; questions: number }[] {
+  const banks = mockBanks();
+  return Array.from({ length: MOCK_PAPERS }, (_, i) => ({ paper: i + 1, questions: paperQuestions(banks, i + 1).length }));
 }
 
 /** Standards with mock questions, for the start screen. */
@@ -115,6 +124,8 @@ export async function startMockAttempt(
   db: Db,
   userId: string,
   settings: ExamSettings,
+  /** A fixed paper (1–MOCK_PAPERS), or null for a mixed mock. */
+  paper: number | null = null,
 ): Promise<{ ok: true; attempt: MockAttemptRow } | { ok: false; message: string }> {
   const { data: open } = await db
     .from("mock_attempts")
@@ -130,8 +141,13 @@ export async function startMockAttempt(
     await gradeMockAttempt(db, userId, row, true);
   }
 
-  const plan = planMock(mockBanks(), settings.questionCount, settings.trueFalseShare);
-  if (plan.picks.length === 0) return { ok: false, message: "There are no mock exam questions yet." };
+  const plan =
+    paper == null
+      ? planMock(mockBanks(), settings.questionCount, settings.trueFalseShare)
+      : planPaper(mockBanks(), paper, settings.questionCount);
+  if (plan.picks.length === 0) {
+    return { ok: false, message: paper == null ? "There are no mock exam questions yet." : `Mock ${paper} is still being written.` };
+  }
   const now = new Date();
   const { data, error } = await db
     .from("mock_attempts")
@@ -143,6 +159,7 @@ export async function startMockAttempt(
       duration_minutes: settings.durationMinutes,
       pass_mark: settings.passMark,
       true_false_share: settings.trueFalseShare,
+      paper,
       started_at: now.toISOString(),
       deadline_at: settings.durationMinutes
         ? new Date(now.getTime() + settings.durationMinutes * 60_000).toISOString()
@@ -238,11 +255,13 @@ export async function gradeMockAttempt(
   const answers = await getMockAnswers(db, userId, attempt.id);
   const byPosition = new Map(answers.map((a) => [a.position, a.answer]));
   let correct = 0;
+  const wrong = new Map<string, { lesson: number; id: string }[]>();
   attempt.questions.forEach((pick, i) => {
     const q = findQuestion(pick.standard, pick.id);
     const a = byPosition.get(i);
     if (!q || a === null || a === undefined) return;
     if (q.type === "true_false" ? a === q.answer : typeof a === "number" && q.options[a]?.correct === true) correct++;
+    else if (q.lesson) wrong.set(pick.standard, [...(wrong.get(pick.standard) ?? []), { lesson: q.lesson, id: q.id }]);
   });
   const total = attempt.questions.length;
   const score = total ? correct / total : 0;
@@ -267,6 +286,8 @@ export async function gradeMockAttempt(
     console.error("[mock] grading failed", { code: error.code, message: error.message });
     return { ok: false, message: "Your exam could not be submitted. Please try again." };
   }
+  // Wrong answers join the daily review and My mistakes (never throws).
+  for (const [standard, questions] of wrong) await addToReview(db, userId, standard, questions);
   return { ok: true };
 }
 

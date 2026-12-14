@@ -7,6 +7,7 @@ export const PUSH_SWITCHES = [
   { key: "results", column: "push_results", label: "Results ready", detail: "A duel or team challenge you played has finished", defaultOn: true },
   { key: "dailyReady", column: "push_daily_ready", label: "Daily challenge ready", detail: "Each day when the new daily challenge opens", defaultOn: false },
   { key: "streakReminder", column: "push_streak_reminder", label: "Evening streak reminder", detail: "When you haven't reached your daily goal yet", defaultOn: false },
+  { key: "examReminders", column: "push_exam_reminders", label: "CPSS reminders", detail: "Registration closing soon for your exam window", defaultOn: true },
 ] as const;
 
 export type PushSwitchKey = (typeof PUSH_SWITCHES)[number]["key"];
@@ -27,6 +28,7 @@ export const PUSH_TYPE_SWITCH: Record<string, PushSwitchKey> = {
   challenge_result: "results",
   daily_ready: "dailyReady",
   streak_reminder: "streakReminder",
+  exam_reminder: "examReminders",
 };
 
 /** Notifications older than this when they are delivered are not pushed (only shown in the bell). */
@@ -38,6 +40,7 @@ export const PUSH_TTL_SECONDS: Record<PushSwitchKey, number> = {
   results: 6 * 3600,
   dailyReady: 6 * 3600,
   streakReminder: 3 * 3600,
+  examReminders: 24 * 3600,
 };
 /** At most this many notifications per delivery run. */
 export const PUSH_BATCH = 200;

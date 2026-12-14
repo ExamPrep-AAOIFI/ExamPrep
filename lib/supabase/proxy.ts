@@ -125,6 +125,7 @@ const PROTECTED_PATHS: (string | RegExp)[] = [
   "/onboarding",
   "/notifications",
   "/progress",
+  "/plan",
   "/admin",
   /^\/standards\/[^/]+\/lessons\/[^/]+\/quiz(?:\/|$)/,
   /^\/standards\/[^/]+\/test(?:\/|$)/,

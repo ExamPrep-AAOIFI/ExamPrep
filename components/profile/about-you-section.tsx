@@ -1,6 +1,6 @@
 "use client";
 
-import { setLearnerRole, setStudyTime } from "@/app/profile/actions";
+import { setLearnerRole, setRestDay, setStudyTime } from "@/app/profile/actions";
 import { ChoiceList } from "@/components/welcome/choice-list";
 import {
   LEARNER_ROLE_LABELS,
@@ -9,13 +9,23 @@ import {
   type LearnerRole,
   type StudyTime,
 } from "@/lib/auth/profile-types";
+import { REST_DAY_LABELS, REST_DAYS } from "@/lib/plan/settings";
 
 import { SaveStatusText, useSavedValue } from "./use-saved-value";
 
-/** Profile → Goal: what brings you to StudyHub, and when you study. Saves at once. */
-export function AboutYouSection({ role, studyTime }: { role: LearnerRole | null; studyTime: StudyTime | null }) {
+/** Profile → Goal: what brings you to StudyHub, when you study and your rest day. Saves at once. */
+export function AboutYouSection({
+  role,
+  studyTime,
+  restDay,
+}: {
+  role: LearnerRole | null;
+  studyTime: StudyTime | null;
+  restDay: number;
+}) {
   const roleState = useSavedValue<LearnerRole | null>(role, (v) => (v ? setLearnerRole(v) : Promise.resolve(null)));
   const timeState = useSavedValue<StudyTime | null>(studyTime, setStudyTime);
+  const restState = useSavedValue<string>(String(restDay), (v) => setRestDay(Number(v)));
 
   return (
     <div className="grid gap-8">
@@ -59,6 +69,27 @@ export function AboutYouSection({ role, studyTime }: { role: LearnerRole | null;
           />
         </div>
         {timeState.error ? <p role="alert" className="mt-2 text-sm text-invalid-strong">{timeState.error}</p> : null}
+      </section>
+
+      <section aria-labelledby="about-rest">
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 id="about-rest" className="text-lg font-semibold">
+            Your rest day
+          </h2>
+          <SaveStatusText status={restState.status} className="text-sm text-muted-foreground" />
+        </div>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Your study plan gives you five study days, one review day and one day off each week.
+        </p>
+        <div className="mt-3">
+          <ChoiceList
+            label="Your rest day"
+            value={restState.value}
+            onChange={(v) => restState.change(v)}
+            options={REST_DAYS.map((d) => ({ value: String(d), label: REST_DAY_LABELS[d] }))}
+          />
+        </div>
+        {restState.error ? <p role="alert" className="mt-2 text-sm text-invalid-strong">{restState.error}</p> : null}
       </section>
     </div>
   );

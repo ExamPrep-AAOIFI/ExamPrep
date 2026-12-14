@@ -1,4 +1,4 @@
-import { BookOpen, ChartColumn, Library, Trophy } from "lucide-react";
+import { BookOpen, CalendarRange, ChartColumn, Library, Trophy } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -14,6 +14,9 @@ import { getLessons } from "@/lib/content/load";
 import { routes } from "@/lib/content/routes";
 import { getLearningOverview, type StandardOverview } from "@/lib/learning/overview";
 import { LESSON_STATUS_LABELS } from "@/lib/learning/types";
+import { getPlanPage } from "@/lib/plan/data";
+import { PLAN_STATUS } from "@/lib/plan/labels";
+import { planRoutes } from "@/lib/plan/routes";
 import { countDue } from "@/lib/practice/review";
 import { practiceRoutes } from "@/lib/practice/routes";
 import { todayIn } from "@/lib/profile/dates";
@@ -83,6 +86,8 @@ async function SignedInHome({ user }: { user: CurrentUser }) {
         <ExamCountdown examDate={user.examDate} today={today} className="mt-8" />
       ) : null}
 
+      {user.goal === "cpss" ? <PlanRow user={user} today={today} db={db} /> : null}
+
       <ContinueSection overview={overview} />
 
       <PageSection id="today" title="Today">
@@ -98,6 +103,34 @@ async function SignedInHome({ user }: { user: CurrentUser }) {
 
       <OverallSection overview={overview} />
     </>
+  );
+}
+
+/** CPSS students: the plan's status and this week's load, linking to /plan. */
+async function PlanRow({ user, today, db }: { user: CurrentUser; today: string; db: Awaited<ReturnType<typeof createClient>> }) {
+  let page;
+  try {
+    page = await getPlanPage(user, db, today);
+  } catch (error) {
+    console.error("[plan] home row failed", { error });
+    return null;
+  }
+  const details =
+    page.kind === "plan"
+      ? [
+          page.plan.phases.find((p) => p.id === page.plan.current)?.title,
+          PLAN_STATUS[page.plan.status].label,
+          page.plan.current === "learn" && page.plan.thisWeek.length
+            ? `${page.plan.thisWeek.length} ${page.plan.thisWeek.length === 1 ? "task" : "tasks"} this week`
+            : null,
+        ]
+          .filter(Boolean)
+          .join(" · ")
+      : "Choose your exam window to get a plan";
+  return (
+    <ListGroup className="mt-4">
+      <ListRow href={planRoutes.plan} icon={<CalendarRange />} tone="primary" title="My CPSS plan" details={details} />
+    </ListGroup>
   );
 }
 

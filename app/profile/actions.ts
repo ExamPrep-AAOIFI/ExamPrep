@@ -17,6 +17,7 @@ import {
 } from "@/lib/auth/profile-types";
 import { isLocale } from "@/lib/i18n/config";
 import { isCountryCode } from "@/lib/profile/country";
+import { planRoutes } from "@/lib/plan/routes";
 import { REVIEW_SIZES } from "@/lib/practice/settings";
 import { PUSH_MAX_DEVICES, PUSH_SWITCHES } from "@/lib/push/settings";
 import { USERNAME_COOKIE } from "@/lib/auth/username-gate";
@@ -77,6 +78,14 @@ export async function setLearnerRole(role: string): Promise<string | null> {
 export async function setStudyTime(time: string | null): Promise<string | null> {
   if (time !== null && !STUDY_TIMES.includes(time as StudyTime)) return "Please choose a time.";
   return updateProfile({ study_time: time });
+}
+
+/** Profile → Goal: the weekly rest day of the study plan (0 = Sunday … 6 = Saturday). */
+export async function setRestDay(day: number): Promise<string | null> {
+  if (!Number.isInteger(day) || day < 0 || day > 6) return "Please choose a day.";
+  const problem = await updateProfile({ rest_day: day });
+  if (!problem) revalidatePath(planRoutes.plan);
+  return problem;
 }
 
 /** Profile → Daily review: how many items a day (5, 10, 20 or 30). */

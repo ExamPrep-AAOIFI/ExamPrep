@@ -126,6 +126,8 @@ Optional, one per standard: questions written only for the mock exam (Practice â
 
 Its `sections:` map may be left out: a question's `section` is then looked up in its lesson's file. The build fails if a mock question has no valid `lesson`. The mock exam draws across every standard with a bank, spread evenly (at least one from each), with the true/false share from Admin â†’ Exam settings. If the banks hold fewer questions than the setting, students get a "mini mock" of everything available.
 
+Fixed papers: add `paper: N` (1 to 10) to put a question in Mock N. Each paper always has the same questions (shuffled each time) and students may take it as often as they like. Spread each standard's questions across the papers, so every paper covers every module; a question without `paper` is used only by the mixed mock. A paper with no questions shows as "Being written".
+
 ## Terms (`terms.yaml`)
 
 One card per term: `term`, `search` (plain spellings for search), `arabic`, `category`, `meaning`, `example`, `non_example`, `opposite`, `appears_in`, `related`. Every term is also a flashcard (front: term and Arabic; back: meaning, example, clause).

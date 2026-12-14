@@ -873,6 +873,54 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   and the streak goes on (frozen days are not counted). Today is never a
   missed day. Every streak in the app uses this.
 
+## Pathway and the CPSS study plan
+
+- `content/pathway.yaml`: the 61 standards in 11 themed modules, foundations
+  first (`getPathway()`, `pathwayRank()`, `moduleOf()`, `inPathwayOrder()` in
+  `lib/content/pathway.ts`; the build fails unless 1–61 each appear once).
+  Content is still written in number order; each published standard drops
+  into its module. Standards open in pathway order (`standardOrder()`); Learn
+  groups the catalogue by module (no grouping while searching).
+- Never re-lock: migration `20270101000000_study_plan.sql` adds
+  `standard_unlocks` (server writes, students read their own).
+  `getLearningOverview` remembers every open standard with `rememberOpen()`
+  (`after()`), and `isStandardOpen` treats a remembered one as open, so a
+  standard published earlier in the pathway never closes one already open.
+- The plan (`lib/plan/`): every number in `settings.ts`; `build.ts` is pure
+  (`buildPlan`: phases Learn → Revise (about 15%) → Mock (2–3 weeks) → Final
+  days, built back from the exam date; remaining lessons + standard tests in
+  pathway order; status ahead / on track / slightly behind / behind from
+  time available ÷ time needed; a suggested daily goal, or a later window
+  when even 20 minutes a day isn't enough; this week's tasks up to the rest
+  day; mock paper dates). `data.ts` (`getPlanPage`) reads the real progress
+  each time, so the plan recalculates itself; labels in `labels.ts`. No
+  readiness percentage.
+- Pages: `/plan` (protected; Home shows a "My CPSS plan" row for CPSS
+  students). The weekly rest day (`profiles.rest_day`, 0 = Sunday, default
+  Friday) is set in Profile → Goal.
+- Exam windows: Admin → Exam windows (`/admin/exam-windows`, admins; logged
+  `exam_window`). The daily cron (`runRegistrationReminders` inside
+  `runDailyReady`) adds an `exam_reminder` notification
+  `REGISTRATION_REMINDER_DAYS` (7 and 1) before a window's registration
+  deadline to CPSS students whose exam date is that window; it is pushed when
+  "CPSS reminders" (`push_exam_reminders`, on by default) is on.
+
+## Mock papers and My mistakes
+
+- Ten fixed papers (`MOCK_PAPERS` in `lib/exam/settings.ts`): a mock
+  question joins Mock N with `paper: N` in mock.yaml (see content/README.md).
+  `planPaper()` (`lib/exam/draw.ts`) uses exactly that paper's questions,
+  shuffled; `mock_attempts.paper` records it (null = a mixed mock from
+  `planMock`). Papers can be taken any number of times; `/practice/mock`
+  shows them with `MockPaperPicker` (best score, "Being written").
+- Wrong mock answers join the review (`addToReview` in `gradeMockAttempt`);
+  `findQuestion` in `lib/practice/review.ts` also finds mock questions.
+- My mistakes (`/practice/mistakes`, focus route): questions in
+  `review_items` with box 1 to `MISTAKES_MAX_BOX` (2), due or not
+  (`startDailyReview(…, "mistakes")`, graded by the daily review code). A
+  wrong answer puts a question in box 1, so two right answers in a row take
+  it out. Only study and exam questions: challenges never add to it.
+
 ## Exam rules
 
 - Never hard-code exam facts (question count, duration, pass mark). They will

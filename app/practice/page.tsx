@@ -1,4 +1,4 @@
-import { CalendarCheck, ClipboardCheck, Dumbbell, Layers, LibraryBig, LogIn } from "lucide-react";
+import { CalendarCheck, CircleX, ClipboardCheck, Dumbbell, Layers, LibraryBig, LogIn } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -8,7 +8,8 @@ import { Button } from "@/components/ui/button";
 import { IconTile, ListGroup, ListRow } from "@/components/ui/list-row";
 import { PageSection, PageShell } from "@/components/ui/page";
 import { getCurrentUser } from "@/lib/auth/profile";
-import { getPracticeSummary } from "@/lib/practice/data";
+import { getPracticeSummary, isVisibleItem } from "@/lib/practice/data";
+import { countMistakes } from "@/lib/practice/review";
 import { practiceRoutes } from "@/lib/practice/routes";
 import { todayIn } from "@/lib/profile/dates";
 import { profileRoutes } from "@/lib/profile/routes";
@@ -62,8 +63,12 @@ async function PracticeHome() {
 
   const supabase = await createClient();
   let s;
+  let mistakes = 0;
   try {
-    s = await getPracticeSummary(supabase, user.id, todayIn(user.timeZone));
+    [s, mistakes] = await Promise.all([
+      getPracticeSummary(supabase, user.id, todayIn(user.timeZone)),
+      countMistakes(supabase, user.id, isVisibleItem),
+    ]);
   } catch (error) {
     console.error("[practice] summary failed", { error });
     return <Notice className="mt-10" tone="warning" title="Practice could not be loaded">Please try again in a moment.</Notice>;
@@ -103,6 +108,17 @@ async function PracticeHome() {
               due > 0
                 ? `${plural(today, "item")} today · ${plural(s.dueQuestions, "question")} and ${plural(s.dueTerms, "card")} due`
                 : "Questions you get wrong in a quiz come back here"
+            }
+          />
+          <ListRow
+            href={mistakes > 0 ? practiceRoutes.mistakes : undefined}
+            icon={<CircleX />}
+            tone={mistakes > 0 ? "gold" : "muted"}
+            title="My mistakes"
+            details={
+              mistakes > 0
+                ? `${plural(mistakes, "question")} to get right twice in a row`
+                : "Wrong answers from quizzes and mock exams land here"
             }
           />
           <ListRow

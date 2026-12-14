@@ -31,3 +31,11 @@ export type CardRating = (typeof CARD_RATINGS)[number];
 
 /** Most flashcards in one scheduled session (due cards first, then new ones). */
 export const FLASHCARD_SESSION = 20;
+
+/**
+ * My mistakes: a wrong answer puts a question in box 1; two right answers in
+ * a row take it past this box, and it leaves the list.
+ */
+export const MISTAKES_MAX_BOX = 2;
+/** Questions in one "Retry these" session. */
+export const MISTAKES_SESSION = 20;

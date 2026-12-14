@@ -8,8 +8,8 @@ const LESSON = /^\/standards\/[^/]+\/lessons\/[^/]+(?:\/(?:key-points|terms))?\/
 const QUIZ = /^\/standards\/[^/]+\/(?:lessons\/[^/]+\/)?quiz(?:\/|$)/;
 /** A standard test being taken (not its results). */
 const TEST = /^\/standards\/[^/]+\/test\/?$/;
-/** Practice sessions: the daily review, flashcards, a practice quiz and a mock exam (not their results). */
-const PRACTICE = /^\/practice\/(?:review|flashcards|quiz\/[^/]+|mock\/[^/]+)\/?$/;
+/** Practice sessions: the daily review, My mistakes, flashcards, a practice quiz and a mock exam (not their results). */
+const PRACTICE = /^\/practice\/(?:review|mistakes|flashcards|quiz\/[^/]+|mock\/[^/]+)\/?$/;
 
 /** A challenge being played: a solo run or a live match (not results). */
 const CHALLENGE = /^\/challenge\/(?:run|match)\/[^/]+\/?$/;

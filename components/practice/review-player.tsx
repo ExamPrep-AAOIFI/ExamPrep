@@ -34,7 +34,14 @@ function nextReview(dueOn: string) {
  * clause and the lesson link arrive. A term is a flashcard rated Again /
  * Good / Easy.
  */
-export function ReviewPlayer({ items: initial }: { items: ReviewCard[] }) {
+export function ReviewPlayer({
+  items: initial,
+  mode = "due",
+}: {
+  items: ReviewCard[];
+  /** "mistakes": My mistakes (a question leaves after two right answers in a row). */
+  mode?: "due" | "mistakes";
+}) {
   // The session is fixed when it opens: a re-render after an answer (the
   // server refreshes Practice) must not change the list under the student.
   const [items] = useState(initial);
@@ -87,9 +94,12 @@ export function ReviewPlayer({ items: initial }: { items: ReviewCard[] }) {
         <span className="mx-auto grid size-12 place-items-center rounded-full bg-valid-soft text-valid-strong">
           <Check aria-hidden className="size-6" />
         </span>
-        <h2 className="mt-4 text-2xl font-semibold">Review done</h2>
+        <h2 className="mt-4 text-2xl font-semibold">{mode === "mistakes" ? "Round done" : "Review done"}</h2>
         <p className="mt-2 text-muted-foreground">
-          {right} of {items.length} right. Each item comes back when it is due.
+          {right} of {items.length} right.{" "}
+          {mode === "mistakes"
+            ? "A question leaves My mistakes after two right answers in a row."
+            : "Each item comes back when it is due."}
         </p>
         <Button asChild size="lg" className="mt-6">
           <Link href={practiceRoutes.home}>Back to Practice</Link>
