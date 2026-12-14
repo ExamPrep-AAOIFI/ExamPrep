@@ -18,6 +18,8 @@ import {
 } from "@/lib/learning/types";
 import { cn } from "@/lib/utils";
 
+import { useAppMode } from "../mode/use-app-mode";
+
 /*
  * Learn: every standard in the catalogue. Available ones open their page;
  * "Coming soon" ones open a small sheet and never a lesson. Search by
@@ -81,8 +83,11 @@ export function CatalogueBrowser({
 }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
-  // "number": all 61 in AAOIFI number order (the default). "pathway": the CPSS exam pathway's themed modules.
-  const [view, setView] = useState<"number" | "pathway">("number");
+  // Normal mode: all 61 in AAOIFI number order. CPSS mode: the pathway's
+  // themed modules first, with a switch back to number order.
+  const mode = useAppMode();
+  const [viewChoice, setView] = useState<"number" | "pathway" | null>(null);
+  const view = mode === "cpss" ? (viewChoice ?? "pathway") : "number";
   const [open, setOpen] = useState<CatalogueItem | null>(null);
   const deferred = useDeferredValue(query);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -117,7 +122,8 @@ export function CatalogueBrowser({
   }, [items, deferred]);
   const shown = results.filter((i) => matches(i, filter));
   // Without a search, standards are grouped by pathway module (content/pathway.yaml).
-  const grouped = view === "pathway" && !query.trim() && shown.every((i) => i.module);
+  const grouped =
+    view === "pathway" && !query.trim() && shown.every((i) => i.module);
   const groups: { index: number; title: string; items: CatalogueItem[] }[] = [];
   for (const item of shown) {
     if (!item.module) continue;
@@ -179,32 +185,40 @@ export function CatalogueBrowser({
 
   return (
     <div className="space-y-4">
-      <div role="tablist" aria-label="How to list the standards" className="grid grid-cols-2 gap-1 rounded-xl bg-muted p-1">
-        {(
-          [
-            ["number", "By number"],
-            ["pathway", "CPSS pathway"],
-          ] as const
-        ).map(([v, label]) => (
-          <button
-            key={v}
-            type="button"
-            role="tab"
-            aria-selected={view === v}
-            onClick={() => setView(v)}
-            className={cn(
-              "min-h-11 rounded-lg px-3 text-sm font-medium transition-colors",
-              view === v ? "bg-card text-foreground shadow-soft" : "text-muted-foreground hover:text-foreground",
-            )}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+      {mode === "cpss" ? (
+        <div
+          role="tablist"
+          aria-label="How to list the standards"
+          className="grid grid-cols-2 gap-1 rounded-xl bg-muted p-1"
+        >
+          {(
+            [
+              ["number", "By number"],
+              ["pathway", "CPSS pathway"],
+            ] as const
+          ).map(([v, label]) => (
+            <button
+              key={v}
+              type="button"
+              role="tab"
+              aria-selected={view === v}
+              onClick={() => setView(v)}
+              className={cn(
+                "min-h-11 rounded-lg px-3 text-sm font-medium transition-colors",
+                view === v
+                  ? "bg-card text-foreground shadow-soft"
+                  : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      ) : null}
       {view === "pathway" ? (
         <p className="-mt-2 text-sm text-muted-foreground">
-          For the CPSS exam: the standards in 11 themed modules, foundations first. Choose the CPSS exam as your goal to
-          get quizzes, the learning path and a study plan.
+          Your CPSS pathway: the standards in 11 themed modules, foundations
+          first. Each opens once you pass the one before.
         </p>
       ) : null}
 

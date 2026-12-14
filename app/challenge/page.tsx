@@ -8,7 +8,9 @@ import { Notice } from "@/components/learning/notice";
 import { Button } from "@/components/ui/button";
 import { IconTile, ListGroup, ListRow } from "@/components/ui/list-row";
 import { PageSection, PageShell } from "@/components/ui/page";
+import { CpssOnly } from "@/components/mode/cpss-only";
 import { getCurrentUser } from "@/lib/auth/profile";
+import { isOnPathway } from "@/lib/learning/progress";
 import { pendingInvites } from "@/lib/challenge/live";
 import { challengeRoutes } from "@/lib/challenge/routes";
 import {
@@ -67,6 +69,8 @@ async function ChallengeHome() {
       </div>
     );
   }
+  if (!isOnPathway(user)) return <CpssOnly what="Challenge" />;
+
 
   const supabase = await createClient();
   const admin = createAdminClient();

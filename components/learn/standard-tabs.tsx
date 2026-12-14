@@ -32,7 +32,7 @@ export function StandardTabs({ tabs }: { tabs: StandardTab[] }) {
 
   return (
     <div className="mt-6">
-      <div role="tablist" aria-label="Standard" className="flex gap-1 border-b border-border">
+      <div role="tablist" aria-label="Standard" className="flex border-b border-border">
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -43,7 +43,7 @@ export function StandardTabs({ tabs }: { tabs: StandardTab[] }) {
             aria-controls={`panel-${tab.id}`}
             onClick={() => choose(tab.id)}
             className={cn(
-              "-mb-px min-h-11 border-b-2 px-3 text-[0.9375rem] font-medium transition-colors",
+              "-mb-px min-h-11 flex-1 border-b-2 px-2 text-[0.9375rem] font-medium whitespace-nowrap transition-colors sm:flex-none sm:px-4",
               tab.id === active
                 ? "border-primary text-primary"
                 : "border-transparent text-muted-foreground hover:text-foreground",

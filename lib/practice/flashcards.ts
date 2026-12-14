@@ -29,7 +29,12 @@ export type Deck = {
   startedLessons: number;
 };
 
-export async function getDeck(db: Db, userId: string, today: string): Promise<Deck> {
+/**
+ * The student's flashcards. On the CPSS pathway: terms of the lessons they
+ * have started. Otherwise (`allTerms`): every published term, to browse and
+ * study freely.
+ */
+export async function getDeck(db: Db, userId: string, today: string, allTerms = false): Promise<Deck> {
   const [progress, schedule] = await Promise.all([
     db.from("lesson_progress").select("standard, lesson").eq("user_id", userId),
     db.from("review_items").select("standard, item_id, box, due_on").eq("user_id", userId).eq("kind", "term"),
@@ -49,6 +54,14 @@ export async function getDeck(db: Db, userId: string, today: string): Promise<De
   let startedLessons = 0;
   for (const standard of getStandards()) {
     const lessons = getLessons(standard.slug);
+    if (allTerms) {
+      for (const term of getTerms(standard.slug)) {
+        const s = rows.get(`${standard.slug}:${term.id}`);
+        cards.push({ ...toTermCard(standard.slug, term), box: s?.box ?? 0, due: !s || s.dueOn <= today });
+      }
+      startedLessons += lessons.length;
+      continue;
+    }
     const mine = started.get(standard.slug);
     if (!mine) continue;
     const covers = lessons.filter((_, i) => mine.has(i + 1)).flatMap((l) => l.covers);

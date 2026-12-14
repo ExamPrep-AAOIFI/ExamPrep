@@ -11,6 +11,10 @@ export const en = {
     challenge: "Challenge",
     profile: "Profile",
     main: "Main",
+    today: "Today",
+    pathway: "Pathway",
+    flashcards: "Flashcards",
+    cpssBadge: "CPSS",
   },
   footer: {
     legal: "Legal",

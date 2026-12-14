@@ -399,3 +399,13 @@ html[data-text-size="xl"] {
   font-style: normal;
   line-height: 1;
 }
+
+/* CPSS mode (lib/mode.ts): a slightly emerald header with a gold line, so
+   students always know which mode they're in. */
+html.mode-cpss [data-site-header] {
+  background-color: color-mix(in oklch, var(--primary) 7%, var(--background));
+  border-bottom-color: color-mix(in oklch, var(--gold) 70%, transparent);
+}
+html.mode-cpss [data-bottom-nav] {
+  border-top-color: color-mix(in oklch, var(--gold) 55%, transparent);
+}

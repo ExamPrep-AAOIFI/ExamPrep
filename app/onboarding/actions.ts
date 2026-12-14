@@ -14,6 +14,8 @@ import {
 } from "@/lib/auth/profile-types";
 import { USERNAME_COOKIE } from "@/lib/auth/username-gate";
 import { revalidateProfilePages, updateOwnProfile } from "@/lib/profile/save";
+import { modeFromGoal } from "@/lib/mode";
+import { setModeCookie } from "@/lib/mode-server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
@@ -65,6 +67,7 @@ export async function completeOnboarding(answers: OnboardingAnswers): Promise<st
     path: "/",
     maxAge: 60 * 60 * 24 * 30,
   });
+  await setModeCookie(modeFromGoal(answers.goal));
   revalidateProfilePages();
   revalidatePath("/", "layout");
   return null;

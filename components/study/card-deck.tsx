@@ -32,6 +32,9 @@ import { cn } from "@/lib/utils";
 
 export type ViewMode = "cards" | "book" | "page";
 
+/** localStorage: the last lesson opened on this device ({ path, title }). */
+export const LAST_LESSON_KEY = "studyhub:last-lesson";
+
 /** One card at a time (Slides and Book). */
 export const isPaged = (mode: ViewMode) => mode !== "page";
 export type NextLink = { href: string; label: string; title: string };
@@ -137,6 +140,16 @@ export function CardDeck({
   const moved = useRef(false);
   const anchor = useRef<string | null>(null);
   const last = cards.length - 1;
+
+  // Remembered for Home's "Continue reading" (normal mode), on this device.
+  useEffect(() => {
+    try {
+      const title = document.title.replace(/\s*·\s*StudyHub$/, "");
+      localStorage.setItem(LAST_LESSON_KEY, JSON.stringify({ path: location.pathname, title }));
+    } catch {
+      // Storage blocked: Home offers the first lesson instead.
+    }
+  }, []);
 
   const go = useCallback(
     (i: number) => {
