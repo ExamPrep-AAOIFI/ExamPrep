@@ -3,6 +3,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { getLessons, getStandards, getTerms } from "@/lib/content/load";
+import type { Term } from "@/lib/content/types";
 import { termsForLesson } from "@/lib/content/lesson-scope";
 
 import { toTermCard, type TermCardView } from "./review";
@@ -51,14 +52,22 @@ export async function getDeck(db: Db, userId: string, today: string, allTerms = 
   );
 
   const cards: DeckCard[] = [];
+  const added = new Set<string>();
+  // A shared term is one card, kept under the standard whose terms.yaml holds it.
+  const add = (term: Term, slug: string) => {
+    const home = term.home ?? slug;
+    const key = `${home}:${term.id}`;
+    if (added.has(key)) return;
+    added.add(key);
+    const s = rows.get(key);
+    const card = term.home ? (getTerms(home).find((t) => t.id === term.id) ?? term) : term;
+    cards.push({ ...toTermCard(home, card), box: s?.box ?? 0, due: !s || s.dueOn <= today });
+  };
   let startedLessons = 0;
   for (const standard of getStandards()) {
     const lessons = getLessons(standard.slug);
     if (allTerms) {
-      for (const term of getTerms(standard.slug)) {
-        const s = rows.get(`${standard.slug}:${term.id}`);
-        cards.push({ ...toTermCard(standard.slug, term), box: s?.box ?? 0, due: !s || s.dueOn <= today });
-      }
+      for (const term of getTerms(standard.slug)) add(term, standard.slug);
       startedLessons += lessons.length;
       continue;
     }
@@ -67,10 +76,7 @@ export async function getDeck(db: Db, userId: string, today: string, allTerms = 
     const covers = lessons.filter((_, i) => mine.has(i + 1)).flatMap((l) => l.covers);
     startedLessons += lessons.filter((_, i) => mine.has(i + 1)).length;
     if (!covers.length) continue;
-    for (const term of termsForLesson(getTerms(standard.slug), covers)) {
-      const s = rows.get(`${standard.slug}:${term.id}`);
-      cards.push({ ...toTermCard(standard.slug, term), box: s?.box ?? 0, due: !s || s.dueOn <= today });
-    }
+    for (const term of termsForLesson(getTerms(standard.slug), covers)) add(term, standard.slug);
   }
   return { cards, startedLessons };
 }

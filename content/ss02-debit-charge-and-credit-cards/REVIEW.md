@@ -32,4 +32,6 @@ Four lessons, 100 quiz questions, 20 mock questions. About 20 minutes to check.
 
 - **Arabic title** (standard.yaml): بطاقة الحسم وبطاقة الائتمان. It is not in the English PDF; it comes from our knowledge of AAOIFI's Arabic edition. Please confirm.
 - **SS 61 (Payment Cards)**: the catalogue notes it may revise SS 2. This course teaches SS 2 as in the 2015 edition; L1 mentions that SS 61 is a later standard on payment cards.
-- **Terms**: Qarḍ, Muḍārabah and Qabḍ Ḥukmī already have cards in SS 1; SS02 was added to their `appears_in`. The app reads terms per standard, so these three do not appear in SS 2's Terms tab (see the session log's open question).
+- **Terms**: Qarḍ, Muḍārabah and Qabḍ Ḥukmī already have cards in SS 1; SS02 was added to their `appears_in`. Since Part 2 (December 2026) the app also shows such shared cards in SS 2's Terms tab and underlines them in SS 2 lessons.
+- **2/2/4** (p. 73): the English says an interest charge "is imposed on the cardholder but none is imposed by the Institutions". We read the first half as conventional practice and teach: conventional issuers charge interest on late payment; Institutions do not (L2). Please confirm this reading.
+- **Part 2 re-check (December 2026)**: all four lessons re-read against the PDF (coverage and accuracy); no rule or answer key changed.

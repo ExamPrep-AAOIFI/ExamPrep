@@ -76,7 +76,7 @@ about this extra amount.
 - The Prophet ﷺ said that the best of people are those who are best in settling their debts (reported by al-Nasā'ī).
 - The Prophet ﷺ himself sometimes paid more when settling a debt.
 
-But the extra must be **truly voluntary**. If it is a **custom** to pay extra, it is no longer voluntary: it is effectively a **condition**, and then it is **riba**.
+But the extra must be **truly voluntary**. So the Institution may **not** accept it if there was a **condition** (written or spoken), a **custom** or an **agreement** to pay it. A custom of paying extra does not fit with an extra that is meant to be voluntary and never stipulated (2/5/2, Appendix B).
 
 ```diagram
 type: compare
@@ -241,7 +241,7 @@ explanation: "These are the general rulings in clause 2/5 and the rule on establ
 | Default is established when, after a normal demand, a debtor not proved insolvent fails to pay on the due date | SS 3, clause 2/6 |
 
 > [!basis]
-> The jurists recognised pursuing a defaulter to find hidden assets. A voluntary extra payment is good settlement (al-Tawbah 9:91; "the best of you are the best in settling debts", al-Nasā'ī), but a custom or condition would make it riba. A set-off stipulation is valid as believers are bound by their stipulations, and rests on the hadith to the wife of Abū Sufyān (al-Bukhārī and Muslim) (SS 3, Appendix B).
+> The jurists recognised pursuing a defaulter to find hidden assets. A voluntary extra payment is good settlement (al-Tawbah 9:91; "the best of you are the best in settling debts", al-Nasā'ī), but it may not be accepted where a condition, custom or agreement lies behind it, since the extra must be voluntary and unstipulated. A set-off stipulation is valid as believers are bound by their stipulations, and rests on the hadith to the wife of Abū Sufyān (al-Bukhārī and Muslim) (SS 3, Appendix B).
 
 <!-- card: summary -->
 

@@ -200,10 +200,31 @@ export const getAnyKeyPoints = cache((slug: string): KeyPoints | undefined => {
   return { title: str(data.title), status: status(data.status), sections };
 });
 
-/** The terms students may see (terms.yaml published, in a published standard). */
+/**
+ * The terms students may see (terms.yaml published, in a published standard):
+ * the standard's own terms, then shared terms from other standards' published
+ * terms files whose `appears_in` names this standard (each term card lives in
+ * one file only, so it is never duplicated). A shared term carries `home`, the
+ * slug of the standard whose file holds it.
+ */
 export const getTerms = cache((slug: string): Term[] => {
-  if (!getStandard(slug) || !isVisibleToStudents(getTermsStatus(slug))) return [];
-  return getAllTerms(slug);
+  const standard = getStandard(slug);
+  if (!standard || !isVisibleToStudents(getTermsStatus(slug))) return [];
+  const own = getAllTerms(slug);
+  const seen = new Set(own.map((t) => t.id));
+  const shared: Term[] = [];
+  for (const other of getStandards()) {
+    if (other.slug === slug || !isVisibleToStudents(getTermsStatus(other.slug))) continue;
+    for (const term of termsFrom(other.slug, standard.id)) {
+      if (seen.has(term.id)) continue;
+      seen.add(term.id);
+      shared.push({ ...term, home: other.slug });
+    }
+  }
+  shared.sort((a, b) => a.term.localeCompare(b.term));
+  // A shared term links only to related terms this standard also shows.
+  for (const term of shared) term.related = term.related.filter((r) => seen.has(r.id));
+  return [...own, ...shared];
 });
 
 const readTermsFile = cache((slug: string): { status: ContentStatus; terms: Raw[] } | undefined => {
@@ -221,39 +242,51 @@ export function getTermsStatus(slug: string): ContentStatus {
   return readTermsFile(slug)?.status ?? "draft";
 }
 
-/** A standard's terms whatever their status (staff pages). */
+/** A standard's own terms (its terms.yaml) whatever their status (staff pages). */
 export const getAllTerms = cache((slug: string): Term[] => {
   const standard = getAnyStandard(slug);
+  if (!standard) return [];
+  return termsFrom(slug, standard.id, true);
+});
+
+/**
+ * Terms from `slug`'s terms.yaml, with the clauses where each appears in the
+ * standard `forId` (e.g. "SS02"). Unless `all`, only terms whose `appears_in`
+ * names `forId`.
+ */
+function termsFrom(slug: string, forId: string, all = false): Term[] {
   const file = readTermsFile(slug);
-  if (!standard || !file) return [];
-  const raw = { terms: file.terms };
-  const list = raw.terms ?? [];
+  if (!file) return [];
+  const list = file.terms;
   const names = new Map(list.map((t) => [str(t.id), str(t.term)]));
 
-  return list.map((t) => {
+  return list.flatMap((t) => {
     const appearsIn = Array.isArray(t.appears_in) ? (t.appears_in as Raw[]) : [];
-    const clauses = appearsIn
-      .filter((a) => str(a.standard) === standard.id)
+    const here = appearsIn.filter((a) => str(a.standard) === forId);
+    if (!all && here.length === 0) return [];
+    const clauses = here
       .flatMap((a) => str(a.clause).split(","))
       .map((c) => c.trim())
       .filter(Boolean);
     const opposite = t.opposite ? names.get(str(t.opposite)) : undefined;
-    return {
-      id: str(t.id),
-      term: str(t.term),
-      search: strList(t.search),
-      arabic: t.arabic ? str(t.arabic) : undefined,
-      category: (str(t.category) === "finance"
-        ? "finance"
-        : "arabic") as TermCategory,
-      meaning: str(t.meaning),
-      example: t.example ? str(t.example) : undefined,
-      nonExample: t.non_example ? str(t.non_example) : undefined,
-      opposite,
-      clauses,
-      related: strList(t.related)
-        .filter((id) => names.has(id))
-        .map((id) => ({ id, term: names.get(id)! })),
-    } satisfies Term;
+    return [
+      {
+        id: str(t.id),
+        term: str(t.term),
+        search: strList(t.search),
+        arabic: t.arabic ? str(t.arabic) : undefined,
+        category: (str(t.category) === "finance"
+          ? "finance"
+          : "arabic") as TermCategory,
+        meaning: str(t.meaning),
+        example: t.example ? str(t.example) : undefined,
+        nonExample: t.non_example ? str(t.non_example) : undefined,
+        opposite,
+        clauses,
+        related: strList(t.related)
+          .filter((id) => names.has(id))
+          .map((id) => ({ id, term: names.get(id)! })),
+      } satisfies Term,
+    ];
   });
-});
+}
