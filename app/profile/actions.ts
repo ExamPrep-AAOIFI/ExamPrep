@@ -144,6 +144,40 @@ export async function recordActivity(browserTimeZone: string): Promise<void> {
   if (error) console.error("[activity] record failed", { code: error.code, message: error.message });
 }
 
+/**
+ * Minutes studied offline (lessons saved on the device), sent once the app is
+ * back online: [{ day: "YYYY-MM-DD", minutes }]. Only the last 7 days count,
+ * at most 240 offline minutes a day (record_offline_minutes). Returns the
+ * minutes accepted.
+ */
+export async function recordOfflineMinutes(entries: { day: string; minutes: number }[]): Promise<number> {
+  if (!getSupabaseEnv() || !Array.isArray(entries)) return 0;
+  const user = await getCurrentUser();
+  if (!user) return 0;
+  const db = createAdminClient();
+  if (!db) return 0;
+  const today = todayIn(user.timeZone);
+  const earliest = new Date(`${today}T00:00:00Z`);
+  earliest.setUTCDate(earliest.getUTCDate() - 7);
+  const earliestDay = earliest.toISOString().slice(0, 10);
+  let accepted = 0;
+  for (const entry of entries.slice(0, 10)) {
+    const day = typeof entry?.day === "string" ? entry.day : "";
+    const minutes = Math.floor(Number(entry?.minutes));
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || day < earliestDay || day > today) continue;
+    if (!Number.isFinite(minutes) || minutes <= 0) continue;
+    const { data, error } = await db.rpc("record_offline_minutes", {
+      p_user: user.id,
+      p_day: day,
+      p_minutes: Math.min(minutes, 240),
+      p_goal: user.dailyGoalMinutes,
+    });
+    if (error) console.error("[activity] offline minutes failed", { code: error.code, message: error.message });
+    else accepted += Number(data) || 0;
+  }
+  return accepted;
+}
+
 export type DeleteState = { error?: string };
 
 /**

@@ -442,6 +442,31 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   quiz route is open or any element has `data-hold-updates` (an open
   checkpoint card, the report form); see `isHeld()` in `lib/focus-routes.ts`.
 
+## Offline, install and updates
+
+- `public/sw.js` (registered as `/sw.js?v=<build id>` by `registerServiceWorker()`
+  in `lib/offline/sw-client.ts`, from `OfflineSupport` in the root layout):
+  push, plus offline reading. Study pages (`/`, `/learn`, a standard's pages,
+  lessons and their tabs; `STUDY_PAGE`) are network first with a 4 s timeout,
+  then the saved copy; `/_next/static` files are device first. Everything
+  else (quizzes, exams, challenges, admin, APIs, RSC requests) is network
+  only; other navigations offline get `public/offline.html` (lists saved
+  lessons). A new build refreshes saved pages and prunes unused files.
+- "Download for offline" (`OfflineDownload` on the standard page) asks the
+  worker to save every page of the standard; status and remove the same way.
+  Saved pages are cleared on sign-out (`SignOutForm`) and on /login, /signup.
+- Offline minutes: `ActivityTracker` queues minutes in localStorage
+  (`lib/offline/activity-queue.ts`) and `recordOfflineMinutes` sends them
+  (`record_offline_minutes`, migration `20261230000000_offline_minutes.sql`:
+  last 7 days, at most 240 offline minutes a day).
+- `InstallInvite`: first visit, and once more after the first lesson
+  (`studyhub:lesson-finished` from `CardDeck`); Android prompt, iPhone steps.
+- Updates are quiet (`components/update-notice.tsx`): a new build is taken
+  at the next page change that is not `isHeld()`, with a short note after.
+  A stale Server Function (`unstable_isUnrecognizedActionError`) reloads:
+  `recoverFromStaleBuild()` in the players, an `unhandledrejection` guard,
+  and `app/error.tsx`.
+
 ## Study content
 
 - `lib/content/load.ts` (server-only) reads `content/` at build time:
@@ -679,8 +704,9 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
 - Keys: `NEXT_PUBLIC_VAPID_PUBLIC_KEY` (public) and `VAPID_PRIVATE_KEY`
   (server only), from `node scripts/generate-vapid-keys.mjs`; optional
   `VAPID_SUBJECT`. Without them push is off and everything else works.
-- Browser: `public/sw.js` (push and notification click only; no offline
-  cache; never redirected by the proxy, served no-cache). Profile →
+- Browser: `public/sw.js` (push, notification click and offline reading,
+  see "Offline, install and updates"; never redirected by the proxy, served
+  no-cache). Profile →
   Notifications (`/profile/notification-settings`, `PushSettings`) asks
   for permission only after "Turn on notifications"; on iPhone/iPad it
   first explains adding StudyHub to the home screen.

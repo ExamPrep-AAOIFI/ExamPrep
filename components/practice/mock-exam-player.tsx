@@ -9,6 +9,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { MOCK_TIMER_WARNING_SECONDS } from "@/lib/exam/settings";
 import type { QuizQuestionView } from "@/lib/learning/types";
 import { cn } from "@/lib/utils";
+import { recoverFromStaleBuild } from "@/lib/offline/stale-build";
 
 const TYPE_LABELS: Record<QuizQuestionView["type"], string> = {
   true_false: "True or false",
@@ -114,7 +115,8 @@ export function MockExamPlayer({
         setError(result.message);
         if (result.ended) submit(true);
       })
-      .catch(() => {
+      .catch((error: unknown) => {
+        if (recoverFromStaleBuild(error)) return;
         if (version.current[position] !== v) return;
         setSaves((s) => s.map((x, i) => (i === position ? "failed" : x)));
         setError("Your answer wasn't saved. Check your connection and try again.");

@@ -109,6 +109,14 @@ export default function PrivacyPage() {
         results, as a file, and every download is logged. Your username may be shown to others in future features, such as
         challenges. Your theme and text size are saved only on your device.
       </p>
+      <p>
+        <strong>Offline reading.</strong> Lessons you open or download are saved
+        on your own device, never on our servers, so you can read them without
+        internet. They are removed when you sign out, and you can remove them
+        any time from the standard&apos;s page. Study minutes counted while
+        offline wait on your device and are added to your progress once you are
+        back online.
+      </p>
 
       <h2>Who we share it with</h2>
       <p>

@@ -8,6 +8,7 @@ import { SaveStatusText, useSavedValue } from "@/components/profile/use-saved-va
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { PUSH_SWITCHES, type PushPrefs, type PushSwitchKey } from "@/lib/push/settings";
+import { registerServiceWorker, SW_URL } from "@/lib/offline/sw-client";
 
 type DeviceState =
   | "checking"
@@ -77,7 +78,7 @@ export function PushSettings({ prefs, publicKey }: { prefs: PushPrefs; publicKey
           setDevice(permission === "denied" ? "denied" : "off");
           return;
         }
-        const reg = await navigator.serviceWorker.register("/sw.js", { scope: "/" });
+        const reg = (await registerServiceWorker()) ?? (await navigator.serviceWorker.register(SW_URL, { scope: "/" }));
         await navigator.serviceWorker.ready;
         const sub =
           (await reg.pushManager.getSubscription()) ??

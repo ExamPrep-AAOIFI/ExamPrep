@@ -30,7 +30,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
-import { logOut } from "@/app/auth/actions";
+import { SignOutForm } from "@/components/offline/sign-out-form";
 import { FormMessage } from "@/components/auth/form-message";
 import { AppearanceDetail } from "@/components/profile/appearance-detail";
 import { ProfileHeader } from "@/components/profile/profile-header";
@@ -270,12 +270,12 @@ async function Profile() {
         </ListGroup>
       </PageSection>
 
-      <form action={logOut} className="mt-10">
+      <SignOutForm className="mt-10">
         <Button type="submit" variant="outline" size="lg" className="w-full">
           <LogOut aria-hidden />
           {t("profile.signOut")}
         </Button>
-      </form>
+      </SignOutForm>
       <p className="mt-4 text-center text-sm text-muted-foreground">{versionLine()}</p>
     </>
   );

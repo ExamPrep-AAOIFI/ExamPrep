@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
-import { logOut } from "@/app/auth/actions";
+import { SignOutForm } from "@/components/offline/sign-out-form";
 import { AuthCard } from "@/components/auth/auth-card";
 import { Button } from "@/components/ui/button";
 import { getCurrentUser } from "@/lib/auth/profile";
@@ -20,11 +20,11 @@ export default function ChooseUsernamePage({
       title="Choose your username"
       description="Pick a name for StudyHub. Others may see it in challenges later."
       footer={
-        <form action={logOut}>
+        <SignOutForm>
           <Button type="submit" variant="link" className="min-h-11 px-0 text-base">
             Log out
           </Button>
-        </form>
+        </SignOutForm>
       }
     >
       <Suspense fallback={<div className="h-40" aria-hidden />}>
