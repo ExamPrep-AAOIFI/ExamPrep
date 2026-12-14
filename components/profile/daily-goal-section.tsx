@@ -40,14 +40,14 @@ export function DailyGoalSection({
           value={String(choice)}
           orientation="horizontal"
           onValueChange={(v) => setChoice(Number(v) as DailyGoal)}
-          className="mt-2.5 grid grid-cols-4 gap-1 rounded-xl border border-border bg-muted p-1"
+          className="mt-2.5 grid grid-cols-4 gap-1 rounded-full border border-hairline bg-muted p-1"
         >
           {DAILY_GOALS.map((m) => (
             <RadioGroup.Item
               key={m}
               value={String(m)}
               aria-label={`${m} minutes`}
-              className="min-h-12 rounded-lg text-base font-semibold text-muted-foreground transition-colors hover:text-foreground data-[state=checked]:bg-card data-[state=checked]:text-primary data-[state=checked]:shadow-soft data-[state=checked]:ring-1 data-[state=checked]:ring-primary"
+              className="min-h-12 rounded-full text-base font-semibold text-muted-foreground transition-colors hover:text-foreground data-[state=checked]:bg-surface-raised data-[state=checked]:text-primary data-[state=checked]:shadow-soft data-[state=checked]:ring-1 data-[state=checked]:ring-primary"
             >
               {m}
               <span aria-hidden className="ml-0.5 text-xs font-medium">min</span>

@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import { InviteListener } from "@/components/challenge/invite-listener";
 import { Notice } from "@/components/learning/notice";
 import { Button } from "@/components/ui/button";
-import { IconTile, ListGroup, ListRow } from "@/components/ui/list-row";
+import { IconTile, ListGroup, ListNote, ListRow } from "@/components/ui/list-row";
 import { PageSection, PageShell, PageTitle } from "@/components/ui/page";
 import { CpssOnly } from "@/components/mode/cpss-only";
 import { getCurrentUser } from "@/lib/auth/profile";
@@ -122,8 +122,8 @@ async function ChallengeHome() {
       ) : null}
 
       <PageSection id="mine" title="League">
-        <p className="-mt-1 mb-3 px-1 text-sm leading-relaxed text-muted-foreground">Points from everything below add up each week. Check it on Mondays to see where you finished.</p>
         <ListGroup>
+          <ListNote>Points from everything below add up each week. Check it on Mondays to see where you finished.</ListNote>
           <ListRow
             href={challengeRoutes.league}
             icon={<Trophy />}
@@ -136,10 +136,12 @@ async function ChallengeHome() {
       </PageSection>
 
       <PageSection id="solo" title="Solo">
-        <p className="-mt-1 mb-3 px-1 text-sm leading-relaxed text-muted-foreground"><span className="font-medium text-foreground">Daily challenge:</span> once a day, a quick warm-up (same questions for everyone).{" "}
-          <span className="font-medium text-foreground">Speed round:</span> when you have a spare minute and want to test your recall.
-        </p>
         <ListGroup>
+          <ListNote>
+            <span className="font-medium text-foreground">Daily challenge:</span> once a day, a quick warm-up (same
+            questions for everyone). <span className="font-medium text-foreground">Speed round:</span> when you have a
+            spare minute and want to test your recall.
+          </ListNote>
           <ListRow
             href={today?.submitted_at ? challengeRoutes.runResults(today.id) : challengeRoutes.daily}
             icon={<CalendarDays />}
@@ -162,8 +164,8 @@ async function ChallengeHome() {
       </PageSection>
 
       <PageSection id="live" title="With others">
-        <p className="-mt-1 mb-3 px-1 text-sm leading-relaxed text-muted-foreground">With friends or classmates, for fun and motivation. Questions only come from lessons every player has passed.</p>
         <ListGroup>
+          <ListNote>With friends or classmates, for fun and motivation. Questions only come from lessons every player has passed.</ListNote>
           <ListRow
             href={challengeRoutes.duel}
             icon={<Swords />}
@@ -182,10 +184,10 @@ async function ChallengeHome() {
                 : `Make a team of ${TEAM_MIN_MEMBERS}–${TEAM_MAX_MEMBERS} · team vs team, live`
             }
           />
+          <ListNote className="bg-transparent">
+            Challenges count towards your daily minutes and streak, never your lesson progress.
+          </ListNote>
         </ListGroup>
-        <p className="mt-3 px-1 text-sm text-muted-foreground">
-          Challenges count towards your daily minutes and streak, never your lesson progress.
-        </p>
       </PageSection>
     </>
   );

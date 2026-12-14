@@ -20,7 +20,7 @@ export default function DailyReviewPage() {
   return (
     <PageShell width="narrow">
       <BackLink href={practiceRoutes.home}>Practice</BackLink>
-      <h1 className="mt-3 text-[1.75rem] leading-tight font-semibold tracking-tight md:text-[2rem]">Daily review</h1>
+      <h1 className="mt-3 text-[2rem] leading-[1.1] font-normal tracking-tight text-heading md:text-[2.375rem]">Daily review</h1>
       <div className="mt-6">
         <Suspense fallback={<p className="text-muted-foreground" role="status">Loading…</p>}>
           <Review />

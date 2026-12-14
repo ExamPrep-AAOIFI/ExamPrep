@@ -41,7 +41,7 @@ export function CountryPicker({ country }: { country: string | null }) {
         <DialogTrigger asChild>
           <button
             type="button"
-            className="flex min-h-14 w-full items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 text-left transition-colors hover:border-primary/40"
+            className="flex min-h-14 w-full items-center gap-3 rounded-2xl border border-hairline bg-card px-4 py-3 shadow-soft text-left transition-colors hover:border-primary/40"
           >
             <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-secondary text-xl">
               {value ? flagEmoji(value) : <Globe2 className="size-5 text-secondary-foreground" />}

@@ -16,7 +16,7 @@ import type { SetupStandard } from "@/lib/practice/data";
 import { cn } from "@/lib/utils";
 
 const segment =
-  "min-h-12 rounded-lg px-2 text-[0.9375rem] font-semibold text-muted-foreground transition-colors hover:text-foreground data-[state=checked]:bg-card data-[state=checked]:text-primary data-[state=checked]:shadow-soft data-[state=checked]:ring-1 data-[state=checked]:ring-primary";
+  "min-h-12 rounded-full px-2 text-[0.9375rem] font-semibold text-muted-foreground transition-colors hover:text-foreground data-[state=checked]:bg-surface-raised data-[state=checked]:text-primary data-[state=checked]:shadow-soft data-[state=checked]:ring-1 data-[state=checked]:ring-primary";
 
 /** Practice quiz setup: standard, passed lessons, difficulty, length. */
 export function PracticeSetup({
@@ -120,7 +120,7 @@ export function PracticeSetup({
           value={difficulty}
           onValueChange={(v) => setDifficulty(v as PracticeDifficulty)}
           orientation="horizontal"
-          className="mt-2.5 grid grid-cols-2 gap-1 rounded-xl border border-border bg-muted p-1 sm:grid-cols-4"
+          className="mt-2.5 grid grid-cols-2 gap-1 rounded-[1.75rem] border border-hairline bg-muted p-1 sm:grid-cols-4 sm:rounded-full"
         >
           {PRACTICE_DIFFICULTIES.map((d) => (
             <RadioGroup.Item key={d} value={d} className={segment}>
@@ -138,7 +138,7 @@ export function PracticeSetup({
           value={String(size)}
           onValueChange={(v) => setSize(Number(v))}
           orientation="horizontal"
-          className="mt-2.5 grid grid-cols-3 gap-1 rounded-xl border border-border bg-muted p-1"
+          className="mt-2.5 grid grid-cols-3 gap-1 rounded-full border border-hairline bg-muted p-1"
         >
           {PRACTICE_SIZES.map((n) => (
             <RadioGroup.Item key={n} value={String(n)} className={segment}>

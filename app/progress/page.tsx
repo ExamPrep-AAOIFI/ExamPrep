@@ -27,7 +27,7 @@ const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
 export default function ProgressPage() {
   return (
     <PageShell width="narrow">
-      <h1 className="text-[2rem] leading-tight font-semibold tracking-tight">Progress</h1>
+      <h1 className="text-[2.5rem] leading-[1.05] font-normal tracking-tight text-heading md:text-[3rem]">Progress</h1>
       <p className="mt-1.5 text-[0.9375rem] text-muted-foreground">Your lessons, study time, streak and what to practise next.</p>
       <Suspense fallback={<p className="mt-10 text-muted-foreground" role="status">Loading…</p>}>
         <ProgressBody />

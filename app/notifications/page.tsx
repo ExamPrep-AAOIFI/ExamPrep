@@ -18,7 +18,7 @@ export const metadata: Metadata = { title: "Notifications" };
 export default function NotificationsPage() {
   return (
     <main className="mx-auto w-full max-w-2xl flex-1 animate-fade-in px-4 pt-8 pb-20 sm:px-6 md:pt-12">
-      <h1 className="flex items-center gap-3 text-[2rem] leading-tight font-semibold tracking-tight">
+      <h1 className="flex items-center gap-3 text-[2.5rem] leading-[1.05] font-normal tracking-tight text-heading md:text-[3rem]">
         <Bell aria-hidden className="size-7 text-gold" />
         Inbox
       </h1>

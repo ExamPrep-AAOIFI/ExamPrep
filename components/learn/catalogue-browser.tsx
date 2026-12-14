@@ -249,8 +249,8 @@ export function CatalogueBrowser({
             className={cn(
               "inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-medium whitespace-nowrap transition-colors",
               filter === f
-                ? "border-primary bg-primary text-primary-foreground"
-                : "border-border bg-card text-muted-foreground hover:text-foreground",
+                ? "border-pill bg-pill text-pill-foreground"
+                : "border-hairline bg-card text-muted-foreground hover:text-foreground",
             )}
           >
             {FILTER_LABELS[f]}
@@ -277,6 +277,34 @@ export function CatalogueBrowser({
       {shown.length > 0 ? (
         grouped ? (
           <div className="grid gap-8">
+            <nav aria-label="Modules">
+              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                {groups.map((group) => {
+                  const openCount = group.items.filter((i) => i.href).length;
+                  return (
+                    <li key={group.title}>
+                      <a
+                        href={`#module-${group.index}`}
+                        className="surface flex aspect-square h-full flex-col justify-between p-4 transition-colors hover:border-primary/40 hover:bg-secondary/40"
+                      >
+                        <span className="font-serif text-[2rem] leading-none text-heading tabular-nums">
+                          {group.index}
+                        </span>
+                        <span>
+                          <span className="line-clamp-3 block text-sm leading-snug font-medium text-heading">
+                            {group.title}
+                          </span>
+                          <span className="mt-1 block text-xs text-muted-foreground">
+                            {group.items.length} {group.items.length === 1 ? "standard" : "standards"}
+                            {openCount ? ` · ${openCount} open` : ""}
+                          </span>
+                        </span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
             {groups.map((group) => (
               <section
                 key={group.title}
@@ -284,7 +312,7 @@ export function CatalogueBrowser({
               >
                 <h2
                   id={`module-${group.index}`}
-                  className="mb-3 px-1 font-sans text-sm font-semibold text-muted-foreground"
+                  className="mb-3 scroll-mt-20 px-1 font-sans text-sm font-semibold text-muted-foreground"
                 >
                   Module {group.index} · {group.title}
                 </h2>
