@@ -1,23 +1,26 @@
 import "server-only";
 
+import { clearInstallationToken, getInstallationToken, hasGithubApp } from "./github-app";
 import { getTokenWarning, noteTokenResponse, type TokenWarning } from "./github-token";
 import { BASE_BRANCH, CONTENT_REPO, MERGE_METHOD } from "./settings";
 
 /*
- * A small GitHub REST client for the content editor. Uses the fine-grained
- * token in GITHUB_CONTENT_TOKEN (server only; never NEXT_PUBLIC_). Without
- * the token, hasGithubToken() is false and the editor shows
- * MISSING_TOKEN_MESSAGE instead of submitting.
+ * A small GitHub REST client for the content editor. Signs in as the
+ * StudyHub GitHub App when GITHUB_APP_ID and GITHUB_APP_PRIVATE_KEY are set
+ * (lib/admin/github-app.ts: never expires), otherwise with the fine-grained
+ * token in GITHUB_CONTENT_TOKEN. All of these are server only; never
+ * NEXT_PUBLIC_. Without either, hasGithubToken() is false and the editor
+ * shows MISSING_TOKEN_MESSAGE instead of submitting.
  */
 
 export const MISSING_TOKEN_MESSAGE =
-  "Submitting edits isn't set up yet: the server needs GITHUB_CONTENT_TOKEN (a fine-grained GitHub token for the ExamPrep repository). See the PR notes or .env.example.";
+  "Submitting edits isn't set up yet: the server needs the StudyHub GitHub App (GITHUB_APP_ID and GITHUB_APP_PRIVATE_KEY) or GITHUB_CONTENT_TOKEN. See .env.example.";
 
 /** Lets local tests point at a fake API; production always uses GitHub. */
 const API = process.env.GITHUB_API_URL || "https://api.github.com";
 
 export function hasGithubToken(): boolean {
-  return Boolean(process.env.GITHUB_CONTENT_TOKEN);
+  return hasGithubApp() || Boolean(process.env.GITHUB_CONTENT_TOKEN);
 }
 
 export class GithubError extends Error {
@@ -29,9 +32,23 @@ export class GithubError extends Error {
   }
 }
 
-async function gh<T>(method: string, path: string, body?: unknown): Promise<T> {
+/** The token for the next request: the app's installation token, else the personal token. */
+async function currentToken(): Promise<{ token: string; app: boolean }> {
+  if (hasGithubApp()) {
+    try {
+      return { token: await getInstallationToken(), app: true };
+    } catch (e) {
+      const status = (e as { status?: number }).status ?? 0;
+      throw new GithubError(e instanceof Error ? e.message : "GitHub App sign-in failed", status);
+    }
+  }
   const token = process.env.GITHUB_CONTENT_TOKEN;
   if (!token) throw new GithubError("missing token", 0);
+  return { token, app: false };
+}
+
+async function gh<T>(method: string, path: string, body?: unknown): Promise<T> {
+  const { token, app } = await currentToken();
   const res = await fetch(`${API}/repos/${CONTENT_REPO.owner}/${CONTENT_REPO.name}${path}`, {
     method,
     headers: {
@@ -44,8 +61,13 @@ async function gh<T>(method: string, path: string, body?: unknown): Promise<T> {
     body: body ? JSON.stringify(body) : undefined,
     cache: "no-store",
   });
-  // Saves the token's expiry date (from GitHub's response header).
-  await noteTokenResponse(res, token);
+  if (app) {
+    // Installation tokens last an hour and renew themselves; drop a refused one.
+    if (res.status === 401) clearInstallationToken();
+  } else {
+    // Saves the personal token's expiry date (from GitHub's response header).
+    await noteTokenResponse(res, token);
+  }
   if (!res.ok) {
     let message = res.statusText;
     try {
