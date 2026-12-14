@@ -458,8 +458,7 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   keep `PageHeader` (same light style, with badges).
 - One segmented control: `SegmentedControl`
   (`components/ui/segmented-control.tsx`: rounded track, the chosen option
-  raised, arrow keys, tab roles), used by Learn's "By number / CPSS
-  pathway" and the standard page's tabs.
+  raised, arrow keys, tab roles), used by the standard page's tabs.
 - One spacing scale: pages use `PageShell` (`components/ui/page.tsx`:
   `px-4 sm:px-6`, `pt-6 md:pt-10`, `pb-24`, `max-w-2xl` or `max-w-3xl`);
   sections `PageSection` (`mt-10`, a small title above); inside a card
@@ -485,8 +484,13 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   from `getLearningOverview()` in `lib/learning/overview.ts`, inside
   `<Suspense>`); the rest are greyed "Coming soon" rows that open a small
   sheet and never a lesson. Search by number or title, and filter chips.
-  In the CPSS pathway view, a grid of square module tiles (number, title,
-  standards and how many are open) jumps to each module's list.
+  One layout per mode, no switch: normal mode lists all 61 by number; CPSS
+  mode shows one card per pathway module
+  (gold number tile, title, "Module n · x standards · y open") that opens
+  and closes to show its standards; modules with an open standard start
+  open, and every module opens while a filter chip is on. A small "Why modules?"
+  button by the count shows the explanation only when tapped (explanations
+  are never always on screen).
   Each standard's page holds its lessons, Contents, key points and terms,
   in tabs (`StandardTabs`, `components/learn/standard-tabs.tsx`: Lessons
   with the path, test and offline download · Contents · Key points and
@@ -661,8 +665,7 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   standard tests and the study plan. `getPathProgress` and
   `getLearningOverview` open everything off the pathway; the quiz page and
   `startQuiz` refuse it with "Join the CPSS pathway" (Profile → Goal). Learn
-  lists the standards "By number" by default, with a "CPSS pathway" switch
-  for the modules.
+  lists the standards by number off the pathway and by module on it.
 
 - Each standard's page (inside Learn) is its learning path: lessons in order,
   each Locked, Ready, In progress or Passed. Lesson 1 starts Ready; passing a
