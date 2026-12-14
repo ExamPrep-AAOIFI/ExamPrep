@@ -5,12 +5,12 @@ order: 6
 title: Exchanging debts, remittances and practices of institutions
 covers: ["2/10", "2/10/1", "2/10/2", "2/11", "2/12", "2/12/1", "2/12/2"]
 status: published
-estimated_minutes: 16
+estimated_minutes: 22
 goals:
-  - Explain when debts in different currencies may be settled against each other
+  - Explain when debts in different currencies may be settled against each other, and why it is allowed
   - Settle a debt in a different currency correctly
-  - Explain how a remittance in another currency is valid, and whether a fee is allowed
-  - Identify currency-dealing practices that Institutions may and may not offer
+  - Explain how a remittance in another currency is valid, and that a fee is allowed
+  - Identify currency-dealing practices that Institutions may and may not offer, and the reasons
 ---
 
 <!-- card: overview -->
@@ -29,7 +29,7 @@ goals:
 > An Islamic bank plans to launch a currency trading platform. Its product team proposes two features:
 >
 > - **Feature 1:** a customer with USD 1,000 may trade up to **USD 100,000** of currencies, using a credit line from the bank.
-> - **Feature 2:** customers may take an interest-free loan from the bank, **on condition** that they carry out their currency trading only through the bank.
+> - **Feature 2:** customers may take an interest-free loan from the bank, **on condition** that they do their currency trading only through the bank.
 >
 > **Question:** Are these features permissible under SS 1?
 
@@ -42,7 +42,9 @@ goals:
 > [!plain] Debt (dayn, دين)
 > An amount that a person owes and must pay.
 
-An exchange of amounts in currencies that are **debts already established** as obligations is **permitted if it settles both debts**, in place of a fresh exchange of currencies, so that the obligations are discharged. Clause 2/10 covers two cases.
+Sometimes the currencies being "exchanged" are not cash in hand but **debts that already exist**. SS 1 allows exchanging such debts **when doing so settles both of them**, instead of a fresh exchange of money, so that the obligations are cleared. Clause 2/10 covers two cases.
+
+**Why is this allowed when a forward is not?** In a forward, two new debts are **created** for the future. Here, existing debts are **ended** today. Nothing is left owed afterwards, so there is no deferment to worry about.
 
 <!-- card: content -->
 
@@ -50,15 +52,18 @@ An exchange of amounts in currencies that are **debts already established** as o
 
 *SS 1, clause 2/10/1*
 
-Where one party owes the other an amount in one currency (for example dinars), and the second party owes the first an amount in another currency (for example dirhams), they may **agree on an exchange rate** in order to extinguish the debts **wholly or partially**.
+When one party owes the other in one currency (for example dinars) and the other owes back in another currency (for example dirhams), they may **agree an exchange rate** and cancel the debts against each other, **fully or partly**.
 
 > [!plain] Set-off (muqāṣṣah, مقاصّة)
 > Cancelling two debts that parties owe each other against one another.
 
-> [!example]
-> Company A owes Company B **USD 10,000**. Company B owes Company A **RM 47,000**. They agree a rate of USD 1 = RM 4.70, and both debts are extinguished; no money changes hands.
->
-> If Company B owed only **RM 23,500**, the set-off would extinguish **USD 5,000** of A's debt, and A would still owe B **USD 5,000**.
+> [!example] Full set-off
+> Company A owes Company B **USD 10,000**. Company B owes Company A **RM 47,000**. They agree USD 1 = RM 4.70. Both debts disappear; no money moves.
+
+> [!example] Partial set-off
+> If Company B owed only **RM 23,500**, the set-off would cancel **USD 5,000** of A's debt (23,500 ÷ 4.70). B's debt is fully cleared, and A still owes B **USD 5,000**.
+
+**Why do the parties agree the rate?** The two debts are in different currencies, which are different kinds (Lesson 1), so the amounts need not be equal. What matters is that the set-off happens now and clears the debts it covers, leaving nothing deferred from the exchange.
 
 <!-- card: content -->
 
@@ -66,18 +71,23 @@ Where one party owes the other an amount in one currency (for example dinars), a
 
 *SS 1, clause 2/10/2*
 
-A debt may be paid in a **currency different** from the one in which it was incurred, **provided** the settlement is made as a **spot transaction** at the **spot exchange rate on the day of settlement**.
+A debt may be paid in a **different currency** from the one it was taken in, **as long as** the payment is made **on the spot**, at the **spot rate of the day of payment**.
+
+**Why the day's rate, and on the spot?** Paying a USD debt with RM is really an exchange: RM given now for the USD owed. Using today's rate and paying in full at once keeps it hand to hand. Using an old rate, or leaving part for later, reopens the door to riba.
 
 > [!valid]
-> Ali owes Farid **USD 2,000**. On the settlement day the rate is USD 1 = RM 4.65. Ali pays **RM 9,300** on the spot, and the debt is discharged.
+> Ali owes Farid **USD 2,000**. On the payment day the rate is USD 1 = RM 4.65. Ali pays **RM 9,300** on the spot, and the debt is cleared.
 
 > [!invalid]
-> Ali pays RM 4,000 today and promises "the rest in ringgit next month". The settlement must be an immediate spot transaction, not leave part of the exchange owed.
+> Ali pays RM 4,000 today and promises "the rest in ringgit next month". The settlement must be a complete spot transaction, not leave part of the exchange owed.
+
+> [!invalid]
+> Ali pays RM using the rate from the day he borrowed, which was USD 1 = RM 4.40. The rate must be the spot rate on the day of payment.
 
 <!-- card: checkpoint -->
 
 ```checkpoint
-question: "Ali owes Farid USD 2,000. On the settlement day the spot rate is USD 1 = RM 4.65. Which settlement is valid?"
+question: "Ali owes Farid USD 2,000. On the payment day the spot rate is USD 1 = RM 4.65. Which settlement is valid?"
 options:
   - text: "Ali pays RM 9,300 on the spot"
     correct: true
@@ -87,7 +97,23 @@ options:
     correct: false
   - text: "Ali pays RM 4,000 now and the balance in RM next month"
     correct: false
-explanation: "Clause 2/10/2 requires a spot transaction at the spot rate on the day of settlement."
+explanation: "Clause 2/10/2 requires a spot transaction at the spot rate on the day of payment."
+```
+
+<!-- card: checkpoint -->
+
+```checkpoint
+question: "Company A owes Company B USD 10,000. Company B owes Company A RM 23,500. They set off at USD 1 = RM 4.70. What is left afterwards?"
+options:
+  - text: "Nothing; both debts are fully cleared"
+    correct: false
+  - text: "A still owes B USD 5,000"
+    correct: true
+  - text: "B still owes A RM 23,500"
+    correct: false
+  - text: "The set-off is invalid because the amounts differ"
+    correct: false
+explanation: "RM 23,500 ÷ 4.70 = USD 5,000, so USD 5,000 of A's debt is cleared and USD 5,000 remains. Partial set-off is allowed (clause 2/10/1)."
 ```
 
 <!-- card: content -->
@@ -96,18 +122,22 @@ explanation: "Clause 2/10/2 requires a spot transaction at the spot rate on the 
 
 *SS 1, clause 2/11*
 
-A transfer of money (**remittance**) may be made in a **currency different** from the one the customer pays in. The transaction combines two elements:
+A transfer of money (**remittance**) may be sent in a **different currency** from the one the customer pays in. The deal has two parts:
 
-1. **A currency exchange,** completed by actual or constructive possession, through the delivery of an amount of currency evidenced by a **bank draft**.
-2. **The transfer** of that amount, in the currency the customer has bought.
+1. **A currency exchange,** completed by actual or constructive possession, through a currency amount recorded in a **bank draft**.
+2. **The transfer** of that amount, in the currency the customer bought.
 
 The Institution **may charge a fee** for the transfer.
 
 > [!plain] Remittance
-> Sending money to a person in another place, often another country.
+> Sending money to someone in another place, often another country.
 
 > [!plain] Bank draft
 > A payment document issued by a bank, showing the amount it undertakes to pay.
+
+**Why is this not a deferred exchange?** The exchange happens first, at the counter or in the app, and is recorded on the draft or receipt: that is constructive possession. Only then does the transfer start. The time the money takes to travel belongs to the transfer, not to the exchange.
+
+**Why may a fee be charged?** The fee is for a real service, moving money from one place to another. It is not an extra on the exchange itself.
 
 > [!example]
 > Salmah in Kuala Lumpur sends **USD 1,000** to her son studying abroad. She pays the bank **RM 4,700 plus an RM 20 transfer fee**. The bank exchanges her RM for USD at the agreed rate, records it on the draft or receipt, and then transfers the USD.
@@ -118,13 +148,18 @@ The Institution **may charge a fee** for the transfer.
 
 *SS 1, clauses 2/12 and 2/12/1*
 
-Among the forms of currency dealing through Institutions that are **not permitted**: a customer trading currencies for an amount **exceeding the money they own**, using **credit facilities granted by the Institution** that handles the trading, so that the customer can deal in amounts they could not otherwise pay for.
+Among the forms of currency dealing through Institutions that are **not permitted**: a customer trading currencies for **more than the money they own**, using **credit given by the Institution** that runs the trading, so that the customer can deal in amounts they could not otherwise pay for.
 
 > [!plain] Margin or leveraged trading
-> Trading with credit provided by the platform or bank, so that a person can buy or sell far more than their own funds.
+> Trading with credit from the platform or bank, so that a person can buy or sell far more than their own money.
+
+**Why not?** The customer is exchanging currency they do not have, funded by the same Institution that handles the trades. The exchange cannot be a true hand-to-hand deal in money the customer owns, and the credit and the trading are bound together in one arrangement.
 
 > [!invalid]
 > A customer holds USD 1,000, but the bank's platform lets him trade USD 100,000 of currencies using the bank's credit.
+
+> [!valid]
+> A customer holds USD 1,000 and trades only within that USD 1,000, with each trade settled on the spot.
 
 <!-- card: content -->
 
@@ -132,16 +167,18 @@ Among the forms of currency dealing through Institutions that are **not permitte
 
 *SS 1, clause 2/12/2*
 
-An Institution may **not lend** a customer money **on condition** that the customer's currency dealing is carried out **with that Institution** and no other. **If there is no such condition**, there is no Shari'ah prohibition.
+An Institution may **not lend** a customer money **on condition** that the customer's currency dealing is done **with that Institution** and no other. **Without such a condition**, there is no Shari'ah objection.
+
+> [!plain] A loan that brings a benefit (qarḍ jarra naf'an, قرض جرّ نفعًا)
+> A loan in which the lender gains something extra because of the loan. This is a form of riba.
+
+**Why does the condition matter so much?** Without it, the loan is a plain qarḍ: the customer owns the money and may trade anywhere. With it, the bank gains business, and fees or spreads on every trade, **because of the loan**. The loan has become a tool for profit, which is a loan that brings a benefit.
 
 > [!invalid]
 > A bank lends a customer USD 20,000 on condition that he exchanges currencies only through the bank.
 
 > [!valid]
-> A bank lends a customer USD 20,000 as qarḍ with no such condition, so that he trades with funds he owns. The customer chooses to trade through that bank.
-
-> [!plain] A loan that brings a benefit (qarḍ jarra naf'an, قرض جرّ نفعًا)
-> A loan in which the lender obtains an additional benefit because of the loan. This is a form of riba.
+> A bank lends a customer USD 20,000 as qarḍ with no such condition, so that he trades with money he owns. The customer chooses to trade through that bank.
 
 <!-- card: checkpoint -->
 
@@ -159,6 +196,39 @@ options:
 explanation: "The condition combines a loan with an exchange contract and results in a benefit to the lender, which is not permitted. Without the condition, there is no prohibition (SS 1, clause 2/12/2; Appendix B)."
 ```
 
+<!-- card: checkpoint -->
+
+```checkpoint
+question: "True or false: an Islamic bank may charge a transfer fee on a remittance that involves a currency exchange."
+options:
+  - text: "True"
+    correct: true
+  - text: "False"
+    correct: false
+explanation: "Clause 2/11 allows the Institution to charge a fee for the transfer. The fee pays for the transfer service, not for the exchange."
+```
+
+<!-- card: content -->
+
+## In practice: debts, remittances and trading products
+
+*SS 1, clauses 2/10 to 2/12*
+
+| Bank activity | Structure | Ruling |
+| --- | --- | --- |
+| Netting USD and RM balances between two corporate clients or banks | Set-off at an agreed rate | Permitted (2/10/1) |
+| Customer repays a USD facility in RM | Spot rate of the payment day, paid in full | Permitted (2/10/2) |
+| Remittance counter or app transfer abroad | Exchange first, then transfer, plus a fee | Permitted (2/11) |
+| Leveraged ("margin") FX trading account | Trading with the bank's credit beyond own funds | Prohibited (2/12/1) |
+| "Free loan for our traders" | Loan conditional on trading with the bank | Prohibited (2/12/2) |
+
+> [!example] Reviewing a remittance app
+> Reviewers check the order of events: the customer's money is exchanged at a stated rate, the receipt shows the converted amount, and only then is the transfer sent. The fee is shown separately from the exchange rate.
+
+> [!link] Related standards
+> - **SS 4** (Settlement of Debt by Set-Off): the general rules on set-off.
+> - **SS 19** (Loan, Qard): loans that bring a benefit.
+
 <!-- card: content -->
 
 ## Summary table and Shari'ah basis
@@ -173,32 +243,35 @@ explanation: "The condition combines a loan with an exchange contract and result
 | Loan without such a condition | Yes | SS 1, clause 2/12/2 |
 
 > [!basis]
-> **Exchanging debts.** This is permitted because it **settles** the debts by discharging them, and involves no prohibited sale or purchase of debt. Some of the forms are a kind of set-off, which is permitted (SS 1, Appendix B).
+> **Exchanging debts.** This is allowed because it **settles** the debts by clearing them, and involves no prohibited sale of debt. Some of the forms are a kind of set-off, which is permitted (SS 1, Appendix B).
 
 > [!basis]
-> **Hadith of 'Abdullāh ibn 'Umar** (may Allah be pleased with them both), reported by Abū Dāwūd, al-Tirmidhī, al-Nasā'ī, Ibn Mājah and al-Ḥākim: taking the other currency **"at the price of the day"** is permitted, provided the parties do not part with something still owed between them (SS 1, Appendix B).
+> **Hadith of 'Abdullāh ibn 'Umar** (may Allah be pleased with them both), reported by Abū Dāwūd, al-Tirmidhī, al-Nasā'ī, Ibn Mājah and al-Ḥākim: taking the other currency **"at the price of the day"** is permitted, as long as the parties do not part with something still owed between them (SS 1, Appendix B).
 
 > [!basis]
-> **Remittances.** The **International Islamic Fiqh Academy, Resolution No. 48 (1/9)**: where a transfer is made in a currency different from the one paid, the transaction combines a currency exchange and a transfer. The exchange takes place first, at the rate printed on the receipt, and the bank then issues a draft. Constructive possession through the draft makes it valid (SS 1, Appendix B).
+> **Remittances.** The **International Islamic Fiqh Academy, Resolution No. 48 (1/9)**: when a transfer is made in a currency different from the one paid, the deal combines a currency exchange and a transfer. The exchange happens first, at the rate on the receipt, and the bank then issues a draft. Constructive possession through the draft makes it valid (SS 1, Appendix B).
 
 > [!deeper] Why the conditional loan is prohibited, and the permitted alternative
-> Providing a facility that lets a customer deal in amounts they do not own is not permitted. The permissible alternative is for the Institution to **lend** the customer money, so that the customer deals in amounts they own. This becomes impermissible if the loan is **conditional** on trading with the Institution, because it combines a loan with an exchange contract and results in a benefit to the lender (SS 1, Appendix B).
+> Giving a customer a facility to deal in amounts they do not own is not permitted. The permitted alternative is for the Institution to **lend** the customer money, so the customer deals in amounts they own. This becomes impermissible if the loan is **conditional** on trading with the Institution, because it combines a loan with an exchange contract and brings a benefit to the lender (SS 1, Appendix B).
 
 <!-- card: summary -->
 
 ## Case study resolved, and summary
 
 > [!case] The trading platform: the answer
-> **Feature 1 is not permissible:** it lets customers trade beyond their own funds using the bank's credit facilities (clause 2/12/1). **Feature 2 is not permissible:** the loan is conditional on trading with the bank (clause 2/12/2). The bank could instead offer an interest-free loan **without any condition** about where the customer trades.
+> **Feature 1 is not permitted:** it lets customers trade beyond their own funds using the bank's credit (clause 2/12/1). **Feature 2 is not permitted:** the loan is conditional on trading with the bank (clause 2/12/2). The bank could instead offer an interest-free loan **with no condition** about where the customer trades, and let customers trade only within funds they own.
 
 > [!mistake]
-> "Settling a debt in another currency may use any rate the parties like." It must be the spot rate on the day of settlement, on the spot (clause 2/10/2).
+> "Settling a debt in another currency may use any rate the parties like." It must be the spot rate on the day of payment, settled at once (clause 2/10/2).
 
 > [!mistake]
 > "A bank cannot charge a fee for a remittance involving currency exchange." A transfer fee is permitted (clause 2/11).
 
+> [!mistake]
+> "Set-off must clear both debts completely." Partial set-off is allowed; the rest stays owed in its own currency (clause 2/10/1).
+
 **Summary**
 
-- Exchanging currencies that are debts is permitted when it settles both debts (2/10), by set-off at an agreed rate (2/10/1) or by spot settlement in another currency at the day's spot rate (2/10/2).
-- A remittance in another currency combines an exchange, evidenced by a bank draft, with a transfer; a fee may be charged (2/11).
+- Exchanging currencies that are debts is allowed when it settles them (2/10), by set-off at an agreed rate (2/10/1) or by spot payment in another currency at the day's rate (2/10/2).
+- A remittance in another currency is an exchange, recorded on a bank draft, followed by a transfer; a fee may be charged (2/11).
 - Institutions may not let customers trade beyond their own funds using the Institution's credit (2/12/1), or lend on condition of trading with the lender (2/12/2).

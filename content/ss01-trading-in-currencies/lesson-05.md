@@ -5,9 +5,9 @@ order: 5
 title: Promises, parallel deals and guarantees
 covers: ["2/9", "2/9/1", "2/9/2", "2/9/3"]
 status: published
-estimated_minutes: 14
+estimated_minutes: 20
 goals:
-  - Distinguish a unilateral promise from a bilateral promise, and state their rulings
+  - Distinguish a unilateral promise from a bilateral promise, state their rulings and explain why they differ
   - Explain why parallel purchase and sale of currencies is not permissible
   - Apply the rule on guarantees against currency risk between partners
 ---
@@ -25,10 +25,10 @@ goals:
 ## Case study
 
 > [!case] The importer's two options
-> An importer wants certainty about the cost of USD it must pay next quarter. Its Islamic bank proposes two options:
+> An importer wants certainty about the cost of USD it must pay next quarter. Its Islamic bank offers two options:
 >
-> - **Option 1:** the importer and the bank both sign **binding promises** that in three months the importer will buy, and the bank will sell, USD 100,000 at RM 4.70.
-> - **Option 2:** only the bank gives a **binding promise** to sell USD 100,000 at RM 4.70 if the importer requests it within three months; the exchange itself would then be concluded on the spot.
+> - **Option 1:** the importer and the bank both sign **binding promises**: in three months the importer will buy, and the bank will sell, USD 100,000 at RM 4.70.
+> - **Option 2:** only the bank gives a **binding promise** to sell USD 100,000 at RM 4.70 if the importer asks within three months; the exchange itself would then be made on the spot.
 >
 > **Question:** Which option, if either, is permissible under SS 1?
 
@@ -39,13 +39,15 @@ goals:
 *SS 1, clause 2/9*
 
 > [!plain] Unilateral promise (wa'd, وعد)
-> A promise given by one party only. For example, the bank promises to sell USD later; the customer promises nothing.
+> A promise from one party only. For example, the bank promises to sell USD later; the customer promises nothing.
 
 > [!plain] Bilateral promise (muwā'adah, مواعدة)
-> Promises given by both parties to each other. For example, the bank promises to sell and the customer promises to buy.
+> Promises from both parties to each other. For example, the bank promises to sell and the customer promises to buy.
 
 > [!plain] Binding (mulzim, ملزم)
-> A promise that must be fulfilled and can be enforced.
+> A promise that must be kept and can be enforced.
+
+A promise is not yet a contract. It is a statement about the future: "I will sell", "I will buy". The question SS 1 answers is: **when does a promise about a future exchange become, in effect, the exchange itself?**
 
 <!-- card: content -->
 
@@ -53,15 +55,24 @@ goals:
 
 *SS 1, clause 2/9/1*
 
-- A **bilateral promise** to buy and sell currencies is **prohibited if it is binding**, even when the purpose is to hedge against the risk of a currency falling.
-- A **unilateral promise** is **permissible, even if it is binding**.
+- A **bilateral promise** to buy and sell currencies is **prohibited if it is binding**, even when the purpose is to hedge against a currency falling.
+- A **unilateral promise** is **permitted, even if it is binding**.
 
 | | Promise from one party | Promises from both parties |
 | --- | --- | --- |
 | Not binding | Permitted | Permitted |
 | Binding | Permitted | **Prohibited** |
 
-**Why the difference?** When both parties are bound, the two promises together amount to a contract concluded now with delivery later, which is a forward. When only one party is bound, no contract exists yet; the actual exchange is concluded later, on the spot.
+**Why the difference?** Think about what each party can do tomorrow:
+
+- **Both bound:** neither can walk away. The rate, the amount and the date are fixed for both. That is exactly a contract made today with delivery later: a forward.
+- **Only one bound:** the other party is still free. No exchange exists yet. If they choose to go ahead, the real exchange is made later, on the spot, hand to hand.
+
+> [!valid]
+> The bank alone promises: "If you ask within three months, we will sell you USD 100,000 at RM 4.70." The customer has promised nothing. When she asks, both amounts are exchanged at once.
+
+> [!invalid]
+> The bank promises to sell and the customer promises to buy USD 100,000 at RM 4.70 in three months, and both promises are binding.
 
 <!-- card: checkpoint -->
 
@@ -70,13 +81,25 @@ question: "Which of the following is permissible under SS 1?"
 options:
   - text: "The bank and the customer both sign binding promises to exchange USD for RM in three months at today's rate"
     correct: false
-  - text: "Only the bank gives a binding promise to sell USD if the customer asks, with the exchange then concluded on the spot"
+  - text: "Only the bank gives a binding promise to sell USD if the customer asks, with the exchange then made on the spot"
     correct: true
   - text: "A binding bilateral promise, provided it is used only for hedging"
     correct: false
   - text: "A forward contract signed by both parties"
     correct: false
 explanation: "Clause 2/9/1 prohibits a binding bilateral promise, even for hedging, and permits a unilateral promise even if binding. Forwards are prohibited by clause 2/2."
+```
+
+<!-- card: checkpoint -->
+
+```checkpoint
+question: "True or false: a bilateral promise to exchange currencies is permitted as long as neither promise is binding."
+options:
+  - text: "True"
+    correct: true
+  - text: "False"
+    correct: false
+explanation: "Clause 2/9/1 prohibits a bilateral promise only when it is binding. Non-binding promises from both sides leave each party free, so no deferred exchange exists."
 ```
 
 <!-- card: content -->
@@ -86,16 +109,23 @@ explanation: "Clause 2/9/1 prohibits a binding bilateral promise, even for hedgi
 *SS 1, clause 2/9/2*
 
 > [!plain] Parallel purchase and sale
-> Two currency deals arranged together as one package, such as a bank buying USD from a customer today and, as part of the same arrangement, selling USD back to the customer later.
+> Two currency deals arranged together as one package, such as a bank buying USD from a customer today and, as part of the same arrangement, selling USD back to that customer later.
 
-Parallel purchase and sale of currencies is **not permissible**, because it involves **at least one** of these defects:
+Parallel purchase and sale of currencies is **not permitted**, because it always has **at least one** of these defects:
 
-1. **(a) No delivery:** the two currencies are not actually delivered and received, so the contract amounts to a **deferred sale of currency**.
-2. **(b) A linking condition:** one currency exchange is made **conditional on another** currency exchange.
-3. **(c) A binding bilateral promise:** both parties are bound to the currency exchange, which is not permitted (clause 2/9/1).
+| Defect | What it means | Why it is a problem |
+| --- | --- | --- |
+| **(a) No delivery** | The currencies are not actually handed over and received | The deal becomes a deferred sale of currency |
+| **(b) A linking condition** | One exchange is made **conditional on another** | The second exchange is locked in today for a later date |
+| **(c) A binding bilateral promise** | Both parties are bound to the future exchange | Prohibited under clause 2/9/1 |
+
+**The common thread:** every version locks in a future exchange today. However the package is dressed up, it ends up doing what a forward does.
 
 > [!invalid]
-> A bank tells a customer: "We will buy your USD 50,000 today **on condition** that you buy it back from us in six months at RM 4.75." One exchange is conditional on another.
+> A bank tells a customer: "We will buy your USD 50,000 today **on condition** that you buy it back from us in six months at RM 4.75." One exchange depends on the other.
+
+> [!valid]
+> A customer sells USD 50,000 to the bank today, with both amounts exchanged at once, and nothing is agreed about the future. Six months later she decides to buy USD again, and makes a new spot exchange at that day's rate.
 
 <!-- card: content -->
 
@@ -107,18 +137,20 @@ Parallel purchase and sale of currencies is **not permissible**, because it invo
 > Two forms of partnership. In Musharakah, partners contribute capital and share profit and loss (SS 12). In Mudarabah, one party provides capital and the other manages it for an agreed share of profit (SS 13).
 
 > [!plain] Guarantee (ḍamān, ضمان)
-> A commitment to bear someone else's loss.
+> A commitment to cover someone else's loss.
 
-- A partner in a Musharakah or Mudarabah **may not guarantee the other partner** against the risks of dealing in currencies.
-- A **third party** may **voluntarily** give such a guarantee, **provided the guarantee is not stated in the contract**.
+- A partner in a Musharakah or Mudarabah **may not guarantee the other partner** against losses from currency movements.
+- A **third party** may **voluntarily** give such a guarantee, **as long as it is not written into the partnership contract**.
+
+**Why can't a partner guarantee?** A partnership means sharing risk. If one partner promises to cover the other's currency losses, the other partner keeps the profit but carries no risk, which turns the investment into something close to a guaranteed loan. That conflicts with the nature of partnership (see SS 12 and SS 13).
+
+**Why can a third party?** An outsider who volunteers is giving a gift, not changing the partnership's terms. Keeping the guarantee out of the contract makes sure the partnership itself still shares risk properly.
 
 > [!invalid]
 > The managing partner in a Mudarabah signs a clause promising to cover the investor's loss if the US dollar falls against the ringgit.
 
 > [!valid]
 > An unrelated company volunteers to cover currency losses for the partnership, and the partnership contract does not mention it.
-
-In a partnership, each partner must bear their share of the risk. A guarantee by one partner removes the other partner's risk, which conflicts with the nature of the partnership (see SS 12 and SS 13).
 
 <!-- card: checkpoint -->
 
@@ -136,6 +168,44 @@ options:
 explanation: "Clause 2/9/2 lists three defects: no delivery (a), a linking condition (b), and a binding bilateral promise (c). The rate level is not among them."
 ```
 
+<!-- card: checkpoint -->
+
+```checkpoint
+question: "An investment fund is run as a Mudarabah. Who may cover the investors against currency losses?"
+options:
+  - text: "The fund manager, if the clause is in the Mudarabah contract"
+    correct: false
+  - text: "The fund manager, if the clause is in a side letter"
+    correct: false
+  - text: "An unrelated third party, voluntarily, with nothing stated in the contract"
+    correct: true
+  - text: "No one, under any circumstances"
+    correct: false
+explanation: "Clause 2/9/3: a partner may not guarantee the other against currency risk; a third party may, voluntarily, if the guarantee is not stated in the contract."
+```
+
+<!-- card: content -->
+
+## In practice: promises and guarantees in bank products
+
+*SS 1, clause 2/9*
+
+| Product idea | Structure | Ruling |
+| --- | --- | --- |
+| "Rate lock" for importers | Bank alone promises a rate; customer free to use it or not; exchange made on the spot when used | Permitted (2/9/1) |
+| "Two-way rate agreement" | Bank and customer both bound to exchange later | Prohibited (2/9/1) |
+| "Buy now, sell back later" package | Second exchange conditional on the first | Prohibited (2/9/2) |
+| Investment account with "currency protection" by the bank as manager | Partner guaranteeing partner | Prohibited (2/9/3) |
+| Currency cover volunteered by an unrelated party, outside the contract | Voluntary third-party guarantee | Permitted (2/9/3) |
+
+> [!example] What Shari'ah reviewers look for
+> In a "rate lock" product, reviewers check that only the bank is bound, that nothing in the documents binds the customer to buy, and that the exchange itself happens on the spot when the customer uses the promise.
+
+> [!link] Related standards
+> - **SS 49** (Unilateral and Bilateral Promise): the general rules on promises.
+> - **SS 5** (Guarantees): the general rules on guarantees.
+> - **SS 12** (Sharikah) and **SS 13** (Mudarabah): partnership and risk sharing.
+
 <!-- card: content -->
 
 ## Summary table and Shari'ah basis
@@ -150,10 +220,10 @@ explanation: "Clause 2/9/2 lists three defects: no delivery (a), a linking condi
 | Third party volunteering a guarantee not stated in the contract | Yes | SS 1, clause 2/9/3 |
 
 > [!basis]
-> **Bilateral promises.** The majority of jurists hold that a binding bilateral promise in currency exchange is prohibited, because binding promises from both parties are **equivalent to a contract**, and because possession does not follow immediately, since the parties do not intend to take possession at that time (SS 1, Appendix B).
+> **Bilateral promises.** Most jurists hold that a binding bilateral promise in currency exchange is prohibited, because binding promises from both parties are **the same as a contract**, and because possession does not follow at once, since the parties do not intend to receive anything at that time (SS 1, Appendix B).
 
 > [!basis]
-> **Unilateral promises.** Financial institutions customarily treat promises as binding even when they are formally not. A promise from one party only, as opposed to both, is permissible in currency exchange even if binding (SS 1, Appendix B).
+> **Unilateral promises.** Financial institutions usually treat promises as binding even when they formally are not. A promise from one party only, as opposed to both, is permitted in currency exchange even if binding (SS 1, Appendix B).
 
 > [!basis]
 > **Partner guarantees.** **Al Baraka Seminar No. 9 (9/5)** confirmed that one party in a Mudarabah or Musharakah may not guarantee the other against currency risk (SS 1, Appendix B).
@@ -163,16 +233,16 @@ explanation: "Clause 2/9/2 lists three defects: no delivery (a), a linking condi
 ## Case study resolved, and summary
 
 > [!case] The importer's two options: the answer
-> **Option 1 is prohibited:** both parties give binding promises, which amounts to a forward (clause 2/9/1). **Option 2 is permissible:** only the bank is bound, and the exchange itself is concluded on the spot when the importer requests it.
+> **Option 1 is prohibited:** both parties give binding promises, which amounts to a forward (clause 2/9/1). **Option 2 is permitted:** only the bank is bound, and the exchange itself is made on the spot when the importer asks.
 
 > [!mistake]
 > "Any promise to exchange currency later is prohibited." Only a binding bilateral promise is; a unilateral promise is permitted, even if binding.
 
 > [!mistake]
-> "Nobody may guarantee currency risk in a partnership." A third party may, voluntarily, if the guarantee is not stated in the contract (clause 2/9/3).
+> "Nobody may guarantee currency risk in a partnership." A third party may, voluntarily, if the guarantee is not in the contract (clause 2/9/3).
 
 **Summary**
 
-- Binding bilateral promises to exchange currencies are prohibited, even for hedging; unilateral promises are permitted, even if binding (2/9/1).
+- Binding bilateral promises to exchange currencies are prohibited, even for hedging, because they work like a forward; unilateral promises are permitted, even if binding (2/9/1).
 - Parallel purchase and sale of currencies is prohibited because of no delivery, a linking condition, or a binding bilateral promise (2/9/2).
-- A partner may not guarantee another partner against currency risk; a volunteer third party may, if not stated in the contract (2/9/3).
+- A partner may not guarantee another partner against currency risk; a volunteer third party may, if it is not in the contract (2/9/3).
