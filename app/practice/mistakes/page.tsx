@@ -26,7 +26,7 @@ export default function MistakesPage() {
   return (
     <PageShell width="narrow">
       <BackLink href={practiceRoutes.home}>Practice</BackLink>
-      <h1 className="mt-3 text-[1.75rem] leading-tight font-semibold tracking-tight md:text-[2rem]">My mistakes</h1>
+      <h1 className="mt-3 text-[2rem] leading-[1.1] font-normal tracking-tight text-heading md:text-[2.375rem]">My mistakes</h1>
       <p className="mt-2 text-[0.9375rem] text-muted-foreground">
         Questions you got wrong in quizzes and mock exams. Answer one right twice in a row and it leaves this list.
       </p>

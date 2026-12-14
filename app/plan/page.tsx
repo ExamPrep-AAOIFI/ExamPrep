@@ -38,7 +38,7 @@ export default function PlanPage() {
   return (
     <PageShell width="narrow">
       <BackLink href="/">Home</BackLink>
-      <h1 className="mt-3 text-[1.75rem] leading-tight font-semibold tracking-tight md:text-[2rem]">My CPSS plan</h1>
+      <h1 className="mt-3 text-[2rem] leading-[1.1] font-normal tracking-tight text-heading md:text-[2.375rem]">My CPSS plan</h1>
       <Suspense fallback={<p className="mt-6 text-muted-foreground" role="status">Loading…</p>}>
         <Plan />
       </Suspense>

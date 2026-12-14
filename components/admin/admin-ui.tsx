@@ -25,7 +25,7 @@ export function AdminHeader({
       {back ? <BackLink href={back.href}>{back.label}</BackLink> : null}
       <div className={cn("flex flex-wrap items-end justify-between gap-3", back && "mt-3")}>
         <div className="min-w-0">
-          <h1 className="text-[1.75rem] leading-tight font-semibold tracking-tight [overflow-wrap:anywhere] md:text-[2rem]">
+          <h1 className="text-[2rem] leading-[1.1] font-normal tracking-tight text-heading [overflow-wrap:anywhere] md:text-[2.375rem]">
             {title}
           </h1>
           {description ? <p className="mt-1.5 text-[0.9375rem] text-muted-foreground">{description}</p> : null}

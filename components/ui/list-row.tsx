@@ -143,3 +143,15 @@ export function ListRow({
     </li>
   );
 }
+
+/**
+ * A line of explanation inside a ListGroup (first or last row): what the
+ * rows are for, kept inside the card rather than floating above it.
+ */
+export function ListNote({ className, children }: { className?: string; children: React.ReactNode }) {
+  return (
+    <li className={cn("bg-muted/40 px-4 py-3.5 text-sm leading-relaxed text-muted-foreground", className)}>
+      {children}
+    </li>
+  );
+}

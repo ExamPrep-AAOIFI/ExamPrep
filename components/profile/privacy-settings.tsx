@@ -50,7 +50,7 @@ export function PrivacySettings({
               <RadioGroup.Item
                 key={value}
                 value={value}
-                className="flex min-h-16 items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 text-left transition-colors hover:border-primary/40 data-[state=checked]:border-primary data-[state=checked]:bg-secondary data-[state=checked]:ring-1 data-[state=checked]:ring-primary"
+                className="flex min-h-16 items-center gap-3 rounded-2xl border border-hairline bg-card px-4 py-3 shadow-soft text-left transition-colors hover:border-primary/40 data-[state=checked]:border-primary data-[state=checked]:bg-secondary data-[state=checked]:ring-1 data-[state=checked]:ring-primary"
               >
                 <Icon aria-hidden className="size-5 shrink-0 text-primary" />
                 <span>

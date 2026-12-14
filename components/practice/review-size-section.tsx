@@ -26,14 +26,14 @@ export function ReviewSizeSection({ size, due }: { size: ReviewSize; due: number
           value={String(value)}
           orientation="horizontal"
           onValueChange={(v) => setValue(Number(v) as ReviewSize)}
-          className="mt-2.5 grid grid-cols-4 gap-1 rounded-xl border border-border bg-muted p-1"
+          className="mt-2.5 grid grid-cols-4 gap-1 rounded-full border border-hairline bg-muted p-1"
         >
           {REVIEW_SIZES.map((n) => (
             <RadioGroup.Item
               key={n}
               value={String(n)}
               aria-label={`${n} items`}
-              className="min-h-12 rounded-lg text-base font-semibold text-muted-foreground transition-colors hover:text-foreground data-[state=checked]:bg-card data-[state=checked]:text-primary data-[state=checked]:shadow-soft data-[state=checked]:ring-1 data-[state=checked]:ring-primary"
+              className="min-h-12 rounded-full text-base font-semibold text-muted-foreground transition-colors hover:text-foreground data-[state=checked]:bg-surface-raised data-[state=checked]:text-primary data-[state=checked]:shadow-soft data-[state=checked]:ring-1 data-[state=checked]:ring-primary"
             >
               {n}
             </RadioGroup.Item>

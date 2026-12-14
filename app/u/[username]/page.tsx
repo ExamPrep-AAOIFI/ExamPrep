@@ -96,7 +96,7 @@ async function Profile({ params }: Pick<Props, "params">) {
       <header className="flex flex-col items-center gap-3 text-center sm:flex-row sm:items-center sm:text-left">
         <Avatar url={profile.avatarUrl} name={profile.name} seed={profile.username} size={88} />
         <div className="min-w-0">
-          <h1 className="text-[1.75rem] leading-tight font-semibold tracking-tight break-words">
+          <h1 className="text-[2rem] leading-[1.1] font-normal tracking-tight text-heading break-words">
             {profile.name}
             <CountryFlag code={profile.country} className="ml-2 align-middle text-2xl" />
           </h1>

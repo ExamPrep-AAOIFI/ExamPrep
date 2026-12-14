@@ -1,11 +1,12 @@
-import { CalendarCheck, CircleX, ClipboardCheck, Dumbbell, Layers, LibraryBig, LogIn } from "lucide-react";
+import { CalendarCheck, CircleX, ClipboardCheck, Clock, Dumbbell, Layers, LibraryBig, Lightbulb, LogIn } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { ContinueCard } from "@/components/home/continue-card";
 import { Notice } from "@/components/learning/notice";
 import { Button } from "@/components/ui/button";
-import { IconTile, ListGroup, ListRow } from "@/components/ui/list-row";
+import { IconTile, ListGroup, ListNote, ListRow } from "@/components/ui/list-row";
 import { PageSection, PageShell, PageTitle } from "@/components/ui/page";
 import { CpssOnly } from "@/components/mode/cpss-only";
 import { getCurrentUser } from "@/lib/auth/profile";
@@ -101,8 +102,8 @@ async function PracticeHome() {
       </p>
 
       <PageSection id="review" title="1 · Daily review and mistakes">
-        <Guide when="Every day, about 5 minutes" why="Spaced review brings back each question and term just before you'd forget it." />
         <ListGroup>
+          <Guide when="Every day, about 5 minutes" why="Spaced review brings back each question and term just before you'd forget it." />
           <ListRow
             href={due > 0 ? practiceRoutes.review : undefined}
             icon={<CalendarCheck />}
@@ -136,9 +137,9 @@ async function PracticeHome() {
       </PageSection>
 
       <PageSection id="flashcards" title="2 · Flashcards">
-        <Guide when="Whenever you have a few spare minutes" why="Short rounds make the Arabic terms and their meanings stick." />
         {s.deckSize > 0 ? (
           <ListGroup>
+            <Guide when="Whenever you have a few spare minutes" why="Short rounds make the Arabic terms and their meanings stick." />
             <ListRow
               href={practiceRoutes.flashcards()}
               icon={<LibraryBig />}
@@ -156,6 +157,7 @@ async function PracticeHome() {
           </ListGroup>
         ) : (
           <ListGroup>
+            <Guide when="Whenever you have a few spare minutes" why="Short rounds make the Arabic terms and their meanings stick." />
             <ListRow
               href="/learn"
               icon={<LibraryBig />}
@@ -168,8 +170,8 @@ async function PracticeHome() {
       </PageSection>
 
       <PageSection id="quiz" title="3 · Practice quiz">
-        <Guide when="About once a week, after you've passed some lessons" why="Mixed questions from several lessons show what you really remember." />
         <ListGroup>
+          <Guide when="About once a week, after you've passed some lessons" why="Mixed questions from several lessons show what you really remember." />
           {s.passedLessons > 0 ? (
             <ListRow
               href={practiceRoutes.setup()}
@@ -187,13 +189,13 @@ async function PracticeHome() {
               details="Practice quizzes use lessons you have passed"
             />
           )}
+          <ListNote className="bg-transparent">Practice never changes your lesson progress.</ListNote>
         </ListGroup>
-        <p className="mt-3 px-1 text-sm text-muted-foreground">Practice never changes your lesson progress.</p>
       </PageSection>
 
       <PageSection id="mock" title="4 · Mock exams">
-        <Guide when="In the last 2–3 weeks before your CPSS exam (your plan suggests dates)" why="Timed papers across every standard rehearse the real exam." />
         <ListGroup>
+          <Guide when="In the last 2–3 weeks before your CPSS exam (your plan suggests dates)" why="Timed papers across every standard rehearse the real exam." />
           <ListRow
             href={practiceRoutes.mock}
             icon={<ClipboardCheck />}
@@ -208,29 +210,33 @@ async function PracticeHome() {
   );
 }
 
-/** "When · Why" under each practice section. */
+/** "When" and "Why", at the top of each practice card. */
 function Guide({ when, why }: { when: string; why: string }) {
+  const line = "flex gap-2.5";
+  const term = "flex w-16 shrink-0 items-center gap-1.5 self-start font-medium text-heading [&_svg]:size-4 [&_svg]:text-gold-strong";
   return (
-    <p className="-mt-1 mb-3 px-1 text-sm leading-relaxed text-muted-foreground">
-      <span className="font-medium text-foreground">When: </span>
-      {when}. <span className="font-medium text-foreground">Why: </span>
-      {why}
-    </p>
+    <li className="bg-muted/40 px-4 py-3.5">
+      <dl className="grid gap-1.5 text-sm leading-relaxed text-muted-foreground">
+        <div className={line}>
+          <dt className={term}>
+            <Clock aria-hidden />
+            When
+          </dt>
+          <dd>{when}</dd>
+        </div>
+        <div className={line}>
+          <dt className={term}>
+            <Lightbulb aria-hidden />
+            Why
+          </dt>
+          <dd>{why}</dd>
+        </div>
+      </dl>
+    </li>
   );
 }
 
-/** The one thing to do now, chosen from what's waiting. */
+/** The one thing to do now, chosen from what's waiting: the hero card. */
 function NextStep({ step }: { step: { href: string; title: string; why: string } }) {
-  return (
-    <section aria-labelledby="next-step-heading" className="surface mt-8 border-primary/40 p-4 md:p-5">
-      <p className="text-xs font-semibold tracking-[0.12em] text-primary uppercase">Your next step</p>
-      <h2 id="next-step-heading" className="mt-1 text-xl font-semibold">
-        {step.title}
-      </h2>
-      <p className="mt-1 text-[0.9375rem] text-muted-foreground">{step.why}</p>
-      <Button asChild size="lg" className="mt-4 w-full sm:w-auto">
-        <Link href={step.href}>Start</Link>
-      </Button>
-    </section>
-  );
+  return <ContinueCard className="mt-8" eyebrow="Your next step" title={step.title} detail={step.why} href={step.href} action="Start" />;
 }

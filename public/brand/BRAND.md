@@ -56,6 +56,11 @@ lesson, quiz or exam pages).
 - First launch: the logo in a raised rounded tile, a large light headline,
   and a soft arc of the theme's glow rising from the bottom. Each step has a
   round back button, "n / N" and gold progress segments.
+- Explanations sit inside their card, as a softly tinted first row, never
+  floating above it. Learn's pathway modules are square tiles with a large
+  serif number.
+- Lesson, quiz and exam pages get only the new buttons, cards and colours:
+  never a glow behind reading or questions.
 - The main menu floats: a glass pill above the bottom edge on phones and
   tablets (the current section in a filled circle, small labels under the
   icons), and a glass pill in the header on laptops.

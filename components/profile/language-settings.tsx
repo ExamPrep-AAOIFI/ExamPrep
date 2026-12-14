@@ -29,7 +29,7 @@ export function LanguageSettings({ language }: { language: Locale }) {
             key={locale}
             value={locale}
             lang={locale}
-            className="flex min-h-14 items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 text-left transition-colors hover:border-primary/40 data-[state=checked]:border-primary data-[state=checked]:bg-secondary data-[state=checked]:ring-1 data-[state=checked]:ring-primary"
+            className="flex min-h-14 items-center gap-3 rounded-2xl border border-hairline bg-card px-4 py-3 shadow-soft text-left transition-colors hover:border-primary/40 data-[state=checked]:border-primary data-[state=checked]:bg-secondary data-[state=checked]:ring-1 data-[state=checked]:ring-primary"
           >
             <span className="font-semibold text-heading">{LOCALE_INFO[locale].nativeName}</span>
             {LOCALE_INFO[locale].name !== LOCALE_INFO[locale].nativeName ? (
