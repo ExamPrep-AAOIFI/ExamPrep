@@ -1,0 +1,193 @@
+standard: SS02
+status: in_review
+# Mock exam bank for SS 2 (Practice → Mock exam), written in the style of the
+# real CPSS exam: 4-option multiple choice (A-D) and true/false, one mark each.
+# Our own words throughout; never copied from AAOIFI or any question bank.
+# `lesson` says which lesson each question tests; `section` keys come from that
+# lesson's question file. Questions whose options refer to each other keep
+# their order (shuffle_options: false). `paper` puts a question in a fixed
+# mock paper (Mock 1 to Mock 10).
+
+questions:
+  - id: SS02-MOCK-Q01
+    paper: 1
+    lesson: 1
+    type: mcq
+    difficulty: medium
+    clause: "Section 1 (Scope)"
+    section: scope
+    prompt: "Which of the following is NOT one of the purposes for which the cards covered by SS 2 are issued?"
+    options:
+      - text: "Investing the cardholder's savings on their behalf"
+        correct: true
+        why: "The scope names withdrawing cash, obtaining credit and paying for goods or services; investing savings is not one of them."
+      - text: "Withdrawing cash from the cardholder's account"
+        correct: false
+        why: "This is named in Section 1."
+      - text: "Obtaining credit"
+        correct: false
+        why: "This is named in Section 1."
+      - text: "Paying for goods or services purchased"
+        correct: false
+        why: "This is named in Section 1."
+    explanation: "SS 2, Section 1 covers cards issued to customers to withdraw cash from their accounts, to obtain credit, or to pay for goods or services."
+
+  - id: SS02-MOCK-Q02
+    paper: 2
+    lesson: 1
+    type: mcq
+    difficulty: easy
+    clause: "2/1/2"
+    section: own-funds
+    prompt: "Which of the following is a feature of the debit card under SS 2?"
+    options:
+      - text: "The customer's account is debited immediately, and the card provides no credit."
+        correct: true
+        why: "This is clause 2/1/2."
+      - text: "The cardholder pays the amount due after receiving a monthly statement."
+        correct: false
+        why: "This describes the charge card (clause 2/2/3)."
+      - text: "The cardholder may pay part of the amount due and carry the rest forward."
+        correct: false
+        why: "This describes the revolving credit of the credit card (clause 2/3/1)."
+      - text: "The cardholder enjoys a free credit period on purchases."
+        correct: false
+        why: "A free credit period belongs to cards that give credit, not the debit card."
+    explanation: "SS 2, clause 2/1/2: the debit card works up to the available balance; the debit is immediate and no credit is given."
+
+  - id: SS02-MOCK-Q03
+    paper: 3
+    lesson: 1
+    type: true_false
+    difficulty: medium
+    clause: "2/1/5"
+    section: fees
+    prompt: "SS 2 states that every Institution issuing debit cards charges the merchant a percentage commission on card payments."
+    answer: false
+    explanation: "Clause 2/1/5 says that some Institutions charge the party accepting the card such a commission; it does not say all do."
+
+  - id: SS02-MOCK-Q04
+    paper: 4
+    lesson: 1
+    type: true_false
+    difficulty: hard
+    clause: "2/1/3"
+    section: charges
+    prompt: "Clause 2/1/3 mentions the purchase of another currency through an Institution other than the card issuer as a case in which a debit cardholder may pay a charge."
+    answer: true
+    explanation: "The debit cardholder does not normally pay charges for using the card, except in the cases named in clause 2/1/3: withdrawing cash, or buying another currency, through an Institution other than the issuer."
+
+  - id: SS02-MOCK-Q05
+    paper: 5
+    lesson: 1
+    type: mcq
+    difficulty: easy
+    clause: "Adoption; Appendix A"
+    section: issuance
+    prompt: "Which body adopted SS 2?"
+    options:
+      - text: "The Shari'ah Board, at its meeting No. (4)"
+        correct: true
+        why: "The Adoption page and Appendix A say so."
+      - text: "The participants of the public hearing in Bahrain"
+        correct: false
+        why: "The hearing collected comments; it did not adopt the standard."
+      - text: "The Shari'ah consultant who prepared the exposure draft"
+        correct: false
+        why: "The consultant prepared the study and draft only."
+      - text: "The central banks that attended the public hearing"
+        correct: false
+        why: "Central banks took part in the hearing; they did not adopt the standard."
+    explanation: "SS 2 was adopted by the Shari'ah Board at its meeting No. (4), held 25–27 Ṣafar 1421 AH (29–31 May 2000)."
+
+  - id: SS02-MOCK-Q06
+    paper: 6
+    lesson: 2
+    type: mcq
+    difficulty: medium
+    clause: "2/2/3"
+    section: charge-pay-in-full
+    prompt: "Which of the following correctly describes the repayment of a charge card under SS 2?"
+    options:
+      - text: "The cardholder must pay for the purchases by the end of a prescribed credit period after receiving the issuer's statement."
+        correct: true
+        why: "This is clause 2/2/3."
+      - text: "The cardholder may pay a minimum amount and carry the balance forward."
+        correct: false
+        why: "The charge card does not provide revolving credit."
+      - text: "The amount is debited from the cardholder's account at the time of purchase."
+        correct: false
+        why: "This describes the debit card."
+      - text: "The cardholder repays in fixed monthly instalments over a year."
+        correct: false
+        why: "SS 2 describes no instalments for the charge card."
+    explanation: "SS 2, clause 2/2/3: the charge card does not provide revolving credit; the cardholder must pay by the end of the prescribed credit period following the statement."
+
+  - id: SS02-MOCK-Q07
+    paper: 7
+    lesson: 2
+    type: true_false
+    difficulty: easy
+    clause: "2/2/4"
+    section: charge-late
+    prompt: "According to SS 2, Institutions do not impose an interest charge on a charge cardholder who pays after the period of free credit."
+    answer: true
+    explanation: "Clause 2/2/4: in conventional practice an interest charge is imposed for late payment, but none is imposed by the Institutions."
+
+  - id: SS02-MOCK-Q08
+    paper: 8
+    lesson: 2
+    type: mcq
+    difficulty: hard
+    clause: "2/2/6, 2/2/7"
+    section: issuer-relationships
+    shuffle_options: false
+    prompt: "Which of the following statements about a charge card is correct under SS 2?"
+    options:
+      - text: "The issuer's obligation to pay the merchant is direct and independent of the merchant's relationship with the cardholder."
+        correct: false
+        why: "This is correct (clause 2/2/6), but it is not the only correct statement."
+      - text: "The issuer's right to be reimbursed by the cardholder is absolute and independent of the cardholder's relationship with the merchant."
+        correct: false
+        why: "This is correct (clause 2/2/7), but it is not the only correct statement."
+      - text: "Both A and B."
+        correct: true
+        why: "Clauses 2/2/6 and 2/2/7 describe both relationships as direct and independent."
+      - text: "Neither A nor B."
+        correct: false
+        why: "Both statements are correct."
+    explanation: "SS 2, clause 2/2/6 makes the issuer's duty to pay the merchant direct and independent; clause 2/2/7 gives the issuer a personal, direct and absolute right against the cardholder, independent of the cardholder–merchant relationship."
+
+  - id: SS02-MOCK-Q09
+    paper: 9
+    lesson: 2
+    type: mcq
+    difficulty: medium
+    clause: "2/3/3"
+    section: credit-free-period
+    prompt: "As SS 2 describes the credit card, which of the following has no free credit period?"
+    options:
+      - text: "A cash withdrawal"
+        correct: true
+        why: "Clause 2/3/3: there is no free credit period for cash withdrawals."
+      - text: "A purchase of goods"
+        correct: false
+        why: "Purchases have a free credit period."
+      - text: "A purchase of services"
+        correct: false
+        why: "Purchases of services also have a free credit period."
+      - text: "A hotel booking paid by card"
+        correct: false
+        why: "This is a purchase of a service, which has a free credit period."
+    explanation: "SS 2, clause 2/3/3: purchases of goods or services have a free credit period, but cash withdrawals do not."
+
+  - id: SS02-MOCK-Q10
+    paper: 10
+    lesson: 2
+    type: true_false
+    difficulty: medium
+    clause: "2/3/1"
+    section: credit-revolving
+    prompt: "Under SS 2, the credit card provides a revolving credit facility within the limit and period set by the issuer, and is also a means of payment."
+    answer: true
+    explanation: "This is the description of the credit card in SS 2, clause 2/3/1."
