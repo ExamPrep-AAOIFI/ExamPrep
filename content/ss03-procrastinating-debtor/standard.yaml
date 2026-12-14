@@ -8,5 +8,6 @@ source_edition: "AAOIFI Shari'ah Standards, English, 2015"
 status: draft   # draft | in_review | approved | published
 lessons:
   - lesson-01.md
+  - lesson-02.md
 key_points: key-points.md
 terms: terms.yaml
