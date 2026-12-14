@@ -7,7 +7,7 @@ import { InviteListener } from "@/components/challenge/invite-listener";
 import { Notice } from "@/components/learning/notice";
 import { Button } from "@/components/ui/button";
 import { IconTile, ListGroup, ListRow } from "@/components/ui/list-row";
-import { PageSection, PageShell } from "@/components/ui/page";
+import { PageSection, PageShell, PageTitle } from "@/components/ui/page";
 import { CpssOnly } from "@/components/mode/cpss-only";
 import { getCurrentUser } from "@/lib/auth/profile";
 import { isOnPathway } from "@/lib/learning/progress";
@@ -34,10 +34,11 @@ export const metadata: Metadata = { title: "Challenge" };
 export default function ChallengePage() {
   return (
     <PageShell width="narrow">
-      <h1 className="text-[2rem] leading-tight font-semibold tracking-tight">Challenge</h1>
-      <p className="mt-1.5 text-[0.9375rem] text-muted-foreground">
-        Test yourself against the clock, and each other, on the standards you study.
-      </p>
+      <PageTitle
+        eyebrow="Test yourself"
+        title="Challenge"
+        description="Against the clock, and each other, on the standards you study."
+      />
       <Suspense fallback={<p className="mt-10 text-muted-foreground" role="status">Loading…</p>}>
         <ChallengeHome />
       </Suspense>

@@ -35,8 +35,10 @@ export function IconTile({
     <span
       aria-hidden
       className={cn(
-        "grid shrink-0 place-items-center rounded-lg font-sans font-semibold tabular-nums [&_svg]:size-5",
-        size === "md" ? "size-10 text-sm" : "size-14 rounded-xl text-base [&_svg]:size-6",
+        "grid shrink-0 place-items-center font-sans font-semibold tabular-nums",
+        size === "md"
+          ? "size-11 rounded-xl text-sm [&_svg]:size-5"
+          : "size-14 rounded-2xl text-base [&_svg]:size-6",
         TILE_TONES[tone],
         className,
       )}
@@ -58,7 +60,7 @@ export function ListGroup({
   label?: string;
 }) {
   return (
-    <ul aria-label={label} className={cn("surface divide-y divide-border/70 overflow-hidden", className)}>
+    <ul aria-label={label} className={cn("surface divide-y divide-hairline overflow-hidden", className)}>
       {children}
     </ul>
   );
@@ -113,7 +115,7 @@ export function ListRow({
       ) : null}
     </>
   );
-  const rowClass = cn("flex min-h-14 items-center gap-3 px-4 py-3", className);
+  const rowClass = cn("flex min-h-16 items-center gap-3.5 px-4 py-3", className);
 
   return (
     <li className="min-w-0">

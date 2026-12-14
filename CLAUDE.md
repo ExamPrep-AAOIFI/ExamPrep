@@ -442,15 +442,31 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
 - Icons: lucide-react only. Contrast: WCAG AA in both themes.
 - Reusable study components are in `components/study/` (page header,
   callout, clause chip, term chip, lesson row, etc.).
-- One card style: the `surface` utility (`app/globals.css`: `rounded-xl`,
-  a light border, `bg-card`, `shadow-soft`). Don't invent other card looks.
+- One card style: the `surface` utility (`app/globals.css`: 24px radius
+  `--radius-card`, a light border with a faint top highlight
+  `--surface-highlight`, `bg-card`, `shadow-soft`); add `surface-raised`
+  for the one hero card of a screen (28px, `--surface-raised`). `glass`
+  is the see-through raised surface (blur, solid fallback) for secondary
+  buttons and floating bars. Don't invent other card looks.
+- Buttons (`components/ui/button.tsx`) are pills: `default` is filled with
+  `--pill` (the accent; cream in Night), `outline` is glass; `lg` (56px) is
+  a screen's main action; `icon` is round. Inputs are 48px rounded fields.
+- Titles: `PageTitle` (`components/ui/page.tsx`: small tracked eyebrow, big
+  light Fraunces title, one grey line, optional actions) on Learn,
+  Practice, Challenge and every `ProfileSubPage` (`size="md"`). Study pages
+  keep `PageHeader` (same light style, with badges).
+- One segmented control: `SegmentedControl`
+  (`components/ui/segmented-control.tsx`: rounded track, the chosen option
+  raised, arrow keys, tab roles), used by Learn's "By number / CPSS
+  pathway" and the standard page's tabs.
 - One spacing scale: pages use `PageShell` (`components/ui/page.tsx`:
   `px-4 sm:px-6`, `pt-6 md:pt-10`, `pb-24`, `max-w-2xl` or `max-w-3xl`);
   sections `PageSection` (`mt-10`, a small title above); inside a card
   `p-4 md:p-5`; list rows `px-4 py-3`.
 - One list pattern: `ListGroup` + `ListRow` (`components/ui/list-row.tsx`):
-  an `IconTile`, a title, one grey details line ("6 lessons · 162
-  questions"), an optional trailing slot and a chevron; at least 56px tall.
+  an `IconTile` (44px, rounded), a title, one grey details line ("6 lessons · 162
+  questions"), an optional trailing slot and a chevron; at least 64px tall,
+  divided by `hairline`.
   Used on Learn, the standard page, Home and Profile.
 - Reading: lesson text is at most `65ch` wide. Callouts are a thin coloured
   left border with a small label; only Case study and Checkpoint get a soft

@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { CatalogueBrowser, type CatalogueItem } from "@/components/learn/catalogue-browser";
-import { PageHeader } from "@/components/study/page-header";
-import { PageShell } from "@/components/ui/page";
+import { PageShell, PageTitle } from "@/components/ui/page";
 import { getCurrentUser } from "@/lib/auth/profile";
 import { getCatalogue } from "@/lib/content/catalogue";
 import { getPathway, pathwayRank } from "@/lib/content/pathway";
@@ -39,9 +38,10 @@ export default function LearnPage() {
   const available = items.filter((i) => i.href).length;
   return (
     <PageShell>
-      <PageHeader
+      <PageTitle
+        eyebrow="The standards"
         title="Learn"
-        meta={`All ${items.length} AAOIFI Shari'ah Standards · ${available} available now`}
+        description={`All ${items.length} AAOIFI Shari'ah Standards · ${available} available now`}
       />
       <div className="mt-8">
         {/* Each standard's status is per student, so it streams in. */}

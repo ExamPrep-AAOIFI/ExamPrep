@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import { Notice } from "@/components/learning/notice";
 import { Button } from "@/components/ui/button";
 import { IconTile, ListGroup, ListRow } from "@/components/ui/list-row";
-import { PageSection, PageShell } from "@/components/ui/page";
+import { PageSection, PageShell, PageTitle } from "@/components/ui/page";
 import { CpssOnly } from "@/components/mode/cpss-only";
 import { getCurrentUser } from "@/lib/auth/profile";
 import { isOnPathway } from "@/lib/learning/progress";
@@ -25,10 +25,11 @@ const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 export default function PracticePage() {
   return (
     <PageShell width="narrow">
-      <h1 className="text-[2rem] leading-tight font-semibold tracking-tight">Practice</h1>
-      <p className="mt-1.5 text-[0.9375rem] text-muted-foreground">
-        Keep what you have learned fresh: a short review each day, flashcards, practice quizzes and mock exams.
-      </p>
+      <PageTitle
+        eyebrow="Keep it fresh"
+        title="Practice"
+        description="A short review each day, flashcards, practice quizzes and mock exams."
+      />
       <Suspense fallback={<p className="mt-10 text-muted-foreground" role="status">Loading…</p>}>
         <PracticeHome />
       </Suspense>
