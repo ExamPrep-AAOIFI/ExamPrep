@@ -1,8 +1,8 @@
 "use client";
 
-import { ArrowRight, BookOpenText, GraduationCap, Presentation, Sparkles, Landmark } from "lucide-react";
+import { ArrowRight, BookOpenText, ChevronUp, GraduationCap, Presentation, Sparkles, Landmark } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { BrandMark } from "@/components/brand-mark";
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,7 @@ import { markWelcomed, readWelcome, saveWelcome } from "@/lib/welcome";
 import { ChoiceList } from "./choice-list";
 import { GuidePlayer } from "./guide-player";
 import { GUIDE_SLIDES } from "./guide-slides";
+import { StepHeader } from "./step-header";
 
 const ROLE_ICONS: Record<LearnerRole, React.ReactNode> = {
   studying: <GraduationCap />,
@@ -32,6 +33,8 @@ export function WelcomeFlow({ sampleHref }: { sampleHref: string | null }) {
   const [step, setStep] = useState<Step>("welcome");
   const [role, setRole] = useState<LearnerRole | null>(null);
   const [goal, setGoal] = useState<Goal | null>(null);
+  // Swipe up on the splash to begin (the Begin button does the same).
+  const swipeFrom = useRef<number | null>(null);
 
   useEffect(() => {
     markWelcomed();
@@ -44,17 +47,39 @@ export function WelcomeFlow({ sampleHref }: { sampleHref: string | null }) {
 
   if (step === "welcome") {
     return (
-      <div className="flex flex-1 animate-fade-in flex-col items-center justify-center text-center">
-        <BrandMark className="size-20" />
-        <h1 className="mt-8 text-[2.25rem] leading-tight font-semibold">StudyHub</h1>
-        <p className="mt-2 font-serif text-xl text-gold-strong">Shari&apos;ah Standards, made clear</p>
-        <p className="mt-6 max-w-sm text-lg text-muted-foreground">
-          Learn Islamic finance through AAOIFI&apos;s Shari&apos;ah Standards, one clear lesson at a time, and prepare
-          for the CPSS exam if you wish.
+      <>
+      {/* Outside the fading box: an animated parent would clip the fixed arc. */}
+      <div aria-hidden className="welcome-arc" />
+      <div
+        className="relative flex flex-1 animate-fade-in flex-col items-center justify-center text-center"
+        onPointerDown={(e) => {
+          if (e.pointerType !== "mouse") swipeFrom.current = e.clientY;
+        }}
+        onPointerUp={(e) => {
+          if (swipeFrom.current === null) return;
+          const dy = e.clientY - swipeFrom.current;
+          swipeFrom.current = null;
+          if (dy < -60) setStep("guide");
+        }}
+      >
+        <span className="surface surface-raised grid size-28 place-items-center shadow-lift">
+          <BrandMark className="size-16" />
+        </span>
+        <p className="mt-8 text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">StudyHub</p>
+        <h1 className="mt-3 max-w-sm text-[2.5rem] leading-[1.05] font-normal text-heading">
+          The Shari&apos;ah Standards, one calm lesson at a time
+        </h1>
+        <p className="mt-5 max-w-sm text-lg text-muted-foreground">
+          Learn Islamic finance through AAOIFI&apos;s Shari&apos;ah Standards in plain English, and prepare for the
+          CPSS exam if you wish.
         </p>
         <div className="mt-10 grid w-full max-w-sm gap-3">
+          <p aria-hidden className="flex flex-col items-center text-sm text-muted-foreground">
+            <ChevronUp className="size-5 animate-nudge-up" />
+            Swipe up to begin
+          </p>
           <Button size="lg" onClick={() => setStep("guide")}>
-            Get started
+            Begin
             <ArrowRight aria-hidden />
           </Button>
           <Button asChild variant="ghost" size="lg">
@@ -63,6 +88,7 @@ export function WelcomeFlow({ sampleHref }: { sampleHref: string | null }) {
         </div>
         <p className="mt-10 max-w-sm text-xs text-muted-foreground">{DISCLAIMER_SHORT}</p>
       </div>
+      </>
     );
   }
 
@@ -72,7 +98,7 @@ export function WelcomeFlow({ sampleHref }: { sampleHref: string | null }) {
 
   if (step === "role") {
     return (
-      <Question title="What brings you to StudyHub?" line="We'll shape your path around it. You can change it any time.">
+      <Question step={0} onBack={() => setStep("guide")} title="What brings you to StudyHub?" line="We'll shape your path around it. You can change it any time.">
         <ChoiceList
           label="What brings you to StudyHub?"
           value={role}
@@ -97,7 +123,7 @@ export function WelcomeFlow({ sampleHref }: { sampleHref: string | null }) {
 
   if (step === "goal") {
     return (
-      <Question title="What's your goal?" line="Both paths use the same lessons. The CPSS path adds an exam plan.">
+      <Question step={1} onBack={() => setStep("role")} title="What's your goal?" line="Both paths use the same lessons. The CPSS path adds an exam plan.">
         <ChoiceList
           label="What's your goal?"
           value={goal}
@@ -119,7 +145,7 @@ export function WelcomeFlow({ sampleHref }: { sampleHref: string | null }) {
   }
 
   return (
-    <Question title="Create your free account" line="Your progress, streak and plan are saved to your account, on every device.">
+    <Question step={2} onBack={() => setStep("goal")} title="Create your free account" line="Your progress, streak and plan are saved to your account, on every device.">
       <div className="grid gap-3">
         <Button asChild size="lg">
           <Link href="/signup">
@@ -140,12 +166,27 @@ export function WelcomeFlow({ sampleHref }: { sampleHref: string | null }) {
   );
 }
 
-function Question({ title, line, children }: { title: string; line: string; children: React.ReactNode }) {
+function Question({
+  step,
+  onBack,
+  title,
+  line,
+  children,
+}: {
+  step: number;
+  onBack: () => void;
+  title: string;
+  line: string;
+  children: React.ReactNode;
+}) {
   return (
-    <div className="flex flex-1 animate-fade-in flex-col justify-center py-6">
-      <h1 className="text-[1.75rem] leading-tight font-semibold">{title}</h1>
-      <p className="mt-2 text-lg text-muted-foreground">{line}</p>
-      <div className="mt-8">{children}</div>
+    <div className="flex flex-1 flex-col">
+      <StepHeader index={step} total={3} onBack={onBack} />
+      <div key={step} className="flex flex-1 animate-fade-in flex-col justify-center py-6">
+        <h1 className="text-[2rem] leading-[1.1] font-normal text-heading">{title}</h1>
+        <p className="mt-3 text-lg text-muted-foreground">{line}</p>
+        <div className="mt-8">{children}</div>
+      </div>
     </div>
   );
 }

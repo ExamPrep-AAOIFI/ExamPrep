@@ -530,14 +530,20 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   write), read with `getExamWindows()` (`lib/exam/windows.ts`). Labels in
   `lib/auth/profile-types.ts`.
 - Signed out, first visit to `/`: the proxy sends them to `/welcome`
-  (cookie `sh-welcomed`): `WelcomeFlow` (`components/welcome/`): welcome,
+  (cookie `sh-welcomed`): `WelcomeFlow` (`components/welcome/`): the
+  splash (BrandMark in a raised tile, our headline, the rising
+  `welcome-arc` glow, "Swipe up to begin" plus a Begin button), then
   the guide (`GUIDE_SLIDES`, also at `/guide` and Help and support), "What
   brings you to StudyHub?", the goal, then sign up. Answers wait in
   localStorage (`lib/welcome.ts`).
 - Signed in without `onboarded_at`: the proxy sends them to `/onboarding`
   (after choosing a username; `ONBOARDING_EXEMPT_PATHS`): `OnboardingFlow`
   (role, goal, exam window for CPSS, daily goal, study time) and
-  `HoldToBegin`, then `completeOnboarding` and the `Celebration`.
+  `HoldToBegin`, then `completeOnboarding` and the `Celebration`. Every
+  question step of both flows starts with `StepHeader`
+  (`components/welcome/step-header.tsx`: round back button, "n / N", gold
+  segments, "Skip for now" only on steps that could already be skipped:
+  the exam date and the study time).
 - Celebrations (`components/celebrate/`) only for big moments: finishing
   setup, a passed standard test and the certificate (`CelebrateOnce`, once
   per device). Profile → Goal also edits role and study time
