@@ -18,8 +18,9 @@ import {
   readProgressRows,
   toQuestionViews,
 } from "@/lib/learning/attempts";
-import { computeStatuses } from "@/lib/learning/progress";
+import { computeStatuses, isOnPathway } from "@/lib/learning/progress";
 import { previousStandard, standardOpenFor } from "@/lib/learning/standard-access";
+import { profileRoutes } from "@/lib/profile/routes";
 import { PASS_MARK, QUESTIONS_PER_ATTEMPT } from "@/lib/learning/settings";
 import {
   createAdminClient,
@@ -92,6 +93,20 @@ async function Quiz({
       <QuizMain>{children}</QuizMain>
     </>
   );
+
+  if (!isOnPathway(user)) {
+    return shell(
+      <>
+        <Notice title="Quizzes are part of the CPSS exam pathway">
+          You can read every lesson freely. To take quizzes, follow the learning path and track your progress, choose
+          the CPSS exam as your goal.
+        </Notice>
+        <Button asChild size="lg" className="mt-6 self-start">
+          <Link href={profileRoutes.goal}>Join the CPSS pathway</Link>
+        </Button>
+      </>,
+    );
+  }
 
   const db = createAdminClient();
   if (!db) {

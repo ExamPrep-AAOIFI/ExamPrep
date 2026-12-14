@@ -8,7 +8,7 @@ import { getLessons, getStandards } from "@/lib/content/load";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 
-import { computeStatuses, nextLesson, type LessonProgress, type ProgressRow } from "./progress";
+import { computeStatuses, isOnPathway, nextLesson, type LessonProgress, type ProgressRow } from "./progress";
 import { getStandardAccess, isStandardOpen, rememberOpen, standardOrder } from "./standard-access";
 import type { StandardStatus } from "./types";
 
@@ -65,13 +65,17 @@ export const getLearningOverview = cache(async (user: CurrentUser | null): Promi
   const access = await getStandardAccess(user.id, db);
   const order = standardOrder();
   // Never re-lock: remember what is open now, after the response.
+  const pathway = isOnPathway(user);
   const openNow = order.filter((slug) => isStandardOpen(slug, order, access));
-  after(() => rememberOpen(user.id, openNow, access));
+  if (pathway) after(() => rememberOpen(user.id, openNow, access));
   return getStandards().map((s) => {
     const total = getLessons(s.slug).length;
     const mine = rows.filter((r) => r.standard === s.slug && r.lesson <= total);
-    const open = isStandardOpen(s.slug, order, access);
-    const lessons = computeStatuses(total, mine, open);
+    // Off the CPSS pathway every lesson is open to read (no locking, no quizzes).
+    const open = pathway ? isStandardOpen(s.slug, order, access) : true;
+    const lessons = pathway
+      ? computeStatuses(total, mine, open)
+      : computeStatuses(total, mine, true).map((l) => (l.status === "locked" ? { ...l, status: "ready" as const } : l));
     const completed = access.completions.has(s.slug);
     const allPassed = total > 0 && lessons.every((l) => l.status === "passed");
     return {
@@ -84,7 +88,7 @@ export const getLearningOverview = cache(async (user: CurrentUser | null): Promi
       lessons,
       next: nextLesson(lessons),
       open,
-      testReady: access.gated && allPassed && !completed,
+      testReady: pathway && access.gated && allPassed && !completed,
     };
   });
 });

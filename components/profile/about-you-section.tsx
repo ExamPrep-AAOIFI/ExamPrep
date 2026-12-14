@@ -1,6 +1,11 @@
 "use client";
 
-import { setLearnerRole, setRestDay, setStudyTime } from "@/app/profile/actions";
+import { Check } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
+
+import { saveAboutYou } from "@/app/profile/actions";
+import { Button } from "@/components/ui/button";
 import { ChoiceList } from "@/components/welcome/choice-list";
 import {
   LEARNER_ROLE_LABELS,
@@ -11,9 +16,10 @@ import {
 } from "@/lib/auth/profile-types";
 import { REST_DAY_LABELS, REST_DAYS } from "@/lib/plan/settings";
 
-import { SaveStatusText, useSavedValue } from "./use-saved-value";
-
-/** Profile → Goal: what brings you to StudyHub, when you study and your rest day. Saves at once. */
+/**
+ * Profile → Goal: what brings you to StudyHub, when you study and your rest
+ * day. Nothing saves until "Save my study plan".
+ */
 export function AboutYouSection({
   role,
   studyTime,
@@ -23,25 +29,45 @@ export function AboutYouSection({
   studyTime: StudyTime | null;
   restDay: number;
 }) {
-  const roleState = useSavedValue<LearnerRole | null>(role, (v) => (v ? setLearnerRole(v) : Promise.resolve(null)));
-  const timeState = useSavedValue<StudyTime | null>(studyTime, setStudyTime);
-  const restState = useSavedValue<string>(String(restDay), (v) => setRestDay(Number(v)));
+  const router = useRouter();
+  const [saved, setSaved] = useState({ role, studyTime, restDay });
+  const [draft, setDraft] = useState({ role, studyTime, restDay });
+  const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState(false);
+  const [pending, start] = useTransition();
+  const changed = draft.role !== saved.role || draft.studyTime !== saved.studyTime || draft.restDay !== saved.restDay;
+
+  const update = (patch: Partial<typeof draft>) => {
+    setDraft((d) => ({ ...d, ...patch }));
+    setDone(false);
+  };
+
+  function save() {
+    setError(null);
+    start(async () => {
+      const problem = await saveAboutYou(draft.role, draft.studyTime, draft.restDay);
+      if (problem) {
+        setError(problem);
+        return;
+      }
+      setSaved(draft);
+      setDone(true);
+      router.refresh();
+    });
+  }
 
   return (
     <div className="grid gap-8">
       <section aria-labelledby="about-role">
-        <div className="flex items-baseline justify-between gap-3">
-          <h2 id="about-role" className="text-lg font-semibold">
-            What brings you to StudyHub?
-          </h2>
-          <SaveStatusText status={roleState.status} className="text-sm text-muted-foreground" />
-        </div>
-        <p className="mt-1 text-sm text-muted-foreground">It shapes your path and the examples you see first.</p>
+        <h2 id="about-role" className="text-lg font-semibold">
+          What brings you to StudyHub?
+        </h2>
+        <p className="mt-1 text-sm text-muted-foreground">It shapes the examples we show first. The lessons stay the same.</p>
         <div className="mt-3">
           <ChoiceList
             label="What brings you to StudyHub?"
-            value={roleState.value}
-            onChange={(v) => roleState.change(v)}
+            value={draft.role}
+            onChange={(v) => update({ role: v as LearnerRole })}
             options={(Object.keys(LEARNER_ROLE_LABELS) as LearnerRole[]).map((r) => ({
               value: r,
               label: LEARNER_ROLE_LABELS[r].label,
@@ -49,48 +75,58 @@ export function AboutYouSection({
             }))}
           />
         </div>
-        {roleState.error ? <p role="alert" className="mt-2 text-sm text-invalid-strong">{roleState.error}</p> : null}
       </section>
 
       <section aria-labelledby="about-time">
-        <div className="flex items-baseline justify-between gap-3">
-          <h2 id="about-time" className="text-lg font-semibold">
-            When do you study?
-          </h2>
-          <SaveStatusText status={timeState.status} className="text-sm text-muted-foreground" />
-        </div>
-        <p className="mt-1 text-sm text-muted-foreground">Reminders follow this time.</p>
+        <h2 id="about-time" className="text-lg font-semibold">
+          When do you study?
+        </h2>
+        <p className="mt-1 text-sm text-muted-foreground">Study reminders arrive at this time, if you turn them on.</p>
         <div className="mt-3">
           <ChoiceList
             label="When do you study?"
-            value={timeState.value}
-            onChange={(v) => timeState.change(v)}
+            value={draft.studyTime}
+            onChange={(v) => update({ studyTime: v as StudyTime })}
             options={STUDY_TIMES.map((s) => ({ value: s, label: STUDY_TIME_LABELS[s] }))}
           />
         </div>
-        {timeState.error ? <p role="alert" className="mt-2 text-sm text-invalid-strong">{timeState.error}</p> : null}
       </section>
 
       <section aria-labelledby="about-rest">
-        <div className="flex items-baseline justify-between gap-3">
-          <h2 id="about-rest" className="text-lg font-semibold">
-            Your rest day
-          </h2>
-          <SaveStatusText status={restState.status} className="text-sm text-muted-foreground" />
-        </div>
+        <h2 id="about-rest" className="text-lg font-semibold">
+          Your rest day
+        </h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Your study plan gives you five study days, one review day and one day off each week.
         </p>
         <div className="mt-3">
           <ChoiceList
             label="Your rest day"
-            value={restState.value}
-            onChange={(v) => restState.change(v)}
+            value={String(draft.restDay)}
+            onChange={(v) => update({ restDay: Number(v) })}
             options={REST_DAYS.map((d) => ({ value: String(d), label: REST_DAY_LABELS[d] }))}
           />
         </div>
-        {restState.error ? <p role="alert" className="mt-2 text-sm text-invalid-strong">{restState.error}</p> : null}
       </section>
+
+      <div className="flex flex-wrap items-center gap-3">
+        <Button size="lg" onClick={save} disabled={pending || !changed}>
+          {pending ? "Saving…" : "Save my study plan"}
+        </Button>
+        {done && !changed ? (
+          <span role="status" className="flex items-center gap-1 text-sm text-valid-strong">
+            <Check aria-hidden className="size-4" />
+            Saved
+          </span>
+        ) : changed ? (
+          <span className="text-sm text-muted-foreground">Not saved yet</span>
+        ) : null}
+      </div>
+      {error ? (
+        <p role="alert" className="text-sm text-invalid-strong">
+          {error}
+        </p>
+      ) : null}
     </div>
   );
 }

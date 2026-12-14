@@ -141,8 +141,12 @@ Code:
   messages, What's new, Share StudyHub, then Privacy and Terms).
 - One inbox: `/notifications`, My messages and What's new share the
   `InboxTabs` strip (`components/notifications/inbox-tabs.tsx`).
-- The daily goal and the exam date are confirmed with a button ("Set my
-  goal", "Save date"); other settings still save themselves.
+- Settings that shape the plan are confirmed with a button: the goal and
+  exam sitting ("Save my goal", `saveGoalAndDate`; the real sittings come
+  from `exam_windows`, plus "Another date" and "Not sure yet"), role, study
+  time and rest day ("Save my study plan", `saveAboutYou`), the daily goal
+  ("Set my goal") and the daily review size ("Save"). Other settings still
+  save themselves.
 - Each row opens its own sub-page (URLs in `lib/profile/routes.ts`), built
   with `ProfileSubPage` (`components/profile/sub-page.tsx`: back to Profile,
   title, grey line, content in `<Suspense>`). Components are in
@@ -581,6 +585,16 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
 
 ## Learning path and lesson quizzes
 
+- Two ways to use StudyHub: **off the pathway** (goal `learn`, and signed-out
+  visitors) every lesson is open to read, with no quizzes, standard tests or
+  locking; **the CPSS exam pathway** (goal `cpss`, `isOnPathway()` in
+  `lib/learning/progress.ts`) has the themed modules, locked lessons, quizzes,
+  standard tests and the study plan. `getPathProgress` and
+  `getLearningOverview` open everything off the pathway; the quiz page and
+  `startQuiz` refuse it with "Join the CPSS pathway" (Profile → Goal). Learn
+  lists the standards "By number" by default, with a "CPSS pathway" switch
+  for the modules.
+
 - Each standard's page (inside Learn) is its learning path: lessons in order,
   each Locked, Ready, In progress or Passed. Lesson 1 starts Ready; passing a
   lesson's quiz (at least the pass mark) makes the next one Ready. Locked
@@ -638,7 +652,9 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   `termsForLesson`). `lib/practice/quiz.ts`: practice quizzes drawn with
   `drawPractice` and graded with the lesson quiz helpers; they never write
   `lesson_progress`.
-- Pages (`lib/practice/routes.ts`): `/practice` (three sections),
+- Pages (`lib/practice/routes.ts`): `/practice` ("Your next step", the one
+  thing waiting, then a numbered routine with When / Why: 1 daily review and
+  mistakes, 2 flashcards, 3 practice quiz, 4 mock exams),
   `/practice/review`, `/practice/flashcards` (`?mode=browse`: no scheduling),
   `/practice/quiz` (setup; `?standard=&lessons=1,2` preselects),
   `/practice/quiz/[attempt]` and `.../results`. Server Functions in

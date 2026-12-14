@@ -117,6 +117,7 @@ async function ChallengeHome() {
       ) : null}
 
       <PageSection id="mine" title="League">
+        <p className="-mt-1 mb-3 px-1 text-sm leading-relaxed text-muted-foreground">Points from everything below add up each week. Check it on Mondays to see where you finished.</p>
         <ListGroup>
           <ListRow
             href={challengeRoutes.league}
@@ -130,6 +131,9 @@ async function ChallengeHome() {
       </PageSection>
 
       <PageSection id="solo" title="Solo">
+        <p className="-mt-1 mb-3 px-1 text-sm leading-relaxed text-muted-foreground"><span className="font-medium text-foreground">Daily challenge:</span> once a day, a quick warm-up (same questions for everyone).{" "}
+          <span className="font-medium text-foreground">Speed round:</span> when you have a spare minute and want to test your recall.
+        </p>
         <ListGroup>
           <ListRow
             href={today?.submitted_at ? challengeRoutes.runResults(today.id) : challengeRoutes.daily}
@@ -153,6 +157,7 @@ async function ChallengeHome() {
       </PageSection>
 
       <PageSection id="live" title="With others">
+        <p className="-mt-1 mb-3 px-1 text-sm leading-relaxed text-muted-foreground">With friends or classmates, for fun and motivation. Questions only come from lessons every player has passed.</p>
         <ListGroup>
           <ListRow
             href={challengeRoutes.duel}

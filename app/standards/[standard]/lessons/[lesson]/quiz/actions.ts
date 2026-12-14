@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { getCurrentUser } from "@/lib/auth/profile";
+import { isOnPathway } from "@/lib/learning/progress";
 import { getLessons, getStandard } from "@/lib/content/load";
 import { routes } from "@/lib/content/routes";
 import {
@@ -35,6 +36,8 @@ export async function startQuiz(slug: string, position: number): Promise<void> {
   if (!user) redirect("/login");
   const total = lessonInRange(slug, position);
   if (!total) redirect("/learn");
+  // Quizzes belong to the CPSS exam pathway.
+  if (!isOnPathway(user)) redirect(routes.lesson(slug, position));
   const db = createAdminClient();
   if (!db) redirect(`${routes.quiz(slug, position)}?error=setup`);
 

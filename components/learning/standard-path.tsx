@@ -8,6 +8,7 @@ import { PageSection } from "@/components/ui/page";
 import { Progress } from "@/components/ui/progress";
 import type { LessonMeta } from "@/lib/content/types";
 import { routes } from "@/lib/content/routes";
+import { profileRoutes } from "@/lib/profile/routes";
 import { getPathProgress, nextLesson, type LessonProgress } from "@/lib/learning/progress";
 import { previousStandard } from "@/lib/learning/standard-access";
 
@@ -30,13 +31,17 @@ export async function StandardPath({
 }) {
   const progress = await getPathProgress(slug);
   let hint: React.ReactNode = null;
-  if (!progress.user) {
+  if (!progress.pathway) {
     hint = (
       <>
-        <Link href="/login" className="font-semibold text-primary underline-offset-4 hover:underline">
-          Log in
-        </Link>{" "}
-        to take the lesson quizzes and save your progress.
+        Every lesson is open to read. Quizzes, the learning path and progress are part of the{" "}
+        <Link
+          href={progress.user ? profileRoutes.goal : "/signup"}
+          className="font-semibold text-primary underline-offset-4 hover:underline"
+        >
+          CPSS exam pathway
+        </Link>
+        .
       </>
     );
   } else if (!progress.available) {
