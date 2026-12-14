@@ -466,9 +466,11 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
 - One list pattern: `ListGroup` + `ListRow` (`components/ui/list-row.tsx`):
   an `IconTile` (44px, rounded), a title, one grey details line ("6 lessons · 162
   questions"), an optional trailing slot and a chevron; at least 64px tall,
-  divided by `hairline`. `ListNote` is a line of explanation inside a
-  `ListGroup` (first or last row): put "what this is for" text inside the
-  card, never floating above it (Practice's When/Why, Challenge).
+  divided by `hairline`. Explanations are never always on screen: a
+  section's "what this is for" text sits behind `InfoButton`
+  (`components/ui/info-button.tsx`: a small "i" in the `PageSection`
+  action slot that opens a sheet; `InfoLine` for "When" / "Why"), as on
+  Practice and Challenge. Keep detail lines short enough not to cut off.
   Used on Learn, the standard page, Home and Profile.
 - Reading: lesson text is at most `65ch` wide. Callouts are a thin coloured
   left border with a small label; only Case study and Checkpoint get a soft
@@ -728,8 +730,8 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   `drawPractice` and graded with the lesson quiz helpers; they never write
   `lesson_progress`.
 - Pages (`lib/practice/routes.ts`): `/practice` ("Your next step" as the
-  hero `ContinueCard`, then a numbered routine; each card starts with its
-  When / Why (`Guide`, inside the card): 1 daily review and
+  hero `ContinueCard`, then a numbered routine; each section's When / Why
+  opens from its "i" (`Guide` → `InfoButton`): 1 daily review and
   mistakes, 2 flashcards, 3 practice quiz, 4 mock exams),
   `/practice/review`, `/practice/flashcards` (`?mode=browse`: no scheduling),
   `/practice/quiz` (setup; `?standard=&lessons=1,2` preselects),
