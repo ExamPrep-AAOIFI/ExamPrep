@@ -1,0 +1,388 @@
+standard: SS03
+status: in_review
+# Mock exam bank for SS 3 (Practice → Mock exam), written in the style of the
+# real CPSS exam: 4-option multiple choice (A-D) and true/false, one mark each.
+# Our own words throughout; never copied from AAOIFI or any question bank.
+# `lesson` says which lesson each question tests; `section` keys come from that
+# lesson's question file. Questions whose options refer to each other keep
+# their order (shuffle_options: false). `paper` puts a question in a fixed
+# mock paper (Mock 1 to Mock 10).
+
+questions:
+  - id: SS03-MOCK-Q01
+    paper: 1
+    lesson: 1
+    type: mcq
+    difficulty: medium
+    clause: "Section 1 (Scope)"
+    section: not-covered
+    prompt: "Which of the following falls OUTSIDE the scope of the AAOIFI Shari'ah Standard on the Procrastinating Debtor?"
+    options:
+      - text: "A debtor who delays payment for an established Shari'ah reason"
+        correct: true
+        why: "Section 1 excludes such debtors, together with insolvent and bankrupt ones."
+      - text: "A solvent debtor who delays without reason"
+        correct: false
+        why: "This is the main case the standard covers."
+      - text: "A solvent guarantor who refuses to pay"
+        correct: false
+        why: "Solvent guarantors in default are covered."
+      - text: "A concessionaire who owes a penalty for late completion"
+        correct: false
+        why: "Section 1 covers a contractor or concessionaire who becomes a debtor under a penalty clause."
+    explanation: "SS 3, Section 1: the standard does not cover insolvent or bankrupt debtors, or debtors who delay for an established Shari'ah reason."
+
+  - id: SS03-MOCK-Q02
+    paper: 1
+    lesson: 3
+    type: true_false
+    difficulty: easy
+    clause: "2/1/5"
+    section: mortgage
+    prompt: "A creditor may stipulate that the debtor authorises it to sell the mortgaged asset without recourse to the courts."
+    answer: true
+    explanation: "SS 3, clause 2/1/5 permits stipulating such a mandate."
+
+  - id: SS03-MOCK-Q03
+    paper: 2
+    lesson: 1
+    type: true_false
+    difficulty: easy
+    clause: "2/1/1"
+    section: prohibited
+    prompt: "Default in payment by a debtor who has the means to pay is prohibited."
+    answer: true
+    explanation: "SS 3, clause 2/1/1: default by a debtor capable of paying is haram."
+
+  - id: SS03-MOCK-Q04
+    paper: 2
+    lesson: 3
+    type: mcq
+    difficulty: medium
+    clause: "2/1/6"
+    section: instalments
+    prompt: "An Islamic bank's instalment sale contract provides that all outstanding instalments fall due if one instalment is not paid. In which case may this clause NOT be applied?"
+    options:
+      - text: "When the failure to pay was caused by force majeure"
+        correct: true
+        why: "Clause 2/1/6 excludes force majeure."
+      - text: "When the debtor is solvent"
+        correct: false
+        why: "A solvent debtor who fails to pay is the case the clause is for."
+      - text: "When more than half the instalments are outstanding"
+        correct: false
+        why: "SS 3 sets no such limit."
+      - text: "When the debt arises from a Murabahah sale"
+        correct: false
+        why: "Murabahah is a typical case for this clause."
+    explanation: "SS 3, clause 2/1/6: the stipulation is permitted unless the failure to pay was caused by force majeure; preferably applied after notice and a reasonable time."
+
+  - id: SS03-MOCK-Q05
+    paper: 3
+    lesson: 1
+    type: mcq
+    difficulty: medium
+    clause: "Appendix C"
+    section: definitions
+    prompt: "Under SS 3, which of the following best describes a procrastinating debtor?"
+    options:
+      - text: "A solvent debtor who, without legitimate reason, refuses to pay a debt that is due after receiving the normal demand"
+        correct: true
+        why: "This matches Appendix C."
+      - text: "Any debtor who has missed a due date"
+        correct: false
+        why: "The definition also needs solvency, no legitimate reason and a normal demand."
+      - text: "A debtor who is unable to pay and asks for more time"
+        correct: false
+        why: "That describes an insolvent debtor."
+      - text: "A debtor who has been declared bankrupt by a court"
+        correct: false
+        why: "Bankrupt debtors are outside SS 3."
+    explanation: "SS 3, Appendix C: a procrastinating debtor is solvent but refuses to pay a due debt, without legitimate reason, after the normal demand."
+
+  - id: SS03-MOCK-Q06
+    paper: 3
+    lesson: 4
+    type: mcq
+    difficulty: medium
+    clause: "2/3"
+    section: penalty
+    prompt: "In which of the following contracts does SS 3 permit a penalty clause for delay?"
+    options:
+      - text: "A supply contract, for late delivery"
+        correct: true
+        why: "Clause 2/3 names supply contracts."
+      - text: "A deferred-payment sale, for late payment of the price"
+        correct: false
+        why: "An increase in a debt for delay is riba."
+      - text: "A benevolent loan, for late repayment"
+        correct: false
+        why: "An increase in a debt for delay is riba."
+      - text: "An overdrawn current account, for late settlement"
+        correct: false
+        why: "This is also a debt; an increase for delay is riba."
+    explanation: "SS 3, clause 2/3: penalty clauses are permitted in construction, Istisna'a and supply contracts, which involve non-financial obligations."
+
+  - id: SS03-MOCK-Q07
+    paper: 4
+    lesson: 1
+    type: true_false
+    difficulty: medium
+    clause: "Section 1 (Scope)"
+    section: covered
+    prompt: "SS 3 applies to a contractor who completes work late only if the contractor has also borrowed money from the Institution."
+    answer: false
+    explanation: "SS 3, Section 1: the contractor becomes a debtor by virtue of the penalty clause; no loan is needed."
+
+  - id: SS03-MOCK-Q08
+    paper: 4
+    lesson: 4
+    type: mcq
+    difficulty: medium
+    clause: "2/2 (a)"
+    section: claim
+    prompt: "A debt owed to an Islamic bank is guaranteed. The guarantee contains no condition about the order of claims. From whom may the bank demand payment when the debt falls due?"
+    shuffle_options: false
+    options:
+      - text: "From the debtor only"
+        correct: false
+        why: "The guarantor may also be asked."
+      - text: "From the guarantor only"
+        correct: false
+        why: "The debtor may also be asked."
+      - text: "From either the debtor or the guarantor"
+        correct: true
+        why: "Clause 2/2 (a) allows this when no order is stipulated."
+      - text: "From neither, until a court rules"
+        correct: false
+        why: "No court ruling is required."
+    explanation: "SS 3, clause 2/2 (a): the creditor may demand settlement from the debtor or the guarantor, unless the guarantor stipulated that the debtor be asked first."
+
+  - id: SS03-MOCK-Q09
+    paper: 5
+    lesson: 2
+    type: mcq
+    difficulty: medium
+    clause: "2/1/2"
+    section: losses
+    prompt: "An Islamic bank wishes to include in its financing contracts a clause requiring late payers to compensate it for the loss in value of the currency during the delay. According to SS 3, this clause is:"
+    options:
+      - text: "Not permitted"
+        correct: true
+        why: "Clause 2/1/2 rules out compensation for currency loss."
+      - text: "Permitted if the amount is not fixed in advance"
+        correct: false
+        why: "The ban applies whether or not the amount is predetermined."
+      - text: "Permitted if the compensation is paid in goods"
+        correct: false
+        why: "The ban covers cash or any other consideration."
+      - text: "Permitted for foreign currency debts only"
+        correct: false
+        why: "Clause 2/1/2 makes no such exception."
+    explanation: "SS 3, clause 2/1/2: no compensation for delay may be stipulated, including for loss due to a change in the value of the currency."
+
+  - id: SS03-MOCK-Q10
+    paper: 5
+    lesson: 4
+    type: true_false
+    difficulty: easy
+    clause: "2/2 (b)"
+    section: guarantor
+    prompt: "All the rulings that apply to a debtor in default apply equally to a guarantor in default."
+    answer: true
+    explanation: "SS 3, clause 2/2 (b)."
+
+  - id: SS03-MOCK-Q11
+    paper: 6
+    lesson: 2
+    type: true_false
+    difficulty: medium
+    clause: "2/1/3"
+    section: court
+    prompt: "Where a financing contract is silent on late payment, an Islamic bank may claim financial compensation for the delay through the courts."
+    answer: false
+    explanation: "SS 3, clause 2/1/3: a judicial demand for financial compensation for delay is not permitted."
+
+  - id: SS03-MOCK-Q12
+    paper: 6
+    lesson: 4
+    type: mcq
+    difficulty: medium
+    clause: "2/4"
+    section: blacklist
+    prompt: "Which of the following non-material measures against a defaulting debtor is permitted by SS 3?"
+    options:
+      - text: "Warning another company that asks about the debtor"
+        correct: true
+        why: "Clause 2/4 allows a warning on inquiry."
+      - text: "Adding a monthly charge to the debt until he pays"
+        correct: false
+        why: "That is a material charge for delay, which is riba (2/1/2)."
+      - text: "Freezing his accounts at other banks"
+        correct: false
+        why: "SS 3 does not provide this."
+      - text: "Refusing to open accounts for his family members"
+        correct: false
+        why: "SS 3 provides no penalty against anyone but the defaulter."
+    explanation: "SS 3, clause 2/4: the Institution may black-list a defaulting debtor and warn other companies on inquiry or by exchanging black lists."
+
+  - id: SS03-MOCK-Q13
+    paper: 7
+    lesson: 2
+    type: mcq
+    difficulty: easy
+    clause: "2/1/4"
+    section: expenses
+    prompt: "Which of the following may an Islamic bank recover from a procrastinating debtor in addition to the debt?"
+    options:
+      - text: "The legal expenses it incurred to recover the debt"
+        correct: true
+        why: "Clause 2/1/4 makes the debtor liable for them."
+      - text: "Profit lost during the period of delay"
+        correct: false
+        why: "Opportunity loss may not be compensated (2/1/2)."
+      - text: "A fixed late-payment fee for its own account"
+        correct: false
+        why: "Compensation for delay is not allowed (2/1/2)."
+      - text: "Interest at the central bank's rate"
+        correct: false
+        why: "Interest is riba."
+    explanation: "SS 3, clause 2/1/4: the procrastinating debtor is liable for legal and other expenses incurred by the creditor to recover the debt."
+
+  - id: SS03-MOCK-Q14
+    paper: 7
+    lesson: 5
+    type: true_false
+    difficulty: medium
+    clause: "2/5/2"
+    section: extra
+    prompt: "An Islamic bank may accept a payment above the debt from a defaulting debtor if it was agreed verbally beforehand."
+    answer: false
+    explanation: "SS 3, clause 2/5/2: there must be no contractual condition, written or verbal, and no custom or mutual agreement about the extra amount."
+
+  - id: SS03-MOCK-Q15
+    paper: 8
+    lesson: 2
+    type: mcq
+    difficulty: hard
+    clause: "Appendix B"
+    section: riba
+    prompt: "Why does SS 3 permit a penalty clause in a construction contract but prohibit one for late payment of a debt?"
+    options:
+      - text: "Penalty clauses are permissible only for non-financial obligations; any increase in a debt is riba"
+        correct: true
+        why: "Appendix B draws this distinction."
+      - text: "Construction contracts are not binding on the contractor"
+        correct: false
+        why: "They are binding contracts."
+      - text: "Debts are always owed by individuals"
+        correct: false
+        why: "This is not the reason given."
+      - text: "Courts do not enforce penalty clauses in debts"
+        correct: false
+        why: "The reason is Shari'ah, not court practice."
+    explanation: "SS 3, Appendix B: a penalty clause is permissible only for non-financial obligations; in a debt, any increase is riba."
+
+  - id: SS03-MOCK-Q16
+    paper: 8
+    lesson: 5
+    type: mcq
+    difficulty: medium
+    clause: "2/5/3"
+    section: accounts
+    prompt: "A financing contract allows the Islamic bank to recover overdue amounts from the customer's accounts with it. The debt is in US dollars and the customer's account is in ringgit. What does SS 3 require?"
+    options:
+      - text: "Conversion at the exchange rate prevailing at the time of recovery"
+        correct: true
+        why: "Clause 2/5/3 requires the then prevailing rate."
+      - text: "Conversion at the rate on the contract date"
+        correct: false
+        why: "Clause 2/5/3 refers to the then prevailing rate."
+      - text: "The customer's fresh written consent"
+        correct: false
+        why: "Consent is not the issue here; the rate is."
+      - text: "No recovery, as the currencies differ"
+        correct: false
+        why: "Recovery is allowed at the prevailing rate."
+    explanation: "SS 3, clause 2/5/3: if the account is in a different currency, the then prevailing rate of exchange must be used."
+
+  - id: SS03-MOCK-Q17
+    paper: 9
+    lesson: 3
+    type: mcq
+    difficulty: medium
+    clause: "2/1/7"
+    section: repossess
+    prompt: "An Islamic bank sold equipment by Murabahah. The buyer defaulted and was later declared bankrupt. The equipment is still with the buyer in the condition in which it was sold. According to SS 3, the bank:"
+    options:
+      - text: "May repossess the equipment instead of seeking a bankruptcy order"
+        correct: true
+        why: "Clause 2/1/7 applies."
+      - text: "Must share the equipment's value with all other creditors"
+        correct: false
+        why: "The seller has more right to the item than other creditors."
+      - text: "May repossess the equipment and charge rent for the period of delay"
+        correct: false
+        why: "A charge for the delay has no basis and would be an increase on a debt."
+      - text: "Has no remedy, since bankruptcy is outside SS 3"
+        correct: false
+        why: "Clause 2/1/7 deals with this case expressly."
+    explanation: "SS 3, clause 2/1/7: if the sold asset is still available as sold, and the buyer defaulted and later became bankrupt, the seller may repossess it."
+
+  - id: SS03-MOCK-Q18
+    paper: 9
+    lesson: 5
+    type: mcq
+    difficulty: medium
+    clause: "2/6"
+    section: established
+    prompt: "According to SS 3, default in payment is established when:"
+    options:
+      - text: "Following a normal demand, a debtor who has not proved insolvency fails to pay on the due date"
+        correct: true
+        why: "This is clause 2/6."
+      - text: "The due date passes, whether or not payment was demanded"
+        correct: false
+        why: "A normal demand is required."
+      - text: "The creditor proves that the debtor is solvent"
+        correct: false
+        why: "The debtor must prove insolvency, not the creditor solvency."
+      - text: "Three consecutive instalments are missed"
+        correct: false
+        why: "SS 3 sets no such number."
+    explanation: "SS 3, clause 2/6."
+
+  - id: SS03-MOCK-Q19
+    paper: 10
+    lesson: 3
+    type: true_false
+    difficulty: medium
+    clause: "2/1/8"
+    section: charity
+    prompt: "A Murabahah contract may include the debtor's undertaking that, if he delays payment, he will donate a percentage of the debt to charitable causes through the Institution."
+    answer: true
+    explanation: "SS 3, clause 2/1/8 permits this undertaking; Appendix B bases it on the Maliki commitment to donate."
+
+  - id: SS03-MOCK-Q20
+    paper: 10
+    lesson: 5
+    type: mcq
+    difficulty: medium
+    clause: "2/5/3"
+    section: accounts
+    prompt: "Under SS 3, from which accounts of a defaulting customer may an Islamic bank stipulate the right to recover overdue amounts?"
+    shuffle_options: false
+    options:
+      - text: "Current accounts only"
+        correct: false
+        why: "Investment accounts are also named."
+      - text: "Investment accounts only"
+        correct: false
+        why: "Current accounts are also named."
+      - text: "Both current accounts and investment accounts"
+        correct: true
+        why: "Clause 2/5/3 names both."
+      - text: "Neither; set-off needs a court order"
+        correct: false
+        why: "Clause 2/5/3 permits it by stipulation."
+    explanation: "SS 3, clause 2/5/3: any of the customer's accounts with the Institution, whether current or investment accounts."

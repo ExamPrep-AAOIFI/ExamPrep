@@ -120,7 +120,7 @@ terms:
     meaning: A prohibited excess. In SS 2, an extra amount charged on a debt or loan in return for time. It is prohibited whether taken or given.
     example: Charging 1.5% a month on a credit card balance carried forward.
     non_example: A flat RM 10 fee for the service of a cash withdrawal.
-    appears_in: [{standard: SS02, clause: "3/1, 3/2/1, 3/3, 4/1/2, 4/5/1"}]
+    appears_in: [{standard: SS02, clause: "3/1, 3/2/1, 3/3, 4/1/2, 4/5/1"}, {standard: SS03, clause: "2/1/2, 2/3, Appendix B"}]
     related: [credit-card, revolving-credit]
 
   - id: cardholder-privilege

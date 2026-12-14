@@ -41,6 +41,7 @@ const PARTS = [
   { key: "adoption", title: "Adoption of the Standard" },
   { key: "appendix_a", title: "Appendix (a): Brief history of the standard" },
   { key: "appendix_b", title: "Appendix (b): The Shari'ah basis" },
+  { key: "appendix_c", title: "Appendix (c): Definitions" },
 ] as const;
 
 type Raw = Record<string, unknown>;

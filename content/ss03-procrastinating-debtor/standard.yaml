@@ -1,0 +1,79 @@
+id: SS03
+series: SS
+number: 3
+title: Procrastinating Debtor
+arabic_title: المدين المماطل
+issued: "27 Safar 1421 AH (31 May 2000); amended version adopted June 2014"
+source_edition: "AAOIFI Shari'ah Standards, English, 2015"
+status: published   # draft | in_review | approved | published
+lessons:
+  - lesson-01.md
+  - lesson-02.md
+  - lesson-03.md
+  - lesson-04.md
+  - lesson-05.md
+key_points: key-points.md
+terms: terms.yaml
+# Contents, in the order of the AAOIFI standard (labels in our own words).
+# Each entry links to the lesson card that teaches it; the build fails if
+# an entry of a published standard points to a missing lesson or card.
+contents:
+  preface:
+    - { label: "What the standard is for", clause: "Preface", lesson: 1, card: purpose-of-the-standard }
+  statement:
+    - section: 1
+      title: Scope of the standard
+      items:
+        - { label: "Who the standard covers", clause: "Section 1", lesson: 1, card: scope-who-the-standard-covers }
+        - { label: "Who it does not cover", clause: "Section 1", lesson: 1, card: scope-who-it-does-not-cover }
+    - section: 2
+      title: Shari'ah rulings
+      items:
+        - { label: "Default by a debtor who can pay is prohibited", clause: "2/1/1", lesson: 1, card: default-by-a-debtor-who-can-pay-is-prohibited }
+        - { label: "No compensation clause for late payment", clause: "2/1/2", lesson: 2, card: no-compensation-clause-for-late-payment }
+        - { label: "No court claim for compensation", clause: "2/1/3", lesson: 2, card: no-court-claim-for-compensation }
+        - { label: "Recovery expenses", clause: "2/1/4", lesson: 2, card: recovery-expenses }
+        - { label: "Selling the mortgaged asset", clause: "2/1/5", lesson: 3, card: selling-the-mortgaged-asset }
+        - { label: "All instalments falling due", clause: "2/1/6", lesson: 3, card: all-instalments-falling-due }
+        - { label: "Taking back a sold asset after bankruptcy", clause: "2/1/7", lesson: 3, card: taking-back-a-sold-asset-after-bankruptcy }
+        - { label: "An undertaking to give to charity", clause: "2/1/8", lesson: 3, card: an-undertaking-to-give-to-charity }
+        - { label: "Claiming from the debtor or the guarantor", clause: "2/2 (a)", lesson: 4, card: claiming-from-the-debtor-or-the-guarantor }
+        - { label: "Guarantors in default", clause: "2/2 (b)", lesson: 4, card: guarantors-in-default }
+        - { label: "Penalty clauses for contractors", clause: "2/3", lesson: 4, card: penalty-clauses-for-contractors }
+        - { label: "When the contractor will not pay the penalty", clause: "2/3", lesson: 4, card: when-the-contractor-will-not-pay-the-penalty }
+        - { label: "Black lists and warnings", clause: "2/4", lesson: 4, card: black-lists-and-warnings }
+        - { label: "Monitoring a defaulting debtor", clause: "2/5/1", lesson: 5, card: monitoring-a-defaulting-debtor }
+        - { label: "Accepting an extra payment", clause: "2/5/2", lesson: 5, card: accepting-an-extra-payment }
+        - { label: "Recovering from the debtor's accounts", clause: "2/5/3", lesson: 5, card: recovering-from-the-debtors-accounts }
+        - { label: "When default is established", clause: "2/6", lesson: 5, card: when-default-is-established }
+    - section: 3
+      title: Date of issuance
+      items:
+        - { label: "When the standard was issued", clause: "Section 3", lesson: 1, card: when-and-how-the-standard-was-issued }
+  adoption:
+    - { label: "How the Shari'ah Board adopted the standard", clause: "Adoption", lesson: 1, card: when-and-how-the-standard-was-issued }
+  appendix_a:
+    - { label: "How the standard was prepared and revised", clause: "Appendix A", lesson: 1, card: when-and-how-the-standard-was-issued }
+  appendix_b:
+    - { label: "Basis for the prohibition of default", clause: "Appendix B, default on the part of a debtor", lesson: 1, card: default-by-a-debtor-who-can-pay-is-prohibited }
+    - { label: "Basis for the ban on compensation, by contract or by court", clause: "Appendix B, compensation for late payment", lesson: 2, card: why-compensation-for-delay-is-riba }
+    - { label: "Basis for recovery expenses", clause: "Appendix B, litigation expenses", lesson: 2, card: recovery-expenses }
+    - { label: "Basis for selling the mortgaged asset", clause: "Appendix B, disposal of a mortgaged asset", lesson: 3, card: selling-the-mortgaged-asset }
+    - { label: "Basis for all instalments falling due", clause: "Appendix B, maturity of instalments", lesson: 3, card: all-instalments-falling-due }
+    - { label: "Basis for taking back a sold asset", clause: "Appendix B, right to repossess", lesson: 3, card: taking-back-a-sold-asset-after-bankruptcy }
+    - { label: "Basis for the undertaking to donate", clause: "Appendix B, commitment to donate", lesson: 3, card: an-undertaking-to-give-to-charity }
+    - { label: "Basis for the guarantor's liability", clause: "Appendix B, guarantor", lesson: 4, card: claiming-from-the-debtor-or-the-guarantor }
+    - { label: "Basis for penalty clauses for contractors", clause: "Appendix B, contractor or concessionaire", lesson: 4, card: penalty-clauses-for-contractors }
+    - { label: "Basis for non-material penalties", clause: "Appendix B, non-material penalties", lesson: 4, card: black-lists-and-warnings }
+    - { label: "Basis for monitoring the debtor", clause: "Appendix B, general provisions (a)", lesson: 5, card: monitoring-a-defaulting-debtor }
+    - { label: "Basis for accepting an extra payment", clause: "Appendix B, general provisions (b) and (c)", lesson: 5, card: accepting-an-extra-payment }
+    - { label: "Basis for the right of set-off", clause: "Appendix B, general provisions (d)", lesson: 5, card: recovering-from-the-debtors-accounts }
+  appendix_c:
+    - { label: "Definition: default in payment", clause: "Appendix C", lesson: 1, card: three-key-definitions }
+    - { label: "Definition: procrastinating debtor", clause: "Appendix C", lesson: 1, card: three-key-definitions }
+    - { label: "Definition: penalty clause", clause: "Appendix C", lesson: 1, card: three-key-definitions }
+notes: >
+  Written from the 2015 English edition (the attached PDF, book pp. 85-101),
+  the revised standard adopted in June 2014. Appendix C (Definitions) needed a
+  new "appendix_c" part in lib/content/contents.ts. The Arabic title is not in
+  the English PDF; see REVIEW.md.
