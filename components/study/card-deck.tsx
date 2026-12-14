@@ -212,6 +212,14 @@ export function CardDeck({
     setIndex(Number(section.dataset.index) || 0);
   }, []);
 
+  // Reaching the last card counts as finishing the lesson (the install
+  // invitation listens for this; see components/offline/install-invite.tsx).
+  useEffect(() => {
+    if (mode === "cards" && last > 0 && index === last) {
+      window.dispatchEvent(new Event("studyhub:lesson-finished"));
+    }
+  }, [mode, index, last]);
+
   // Never point past the cards, whatever set the index.
   const safeIndex = Math.max(0, Math.min(last, index));
   const value = useMemo<Deck>(

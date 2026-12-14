@@ -8,6 +8,7 @@ import { ClauseChip } from "@/components/study/clause-chip";
 import { Button } from "@/components/ui/button";
 import type { QuizQuestionView } from "@/lib/learning/types";
 import { cn } from "@/lib/utils";
+import { recoverFromStaleBuild } from "@/lib/offline/stale-build";
 
 type Feedback = {
   chosen: number;
@@ -78,7 +79,16 @@ export function RunPlayer({
     setError(null);
     setPicked(display);
     startTransition(async () => {
-      const result = await answerRunQuestion(runId, current.position, display);
+      let result: Awaited<ReturnType<typeof answerRunQuestion>>;
+      try {
+        result = await answerRunQuestion(runId, current.position, display);
+      } catch (error) {
+        if (!recoverFromStaleBuild(error)) {
+          setPicked(null);
+          setError("Your answer couldn't be sent. Check your connection and try again.");
+        }
+        return;
+      }
       if (!result.ok) {
         setError(result.message);
         setPicked(null);

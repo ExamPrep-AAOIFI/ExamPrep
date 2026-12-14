@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>You're offline · StudyHub</title>
+<meta name="theme-color" content="#0F6E56">
+<style>
+  :root { color-scheme: light dark; --bg: #F6F1E7; --card: #FFFDF8; --text: #1F2A24; --muted: #5C665F; --line: #E4DDCF; --primary: #0F6E56; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0E1512; --card: #16201B; --text: #EAEFE9; --muted: #A3ADA6; --line: #26332C; --primary: #5DCAA5; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100dvh; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 32rem; margin: 0 auto; padding: max(2.5rem, env(safe-area-inset-top)) 1.25rem 3rem; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 1.75rem; line-height: 1.2; margin: 1rem 0 0.5rem; }
+  p { margin: 0 0 1rem; color: var(--muted); }
+  ul { list-style: none; padding: 0; margin: 1.5rem 0 0; border: 1px solid var(--line); border-radius: 0.75rem; background: var(--card); overflow: hidden; }
+  li + li { border-top: 1px solid var(--line); }
+  a { display: flex; min-height: 3.5rem; align-items: center; padding: 0.75rem 1rem; color: var(--text); text-decoration: none; }
+  a:focus-visible { outline: 3px solid var(--primary); outline-offset: -3px; }
+  .mark { width: 2.5rem; height: 2.5rem; color: var(--primary); }
+  button { min-height: 2.75rem; padding: 0 1.25rem; border-radius: 0.5rem; border: 0; background: var(--primary); color: #fff; font: inherit; font-weight: 600; }
+  .empty { margin-top: 1.5rem; }
+</style>
+</head>
+<body>
+<main>
+  <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12a10 10 0 0 1 20 0"/><path d="M5.5 12a6.5 6.5 0 0 1 13 0"/><path d="M9 12a3 3 0 0 1 6 0"/><path d="M3 3l18 18"/></svg>
+  <h1>You're offline</h1>
+  <p>Lessons you've opened or downloaded still work. Quizzes, exams and challenges need an internet connection.</p>
+  <button type="button" onclick="location.reload()">Try again</button>
+  <ul id="saved" hidden></ul>
+  <p id="empty" class="empty" hidden>No lessons are saved on this device yet. Next time you're online, open a standard and tap "Download for offline".</p>
+</main>
+<script>
+(async () => {
+  const list = document.getElementById("saved");
+  const empty = document.getElementById("empty");
+  try {
+    const cache = await caches.open("studyhub-pages-v1");
+    const items = [];
+    for (const req of await cache.keys()) {
+      const path = new URL(req.url).pathname;
+      if (!path.startsWith("/standards/")) continue;
+      const res = await cache.match(req);
+      const html = res ? await res.text() : "";
+      const m = html.match(/<title>([^<]*)<\/title>/i);
+      const title = m ? m[1].replace(/\s*[|·]\s*StudyHub\s*$/, "").replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'") : path;
+      items.push({ path, title });
+    }
+    items.sort((a, b) => a.path.localeCompare(b.path, undefined, { numeric: true }));
+    for (const item of items) {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = item.path;
+      a.textContent = item.title;
+      li.appendChild(a);
+      list.appendChild(li);
+    }
+    if (items.length) list.hidden = false; else empty.hidden = false;
+  } catch {
+    empty.hidden = false;
+  }
+})();
+</script>
+</body>
+</html>

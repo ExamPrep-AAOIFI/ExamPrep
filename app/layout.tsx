@@ -8,6 +8,8 @@ import { DEFAULT_LOCALE, LOCALE_INFO } from "@/lib/i18n";
 import { BottomNav } from "@/components/main-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { InstallInvite } from "@/components/offline/install-invite";
+import { OfflineSupport } from "@/components/offline/offline-support";
 import { UpdateNotice } from "@/components/update-notice";
 import { getMainNav } from "@/lib/navigation";
 import { textSizeScript } from "@/lib/text-size";
@@ -71,6 +73,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: textSizeScript }} />
       </head>
       <body className="flex min-h-dvh flex-col">
+        <Suspense fallback={null}>
+          <OfflineSupport />
+        </Suspense>
         <SiteHeader nav={nav} />
         {children}
         <Suspense fallback={null}>
@@ -80,6 +85,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             (quiz results), it streams in. */}
         <Suspense fallback={null}>
           <BottomNav items={nav} />
+        </Suspense>
+        <Suspense fallback={null}>
+          <InstallInvite />
         </Suspense>
         <Suspense fallback={null}>
           <UpdateNotice />

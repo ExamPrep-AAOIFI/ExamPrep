@@ -23,6 +23,7 @@ import { LIVE_GRACE_MS, LIVE_POLL_MS, TEAM_MIN_PLAYERS_PER_SIDE, type TeamKey } 
 import { cn } from "@/lib/utils";
 
 import { useLiveChannel } from "./use-live-channel";
+import { recoverFromStaleBuild } from "@/lib/offline/stale-build";
 
 type Runner = (fn: () => Promise<{ ok: boolean; message?: string } | void>) => void;
 
@@ -88,8 +89,13 @@ export function MatchRoom({ initial, userId }: { initial: MatchView; userId: str
   function run(fn: () => Promise<{ ok: boolean; message?: string } | void>) {
     setError(null);
     startTransition(async () => {
-      const result = await fn();
-      if (result && !result.ok) setError(result.message ?? "Something went wrong.");
+      try {
+        const result = await fn();
+        if (result && !result.ok) setError(result.message ?? "Something went wrong.");
+      } catch (error) {
+        if (recoverFromStaleBuild(error)) return;
+        setError("That didn't go through. Check your connection and try again.");
+      }
       await refresh();
     });
   }
@@ -98,9 +104,11 @@ export function MatchRoom({ initial, userId }: { initial: MatchView; userId: str
     if (answering !== null || view.mine || !view.question) return;
     setAnswering(display);
     run(async () => {
-      const result = await answerLiveQuestion(view.id, view.index, display);
-      setAnswering(null);
-      return result;
+      try {
+        return await answerLiveQuestion(view.id, view.index, display);
+      } finally {
+        setAnswering(null);
+      }
     });
   }
 

@@ -10,6 +10,6 @@ export const config = {
   matcher: [
     // Run on every path except static files, image optimisation, images and
     // the service worker (it must never be redirected).
-    "/((?!_next/static|_next/image|favicon.ico|sw\\.js$|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|sw\\.js$|offline\\.html$|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
   ],
 };

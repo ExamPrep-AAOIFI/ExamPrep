@@ -22,6 +22,7 @@ import { getContents } from "@/lib/content/contents";
 import { atLeastOne } from "@/lib/content/lesson-page";
 import { routes } from "@/lib/content/routes";
 import { checkQuestionBanks } from "@/lib/learning/questions";
+import { OfflineDownload } from "@/components/offline/offline-download";
 
 export function generateStaticParams() {
   return atLeastOne(
@@ -86,6 +87,21 @@ export default async function StandardPage({
       <Suspense fallback={<ContentsView slug={slug} contents={contents} />}>
         <ContentsWithProgress slug={slug} contents={contents} />
       </Suspense>
+
+      <PageSection id="offline" title="Offline">
+        <OfflineDownload
+          paths={[
+            routes.standard(slug),
+            ...lessons.flatMap((_, i) => [
+              routes.lesson(slug, i + 1),
+              routes.lessonKeyPoints(slug, i + 1),
+              routes.lessonTerms(slug, i + 1),
+            ]),
+            ...(keyPoints ? [routes.keyPoints(slug)] : []),
+            ...(terms.length > 0 ? [routes.terms(slug)] : []),
+          ]}
+        />
+      </PageSection>
 
       {keyPoints || terms.length > 0 ? (
         <PageSection id="revise" title="Revise">
