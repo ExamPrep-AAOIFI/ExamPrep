@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { ActivityTracker } from "@/components/learning/activity-tracker";
-import { LessonPreviewNotice, LessonQuizPanel } from "@/components/learning/lesson-access";
+import { LessonGate, LessonQuizPanel } from "@/components/learning/lesson-access";
 import {
   CardDeck,
   CardNav,
@@ -61,10 +61,6 @@ export default async function LessonPage({
   // links) follows.
   const overview = (
     <>
-      {/* Per-student parts of this static page stream in. */}
-      <Suspense fallback={null}>
-        <LessonPreviewNotice slug={slug} position={position} />
-      </Suspense>
       <header>
         <h1 className="text-[1.875rem] leading-[1.15] font-semibold tracking-tight md:text-[2.25rem]">
           {lesson.title}
@@ -137,6 +133,9 @@ export default async function LessonPage({
             id={ARTICLE_ID}
             className="mx-auto flex min-h-[calc(100dvh-6.5rem)] max-w-[65ch] min-w-0 flex-col pt-8 md:pt-12 lg:mx-0"
           >
+            {/* Locked lessons show only their title, objectives and how to unlock. */}
+            <Suspense fallback={<LessonLoading />}>
+              <LessonGate slug={slug} position={position} total={total} lesson={lesson}>
             <CardStage>
               <LessonMarkdown markdown={lesson.body} />
             </CardStage>
@@ -158,6 +157,7 @@ export default async function LessonPage({
                         }
                   }
                   next={nextLink}
+                  lockableNext={Boolean(next)}
                 />
               </div>
             </PageModeOnly>
@@ -165,6 +165,8 @@ export default async function LessonPage({
             {/* Pushes Back / Next to the bottom of short cards. */}
             <div className="flex-1" />
             <CardNav />
+              </LessonGate>
+            </Suspense>
           </article>
 
           {lesson.toc.length > 0 ? (
@@ -178,5 +180,18 @@ export default async function LessonPage({
       </main>
       </LessonMarksProvider>
     </CardDeck>
+  );
+}
+
+/** While the lesson checks whether this visitor may read it. */
+function LessonLoading() {
+  return (
+    <div aria-hidden className="space-y-4">
+      <div className="h-9 w-4/5 animate-pulse rounded-lg bg-muted" />
+      <div className="h-4 w-1/2 animate-pulse rounded bg-muted" />
+      <div className="mt-8 h-4 w-full animate-pulse rounded bg-muted" />
+      <div className="h-4 w-11/12 animate-pulse rounded bg-muted" />
+      <div className="h-4 w-3/4 animate-pulse rounded bg-muted" />
+    </div>
   );
 }

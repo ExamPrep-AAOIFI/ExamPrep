@@ -1,5 +1,8 @@
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
+import { Suspense } from "react";
+
+import { LessonGate } from "@/components/learning/lesson-access";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -44,6 +47,8 @@ export default async function LessonTermsPage({
         active="terms"
       />
       <main className="mx-auto w-full max-w-3xl flex-1 animate-fade-in px-4 pt-8 pb-24 sm:px-6 md:pt-12">
+        <Suspense fallback={null}>
+          <LessonGate slug={slug} position={position} total={total} lesson={lesson} compact>
         <h1 className="text-[1.75rem] leading-tight font-semibold md:text-[2rem]">Terms</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           The terms used in this lesson. Search by term, plain spelling or meaning.
@@ -68,6 +73,8 @@ export default async function LessonTermsPage({
             <ArrowRight aria-hidden className="size-4" />
           </Link>
         ) : null}
+        </LessonGate>
+        </Suspense>
       </main>
     </>
   );

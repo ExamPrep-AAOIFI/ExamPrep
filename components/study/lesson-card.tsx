@@ -14,7 +14,7 @@ const TILE: Record<LessonStatus, TileTone> = {
 /**
  * A lesson in the standard's "All lessons" list: number tile (a check when
  * passed, a lock when locked), title, minutes and status. `status` is the
- * student's (left out while it loads). Locked lessons open in Preview.
+ * student's (left out while it loads). Locked lessons show only their title and objectives.
  */
 export function LessonRow({
   href,
@@ -36,7 +36,7 @@ export function LessonRow({
     `Lesson ${position}`,
     `${lesson.estimatedMinutes} min`,
     status === "locked"
-      ? "Locked, open in Preview"
+      ? "Locked"
       : status
         ? LESSON_STATUS_LABELS[status]
         : null,
