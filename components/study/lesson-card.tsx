@@ -22,7 +22,10 @@ export function LessonRow({
   lesson,
   status,
   bestScore,
+  loading = false,
 }: {
+  /** The student's progress is still loading: a neutral row, no status yet. */
+  loading?: boolean;
   href: string;
   position: number;
   lesson: LessonMeta;
@@ -44,7 +47,7 @@ export function LessonRow({
   return (
     <ListRow
       href={href}
-      tone={status ? TILE[status] : "soft"}
+      tone={loading ? "muted" : status ? TILE[status] : "soft"}
       icon={status === "passed" ? <Check /> : status === "locked" ? <Lock /> : position}
       title={lesson.title}
       details={details}

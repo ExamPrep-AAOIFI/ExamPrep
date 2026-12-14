@@ -612,7 +612,10 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   Lesson 1 first". Challenges never write `lesson_progress`.
 - Solo (`lib/challenge/solo.ts`): one question at a time, each graded by
   `answerRunQuestion` (the next question only after the answer); the speed
-  round's deadline is enforced on the server (`LIVE_GRACE_MS`).
+  round's deadline is enforced on the server (`LIVE_GRACE_MS`). The student
+  picks its length (`SPEED_ROUND_LENGTHS`: 60/90/120 s; `runSeconds()`);
+  bests are per length, and the league scores speed per 60 seconds
+  (migration `20261229000000_speed_round_lengths.sql`).
 - Teams (`lib/challenge/teams.ts`): create (unique name), invite by
   username or the invite link (`/challenge/teams/join/<code>`), accept or
   decline, leave (the creator's role passes to the earliest member), the

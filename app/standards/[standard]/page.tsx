@@ -74,7 +74,7 @@ export default async function StandardPage({
       <BackLink href="/learn">Learn</BackLink>
       <div className="mt-3">
         {/* Progress and statuses are per student, so they stream in. */}
-        <Suspense fallback={<StandardPathView slug={slug} lessons={lessons} header={header} />}>
+        <Suspense fallback={<StandardPathView slug={slug} lessons={lessons} header={header} loading />}>
           <StandardPath slug={slug} lessons={lessons} header={header} />
         </Suspense>
       </div>

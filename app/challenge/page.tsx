@@ -15,11 +15,11 @@ import {
   CHALLENGE_TIME_ZONE_LABEL,
   DAILY_QUESTIONS,
   LIVE_QUESTION_COUNTS,
-  SPEED_ROUND_SECONDS,
+  SPEED_ROUND_LENGTHS,
   TEAM_MAX_MEMBERS,
   TEAM_MIN_MEMBERS,
 } from "@/lib/challenge/settings";
-import { bestSpeed, getTodayRun } from "@/lib/challenge/solo";
+import { bestSpeed, getTodayRun, runSeconds } from "@/lib/challenge/solo";
 import { listMyTeams } from "@/lib/challenge/teams";
 import { leagueTable } from "@/lib/league/data";
 import { leagueWeek } from "@/lib/league/week";
@@ -134,7 +134,7 @@ async function ChallengeHome() {
             icon={<Zap />}
             tone="gold"
             title="Speed round"
-            details={best ? `Best ${best.points} points · ${SPEED_ROUND_SECONDS} s` : `${SPEED_ROUND_SECONDS} seconds on the clock`}
+            details={best ? `Best ${best.points} points · ${runSeconds(best)} s` : `${SPEED_ROUND_LENGTHS.join(", ")} seconds on the clock`}
           />
         </ListGroup>
       </PageSection>

@@ -62,7 +62,10 @@ export function StandardPathView({
   header,
   progress,
   hint,
+  loading = false,
 }: {
+  /** The static fallback while the student's progress loads: neutral, no button. */
+  loading?: boolean;
   slug: string;
   lessons: LessonMeta[];
   header: React.ReactNode;
@@ -71,7 +74,7 @@ export function StandardPathView({
 }) {
   const passed = progress?.filter((l) => l.status === "passed").length ?? 0;
   const next = progress ? nextLesson(progress) : undefined;
-  const nextPosition = next?.position ?? (progress ? undefined : 1);
+  const nextPosition = loading ? undefined : (next?.position ?? (progress ? undefined : 1));
 
   return (
     <>
@@ -83,7 +86,7 @@ export function StandardPathView({
               Progress
             </span>
             <span className="text-muted-foreground tabular-nums">
-              {passed} of {lessons.length} lessons passed
+              {loading ? "Loading…" : `${passed} of ${lessons.length} lessons passed`}
             </span>
           </div>
           <Progress
@@ -91,7 +94,9 @@ export function StandardPathView({
             aria-labelledby="path-progress"
           />
         </div>
-        {nextPosition ? (
+        {loading ? (
+          <div aria-hidden className="mt-5 h-11 w-full animate-pulse rounded-lg bg-muted sm:w-48" />
+        ) : nextPosition ? (
           <Button asChild size="lg" className="mt-5 w-full sm:w-auto">
             <Link href={routes.lesson(slug, nextPosition)}>
               {nextPosition === 1 && next?.status !== "in_progress"
@@ -114,6 +119,7 @@ export function StandardPathView({
               lesson={lesson}
               status={progress?.[i]?.status}
               bestScore={progress?.[i]?.bestScore}
+              loading={loading}
             />
           ))}
         </ListGroup>

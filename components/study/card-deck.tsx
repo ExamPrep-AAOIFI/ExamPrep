@@ -120,16 +120,19 @@ export function CardDeck({
   const setMode = useCallback((m: ViewMode) => {
     if (m === "cards") {
       // Open the card the reader had scrolled to.
-      const sections = document.querySelectorAll<HTMLElement>("section[data-card]");
+      // Only the deck's own cards (they carry data-index); other parts of the
+      // page may also use data-card.
+      const sections = document.querySelectorAll<HTMLElement>("section[data-card][data-index]");
       let current = 0;
-      sections.forEach((s, i) => {
-        if (s.getBoundingClientRect().top <= 120) current = i;
+      sections.forEach((s) => {
+        const i = Number(s.dataset.index);
+        if (Number.isInteger(i) && s.getBoundingClientRect().top <= 120) current = i;
       });
-      setIndex(current);
+      setIndex(Math.max(0, Math.min(last, current)));
     }
     moved.current = true;
     saveView(m);
-  }, []);
+  }, [last]);
 
   // After a change of card or mode: start at the top of the card (or at the
   // heading a contents link pointed to) and move focus there for screen
@@ -206,12 +209,14 @@ export function CardDeck({
     anchor.current = n ? null : id;
     moved.current = true;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reads the URL once, after hydration
-    setIndex(Number(section.dataset.index));
+    setIndex(Number(section.dataset.index) || 0);
   }, []);
 
+  // Never point past the cards, whatever set the index.
+  const safeIndex = Math.max(0, Math.min(last, index));
   const value = useMemo<Deck>(
-    () => ({ cards, index, mode, overview, quiz, next, go, setMode }),
-    [cards, index, mode, overview, quiz, next, go, setMode],
+    () => ({ cards, index: safeIndex, mode, overview, quiz, next, go, setMode }),
+    [cards, safeIndex, mode, overview, quiz, next, go, setMode],
   );
 
   return <DeckContext value={value}>{children}</DeckContext>;

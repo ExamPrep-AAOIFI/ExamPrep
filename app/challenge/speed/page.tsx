@@ -9,7 +9,7 @@ import { Notice } from "@/components/learning/notice";
 import { IconTile } from "@/components/ui/list-row";
 import { PageShell } from "@/components/ui/page";
 import { getCurrentUser } from "@/lib/auth/profile";
-import { SPEED_POINTS_PER_CORRECT, SPEED_ROUND_SECONDS } from "@/lib/challenge/settings";
+import { SPEED_POINTS_PER_CORRECT, SPEED_ROUND_LENGTHS } from "@/lib/challenge/settings";
 import { bestSpeed, hasPassedLesson, NEED_A_PASSED_LESSON } from "@/lib/challenge/solo";
 import { createClient } from "@/lib/supabase/server";
 
@@ -20,7 +20,7 @@ export default function SpeedPage() {
     <PageShell width="narrow">
       <ChallengeHeader
         title="Speed round"
-        description={`Answer as many as you can in ${SPEED_ROUND_SECONDS} seconds. No second chances: each answer moves you on.`}
+        description="Answer as many as you can before the clock runs out. No second chances: each answer moves you on."
       />
       <Suspense fallback={<p className="mt-6 text-muted-foreground" role="status">Loading…</p>}>
         <Speed />
@@ -34,7 +34,8 @@ async function Speed() {
   if (!user) redirect("/login");
   const supabase = await createClient();
   if (!(await hasPassedLesson(supabase, user.id))) return <NeedLesson />;
-  const best = await bestSpeed(supabase, user.id);
+  const bests = await Promise.all(SPEED_ROUND_LENGTHS.map((s) => bestSpeed(supabase, user.id, s)));
+  const played = SPEED_ROUND_LENGTHS.map((s, i) => ({ s, best: bests[i] })).filter((b) => b.best);
   return (
     <section className="surface mt-6 p-4 md:p-5">
       <div className="flex items-start gap-3">
@@ -42,7 +43,12 @@ async function Speed() {
           <Zap />
         </IconTile>
         <div>
-          <h2 className="text-xl font-semibold">{best ? `Your best: ${best.points} points` : "Your first speed round"}</h2>
+          <h2 className="text-xl font-semibold">{played.length ? "Your best" : "Your first speed round"}</h2>
+          {played.length ? (
+            <p className="mt-0.5 font-medium text-heading tabular-nums">
+              {played.map((b) => `${b.best!.points} in ${b.s} s`).join(" · ")}
+            </p>
+          ) : null}
           <p className="mt-0.5 text-[0.9375rem] text-muted-foreground">
             {SPEED_POINTS_PER_CORRECT} {SPEED_POINTS_PER_CORRECT === 1 ? "point" : "points"} for each right answer, nothing off for a wrong one. The clock starts as soon as you tap Start.
           </p>

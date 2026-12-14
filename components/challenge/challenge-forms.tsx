@@ -21,7 +21,13 @@ import {
 import { StartQuizButton } from "@/components/learning/start-quiz-button";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { DEFAULT_LIVE_QUESTION_COUNT, LIVE_QUESTION_COUNTS, TEAM_NAME_LENGTH } from "@/lib/challenge/settings";
+import {
+  DEFAULT_LIVE_QUESTION_COUNT,
+  LIVE_QUESTION_COUNTS,
+  SPEED_ROUND_LENGTHS,
+  SPEED_ROUND_SECONDS,
+  TEAM_NAME_LENGTH,
+} from "@/lib/challenge/settings";
 import { cn } from "@/lib/utils";
 
 function FormError({ message }: { message?: string | null }) {
@@ -40,11 +46,15 @@ function FormDone({ message }: { message?: string | null }) {
   ) : null;
 }
 
-/** "Start" for the daily challenge or a speed round. */
+/** "Start" for the daily challenge or a speed round (with its length). */
 export function StartRunForm({ kind, label }: { kind: "daily" | "speed"; label: string }) {
-  const [state, action] = useActionState<FormState>(kind === "daily" ? startDaily : startSpeed, {});
+  const [state, action] = useActionState<FormState, FormData>(
+    kind === "daily" ? () => startDaily() : startSpeed,
+    {},
+  );
   return (
-    <form action={action} className="flex flex-col items-start gap-3">
+    <form action={action} className="flex flex-col items-start gap-4">
+      {kind === "speed" ? <LengthChooser /> : null}
       <StartQuizButton>
         <Play aria-hidden />
         {label}
@@ -68,6 +78,31 @@ function UsernameInput({ id, defaultValue, onChange }: { id: string; defaultValu
       onChange={onChange}
       className="h-11 sm:max-w-64"
     />
+  );
+}
+
+/** Speed round length: 60, 90 or 120 seconds (from settings). */
+function LengthChooser() {
+  return (
+    <fieldset>
+      <legend className="text-sm font-medium text-heading">Round length</legend>
+      <div className="mt-2 flex flex-wrap gap-2">
+        {SPEED_ROUND_LENGTHS.map((s) => (
+          <label key={s} className="cursor-pointer">
+            <input
+              type="radio"
+              name="seconds"
+              value={s}
+              defaultChecked={s === SPEED_ROUND_SECONDS}
+              className="peer sr-only"
+            />
+            <span className="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 text-[0.9375rem] font-medium transition-colors peer-checked:border-primary peer-checked:bg-secondary peer-checked:text-primary peer-focus-visible:ring-[3px] peer-focus-visible:ring-ring/40">
+              {s} seconds
+            </span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
   );
 }
 

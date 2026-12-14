@@ -13,12 +13,21 @@ export const DAILY_QUESTIONS = 5;
 export const DAILY_POINTS_PER_CORRECT = 10;
 
 // ---- Speed round ------------------------------------------------------------
-/** Length of a speed round. */
-export const SPEED_ROUND_SECONDS = 60;
+/** Speed round lengths the student chooses from, and the default. */
+export const SPEED_ROUND_LENGTHS = [60, 90, 120] as const;
+export type SpeedRoundLength = (typeof SPEED_ROUND_LENGTHS)[number];
+export const SPEED_ROUND_SECONDS: SpeedRoundLength = 60;
+export function isSpeedRoundLength(n: number): n is SpeedRoundLength {
+  return (SPEED_ROUND_LENGTHS as readonly number[]).includes(n);
+}
 /** Points per correct answer; a wrong answer costs nothing. */
 export const SPEED_POINTS_PER_CORRECT = 1;
-/** Questions drawn for one speed round (more than anyone can answer). */
-export const SPEED_POOL_SIZE = 60;
+/**
+ * Questions drawn for one speed round (more than anyone can answer in the
+ * longest round). The weekly league scores speed rounds per minute, so the
+ * longer rounds are not worth more there.
+ */
+export const SPEED_POOL_SIZE = 120;
 
 // ---- Live (duel and team) ---------------------------------------------------
 /** Question counts to choose from, and the default. */
