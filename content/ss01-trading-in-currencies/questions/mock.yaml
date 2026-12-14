@@ -1,0 +1,294 @@
+standard: SS01
+status: in_review
+# Mock exam bank for SS 1 (Practice → Mock exam), written in the style of the
+# real CPSS exam: 4-option multiple choice (A-D) and true/false, one mark each.
+# Our own words throughout; never copied from AAOIFI or any question bank.
+# `lesson` says which lesson each question tests; `section` keys come from that
+# lesson's question file. Questions whose options refer to each other keep
+# their order (shuffle_options: false).
+
+questions:
+  - id: SS01-MOCK-Q01
+    lesson: 1
+    type: mcq
+    difficulty: easy
+    clause: "2/1/1, 2/1/3, 2/1/4"
+    section: condition-1
+    shuffle_options: false
+    prompt: "In an exchange of USD for RM, which of the following must be met for the exchange to be valid?"
+    options:
+      - text: "Each party takes possession of its countervalue before the parties separate."
+        correct: false
+        why: "This is a condition, but it is not the only one listed here."
+      - text: "The contract contains no option clause and no deferment of either countervalue."
+        correct: false
+        why: "This is a condition, but it is not the only one listed here."
+      - text: "The dealing is not aimed at monopoly or at harming individuals or society."
+        correct: false
+        why: "This is a condition, but it is not the only one listed here."
+      - text: "All of the above are true."
+        correct: true
+        why: "The conditions in clause 2/1 are cumulative: possession before parting, no option or deferment, and no monopoly or harm."
+    explanation: "SS 1, clause 2/1 sets cumulative conditions for trading in currencies, including possession before parting (2/1/1), no option or deferment (2/1/3) and no monopoly or harm (2/1/4). Equality is required only when both countervalues are in the same currency (2/1/2)."
+
+  - id: SS01-MOCK-Q02
+    lesson: 1
+    type: mcq
+    difficulty: medium
+    clause: "Section 1 (Scope)"
+    section: scope-not-covered
+    prompt: "Which of the following falls outside the scope of SS 1?"
+    options:
+      - text: "Discounting of bills of exchange."
+        correct: true
+        why: "Section 1 expressly excludes the discounting of bills of exchange."
+      - text: "Bilateral promises to buy and sell currencies."
+        correct: false
+        why: "Promises are within the scope of SS 1 and are ruled on in clause 2/9."
+      - text: "Hedging against the risk of currency fluctuations."
+        correct: false
+        why: "Hedging is within the scope of SS 1 (clauses 2/3 and 2/4)."
+      - text: "Remittances in a currency different from the one paid by the customer."
+        correct: false
+        why: "Remittances are covered by clause 2/11."
+    explanation: "Section 1 (Scope) lists what SS 1 covers and what it excludes. The discounting of bills of exchange, the effect of goldsmithery on the sale of gold and silver, and transfers of debt with no currency exchange are excluded."
+
+  - id: SS01-MOCK-Q03
+    lesson: 2
+    type: mcq
+    difficulty: medium
+    clause: "2/5"
+    section: instalments
+    prompt: "An IFI sold a car by Murabahah for instalments payable in USD. On a due date, the customer asks to pay that instalment in RM. The IFI may:"
+    options:
+      - text: "Accept RM at the spot rate on the day of payment, provided the payment is settled immediately."
+        correct: true
+        why: "Clause 2/5 allows payment in another currency at the spot rate on the day of payment, with nothing left owing between the parties."
+      - text: "Accept RM at the exchange rate fixed in the Murabahah contract."
+        correct: false
+        why: "A rate fixed in advance for a future payment amounts to a forward exchange."
+      - text: "Accept RM at any rate the IFI chooses, since the customer asked for the change."
+        correct: false
+        why: "The rate must be the spot rate on the day of payment, not a rate chosen by one party."
+      - text: "Refuse, because a debt may only be paid in the currency in which it was incurred."
+        correct: false
+        why: "Payment in another currency is permitted by agreement at the time of payment."
+    explanation: "SS 1, clause 2/5: the parties may agree, at the time of payment, that an instalment is paid in another currency at the spot rate on that day, settled on the spot."
+
+  - id: SS01-MOCK-Q04
+    lesson: 2
+    type: mcq
+    difficulty: hard
+    clause: "2/3, 2/4/1, 2/4/2"
+    section: method-a
+    shuffle_options: false
+    prompt: "Which of the following are permissible ways for an IFI to protect itself against currency risk under SS 1? (a) Back-to-back interest-free loans in two different currencies, with no contractual link between them. (b) Selling goods on credit or by Murabahah in the currency of an amount the IFI owes. (c) A forward contract to buy the currency later at today's rate."
+    options:
+      - text: "(a) only."
+        correct: false
+        why: "Method (b) is also permitted (clause 2/4/2)."
+      - text: "(a) and (b)."
+        correct: true
+        why: "Both are permitted hedging methods (clauses 2/4/1 and 2/4/2); the forward in (c) is prohibited even for hedging (clause 2/3)."
+      - text: "(b) and (c)."
+        correct: false
+        why: "A forward contract is prohibited even when its purpose is hedging."
+      - text: "All of the above are true."
+        correct: false
+        why: "Method (c) is a forward, which clause 2/3 prohibits."
+    explanation: "SS 1 prohibits forward currency dealing even for hedging (2/3), but permits back-to-back interest-free loans with no extra benefit and no contractual link (2/4/1), and selling goods on credit or by Murabahah in the currency owed (2/4/2)."
+
+  - id: SS01-MOCK-Q05
+    lesson: 3
+    type: mcq
+    difficulty: medium
+    clause: "2/6/5 (b)"
+    section: form-b
+    prompt: "Receiving a cheque is deemed constructive possession of the currency when:"
+    options:
+      - text: "The amount is available in the drawer's account in the cheque's currency and is blocked for its payment."
+        correct: true
+        why: "Clause 2/6/5 (b) requires both conditions: available funds in the cheque's currency, blocked for the cheque."
+      - text: "The cheque is crossed for payment into an account only."
+        correct: false
+        why: "Crossing a cheque does not make the funds available and blocked."
+      - text: "The cheque is dated no more than 30 days ahead."
+        correct: false
+        why: "A dated-ahead cheque is not possession at all; the funds must be available now."
+      - text: "The drawer has an overdraft facility with his bank."
+        correct: false
+        why: "Credit facilities are not funds available and blocked in the cheque's currency."
+    explanation: "SS 1, clause 2/6/5 (b): a cheque counts as constructive possession if the amount is available in the drawer's account in the currency of the cheque and the institution has blocked it for the cheque's payment."
+
+  - id: SS01-MOCK-Q06
+    lesson: 3
+    type: mcq
+    difficulty: hard
+    clause: "2/6/2"
+    section: partial
+    prompt: "An IFI agreed to sell a customer USD 2,000 for RM 9,200 (USD 1 = RM 4.60) and received the RM in full. Its counter could hand over only USD 1,500 before the customer left. As the IFI's Shari'ah adviser, your ruling is:"
+    options:
+      - text: "The whole exchange is void, including the USD 1,500 delivered."
+        correct: false
+        why: "Partial possession does not cancel the part actually received."
+      - text: "The exchange is valid for USD 1,500 against RM 6,900; the rest is invalid and RM 2,300 must be returned."
+        correct: true
+        why: "1,500 × 4.60 = 6,900; the exchange stands only for what was received, and the remaining RM goes back to the customer."
+      - text: "The exchange is valid in full, and the remaining USD 500 may be delivered the next day."
+        correct: false
+        why: "Deferring part of a countervalue is not permitted; that part of the exchange is invalid."
+      - text: "The exchange is valid in full if the customer agrees in writing to collect the balance later."
+        correct: false
+        why: "Consent does not cure a deferment in a currency exchange."
+    explanation: "SS 1, clause 2/6/2: where only part of a countervalue is received, the exchange is valid for that part only; the remainder is invalid."
+
+  - id: SS01-MOCK-Q07
+    lesson: 4
+    type: mcq
+    difficulty: medium
+    clause: "2/8/1"
+    section: distance
+    prompt: "A bank in Kuala Lumpur and a customer in Penang agree a currency exchange during a live video call. The ruling on this contract is:"
+    options:
+      - text: "It is valid and has the same effect as a face-to-face contract, provided possession is completed as required."
+        correct: true
+        why: "Clause 2/8/1 gives contracts by modern means of communication the same effect as face-to-face contracts."
+      - text: "It is invalid, because the parties are not in one place."
+        correct: false
+        why: "Distance between the parties does not invalidate the contract."
+      - text: "It is valid only after a written contract is signed by both parties."
+        correct: false
+        why: "Writing is not a condition of validity."
+      - text: "It is valid only if both parties appoint agents in the same city."
+        correct: false
+        why: "No agents are needed; the parties may contract directly by modern means."
+    explanation: "SS 1, clause 2/8/1: exchanges concluded by telephone, live video or other modern means have the same legal effect as face-to-face contracts. The session is the call itself, and the possession rules still apply."
+
+  - id: SS01-MOCK-Q08
+    lesson: 5
+    type: mcq
+    difficulty: medium
+    clause: "2/9/1"
+    section: promises
+    shuffle_options: false
+    prompt: "In trading in currencies, a promise that is binding is permissible when it is:"
+    options:
+      - text: "Given by one party only."
+        correct: true
+        why: "A binding unilateral promise is permitted; the exchange itself is then concluded on the spot."
+      - text: "Given by both parties to each other."
+        correct: false
+        why: "A binding bilateral promise (muwā'adah) is prohibited, as it works like a forward contract."
+      - text: "Given by both parties, when the purpose is hedging."
+        correct: false
+        why: "The purpose does not change the ruling on a binding bilateral promise."
+      - text: "None of the above."
+        correct: false
+        why: "A binding promise from one party only is permitted."
+    explanation: "SS 1, clause 2/9/1: a binding bilateral promise to buy and sell currencies is prohibited; a promise from one party only is permissible even if binding."
+
+  - id: SS01-MOCK-Q09
+    lesson: 5
+    type: mcq
+    difficulty: hard
+    clause: "2/9/3"
+    section: guarantees
+    prompt: "Which of the following guarantees against currency risk in a Musharakah is permissible?"
+    options:
+      - text: "A guarantee given by one partner to the other partners."
+        correct: false
+        why: "A partner may not guarantee another partner against currency risk."
+      - text: "A guarantee given by the managing partner as a condition of the partnership."
+        correct: false
+        why: "The managing partner is still a partner; the guarantee is prohibited."
+      - text: "A voluntary guarantee by an independent third party that is not stated in the Musharakah contract."
+        correct: true
+        why: "Clause 2/9/3 permits a third party's voluntary guarantee, provided it is not stated in the contract."
+      - text: "A guarantee by an independent third party written into the Musharakah contract."
+        correct: false
+        why: "The third-party guarantee must not be stated in the contract."
+    explanation: "SS 1, clause 2/9/3: partners in a Musharakah or Mudarabah may not guarantee each other against currency risk. An independent third party may volunteer such a guarantee, provided it is not stated in the contract."
+
+  - id: SS01-MOCK-Q10
+    lesson: 6
+    type: mcq
+    difficulty: medium
+    clause: "2/11"
+    section: remittance
+    prompt: "A remittance in a currency different from the one paid by the customer consists of:"
+    options:
+      - text: "A currency exchange completed by actual or constructive possession, evidenced by a bank draft, followed by a transfer."
+        correct: true
+        why: "This is how clause 2/11 describes the transaction; the exchange is completed first."
+      - text: "A loan from the customer to the bank, followed by a transfer."
+        correct: false
+        why: "No loan is involved."
+      - text: "A forward exchange followed by a spot transfer."
+        correct: false
+        why: "The exchange must be on the spot, not deferred."
+      - text: "A transfer of debt (hawalah) only, with no exchange."
+        correct: false
+        why: "Different currencies are involved, so there is an exchange."
+    explanation: "SS 1, clause 2/11: a remittance in another currency combines a currency exchange, completed by possession evidenced by a draft, and the transfer of the amount bought. The institution may charge a fee for the transfer."
+
+  - id: SS01-MOCK-Q11
+    lesson: 6
+    type: mcq
+    difficulty: medium
+    clause: "2/12/2"
+    section: conditional-loan
+    prompt: "Which of the following is NOT permissible for an IFI?"
+    options:
+      - text: "Lending a customer money on condition that he trades currencies through the IFI."
+        correct: true
+        why: "A loan conditional on trading with the lender is prohibited (clause 2/12/2)."
+      - text: "Charging a fee for a remittance in another currency."
+        correct: false
+        why: "A fee for the transfer is permitted (clause 2/11)."
+      - text: "Setting off USD and RM debts owed between it and a customer at an agreed rate."
+        correct: false
+        why: "Set-off of debts in different currencies is permitted (clause 2/10/1)."
+      - text: "Accepting RM for a USD debt at the spot rate on the day of settlement."
+        correct: false
+        why: "Settling a debt in another currency at the day's spot rate is permitted (clause 2/10/2)."
+    explanation: "SS 1, clause 2/12/2: an institution may not make a loan conditional on the borrower trading currencies through it. Without such a condition there is no prohibition."
+
+  - id: SS01-MOCK-Q12
+    lesson: 1
+    type: true_false
+    difficulty: easy
+    clause: "2/1/2"
+    section: condition-2
+    prompt: "Exchanging RM 50 in notes for RM 49 in coins is permissible if both parties agree to it."
+    answer: false
+    explanation: "When both countervalues are the same currency, the amounts must be equal (SS 1, clause 2/1/2). Consent does not make an unequal same-currency exchange permissible."
+
+  - id: SS01-MOCK-Q13
+    lesson: 2
+    type: true_false
+    difficulty: medium
+    clause: "2/3"
+    section: forward-for-hedging
+    prompt: "A forward currency contract is permissible if its only purpose is to hedge against exchange rate risk."
+    answer: false
+    explanation: "SS 1, clause 2/3 prohibits forward currency dealing even when the aim is hedging. Permitted alternatives are set out in clause 2/4."
+
+  - id: SS01-MOCK-Q14
+    lesson: 3
+    type: true_false
+    difficulty: hard
+    clause: "2/6/5 (a)"
+    section: transfer-delay
+    prompt: "In reviewing a currency exchange settled by bank transfer, the Shari'ah reviewer should accept a delay in completing the transfer that is in line with normal market practice, provided the payee does not dispose of the currency before the transfer takes effect."
+    answer: true
+    explanation: "SS 1, clause 2/6/5 (a) tolerates the customary delay in completing a transfer, but the payee may not dispose of the currency during the transfer period."
+
+  - id: SS01-MOCK-Q15
+    lesson: 6
+    type: true_false
+    difficulty: medium
+    clause: "2/10/1"
+    section: case-1
+    prompt: "Two parties who owe each other debts in different currencies may set them off against each other, wholly or partially, at an agreed exchange rate."
+    answer: true
+    explanation: "SS 1, clause 2/10/1 permits set-off of debts in different currencies at an agreed rate, extinguishing them wholly or partially."
