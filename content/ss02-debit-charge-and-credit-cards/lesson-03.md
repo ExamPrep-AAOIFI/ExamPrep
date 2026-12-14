@@ -4,7 +4,7 @@ standard: SS02
 order: 3
 title: Shari'ah rulings on the three cards
 covers: ["3", "3/1", "3/2", "3/2/1", "3/2/2", "3/2/3", "3/3", "Appendix B"]
-status: draft
+status: published
 estimated_minutes: 20
 goals:
   - State when an Institution may issue a debit card

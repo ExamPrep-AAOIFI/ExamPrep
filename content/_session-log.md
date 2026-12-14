@@ -23,17 +23,48 @@ Appendix B pp.80–82. No Appendix C. No Arabic title in the PDF.
 
 ### Progress
 
-- [ ] Lesson 1 – [ ] Lesson 2 – [ ] Lesson 3 – [ ] Lesson 4
+- [x] Lesson 1 – [x] Lesson 2 – [x] Lesson 3 – [x] Lesson 4 (25 quiz questions each; 20 mock, 2 per paper)
+- [x] key-points, terms (12 new; SS02 added to SS 1's qard, mudarabah, qabd-hukmi), standard.yaml + contents (42 entries), REVIEW.md
+- [x] statuses set to published; local lint and build
+- [ ] PR, preview build, merge, production check
+
+### Check log
+
+- Lesson 1: pass 1 ✓; pass 2 ✓ (fixed 4: an "invalid" box that clashed with 4/5/1 became a neutral example; the 2/1/3 "Why?" no longer assumes one reading; a diagram caption made precise; the SS 1 link reworded); pass 3 ✓ (fixed 2 difficulty labels).
+- Lesson 2: pass 1 ✓ (2/2/1 "means of repayment" left out, logged); pass 2 ✓ (fixed 1: the "Why?" for non-revolving credit now follows App. B item 2); pass 3 ✓ (fixed 1 option "why" that relied on the 2/3/4 mapping; 2 difficulty labels).
+- Lesson 3: pass 1 ✓; pass 2 ✓ (fixed 2: riba definition narrowed to this context; "authentic Hadith" → "clear and definite Hadith", closer to App. B); pass 3 ✓ (fixed 1 "why" that cited a later lesson; 2 difficulty labels).
+- Lesson 4: pass 1 ✓; pass 2 ✓ (fixed 4: 4/1/2 example and case no longer say who grants the credit; 4/4 "Why?" no longer says SS 1 covers gold; 4/5/2 "Why?" softened); pass 3 ✓ (4 difficulty labels).
+- Contents vs clause map: every clause from the Preface to Appendix B item 9 has an entry pointing to the right card (validator: 0 problems).
+- Modal-word sweep (always/never/only/must not): fixed 1 ("issued only to a customer with funds" → "issued to a customer with funds").
+
+## SS 3: Procrastinating Debtor
+
+Folder `content/ss03-procrastinating-debtor/`, branch `content/ss03-procrastinating-debtor`.
+
+PDF pages (book numbering): Preface p.87; Statement pp.88–90 (Scope 88; 2/1 88–89;
+2/2 89; 2/3 89; 2/4 90; 2/5 90; 2/6 90; 3 Date 90); Adoption p.91; Appendix A pp.92–93
+(revised: Review Committee Nov 2011, Board meeting No. 38, June 2014); Appendix B
+pp.94–100; Appendix C (Definitions) p.101. No Arabic title in the PDF.
+
+### Clause map (every clause once, AAOIFI order)
+
+| Lesson | Clauses | Planned card headings |
+| --- | --- | --- |
+| 1 Who the standard covers | Preface, Section 1, App. C, 2/1/1, Section 3, Adoption, App. A | Purpose of the standard; Scope: who the standard covers; Scope: who it does not cover; Three key definitions; Default by a debtor who can pay is prohibited; When and how the standard was issued; In practice; Summary table and Shari'ah basis |
+| 2 No compensation for late payment | 2/1/2, 2/1/3, 2/1/4 | No compensation clause for late payment; Opportunity loss and currency loss; No court claim for compensation; Recovery expenses; In practice; Summary table and Shari'ah basis |
+| 3 Securing and recovering the debt | 2/1/5, 2/1/6, 2/1/7, 2/1/8 | Selling the mortgaged asset; All instalments falling due; Taking back a sold asset after bankruptcy; An undertaking to give to charity; In practice; Summary table and Shari'ah basis |
+| 4 Guarantors, contractors and non-material penalties | 2/2 (a), 2/2 (b), 2/3, 2/4 | Claiming from the debtor or the guarantor; Guarantors in default; Penalty clauses for contractors; Blacklists and warnings; In practice; Summary table and Shari'ah basis |
+| 5 General rulings and establishing default | 2/5/1, 2/5/2, 2/5/3, 2/6 | Monitoring a defaulting debtor; Accepting an extra payment; Recovering from the debtor's accounts; When default is established; In practice; Summary table and Shari'ah basis |
+
+### Progress
+
+- [ ] Lesson 1 – [ ] Lesson 2 – [ ] Lesson 3 – [ ] Lesson 4 – [ ] Lesson 5
 - [ ] key-points, terms, standard.yaml + contents, REVIEW.md
 - [ ] PR, preview build, publish, merge
 
 ### Check log
 
 (filled in as each pass is done)
-
-## SS 3: Procrastinating Debtor
-
-Not started. Map to be added before writing.
 
 ## Open questions for the owner
 

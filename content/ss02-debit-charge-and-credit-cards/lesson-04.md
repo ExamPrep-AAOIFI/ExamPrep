@@ -4,7 +4,7 @@ standard: SS02
 order: 4
 title: General provisions on fees, cash, gold and privileges
 covers: ["4", "4/1", "4/1/1", "4/1/2", "4/2", "4/3", "4/4", "4/5", "4/5/1", "4/5/2", "4/6", "4/6/1", "4/6/2", "Appendix B"]
-status: draft
+status: published
 estimated_minutes: 22
 goals:
   - Explain when an Institution may join international card organisations and pay their fees

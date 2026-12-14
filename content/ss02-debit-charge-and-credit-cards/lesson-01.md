@@ -4,7 +4,7 @@ standard: SS02
 order: 1
 title: Introduction and the debit card
 covers: ["Preface", "Section 1 (Scope)", "Section 2", "2/1", "2/1/1", "2/1/2", "2/1/3", "2/1/4", "2/1/5", "Section 5 (Date of issuance)", "Adoption", "Appendix A"]
-status: draft
+status: published
 estimated_minutes: 18
 goals:
   - Explain the purpose of SS 2 and the three cards it covers
@@ -16,7 +16,7 @@ goals:
 <!-- card: overview -->
 
 > [!exam] Exam focus
-> Expect questions on: the **three cards** SS 2 covers; the features of the **debit card** in clause 2/1: it is issued only to a customer **with funds**, it is limited to the **available balance**, the account is **debited at once** and **no credit** is given; when the cardholder may pay a **charge**; the **issuing fee**; and the **commission** some issuers charge the merchant.
+> Expect questions on: the **three cards** SS 2 covers; the features of the **debit card** in clause 2/1: it is issued to a customer **with funds**, it is limited to the **available balance**, the account is **debited at once** and **no credit** is given; when the cardholder may pay a **charge**; the **issuing fee**; and the **commission** some issuers charge the merchant.
 
 > [!link] Where this lesson fits
 > SS 2 first **describes** the three cards (Lessons 1 and 2), then gives the **Shari'ah rulings** on each card (Lesson 3), then **general provisions** on fees, cash, gold and currency, and privileges (Lesson 4). This lesson covers the debit card, the simplest of the three.
