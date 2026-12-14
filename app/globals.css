@@ -25,6 +25,8 @@
   --radius: 0.875rem; /* 14px cards */
   --shadow-soft:
     0 1px 2px oklch(0.33 0.05 170 / 0.04), 0 2px 10px -4px oklch(0.33 0.05 170 / 0.07);
+  /* Floating things (the bottom menu): a deeper, softer shadow. */
+  --shadow-lift: 0 2px 6px oklch(0.33 0.05 170 / 0.06), 0 12px 32px -8px oklch(0.33 0.05 170 / 0.2);
 
   /* Surfaces: ivory, deep green text */
   --background: oklch(0.959 0.014 84.6); /* Ivory #F6F1E7 */
@@ -94,6 +96,7 @@
 .theme-white {
   --shadow-soft:
     0 1px 2px oklch(0.33 0.05 170 / 0.05), 0 2px 10px -4px oklch(0.33 0.05 170 / 0.08);
+  --shadow-lift: 0 2px 6px oklch(0.33 0.05 170 / 0.07), 0 12px 32px -8px oklch(0.33 0.05 170 / 0.22);
 
   --background: oklch(1 0 0); /* #FFFFFF */
   --card: oklch(1 0 0);
@@ -123,6 +126,7 @@
 .dark {
   /* Palette: public/brand/BRAND.md (dark mode) */
   --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.25), 0 4px 14px -6px oklch(0 0 0 / 0.35);
+  --shadow-lift: 0 2px 6px oklch(0 0 0 / 0.3), 0 14px 36px -8px oklch(0 0 0 / 0.6);
 
   /* Deep green-black, ivory text */
   --background: oklch(0.242 0.027 170.8); /* #12241E */
@@ -180,6 +184,7 @@
  */
 .theme-night {
   --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.35), 0 8px 24px -10px oklch(0 0 0 / 0.55);
+  --shadow-lift: 0 2px 6px oklch(0 0 0 / 0.4), 0 14px 36px -8px oklch(0 0 0 / 0.7);
 
   --background: oklch(0.19 0.012 60); /* warm brown-black */
   --foreground: oklch(0.92 0.025 85); /* cream */
@@ -431,6 +436,7 @@ html.dark[data-accent="eid"] {
   --radius-hero: 1.75rem;
 
   --shadow-soft: var(--shadow-soft);
+  --shadow-lift: var(--shadow-lift);
 
   /* Theme preview swatches (Appearance settings): fixed in every theme. */
   --color-swatch-ivory: #f6f1e7;
@@ -666,19 +672,24 @@ html[data-text-size="xl"] {
 }
 
 /*
- * Bottom bars. The main nav (phones and tablets) marks itself with
- * data-bottom-nav: <body> gets matching padding so nothing hides behind it.
+ * Bottom bars. The main nav (phones and tablets: a floating pill) marks
+ * itself with data-bottom-nav: <body> gets padding for the pill, the gap
+ * under it and a little room above, so nothing hides behind it.
  * Any other bar fixed or stuck to the bottom marks itself with
  * data-bottom-bar. --bottom-bar-height is how far notices (the "new
  * version" bar) must sit above the bottom edge.
  */
 :root {
-  --bottom-nav-bar: 4.5rem; /* main nav, without the iPhone home-bar inset */
+  --bottom-nav-bar: 4.5rem; /* other bottom bars, without the iPhone home-bar inset */
+  /* The floating menu: the pill, and the gap under it (at least the
+     iPhone home bar). */
+  --bottom-nav-pill: 4.25rem;
+  --bottom-nav-gap: max(0.75rem, calc(env(safe-area-inset-bottom) - 0.25rem));
   --bottom-bar-height: 0px;
 }
 @media (max-width: 63.999rem) {
   :root:has([data-bottom-nav]) {
-    --bottom-bar-height: calc(var(--bottom-nav-bar) + env(safe-area-inset-bottom));
+    --bottom-bar-height: calc(var(--bottom-nav-pill) + var(--bottom-nav-gap) + 0.75rem);
   }
   :root:has([data-bottom-nav]) body {
     padding-bottom: var(--bottom-bar-height);
@@ -702,6 +713,6 @@ html.mode-cpss [data-site-header] {
   background-color: color-mix(in oklch, var(--primary) 7%, var(--background));
   border-bottom-color: color-mix(in oklch, var(--gold) 70%, transparent);
 }
-html.mode-cpss [data-bottom-nav] {
-  border-top-color: color-mix(in oklch, var(--gold) 55%, transparent);
+html.mode-cpss [data-bottom-nav-pill] {
+  border-color: color-mix(in oklch, var(--gold) 55%, transparent);
 }

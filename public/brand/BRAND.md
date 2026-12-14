@@ -49,6 +49,9 @@ lesson, quiz or exam pages).
 - Page titles: a small tracked capital eyebrow, then a large, light Fraunces
   title.
 - Segmented controls: a rounded track with the chosen option raised.
+- The main menu floats: a glass pill above the bottom edge on phones and
+  tablets (the current section in a filled circle, small labels under the
+  icons), and a glass pill in the header on laptops.
 - List rows: 44px icon tiles with rounded corners, rows at least 64px tall.
 
 ### Accents
