@@ -6,7 +6,9 @@ export const PUSH_SWITCHES = [
   { key: "teamInvites", column: "push_team_invites", label: "Team invites", detail: "Someone invites you to their team", defaultOn: true },
   { key: "results", column: "push_results", label: "Results ready", detail: "A duel or team challenge you played has finished", defaultOn: true },
   { key: "dailyReady", column: "push_daily_ready", label: "Daily challenge ready", detail: "Each day when the new daily challenge opens", defaultOn: false },
-  { key: "streakReminder", column: "push_streak_reminder", label: "Evening streak reminder", detail: "When you haven't reached your daily goal yet", defaultOn: false },
+  { key: "streakReminder", column: "push_streak_reminder", label: "Study time reminder", detail: "At your study time, if you haven't reached today's goal yet", defaultOn: false },
+  { key: "partner", column: "push_partner", label: "Study partner", detail: "Partner requests and nudges", defaultOn: true },
+  { key: "weeklyRecap", column: "push_weekly_recap", label: "Weekly recap", detail: "Every Monday: your week at a glance", defaultOn: true },
   { key: "examReminders", column: "push_exam_reminders", label: "CPSS reminders", detail: "Registration closing soon for your exam window", defaultOn: true },
 ] as const;
 
@@ -29,6 +31,10 @@ export const PUSH_TYPE_SWITCH: Record<string, PushSwitchKey> = {
   daily_ready: "dailyReady",
   streak_reminder: "streakReminder",
   exam_reminder: "examReminders",
+  partner_request: "partner",
+  partner_accepted: "partner",
+  partner_nudge: "partner",
+  weekly_recap: "weeklyRecap",
 };
 
 /** Notifications older than this when they are delivered are not pushed (only shown in the bell). */
@@ -41,6 +47,8 @@ export const PUSH_TTL_SECONDS: Record<PushSwitchKey, number> = {
   dailyReady: 6 * 3600,
   streakReminder: 3 * 3600,
   examReminders: 24 * 3600,
+  partner: 12 * 3600,
+  weeklyRecap: 24 * 3600,
 };
 /** At most this many notifications per delivery run. */
 export const PUSH_BATCH = 200;
@@ -49,3 +57,11 @@ export const PUSH_MAX_DEVICES = 10;
 
 /** The evening reminder's cron hour is in vercel.json; it is sent to everyone whose day is not done. */
 export const REMINDER_TIME_LABEL = "8 pm Malaysia time";
+
+/**
+ * Study time reminders: the local hour for each study time (Profile → Goal),
+ * and the hour used when none is set. Vercel Hobby runs each cron job within
+ * its hour, so a reminder arrives some time during that hour.
+ */
+export const STUDY_TIME_HOURS = { fajr: 6, morning: 8, lunch: 13, evening: 18, night: 21 } as const;
+export const DEFAULT_REMINDER_HOUR = 20;

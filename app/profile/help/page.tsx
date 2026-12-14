@@ -61,11 +61,11 @@ const FAQ: { group: string; items: { q: string; a: React.ReactNode }[] }[] = [
     items: [
       {
         q: "What counts towards my daily goal?",
-        a: "Time on lessons, quizzes and practice while the page is open on your screen. A day counts towards your streak once you reach that day's goal.",
+        a: "Time on lessons, quizzes and practice while the page is open on your screen. Any study keeps your streak going, even a minute or two. Your daily goal is a separate target you can aim for.",
       },
       {
         q: "What is a streak freeze?",
-        a: "You earn one for every 7 days in a row that meet your goal, and can hold 2. If you miss a day, a freeze is used automatically and your streak carries on. See them under Progress.",
+        a: "You earn one for every 7 days in a row that you study, and can hold 2. If you miss a day, a freeze is used automatically and your streak carries on. See them under Progress.",
       },
       {
         q: "Which time zone is used?",

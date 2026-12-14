@@ -1,30 +1,31 @@
 import {
+  Award,
+  BellRing,
   Bookmark,
   CalendarCheck,
   CircleHelp,
+  Compass,
+  FileText,
   Flag,
+  HeartHandshake,
   Info,
+  Languages,
   Lightbulb,
   LogOut,
   Mail,
+  Medal,
   Megaphone,
   MessagesSquare,
   Palette,
+  Settings,
+  Shield,
   ShieldCheck,
   Target,
   Timer,
-  UserCog,
-  FileText,
-  BellRing,
   Trophy,
-  Award,
-  Medal,
-  Shield,
+  UserCog,
   UserRound,
   UsersRound,
-  Languages,
-  Settings,
-  Compass,
 } from "lucide-react";
 import { BADGES } from "@/lib/badges/settings";
 import { LOCALE_INFO, t, tn } from "@/lib/i18n";
@@ -189,6 +190,12 @@ export async function ProfileView({ group }: { group?: ProfileGroup }) {
             ]
               .filter(Boolean)
               .join(" · ")}
+          />
+          <ListRow
+            href={profileRoutes.partner}
+            icon={<HeartHandshake />}
+            title={t("profile.rows.partner")}
+            details="One friend who sees your week and nudges you"
           />
           {user.username ? (
             <ListRow

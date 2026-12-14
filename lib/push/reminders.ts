@@ -8,9 +8,11 @@ import { saveWinners } from "@/lib/league/data";
 import { leagueWeek } from "@/lib/league/week";
 import { REGISTRATION_REMINDER_DAYS } from "@/lib/plan/settings";
 import { planRoutes } from "@/lib/plan/routes";
-import { daysBetween, todayIn } from "@/lib/profile/dates";
+import { addDays, daysBetween, todayIn } from "@/lib/profile/dates";
+import { RECAP_PATH } from "@/lib/recap/settings";
 
 import { deliverPush } from "./deliver";
+import { DEFAULT_REMINDER_HOUR, STUDY_TIME_HOURS } from "./settings";
 
 type Db = SupabaseClient;
 
@@ -21,11 +23,11 @@ async function audience(db: Db, column: string) {
   if (ids.length === 0) return [];
   const { data } = await db
     .from("profiles")
-    .select("id, time_zone, daily_goal_minutes")
+    .select("id, time_zone, daily_goal_minutes, study_time")
     .in("id", ids)
     .eq(column, true)
     .is("suspended_at", null);
-  return (data ?? []) as { id: string; time_zone: string | null; daily_goal_minutes: number | null }[];
+  return (data ?? []) as { id: string; time_zone: string | null; daily_goal_minutes: number | null; study_time: string | null }[];
 }
 
 async function remind(db: Db, userId: string, type: string, title: string, body: string, link: string) {
@@ -40,10 +42,15 @@ async function remind(db: Db, userId: string, type: string, title: string, body:
  */
 export async function runDailyReady(db: Db): Promise<{ reminded: number; registration: number }> {
   await saveWinners(db, leagueWeek(Date.now(), 1));
-  const registration = await runRegistrationReminders(db).catch((error) => {
-    console.error("[reminders] registration failed", { error });
-    return 0;
-  });
+  const registration =
+    (await runRegistrationReminders(db).catch((error) => {
+      console.error("[reminders] registration failed", { error });
+      return 0;
+    })) +
+    (await runWeeklyRecap(db).catch((error) => {
+      console.error("[reminders] weekly recap failed", { error });
+      return 0;
+    }));
   const people = await audience(db, "push_daily_ready");
   if (people.length === 0) {
     if (registration > 0) await deliverPush(db);
@@ -105,11 +112,29 @@ export async function runRegistrationReminders(db: Db, now = new Date()): Promis
   return added;
 }
 
-/** Runs in the evening (vercel.json): reminds students whose daily goal isn't met yet. */
-export async function runStreakReminder(db: Db): Promise<{ reminded: number }> {
-  const people = await audience(db, "push_streak_reminder");
+/** The local hour (0–23) in a time zone, or null for an unknown zone. */
+function localHour(zone: string | null, now: Date): number | null {
+  try {
+    const h = new Intl.DateTimeFormat("en-GB", { hour: "numeric", hourCycle: "h23", timeZone: zone ?? CHALLENGE_TIME_ZONE }).format(now);
+    return Number(h) % 24;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Runs once in every hour (vercel.json has one daily job per UTC hour): at
+ * each student's study time (STUDY_TIME_HOURS, in their own time zone)
+ * reminds those who switched it on and haven't reached today's goal.
+ */
+export async function runStudyReminder(db: Db, now = new Date()): Promise<{ reminded: number }> {
+  const people = (await audience(db, "push_streak_reminder")).filter((p) => {
+    const hour = localHour(p.time_zone, now);
+    const target = STUDY_TIME_HOURS[p.study_time as keyof typeof STUDY_TIME_HOURS] ?? DEFAULT_REMINDER_HOUR;
+    return hour === target;
+  });
   if (people.length === 0) return { reminded: 0 };
-  const days = new Map(people.map((p) => [p.id, todayIn(p.time_zone)]));
+  const days = new Map(people.map((p) => [p.id, todayIn(p.time_zone, now)]));
   const { data: activity } = await db
     .from("daily_activity")
     .select("user_id, day, minutes")
@@ -125,9 +150,41 @@ export async function runStreakReminder(db: Db): Promise<{ reminded: number }> {
     const done = minutes.get(p.id) ?? 0;
     if (done >= goal) continue;
     const left = goal - done;
-    await remind(db, p.id, "streak_reminder", "Keep your streak going", `${left} more minute${left === 1 ? "" : "s"} to reach today's goal.`, "/");
+    const [title, body] =
+      done === 0
+        ? ["It's your study time", `A few minutes keeps your streak going. Today's goal: ${goal} minutes.`]
+        : ["Nearly there", `${left} more minute${left === 1 ? "" : "s"} to reach today's goal.`];
+    await remind(db, p.id, "streak_reminder", title, body, "/");
     reminded++;
   }
   await deliverPush(db);
   return { reminded };
+}
+
+/**
+ * Mondays (part of the daily run, Malaysia time): a "Your week" notification
+ * for every student who studied last week, linking to /recap.
+ */
+export async function runWeeklyRecap(db: Db, now = new Date()): Promise<number> {
+  const today = todayIn(CHALLENGE_TIME_ZONE, now);
+  if (new Date(`${today}T00:00:00Z`).getUTCDay() !== 1) return 0;
+  const from = addDays(today, -7);
+  const to = addDays(today, -1);
+  const { data } = await db.from("daily_activity").select("user_id, minutes").gte("day", from).lte("day", to).gt("minutes", 0);
+  const totals = new Map<string, { days: number; minutes: number }>();
+  for (const r of (data ?? []) as { user_id: string; minutes: number }[]) {
+    const t = totals.get(r.user_id) ?? { days: 0, minutes: 0 };
+    totals.set(r.user_id, { days: t.days + 1, minutes: t.minutes + r.minutes });
+  }
+  for (const [userId, t] of totals) {
+    await remind(
+      db,
+      userId,
+      "weekly_recap",
+      "Your week in StudyHub",
+      `You studied on ${t.days} day${t.days === 1 ? "" : "s"}, ${t.minutes} minute${t.minutes === 1 ? "" : "s"} in all. See what's next.`,
+      RECAP_PATH,
+    );
+  }
+  return totals.size;
 }

@@ -3,7 +3,7 @@
  * functions (no database), so they are easy to test.
  */
 
-import { FREEZE_EVERY_DAYS, MAX_FREEZES } from "@/lib/progress/settings";
+import { FREEZE_EVERY_DAYS, MAX_FREEZES, STREAK_MIN_MINUTES } from "@/lib/progress/settings";
 
 /** Whether `tz` is a time zone this runtime knows, e.g. "Asia/Tashkent". */
 export function isValidTimeZone(tz: unknown): tz is string {
@@ -60,6 +60,7 @@ export type StreakSummary = {
    */
   current: number;
   best: number;
+  /** Today already counts towards the streak (any study). */
   metToday: boolean;
   /** Freezes held now (0 to MAX_FREEZES). */
   freezes: number;
@@ -67,13 +68,16 @@ export type StreakSummary = {
   freezesUsed: string[];
   /** Days a freeze was earned, newest first. */
   freezesEarned: string[];
-  /** Days that met their goal (for the calendar). */
+  /** Days with any study (for the calendar and the 30-day journey). */
   activeDays: string[];
+  /** Today's minutes reached today's goal (separate from the streak). */
+  goalMetToday: boolean;
 };
 
 /**
- * Streaks with freezes. A day counts when its minutes reach that day's
- * goal. Every `every` active days in a row earn a freeze (at most `max`
+ * Kinder streaks with freezes. Any study keeps the streak: a day counts
+ * once it has STREAK_MIN_MINUTES (the daily goal is a separate target,
+ * shown as `goalMetToday`). Every `every` active days in a row earn a freeze (at most `max`
  * held). A missed day inside a streak uses a freeze if one is held, and
  * the streak goes on; otherwise the streak ends. Today never counts as
  * missed. Pure: worked out the same way from the stored days each time.
@@ -83,9 +87,11 @@ export function summariseStreaks(
   today: string,
   rules: { every: number; max: number } = { every: FREEZE_EVERY_DAYS, max: MAX_FREEZES },
 ): StreakSummary {
-  const met = new Set(days.filter((d) => d.minutes >= d.goal_minutes && d.day <= today).map((d) => d.day));
-  const minutesToday = days.find((d) => d.day === today)?.minutes ?? 0;
+  const met = new Set(days.filter((d) => d.minutes >= STREAK_MIN_MINUTES && d.day <= today).map((d) => d.day));
+  const todayRow = days.find((d) => d.day === today);
+  const minutesToday = todayRow?.minutes ?? 0;
   const metToday = met.has(today);
+  const goalMetToday = todayRow != null && todayRow.minutes >= todayRow.goal_minutes;
   const sorted = [...met].sort();
 
   let streak = 0;
@@ -124,5 +130,6 @@ export function summariseStreaks(
     freezesUsed: used.reverse(),
     freezesEarned: earned.reverse(),
     activeDays: sorted,
+    goalMetToday,
   };
 }

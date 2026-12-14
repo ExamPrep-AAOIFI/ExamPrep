@@ -33,8 +33,8 @@ export default function PrivacyPage() {
       </p>
       <p>
         <strong>Challenges and friends.</strong> Daily challenges, speed rounds, duels and team challenges (questions,
-        answers, points), the teams you create or join, your friends, friend requests and the people you block, and
-        your weekly league points.
+        answers, points), the teams you create or join, your friends, friend requests and the people you block, your
+        study partner (and when each of you last sent a nudge), and your weekly league points.
       </p>
       <p>
         <strong>When you contact us.</strong> Problems you report (with where in the app), messages you send from
@@ -82,6 +82,10 @@ export default function PrivacyPage() {
           <strong>Your public profile</strong> (/u/your-username): photo, name, username, country, badges, current
           streak and lessons passed, and your certificate only if you choose to show it. By default only your friends
           see it; you can choose Everyone or Only me in Profile → Privacy. People you block always see it as private.
+        </li>
+        <li>
+          <strong>Your study partner</strong>, if you choose one: your minutes on each of the last 7 days and your current
+          streak. Never your scores, answers or notes. Either of you can end it at any time.
         </li>
         <li>
           <strong>Other players:</strong> in a duel or team challenge, the players see your name, username, photo and

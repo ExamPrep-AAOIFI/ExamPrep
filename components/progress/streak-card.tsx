@@ -11,7 +11,7 @@ const shortDate = (day: string) =>
   new Date(`${day}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 
 const STATE_LABEL: Record<CalendarDay["state"], string> = {
-  active: "goal met",
+  active: "studied",
   freeze: "freeze used",
   missed: "missed",
   future: "still to come",
@@ -54,7 +54,7 @@ export function StreakCard({ streak, calendar }: { streak: StreakSummary; calend
           ))}
         </ol>
         <ul aria-hidden className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-          <li className="flex items-center gap-1.5"><span className="size-3 rounded-sm bg-primary" />Goal met</li>
+          <li className="flex items-center gap-1.5"><span className="size-3 rounded-sm bg-primary" />Studied</li>
           <li className="flex items-center gap-1.5"><span className="size-3 rounded-sm border border-info bg-info-soft" />Freeze used</li>
           <li className="flex items-center gap-1.5"><span className="size-3 rounded-sm bg-muted" />Missed</li>
           <li className="flex items-center gap-1.5"><span className="size-3 rounded-sm ring-2 ring-gold" />Today</li>
