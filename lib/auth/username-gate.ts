@@ -20,6 +20,7 @@ export const USERNAME_EXEMPT_PATHS = [
   "/suspended",
   "/forgot-password",
   "/reset-password",
+  "/login-help",
 ];
 
 /*

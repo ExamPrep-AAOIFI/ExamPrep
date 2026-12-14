@@ -72,6 +72,12 @@ export function LoginForm() {
       >
         Forgot your password?
       </Link>
+      <Link
+        href="/login-help"
+        className="-mt-4 inline-flex min-h-11 items-center justify-center text-sm text-muted-foreground underline-offset-4 hover:underline"
+      >
+        Can&apos;t log in at all? Ask an admin for help
+      </Link>
     </form>
   );
 }

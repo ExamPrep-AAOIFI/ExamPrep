@@ -110,6 +110,18 @@ Code:
   It also sends signed-in users without a username to `/choose-username`
   (except `USERNAME_EXEMPT_PATHS` in `lib/auth/username-gate.ts`); once they
   have one, the `sh-un` cookie skips the check.
+- Can't log in: `/forgot-password` (`requestPasswordReset`; the callback
+  follows `?next=/reset-password`), `/reset-password` (`setNewPassword`),
+  "Send the confirmation link again" on log in (`resendConfirmation`), and
+  `/login-help` (signed out: `requestLoginHelp` stores a request in
+  `login_help_requests`, migration `20270105000000_login_help.sql`, server
+  only, 3 per email a day; a trigger notifies every admin). Admins handle
+  them in Admin → Can't log in (`/admin/login-help`: confirm the email or
+  send a reset link, then mark done; logged `login_help`). Never set or ask
+  for anyone's password.
+- The server's admin client (service_role) needs table rights: migration
+  `20270104000000_service_role_grants.sql` grants them and sets default
+  privileges for new tables. Grant them in every new migration too.
 - Pages: `/signup`, `/login`, `/choose-username`, `/profile`,
   `/profile/edit` (photo, name, username). Add new protected pages to
   `PROTECTED_PATHS` and check the user in the page.

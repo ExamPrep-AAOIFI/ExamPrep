@@ -20,6 +20,7 @@ export const ACTIVITY_ACTIONS = {
   message_status: "Message status changed",
   exam_settings: "Exam settings changed",
   exam_window: "Exam window changed",
+  login_help: "Login help",
   certificates_enabled: "Certificates turned on or off",
   certificate_revoke: "Certificate revoked",
 } as const;
@@ -51,6 +52,8 @@ export function activityDetails(action: string, details: Record<string, unknown>
       return details.reply ? `“${s(details.reply)}”` : "";
     case "export":
       return `${s(details.kind)} · ${s(details.rows)} rows`;
+    case "login_help":
+      return s(details.change);
     case "exam_window":
       return [s(details.change), details.exam_date ? `exam ${s(details.exam_date)}` : "", details.registration_deadline ? `register by ${s(details.registration_deadline)}` : ""]
         .filter(Boolean)

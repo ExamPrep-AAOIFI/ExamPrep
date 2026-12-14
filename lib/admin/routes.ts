@@ -35,6 +35,7 @@ export const adminRoutes = {
   contentMock: (standard: string) => `/admin/content/${standard}/mock`,
   examSettings: "/admin/exam",
   examWindows: "/admin/exam-windows",
+  loginHelp: "/admin/login-help",
   certificates: "/admin/certificates",
   edits: (query?: Record<string, string | undefined>) => withQuery("/admin/edits", query),
   edit: (id: string) => `/admin/edits/${id}`,
