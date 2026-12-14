@@ -23,6 +23,7 @@ import {
   LIVE_GRACE_MS,
   SPEED_POINTS_PER_CORRECT,
   SPEED_POOL_SIZE,
+  isSpeedRoundLength,
   SPEED_ROUND_SECONDS,
 } from "./settings";
 
@@ -96,7 +97,15 @@ export async function listRuns(db: Db, userId: string, limit: number): Promise<R
   return (data ?? []) as RunRow[];
 }
 
-export async function bestSpeed(db: Db, userId: string): Promise<RunRow | null> {
+/** A speed round's length in seconds (60 for anything unexpected). */
+export function runSeconds(run: Pick<RunRow, "started_at" | "deadline_at">): number {
+  if (!run.deadline_at) return SPEED_ROUND_SECONDS;
+  const s = Math.round((new Date(run.deadline_at).getTime() - new Date(run.started_at).getTime()) / 1000);
+  return s > 0 ? s : SPEED_ROUND_SECONDS;
+}
+
+/** The best speed round, of one length when `seconds` is given. */
+export async function bestSpeed(db: Db, userId: string, seconds?: number): Promise<RunRow | null> {
   const { data } = await db
     .from("challenge_runs")
     .select(COLUMNS)
@@ -104,9 +113,9 @@ export async function bestSpeed(db: Db, userId: string): Promise<RunRow | null> 
     .eq("kind", "speed")
     .not("submitted_at", "is", null)
     .order("points", { ascending: false })
-    .limit(1)
-    .maybeSingle();
-  return (data as RunRow | null) ?? null;
+    .limit(100);
+  const runs = (data ?? []) as RunRow[];
+  return (seconds ? runs.find((r) => runSeconds(r) === seconds) : runs[0]) ?? null;
 }
 
 export function isOver(run: RunRow, now = Date.now()): boolean {
@@ -137,7 +146,9 @@ export async function startRun(
   db: Db,
   userId: string,
   kind: RunKind,
+  seconds: number = SPEED_ROUND_SECONDS,
 ): Promise<{ ok: true; run: RunRow } | { ok: false; message: string }> {
+  const length = isSpeedRoundLength(seconds) ? seconds : SPEED_ROUND_SECONDS;
   const day = challengeDay();
   if (kind === "daily") {
     const existing = await getTodayRun(db, userId, day);
@@ -157,7 +168,7 @@ export async function startRun(
       day: kind === "daily" ? day : null,
       questions,
       started_at: now.toISOString(),
-      deadline_at: kind === "speed" ? new Date(now.getTime() + SPEED_ROUND_SECONDS * 1000).toISOString() : null,
+      deadline_at: kind === "speed" ? new Date(now.getTime() + length * 1000).toISOString() : null,
     })
     .select(COLUMNS)
     .single();

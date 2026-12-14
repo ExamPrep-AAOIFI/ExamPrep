@@ -69,13 +69,13 @@ async function signedIn() {
 
 // ---- Solo runs -----------------------------------------------------------------
 
-async function start(kind: RunKind): Promise<FormState> {
+async function start(kind: RunKind, seconds?: number): Promise<FormState> {
   const { user, db } = await signedIn();
   if (!user) redirect("/login");
   if (!db) return { error: MISSING_SECRET_MESSAGE };
   let target: string;
   try {
-    const result = await startRun(db, user.id, kind);
+    const result = await startRun(db, user.id, kind, seconds);
     if (!result.ok) return { error: result.message };
     target = result.run.submitted_at ? challengeRoutes.runResults(result.run.id) : challengeRoutes.run(result.run.id);
   } catch (error) {
@@ -90,8 +90,10 @@ export async function startDaily(): Promise<FormState> {
   return start("daily");
 }
 
-export async function startSpeed(): Promise<FormState> {
-  return start("speed");
+/** The length comes from the form; startRun accepts only SPEED_ROUND_LENGTHS. */
+export async function startSpeed(_state: FormState, form: FormData): Promise<FormState> {
+  const seconds = Number(form.get("seconds"));
+  return start("speed", Number.isFinite(seconds) ? seconds : undefined);
 }
 
 export async function answerRunQuestion(runId: string, position: number, display: number): Promise<RunAnswerResult> {
