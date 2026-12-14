@@ -20,6 +20,7 @@ import { STANDARD_TEST_PASS_MARK } from "@/lib/learning/settings";
 import { getTest, testResults } from "@/lib/learning/standard-test";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
+import { CelebrateOnce } from "@/components/celebrate/celebrate-once";
 
 export const metadata: Metadata = {
   title: "Standard test results",
@@ -93,6 +94,13 @@ async function Results({ params }: Pick<Props, "params">) {
 
   return (
     <div className="animate-fade-in">
+      {passed ? (
+        <CelebrateOnce
+          id={`standard:${slug}`}
+          title={`${standard.label} completed`}
+          line={certificate ? "And every standard is done. Your certificate is ready." : "MashaAllah. On to the next one."}
+        />
+      ) : null}
       <BackLink href={routes.standard(slug)}>{standard.label}</BackLink>
 
       <section

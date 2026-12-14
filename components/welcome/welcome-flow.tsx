@@ -28,7 +28,7 @@ type Step = "welcome" | "guide" | "role" | "goal" | "account";
  * brings you to StudyHub?", the goal, then create an account (or log in).
  * Answers wait on the device (lib/welcome.ts) until /onboarding saves them.
  */
-export function WelcomeFlow() {
+export function WelcomeFlow({ sampleHref }: { sampleHref: string | null }) {
   const [step, setStep] = useState<Step>("welcome");
   const [role, setRole] = useState<LearnerRole | null>(null);
   const [goal, setGoal] = useState<Goal | null>(null);
@@ -130,9 +130,11 @@ export function WelcomeFlow() {
         <Button asChild variant="outline" size="lg">
           <Link href="/login">Log in</Link>
         </Button>
-        <Button asChild variant="ghost" size="lg">
-          <Link href="/standards/ss01/lessons/1">Read Lesson 1 first</Link>
-        </Button>
+        {sampleHref ? (
+          <Button asChild variant="ghost" size="lg">
+            <Link href={sampleHref}>Read a free lesson first</Link>
+          </Button>
+        ) : null}
       </div>
     </Question>
   );

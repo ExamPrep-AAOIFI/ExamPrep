@@ -99,7 +99,7 @@ Code:
   `?code=` and the `?token_hash=&type=` styles).
 - `lib/auth/profile.ts`: `getCurrentUser()` returns `{ id, email,
   displayName, username, avatarUrl, role, goal, dailyGoalMinutes, examDate,
-  timeZone, hasProfile }` or `null`. Call it from a component inside
+  timeZone, learnerRole, studyTime, onboarded, hasProfile, … }` or `null`. Call it from a component inside
   `<Suspense>`. Client Components import the role/goal types and lists from
   `lib/auth/profile-types.ts` (profile.ts is server-only).
 - `lib/supabase/proxy.ts`: sends signed-out visitors from protected pages
@@ -449,6 +449,30 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   and every 10 minutes and shows the bar once per version. It waits while a
   quiz route is open or any element has `data-hold-updates` (an open
   checkpoint card, the report form); see `isHeld()` in `lib/focus-routes.ts`.
+
+## First launch (welcome, onboarding)
+
+- Migration `20261231000000_onboarding.sql`: `profiles.learner_role`
+  (`studying` | `working` | `teaching` | `curious`), `study_time` (`fajr` |
+  `morning` | `lunch` | `evening` | `night`; users may update both) and
+  `onboarded_at` (set only by `completeOnboarding`; everyone who had an
+  account before is marked onboarded); `exam_windows` (CPSS sittings:
+  label, exam date, registration deadline, note; public read, admins
+  write), read with `getExamWindows()` (`lib/exam/windows.ts`). Labels in
+  `lib/auth/profile-types.ts`.
+- Signed out, first visit to `/`: the proxy sends them to `/welcome`
+  (cookie `sh-welcomed`): `WelcomeFlow` (`components/welcome/`): welcome,
+  the guide (`GUIDE_SLIDES`, also at `/guide` and Help and support), "What
+  brings you to StudyHub?", the goal, then sign up. Answers wait in
+  localStorage (`lib/welcome.ts`).
+- Signed in without `onboarded_at`: the proxy sends them to `/onboarding`
+  (after choosing a username; `ONBOARDING_EXEMPT_PATHS`): `OnboardingFlow`
+  (role, goal, exam window for CPSS, daily goal, study time) and
+  `HoldToBegin`, then `completeOnboarding` and the `Celebration`.
+- Celebrations (`components/celebrate/`) only for big moments: finishing
+  setup, a passed standard test and the certificate (`CelebrateOnce`, once
+  per device). Profile → Goal also edits role and study time
+  (`AboutYouSection`).
 
 ## Offline, install and updates
 
