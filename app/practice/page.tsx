@@ -127,21 +127,21 @@ async function PracticeHome() {
             title={today > 0 ? "Start today's review" : "All caught up today"}
             details={today > 0 ? `${plural(today, "item")} · about 5 minutes` : "New items arrive tomorrow"}
           />
+          <ListRow
+            href={mistakes > 0 ? practiceRoutes.mistakes : undefined}
+            icon={<CircleX />}
+            tone={mistakes > 0 ? "gold" : "muted"}
+            title="Practise my mistakes"
+            details={mistakes > 0 ? `${plural(mistakes, "question")} to fix` : "None right now"}
+          />
+          <ListRow
+            href={s.deckSize > 0 ? practiceRoutes.flashcards("browse") : "/learn"}
+            icon={<LibraryBig />}
+            tone="soft"
+            title="Browse all flashcards"
+            details={s.deckSize > 0 ? `${plural(s.deckSize, "term")} · no schedule` : "Start a lesson to unlock its terms"}
+          />
         </ListGroup>
-        <div className="mt-2 flex flex-wrap gap-x-4 px-1 text-sm">
-          {mistakes > 0 ? (
-            <Link href={practiceRoutes.mistakes} className="inline-flex min-h-11 items-center gap-1.5 font-medium text-primary underline-offset-4 hover:underline">
-              <CircleX aria-hidden className="size-4" />
-              Practise my mistakes ({mistakes})
-            </Link>
-          ) : null}
-          {s.deckSize > 0 ? (
-            <Link href={practiceRoutes.flashcards("browse")} className="inline-flex min-h-11 items-center gap-1.5 font-medium text-primary underline-offset-4 hover:underline">
-              <LibraryBig aria-hidden className="size-4" />
-              Browse all flashcards
-            </Link>
-          ) : null}
-        </div>
       </PageSection>
 
       <PageSection

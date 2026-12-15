@@ -801,9 +801,9 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   hero `ContinueCard`, then three steps; each section's When / Why opens
   from its "i" (`Guide` → `InfoButton`): 1 Today's review (one session:
   due questions, due mistakes and due flashcards, topped up with new
-  flashcards: `withNewCards()` in `lib/practice/today.ts`; small links
-  "Practise my mistakes" and "Browse all flashcards" under it and on the
-  review's end screen; the size is in the "i" and Profile), 2 practice
+  flashcards: `withNewCards()` in `lib/practice/today.ts`; rows
+  "Practise my mistakes" and "Browse all flashcards" in the same list, and
+  links on the review's end screen; the size is in the "i" and Profile), 2 practice
   quiz, 3 mock exam),
   `/practice/review`, `/practice/flashcards` (`?mode=browse`: no scheduling),
   `/practice/quiz` (setup; `?standard=&lessons=1,2` preselects),
