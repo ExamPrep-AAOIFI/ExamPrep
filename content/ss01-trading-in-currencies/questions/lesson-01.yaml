@@ -21,7 +21,7 @@ questions:
     difficulty: medium
     clause: "2/1/1, 2/1/3, 2/1/4"
     section: condition-1
-    prompt: If both currencies are received immediately, the exchange is valid whatever else the contract says.
+    prompt: If both currencies are received on the spot, the exchange is valid whatever else the contract says.
     answer: false
     explanation: Possession is only one of five conditions. An option clause (SS 1, clause 2/1/3) or a monopoly aim (clause 2/1/4) still makes the exchange invalid.
 
@@ -98,7 +98,7 @@ questions:
       - text: No, because online exchange is not covered by SS 1
         correct: false
         why: Modern means of communication are within the scope.
-      - text: Yes, because constructive possession took place immediately
+      - text: Yes, because constructive possession took place on the spot
         correct: true
         why: Instant, usable credit is constructive possession.
       - text: Yes, but only if the amounts are equal
@@ -113,7 +113,7 @@ questions:
     section: condition-3
     prompt: RM 4,700 is exchanged for USD 1,000. Both sides are handed over immediately, but the contract lets the customer cancel within 24 hours. What is the ruling?
     options:
-      - text: Valid, since possession took place immediately
+      - text: Valid, since possession took place on the spot
         correct: false
         why: Possession alone is not enough; all conditions must be met.
       - text: Valid, since the cancellation right protects the customer
@@ -146,7 +146,7 @@ questions:
       - text: Iḥtikār (monopoly)
         correct: false
         why: Monopoly is covered by clause 2/1/4.
-    explanation: Equal amounts prevent riba al-faḍl; receiving immediately prevents riba al-nasī'ah.
+    explanation: Equal amounts prevent riba al-faḍl; receiving on the spot prevents riba al-nasī'ah.
 
   - id: SS01-L1-Q09
     type: mcq
@@ -413,7 +413,7 @@ questions:
     section: same-vs-different
     prompt: Aisha hands a money changer RM 940 and immediately receives USD 200. The contract has no other terms. What is the ruling?
     options:
-    - text: 'Valid: the currencies differ, both amounts were received immediately, and there is no option or deferment'
+    - text: 'Valid: the currencies differ, both amounts were received on the spot, and there is no option or deferment'
       correct: true
       why: All the conditions in clause 2/1 are met.
     - text: Invalid, because the amounts are not equal
@@ -457,7 +457,7 @@ questions:
     options:
     - text: 'Invalid: the amounts are equal, but both must also be received before parting'
       correct: true
-      why: Same-currency exchanges need equality and possession immediately.
+      why: Same-currency exchanges need equality and possession on the spot.
     - text: Valid, because the amounts are equal
       correct: false
       why: Equality alone is not enough.

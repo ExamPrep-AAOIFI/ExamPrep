@@ -68,7 +68,7 @@ questions:
       - text: Bank and customer both sign binding promises to exchange USD for RM in 3 months at today's rate
         correct: false
         why: A binding bilateral promise is forbidden.
-      - text: Only the bank gives a binding promise to sell USD if the customer asks; the exchange then happens immediately
+      - text: Only the bank gives a binding promise to sell USD if the customer asks; the exchange then happens on the spot
         correct: true
         why: A unilateral binding promise is permitted.
       - text: A forward contract to exchange USD for RM in 3 months
@@ -189,7 +189,7 @@ questions:
     difficulty: hard
     clause: "2/9/1"
     section: promises
-    prompt: An importer wants certainty about next quarter's USD cost. Its bank offers two options. Option 1 - both sign binding promises to exchange at RM 4.70 in 3 months. Option 2 - the bank alone gives a binding promise to sell USD at RM 4.70 if the importer asks, and the exchange is then done immediately. Which is permissible?
+    prompt: An importer wants certainty about next quarter's USD cost. Its bank offers two options. Option 1 - both sign binding promises to exchange at RM 4.70 in 3 months. Option 2 - the bank alone gives a binding promise to sell USD at RM 4.70 if the importer asks, and the exchange is then done on the spot. Which is permissible?
     options:
       - text: Both options
         correct: false
@@ -260,7 +260,7 @@ questions:
     section: promises
     prompt: Why is a binding unilateral promise permitted, while a binding bilateral promise is not?
     options:
-    - text: When only one party is bound, no contract exists yet; the exchange itself is concluded later, immediately
+    - text: When only one party is bound, no contract exists yet; the exchange itself is concluded later, on the spot
       correct: true
       why: The bilateral version works like a forward.
     - text: Unilateral promises are never enforced
@@ -272,7 +272,7 @@ questions:
     - text: Bilateral promises always involve interest
       correct: false
       why: The issue is deferment, not interest.
-    explanation: Binding promises from both parties amount to a contract now with delivery later, which is a forward. A binding promise from one party leaves the exchange to be concluded immediately (SS 1, clause 2/9/1).
+    explanation: Binding promises from both parties amount to a contract now with delivery later, which is a forward. A binding promise from one party leaves the exchange to be concluded on the spot (SS 1, clause 2/9/1).
 
   - id: SS01-L5-Q17
     type: mcq
@@ -415,7 +415,7 @@ questions:
       why: Promises from both parties are prohibited only if binding.
     - text: Prohibited, because the date is in the future
       correct: false
-      why: The exchange itself will be concluded immediately.
+      why: The exchange itself will be concluded on the spot.
     - text: Permitted only if the bank gives a guarantee
       correct: false
       why: No guarantee is needed.
@@ -426,7 +426,7 @@ questions:
     difficulty: medium
     clause: 2/9/1
     section: promises
-    prompt: A bank gives a customer a binding promise to buy USD 20,000 from him at RM 4.70 if he asks within 60 days. The customer gives no promise. On day 40 he asks, and the exchange is done immediately. What is the ruling?
+    prompt: A bank gives a customer a binding promise to buy USD 20,000 from him at RM 4.70 if he asks within 60 days. The customer gives no promise. On day 40 he asks, and the exchange is done on the spot. What is the ruling?
     options:
     - text: 'Permitted: a binding unilateral promise, followed by a spot exchange'
       correct: true
@@ -436,23 +436,23 @@ questions:
       why: A unilateral promise may be binding.
     - text: Prohibited, because the rate was fixed in advance
       correct: false
-      why: A unilateral promise at a set rate is permitted; the exchange is concluded immediately.
+      why: A unilateral promise at a set rate is permitted; the exchange is concluded on the spot.
     - text: Permitted only if the customer also promises to sell
       correct: false
       why: That would make it a binding bilateral promise, which is prohibited.
-    explanation: SS 1, clause 2/9/1 permits a unilateral promise even if binding. The exchange itself was completed immediately.
+    explanation: SS 1, clause 2/9/1 permits a unilateral promise even if binding. The exchange itself was completed on the spot.
 
   - id: SS01-L5-Q25
     type: scenario
     difficulty: hard
     clause: 2/9/2
     section: parallel
-    prompt: 'A bank''s product: the customer buys USD from the bank today, paid immediately. In the same document, the customer must sell the USD back to the bank, and the bank must buy it, in three months at a fixed rate. What is the ruling?'
+    prompt: 'A bank''s product: the customer buys USD from the bank today, paid on the spot. In the same document, the customer must sell the USD back to the bank, and the bank must buy it, in three months at a fixed rate. What is the ruling?'
     options:
     - text: 'Prohibited: a parallel purchase and sale, with the exchanges linked and a binding bilateral promise'
       correct: true
       why: It involves defects (b) and (c) of clause 2/9/2.
-    - text: Permitted, because today's exchange is immediately
+    - text: Permitted, because today's exchange is on the spot
       correct: false
       why: The linked future exchange is prohibited.
     - text: Permitted, because it protects the customer

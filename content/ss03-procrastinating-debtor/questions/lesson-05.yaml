@@ -407,7 +407,7 @@ questions:
     difficulty: medium
     clause: "2/6"
     section: established
-    prompt: "A customer's instalment was due on 1 May. The bank has not yet sent any demand. On 3 May the customer has still not paid. Is default established under clause 2/6?"
+    prompt: "A customer's instalment fell due on 1 May. The bank has not yet sent any demand. On 3 May the customer has still not paid. Is default established under clause 2/6?"
     options:
       - text: "Not yet: clause 2/6 requires a normal demand for payment first"
         correct: true

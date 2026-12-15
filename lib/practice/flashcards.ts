@@ -2,7 +2,7 @@ import "server-only";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-import { getLessons, getStandards, getTerms } from "@/lib/content/load";
+import { getExpressions, getLessons, getStandards, getTerms, WORDS_SLUG } from "@/lib/content/load";
 import type { Term } from "@/lib/content/types";
 import { termsForLesson } from "@/lib/content/lesson-scope";
 
@@ -36,9 +36,10 @@ export type Deck = {
  * study freely.
  */
 export async function getDeck(db: Db, userId: string, today: string, allTerms = false): Promise<Deck> {
-  const [progress, schedule] = await Promise.all([
+  const [progress, schedule, understood] = await Promise.all([
     db.from("lesson_progress").select("standard, lesson").eq("user_id", userId),
     db.from("review_items").select("standard, item_id, box, due_on").eq("user_id", userId).eq("kind", "term"),
+    db.from("understood_words").select("standard, item_id").eq("user_id", userId).order("created_at"),
   ]);
   if (progress.error) throw new Error(`Could not read lesson progress: ${progress.error.message}`);
   const started = new Map<string, Set<number>>();
@@ -60,7 +61,7 @@ export async function getDeck(db: Db, userId: string, today: string, allTerms = 
     if (added.has(key)) return;
     added.add(key);
     const s = rows.get(key);
-    const card = term.home ? (getTerms(home).find((t) => t.id === term.id) ?? term) : term;
+    const card = term.home && term.home !== WORDS_SLUG ? (getTerms(home).find((t) => t.id === term.id) ?? term) : term;
     cards.push({ ...toTermCard(home, card), box: s?.box ?? 0, due: !s || s.dueOn <= today });
   };
   let startedLessons = 0;
@@ -77,6 +78,14 @@ export async function getDeck(db: Db, userId: string, today: string, allTerms = 
     startedLessons += lessons.filter((_, i) => mine.has(i + 1)).length;
     if (!covers.length) continue;
     for (const term of termsForLesson(getTerms(standard.slug), covers)) add(term, standard.slug);
+  }
+  // Words the student marked "Understood" in lessons join the deck too
+  // (their word bank): expressions, and terms from lessons not started yet.
+  for (const w of understood.data ?? []) {
+    const slug = String(w.standard);
+    const id = String(w.item_id);
+    const term = slug === WORDS_SLUG ? getExpressions().find((t) => t.id === id) : getTerms(slug).find((t) => t.id === id);
+    if (term) add(term, slug);
   }
   return { cards, startedLessons };
 }

@@ -451,7 +451,7 @@ questions:
     difficulty: hard
     clause: "Appendix C"
     section: definitions
-    prompt: "A customer has enough money, but the bank has not yet asked for payment in the usual way, and the instalment was due only yesterday. Which element of the definition of a procrastinating debtor is still missing?"
+    prompt: "A customer has enough money, but the bank has not yet asked for payment in the usual way, and the instalment fell due only yesterday. Which element of the definition of a procrastinating debtor is still missing?"
     options:
       - text: "The normal demand for payment"
         correct: true

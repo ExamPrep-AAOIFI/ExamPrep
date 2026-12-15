@@ -28,7 +28,7 @@ export default function PrivacyPage() {
       <p>
         <strong>Your learning.</strong> Lessons passed; answers and scores in lesson quizzes, practice, daily review,
         flashcards, standard tests and mock exams (including which mock paper); your review schedule and which standards you have opened; the minutes you study each day; your
-        bookmarks, notes and highlights; the badges you earn; and, if you earn it, your completion certificate (its ID, the name
+        bookmarks, notes and highlights; the words you mark as understood (your word bank); the badges you earn; and, if you earn it, your completion certificate (its ID, the name
         printed on it and the date).
       </p>
       <p>

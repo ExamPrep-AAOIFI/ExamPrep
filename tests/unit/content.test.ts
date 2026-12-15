@@ -73,3 +73,28 @@ test("every question has one right answer and a working re-read link", () => {
   }
   assert.deepEqual(problems, []);
 });
+
+test("expressions: unique ids, a meaning, and search words that really occur in a lesson", async () => {
+  const { getExpressions, getTerms, getLessons } = await import("@/lib/content/load");
+  const { readFileSync, readdirSync } = await import("node:fs");
+  const expressions = getExpressions();
+  assert.ok(expressions.length > 0);
+  const ids = new Set<string>();
+  const lessonText = published
+    .flatMap((s) => {
+      const dir = readdirSync("content").find((d) => d.startsWith(`${s.slug}-`))!;
+      return getLessons(s.slug).map((_, i) => readFileSync(`content/${dir}/lesson-${String(i + 1).padStart(2, "0")}.md`, "utf8"));
+    })
+    .join("\n")
+    .toLowerCase();
+  const termWords = new Set(published.flatMap((s) => getTerms(s.slug).flatMap((t) => t.search.map((w) => w.toLowerCase()))));
+  for (const e of expressions) {
+    assert.ok(!ids.has(e.id), `duplicate expression id ${e.id}`);
+    ids.add(e.id);
+    assert.ok(e.term && e.meaning, `expression ${e.id} needs a phrase and a meaning`);
+    const words = e.search.filter((w) => w.length >= 4);
+    assert.ok(words.length > 0, `expression ${e.id} has no search word of 4+ letters`);
+    assert.ok(words.some((w) => lessonText.includes(w.toLowerCase())), `expression ${e.id} is not used in any published lesson`);
+    for (const w of words) assert.ok(!termWords.has(w.toLowerCase()), `expression ${e.id}: "${w}" is already a term's search word`);
+  }
+});

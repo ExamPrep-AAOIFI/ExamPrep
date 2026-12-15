@@ -1,6 +1,6 @@
 # StudyHub: prompt for writing standards (v3)
 
-*v3 adds the writing rules from the first student reports (December 2026): balanced language without idioms, terms explained where they are used, examples that need no later knowledge, the case repeated before its answer, one ruling per summary point, and a fourth checking pass for readability.*
+*v3 adds the writing rules from the first student reports (December 2026): real professional wording kept and made tappable (terms and expressions with an Understood button), terms introduced before they are used, examples that need no later knowledge, the case repeated before its answer, one ruling per summary point, and a fourth checking pass for readability.*
 
 **How to use it:**
 1. Open a new **Claude Code** session on the `ExamPrep-AAOIFI/ExamPrep` repository.
@@ -43,26 +43,18 @@ You are writing study content for **StudyHub** ("Shari'ah Standards, made clear"
 
 Students learn alone, with no teacher to ask. If a sentence confuses them, they are stuck. Each rule below comes from a real report, and a report about one lesson applies to **every** lesson.
 
-1. **Keep the real terms, and explain them where they are used.** Don't replace professional words with simpler ones; teach them. The first time a finance or Shari'ah term appears, explain it in plain words **in the same sentence or the next one**, for example: "An amount a business owes and must pay later is called an **account payable**." Never put a term's explanation in a separate box *after* an example or table that already used it.
-2. **Introduce before you use.** A term, contract or idea must be explained before any example, table, checkpoint or question uses it. Read each card and ask: "Has the reader met every word here?"
-3. **No idioms or figures of speech.** Write the literal meaning. Examples of what to avoid, with what to write instead:
-   - "nothing changes hands" → "neither side pays anything"
-   - "on the spot" → "immediately"
-   - "falls due" → "is due" (the date for paying it has come)
-   - "walk away" → "withdraw"
-   - "cash in hand" → "physical cash"
-   - "set off" (as a verb) → "cancel the debts against each other"
-   - "pay off" → "repay"
-   - "look-alikes", "dressed up", "ends up", "straight from" → say exactly what you mean
-4. **Examples need no later knowledge.** If an example uses a contract the reader studies later (Murabahah, Ijarah, Mudarabah…), first explain in one sentence how it works, and say where it is studied in full ("You will study Murabahah fully in SS 8"). Better still, use an ordinary sale or loan when that teaches the rule just as well.
-5. **Examples are concrete and step by step.** Name who does what, with which amount, on which date: "Today: … In six months: …". Don't leave a sentence the reader has to guess at. Every kind of contract you describe (a forward, futures, a remittance…) gets its own example.
-6. **Explain the jargon of practice.** In "In practice" cards, explain job titles and bank departments in brackets the first time: a **treasury officer** (the person who manages the bank's money and currencies), a **correspondent bank** (a bank abroad that it regularly works with).
+1. **Keep the real, professional wording, and make it learnable.** Lessons use the language of real contracts, banks and the exam, including expressions such as "on the spot", "falls due", "changes hands" and "at the outset". Never simplify them away. Instead, every term goes in `terms.yaml` and every real-world expression or hard word goes in `content/expressions.yaml`, so the app underlines it lightly. Tapping it shows its meaning, and the student taps **Understood** once they know it: it is then no longer underlined for them, and it joins their word bank and flashcards. Never tell students that the wording is there to raise their level; just write well and make every word tappable.
+2. **Introduce before you use.** A term, contract or idea must be explained before any example, table, checkpoint or question uses it. Ideally the term appears inside the explanation itself, where it can be tapped, rather than in a separate box after an example that already used it.
+3. **Every new expression gets an entry.** After writing a lesson, list every expression or word a non-native reader might not know (idioms, banking jargon, job titles such as "treasury officer", departments such as "trade finance") and add any that are missing to `content/expressions.yaml`: `id`, `phrase`, `search` (the exact forms used), `meaning` in plain words, and an optional `example`. Don't add words that are already a term.
+4. **Examples need no later knowledge.** If an example uses a contract the reader studies later (Murabahah, Ijarah, Mudarabah…), first explain in one sentence how it works, and say where it is studied in full ("You will study it fully in SS 8"). Better still, use an ordinary sale or loan when that teaches the rule just as well.
+5. **Examples are concrete and step by step.** Name who does what, with which amount, on which date: "Today: … In six months: …". Every kind of contract you describe (a forward, futures, a remittance…) gets its own example.
+6. **Explain the jargon of practice through expressions, not brackets.** Job titles and bank departments in "In practice" cards stay as they are; make sure each one is in `content/expressions.yaml`.
 7. **Repeat the case before its answer.** By the end of a lesson, readers have forgotten the opening case. The last card starts with the case again, then the answer:
    - `> [!case] <Case title>: the case again` (the case text, without "Keep this case in mind")
    - `> [!case] The answer`
 8. **Summaries: one ruling per point, and never two points that seem to contradict each other.** Number the points and start each with a short bold label. When a rule has a limit, put the rule and its limit in the **same** point ("Hedging is allowed, but only with permitted methods"), then make the exception explicit ("A forward is never a permitted method, even when its only purpose is protection"). Never write "The ban applies even for hedging" next to "Hedging is permitted" as separate, unexplained lines.
-9. **Balanced sentences.** Short sentences, one idea each, active voice, plain words for everything that isn't a technical term. Avoid rare words where a common word is just as precise.
-10. **Term search words must be exact.** In `terms.yaml`, `search:` only lists the term's own names and phrases, never a common word that also has other meanings in the lessons (for example "risk", "interest", "draft", "debt", "guarantee", "forward", "due" on its own). Before you finish, search every published lesson for each `search:` word and make sure every match really means that term; a wrong underline teaches the wrong meaning.
+9. **Balanced sentences.** Short sentences, one idea each, active voice. Professional wording stays; what makes it readable is the tappable meaning, not a simpler word.
+10. **Search words must be exact.** In `terms.yaml` and `content/expressions.yaml`, `search:` only lists the term's own names and phrases, never a common word that also has other meanings in the lessons (for example "risk", "interest", "draft", "debt", "guarantee", "forward", "due" on its own). Before you finish, search every published lesson for each `search:` word and make sure every match really means that term; a wrong underline teaches the wrong meaning.
 
 ## 3. Workflow for each standard (finish one fully before starting the next)
 
@@ -80,7 +72,7 @@ For each lesson, write all of these, then the next lesson:
 **Write one sub-topic at a time.** Read the clause in the PDF, write the card, then re-read the clause and compare before moving on.
 
 ### Step C: four checking passes per lesson (all required, in this order)
-Do each pass as a separate read-through (passes 1–3 against the PDF) and record it in the log ("Lesson 2: pass 1 ✓, pass 2 ✓ (fixed 3 items), pass 3 ✓, pass 4 ✓ (fixed 2 idioms)").
+Do each pass as a separate read-through (passes 1–3 against the PDF) and record it in the log ("Lesson 2: pass 1 ✓, pass 2 ✓ (fixed 3 items), pass 3 ✓, pass 4 ✓ (added 3 expressions)").
 
 - **Pass 1, coverage:** walk the clause list for this lesson. Every clause and sub-clause is taught, in order, and cited correctly. Nothing is skipped and nothing extra is added.
 - **Pass 2, accuracy:** read every sentence of the lesson against the clause it cites.
@@ -97,7 +89,7 @@ Do each pass as a separate read-through (passes 1–3 against the PDF) and recor
 
 - **Pass 4, readability (the student's eyes):** read the whole lesson again as a beginner whose first language is not English, with the rules in 2A beside you:
   - every term is explained where it is first used, before any example uses it
-  - no idioms or figures of speech are left
+  - every term and expression a non-native reader might not know is in `terms.yaml` or `content/expressions.yaml`, so it can be tapped
   - every example works without knowledge from a later lesson or standard
   - the case is repeated before its answer
   - no two summary points seem to contradict each other

@@ -214,7 +214,7 @@ explanation: "Clause 3/2/2 and Appendix B, item 9: a deposit not available to th
 
 *SS 2, clause 3/3*
 
-An Institution **may not issue credit cards** that give **interest-bearing revolving credit**, where the cardholder **pays interest** for being allowed to **repay the debt in instalments**.
+An Institution **may not issue credit cards** that give **interest-bearing revolving credit**, where the cardholder **pays interest** for being allowed to **pay off the debt in instalments**.
 
 **Why?** This is riba in its plainest form: extra money charged for more time on a debt. Appendix B explains that riba is prohibited **whether it is taken or given**, and that its prohibition rests on the **Qur'an**, on **clear and definite Hadith** and on the **consensus** of Muslim scholars, so that it is known to all Muslims (SS 2, Appendix B, item 3).
 
@@ -273,7 +273,7 @@ When a Shari'ah reviewer checks a card product, the rulings in Section 3 give a 
 
 | Card | Question to ask | If the answer is wrong | Clause |
 | --- | --- | --- | --- |
-| Debit | Can the holder go beyond the balance? Does any interest arise? | Remove the interest on spending beyond the balance (overdraft interest) | 3/1 |
+| Debit | Can the holder go beyond the balance? Does any interest arise? | Remove the overdraft interest | 3/1 |
 | Charge | Is there any interest on late payment? | Remove the interest clause | 3/2/1 |
 | Charge | Is a blocked deposit required? Is it invested for the cardholder? | Invest it by Mudarabah with an agreed profit share | 3/2/2 |
 | Charge | Do the terms ban prohibited use and allow the card to be withdrawn? | Add the condition | 3/2/3 |

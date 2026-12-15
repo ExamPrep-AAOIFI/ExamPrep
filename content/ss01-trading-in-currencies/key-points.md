@@ -50,7 +50,7 @@ status: published
 ## Debts, remittances, institutions (clauses 2/10 to 2/12)
 
 - Set-off of debts in different currencies at an agreed rate is permitted (2/10/1).
-- A debt may be settled in another currency immediately at that day's spot rate (2/10/2).
+- A debt may be settled in another currency on the spot at that day's spot rate (2/10/2).
 - Remittance in another currency: exchange first (draft), then transfer; a fee is allowed (2/11).
 - No trading beyond your own funds using the Institution's credit (2/12/1).
 - No loan conditional on trading with the lender (2/12/2).
