@@ -180,6 +180,29 @@ Its `sections:` map may be left out: a question's `section` is then looked up in
 
 Fixed papers: add `paper: N` (1 to 10) to put a question in Mock N. Each paper always has the same questions (shuffled each time) and students may take it as often as they like. Give each standard about 16 questions, 1–2 per paper across papers 1–10, so every paper covers every module and no paper passes the exam's 100 questions once all 61 standards are live; a question without `paper` is used only by the mixed mock. A paper with no questions shows as "Being written".
 
+## Exam style (benchmark for mock questions)
+
+What the real CPSS exam looks like, from the format of an official AAOIFI mock paper. Describe and imitate the **format** only: never copy, paraphrase or base a question on a real exam or mock question (see Copyright).
+
+- **100 questions, one mark each**: about 80 four-option multiple choice and 20 true/false. A paper covers many standards, so each standard gets only 1–2 questions per paper.
+- **Clause numbers are never asked.** The exam tests what the standard rules, not where it says it.
+- **Four stem styles:**
+  1. *Finish the rule*: "It is impermissible to:", "In an Ijarah contract, the lessor may:", followed by four rulings.
+  2. *Name the concept*: a definition with a blank ("……… is the replacement of one creditor with another"), with four terms as options.
+  3. *Short applied case*: a few sentences about an institution and a customer, then "This transaction is:" or "The ruling is:". Fewer than one in ten questions.
+  4. *True/false statement*: a precise rule, often with one detail changed; some are written from a Shari'ah reviewer's or auditor's view ("The Shari'ah reviewer should ensure that…").
+- **Combined options are common**: "All of the above are true", "(a) and (b)", "None of the above is true". When offered, the combined option is right a little more often than not, so learners must check every part.
+- **Exact rulings decide it**: options differ in one condition, exception or strength word ("absolutely impermissible", "permissible provided that…"). Most questions test a precise ruling, condition or definition; few test long reasoning.
+- **AAOIFI's own English terms** are used ("set-off on demand", "procrastinating debtor", "uncommissioned agent", "cooling-off option"). The exam is also offered with Arabic beside the English.
+
+### Mock bank rules (`questions/mock.yaml`)
+
+- About **80% `mcq` and 20% `true_false`**. Short cases are `scenario` questions, at most about 2 per standard. No `which_clause`.
+- Use all four stem styles. Most mock questions test a precise ruling, condition or definition, as the exam does.
+- About **2–3 combined-option questions per standard**, written in order A–D with `shuffle_options: false`. The combined option is correct in some of them but **not all**, so guessing "All of the above" doesn't pay.
+- At least one `true_false` per standard is written from the Shari'ah reviewer's view. True/false answers are mixed: neither true nor false more than about two-thirds of the time.
+- Use the standard's own English terms in stems and options, so learners meet the exam's wording.
+
 ## Terms (`terms.yaml`)
 
 One card per term: `term` ("English (transliteration)" for Islamic finance terms, e.g. "Custom ('urf)"), `search` (the only words underlined in lessons: the English names and the transliteration), `arabic`, `category`, `meaning`, `example`, `non_example`, `opposite`, `appears_in`, `related`. Every term is also a flashcard (front: term and Arabic; back: meaning, example, clause).
@@ -203,7 +226,7 @@ One card per term: `term` ("English (transliteration)" for Islamic finance terms
 
 ## Copyright
 
-Never copy AAOIFI text. Write in our own words and cite clauses. Never add the standards PDF to this repository.
+Never copy AAOIFI text. Write in our own words and cite clauses. Never add the standards PDF to this repository. Real CPSS exam or mock papers are a **format benchmark only** ("Exam style" above): never copy, paraphrase or adapt their questions, and never add them to this repository.
 
 ## Standards catalogue
 
@@ -219,7 +242,7 @@ replaced with AAOIFI's official English titles when available.
 Students learn alone, with no teacher to ask. If a sentence confuses them, they are stuck. Each rule below comes from a real report, and a report about one lesson applies to **every** lesson.
 
 1. **Keep the real, professional wording, and make it learnable.** Lessons use the language of real contracts, banks and the exam. Never simplify it away. Every hard word is tappable instead, in one of two ways:
-   - **Terms** (`terms.yaml`): the Islamic finance and conventional finance terms of the standards (possession, set-off, forward contract, Institution, debtor…). They are **always** underlined, for every student, and tapping one shows its meaning. Name each card English first, then the transliteration: `term: "Custom ('urf)"`, with the Arabic in `arabic:`. List the English names and the transliteration in `search:` (only these words are underlined).
+   - **Terms** (`terms.yaml`): the Islamic finance and conventional finance terms of the standards (possession, set-off, forward contract, Institution, debtor…). They are **always** underlined, for every student, and tapping one shows its meaning. Name each card English first, then the transliteration: `term: "Custom ('urf)"`, with the Arabic in `arabic:`. List the English names and the transliteration in `search:` (only these words are underlined). Always include the English term the standard itself uses (for example "set-off on demand", "procrastinating debtor"), because the exam uses that exact wording.
    - **Expressions** (`content/expressions.yaml`): academic words, idioms and industry jargon ("on the spot", "falls due", "at the outset", "treasury desk", "concessionaire"). They are underlined more lightly, and a student taps **Understood** once they know one: it is then no longer underlined for them, and it joins their word bank and flashcards.
    Never tell students that the wording is there to raise their level; just write well and make every word tappable.
 2. **Introduce before you use, inside the text.** A term, contract or idea must be explained before any example, table, checkpoint or question uses it. Write it inline, never in a separate box (there is no `[!plain]` box any more): the first time a lesson uses an Islamic finance term, write the English first, then the transliteration and the Arabic in brackets, as in **Custom** ('urf, عرف) or **Constructive possession** (qabḍ ḥukmī, قبض حكمي), followed by a short meaning in the sentence when the reader needs it. Conventional terms are English only (**Spot rate**). The tap box gives the full meaning.

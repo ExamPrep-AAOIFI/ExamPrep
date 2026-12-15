@@ -30,7 +30,7 @@ You are writing study content for **StudyHub** ("Shari'ah Standards, made clear"
 ## 1. Hard rules (never break these)
 
 1. **Never copy AAOIFI's text.** Write everything in your own words and cite clauses ("SS 2, clause 3/1/2"). Quote at most a few words when an exact term matters. Never commit the PDF, or long extracts of it, anywhere.
-2. **Never use outside material.** No books, courses, past papers, websites, other apps or question banks. The only source is the attached standard. Write every example and question yourself.
+2. **Never use outside material.** No books, courses, past papers, websites, other apps or question banks. The only source is the attached standard. Write every example and question yourself. Real CPSS exam or mock papers are a format benchmark only: follow "Exam style" in `content/README.md`, never their questions.
 3. **Never invent a rule.** Every rule, condition, exception and ruling in a lesson or question must be traceable to a specific clause. If you are not sure, leave it out and log it as a question for me.
 4. **AAOIFI's position only.** The answer to every question, and every ruling in a lesson, is the standard's. Other bodies (Bank Negara Malaysia and its Shariah Advisory Council, IFSB, national boards) and market practice may appear only in "In practice" cards, clearly labelled as not AAOIFI. A **Shari'ah basis** note comes only from the standard's own basis section or appendix, in your words. Never add a verse, hadith or scholar's view the standard does not cite.
 5. **No fatwa.** Explain what the standard says. Never rule on a case the standard doesn't address, and never give personal religious advice.
@@ -56,7 +56,7 @@ You are writing study content for **StudyHub** ("Shari'ah Standards, made clear"
 4. Save the map at the top of the session log: lesson → clauses → core test → planned card headings. Every clause appears exactly once.
 
 ### Step B: write, lesson by lesson
-For each lesson write `lesson-NN.md`, then `questions/lesson-NN.yaml`, then this lesson's questions in `questions/mock.yaml`. Write one sub-topic at a time: read the clause, write the card, re-read the clause and compare.
+For each lesson write `lesson-NN.md`, then `questions/lesson-NN.yaml`, then this lesson's questions in `questions/mock.yaml` (following "Exam style" and the mock bank rules in `content/README.md`). Write one sub-topic at a time: read the clause, write the card, re-read the clause and compare.
 
 Each lesson has, in this order (see `content/README.md` for formats):
 1. `overview` card (exam focus, where the lesson fits).
