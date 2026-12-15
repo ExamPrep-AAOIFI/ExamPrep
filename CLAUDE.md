@@ -646,6 +646,19 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   the meaning, example and clauses. Both are painted with the CSS Custom
   Highlight API (`::highlight(sh-…)` in `app/globals.css`), so the lesson
   DOM is never changed. `ReadingTip` explains the modes once per device.
+- Expressions and "Understood" (migration `20270107000000_understood_words.sql`):
+  lessons keep real, exam-style wording; `content/expressions.yaml`
+  (`getExpressions()`, filed under `WORDS_SLUG` = `words`) lists real-world
+  expressions and jargon, underlined like terms (the standard's terms first,
+  then expressions; first mention per card). The tap box (rendered on
+  `<body>`, placed right below or above the word, following it on scroll)
+  has an **Understood** button: it writes `understood_words` (own rows, RLS,
+  written from the browser; at most 3000) and the word is no longer
+  underlined for that student. Understood words join the flashcards
+  (`getDeck`) and Profile → My learning → Word bank (`/profile/words`,
+  "Underline it again" = `forgetWord`). Writing rules for content are in
+  `content/README.md` ("Writing rules"); the standards prompt is
+  `docs/content/standards-prompt.md`.
 - Routes (see `lib/content/routes.ts`): `/standards/[standard]`,
   `/standards/[standard]/lessons/[n]`, `/standards/[standard]/key-points`,
   `/standards/[standard]/terms`, and the lesson tabs

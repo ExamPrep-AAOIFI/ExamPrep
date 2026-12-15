@@ -61,7 +61,7 @@ questions:
     difficulty: hard
     clause: "Appendix B"
     section: instalments
-    prompt: "The IIFA resolution cited in SS 3 allows instalments to become due early only if the debtor agreed to this condition when the contract was made."
+    prompt: "The IIFA resolution cited in SS 3 allows instalments to fall due early only if the debtor agreed to this condition when the contract was made."
     answer: true
     explanation: "Appendix B quotes IIFA Resolution No. 51: the condition is permissible so long as the debtor consented to it when the contract was agreed."
 
@@ -196,7 +196,7 @@ questions:
     difficulty: medium
     clause: "Appendix B"
     section: instalments
-    prompt: "Which reason does Appendix B give for allowing all instalments to become due when one is missed?"
+    prompt: "Which reason does Appendix B give for allowing all instalments to fall due when one is missed?"
     options:
       - text: "There is no Shari'ah text against it and it serves a lawful interest of the creditor"
         correct: true

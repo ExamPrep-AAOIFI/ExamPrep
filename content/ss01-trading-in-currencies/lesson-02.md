@@ -38,13 +38,13 @@ goals:
 > An agreement made today to exchange currencies on a later date, at a rate fixed today. In fiqh terms, delivery of both amounts is postponed (ta'jīl, تأجيل).
 
 > [!example]
-> On 1 March, a company agrees with a bank: "On 1 June, we will pay you **RM 470,000** and you will pay us **USD 100,000**." On 1 March, neither side pays anything. Both payments are made on 1 June, at the rate agreed on 1 March.
+> On 1 March, a company agrees with a bank: "On 1 June, we will pay you **RM 470,000** and you will pay us **USD 100,000**." Nothing changes hands on 1 March. Both payments happen in June, at the rate agreed in March.
 
 > [!plain] Futures
-> Contracts like forwards, but bought and sold on an exchange, in standard amounts and for set dates. Because they can be resold, many traders sell their contract to someone else before the date. They keep the gain or loss from the change in price, and never pay or receive the currency itself.
+> Standard forward-type contracts traded on an exchange, in fixed amounts and for fixed dates. Because a futures contract can be resold, traders often sell it to someone else before the date, keep the gain or loss from the change in price, and never exchange any currency at all.
 
 > [!example]
-> In March, a trader buys a futures contract to receive **USD 100,000** in June at RM 4.70 per dollar. In May, the dollar has risen, so the contract is worth more. The trader sells the contract to another trader and keeps the gain. The trader never pays ringgit and never receives dollars.
+> In March, a trader buys a futures contract to receive **USD 100,000** in June at RM 4.70 per dollar. In May the dollar has risen, so the contract is worth more. The trader sells the contract to another trader and keeps the gain. He never pays ringgit and never receives dollars.
 
 **Why do businesses like forwards?** They remove uncertainty. The exporter in our case knows today exactly how many ringgit it will get in three months. The goal is understandable; the problem is the tool.
 
@@ -54,15 +54,15 @@ goals:
 
 *SS 1, clause 2/2*
 
-Forward currency contracts are **not allowed**. The reason comes directly from Lesson 1: both amounts must be received before the parties part. In a forward, **neither** amount is received when the deal is made.
+Forward currency contracts are **not allowed**. The reason comes straight from Lesson 1: both amounts must be received before the parties part. In a forward, **neither** amount is received when the deal is made.
 
-Clause 2/2 makes clear that the ban also covers two arrangements that work in the same way:
+Clause 2/2 makes clear that the ban also covers two look-alikes:
 
 1. **Swapping future debts.** Each party agrees to owe the other an amount in a different currency on a future date. Calling it a "debt arrangement" does not change what it is: a forward.
 2. **Any deferred deal** where the two parties do not both receive both amounts at the same time.
 
 > [!invalid]
-> "We agree today that next month I will owe you USD 10,000 and you will owe me RM 47,000." Neither side pays anything now; both payments are postponed.
+> "We agree today that next month I will owe you USD 10,000 and you will owe me RM 47,000." Nothing is exchanged now; both sides are deferred.
 
 > [!valid]
 > The same two companies exchange USD 10,000 for RM 47,000 **today**, with both transfers completed at once.
@@ -74,17 +74,17 @@ Clause 2/2 makes clear that the ban also covers two arrangements that work in th
 > [!plain] Hedging
 > Taking steps today to protect yourself from a loss that may come later from a change in prices. It works like insurance against a bad movement.
 
-**The problem hedging solves.** A company in Malaysia bought goods from a US supplier and must pay **USD 100,000** in six months. An amount a business owes and must pay at a later date is called an **account payable**.
+**The problem hedging solves.** A company in Malaysia bought goods from a US supplier and must pay **USD 100,000** in six months. An amount a business owes and must pay at a later date is an **account payable**.
 
-The company earns ringgit, so in six months it must change ringgit into dollars. Nobody knows today what the exchange rate will be then:
+The company earns ringgit, so in six months it must change ringgit into dollars, at a rate nobody knows today:
 
-| Rate in six months | Ringgit needed to pay the USD 100,000 | Effect |
+| Ringgit rate in six months | Cost of the bill | Effect |
 | --- | --- | --- |
 | USD 1 = RM 4.70 (today's rate) | RM 470,000 | As planned |
-| USD 1 = RM 5.00 | RM 500,000 | RM 30,000 more, only because the rate changed |
+| USD 1 = RM 5.00 | RM 500,000 | RM 30,000 more, only because of the rate |
 | USD 1 = RM 4.50 | RM 450,000 | RM 20,000 less |
 
-The chance of losing money only because an exchange rate changes is called **currency risk**. Hedging is how a business protects itself from it.
+This chance of a loss caused only by a change in an exchange rate is **currency risk** (also called **exposure**). Hedging is how a business protects itself from it.
 
 **Hedging as such is permitted.** SS 1 expressly allows an Institution to protect itself (clause 2/4). Protecting wealth is a legitimate aim in Shari'ah. What SS 1 prohibits are certain **tools**, above all forwards and futures.
 
@@ -104,7 +104,7 @@ A forward is still prohibited **even when the purpose is hedging**, for example 
 <!-- card: checkpoint -->
 
 ```checkpoint
-question: "Two companies agree that in June, Company A will owe Company B USD 50,000 and Company B will owe Company A RM 235,000, with both amounts settled in June. Neither company pays anything today. Under SS 1, this arrangement is:"
+question: "Two companies agree that in June, Company A will owe Company B USD 50,000 and Company B will owe Company A RM 235,000, with both amounts settled in June. No money changes hands today. Under SS 1, this arrangement is:"
 options:
   - text: "Permitted, because no sale contract is signed today"
     correct: false
@@ -145,7 +145,7 @@ An Institution may protect itself against a currency falling by arranging **two 
 1. A Malaysian bank needs **US dollars**; a partner bank abroad needs **ringgit**.
 2. The Malaysian bank lends the partner **RM 4.7 million** as qarḍ.
 3. Separately, the partner lends the Malaysian bank **USD 1 million** as qarḍ.
-4. When the loans end, each repays **exactly** what it borrowed, **in the same currency**: RM 4.7 million back, USD 1 million back.
+4. At maturity, each repays **exactly** what it borrowed, **in the same currency**: RM 4.7 million back, USD 1 million back.
 
 ```diagram
 type: flow
@@ -178,23 +178,24 @@ caption: "The rate can move freely in between: neither loan changes (SS 1, claus
 
 *SS 1, clause 2/4/2*
 
-The idea is simple: if you must **pay** dollars later, arrange to **receive** the same dollars at about the same time.
+The idea: if you must **pay** dollars later, arrange to **receive** the same dollars at about the same time.
 
-So when the risk comes from an **account payable** in a foreign currency, the Institution may **sell goods on credit, priced in that same currency**, with the buyer paying around the date the Institution's own payment is due. Selling **on credit** means the buyer receives the goods now and pays the price later.
+So when the risk comes from an **account payable** (money owed in a foreign currency later), the Institution may **sell goods on credit or by Murabahah, priced in that same currency**, due around the same time.
 
-The clause names two kinds of sale:
+> [!plain] Credit sale
+> A sale in which the buyer receives the goods now and pays the price later.
 
-- an ordinary **credit sale**: the goods are sold now and the price is paid later;
-- a **Murabahah** sale: the Institution buys the goods, tells the buyer what they cost, and sells them for that cost plus an agreed profit, usually paid later. (You will study Murabahah fully in SS 8.)
+> [!plain] Murābaḥah (مرابحة)
+> A sale in which the seller buys the goods, tells the buyer what they cost, and sells them for that cost plus an agreed profit; the price is often paid later. You will study it fully in SS 8.
 
 > [!example]
 > A bank must pay a foreign supplier **USD 500,000** in six months.
 >
-> **Today:** the bank sells equipment it owns to a customer for **USD 500,000**, to be paid in six months.
+> **Today:** the bank sells equipment it owns to a customer on credit for **USD 500,000**, payable in six months.
 >
 > **In six months:** the customer pays the bank USD 500,000, and the bank uses those same dollars to pay the supplier.
 
-**Why it works, and why it is allowed.** The bank never needs to buy dollars, so the exchange rate no longer matters to it. And no currency is exchanged at all: the bank simply sells goods, and goods may be sold with the price paid later. The protection comes from a real sale, not from a postponed exchange of one currency for another.
+**Why it works, and why it is allowed.** The bank never needs to buy dollars, so the rate no longer matters to it. And no currency is exchanged at all: the bank simply sells goods, which may be sold on credit. The protection comes from a real trade, not from a deferred money-for-money deal.
 
 <!-- card: content -->
 
@@ -202,12 +203,12 @@ The clause names two kinds of sale:
 
 *SS 1, clause 2/5*
 
-Some customers pay a debt to the Institution in instalments, for example the price of goods bought by Murabahah, paid monthly in US dollars. On the day an instalment has to be paid, the Institution and the customer may agree, **on that same day**, that the customer pays it in **another currency** at the **spot rate of that day**.
+When instalments of a credit deal (such as a Murabahah) fall due, the Institution and the customer may agree, **at the time of payment**, that the customer pays in **another currency** at the **spot rate of that day**.
 
 > [!plain] Spot rate
 > The exchange rate on the day itself, for immediate exchange.
 
-**Why only on the day?** On the payment day, the debt is settled at once: the customer pays ringgit, the dollar instalment is cleared, and nothing is left owed. That is a hand-to-hand exchange. A rate fixed in advance for future instalments would be an exchange agreed today with payment later, which is a forward.
+**Why only on the day?** On payment day, the debt is settled at once: the customer hands over RM, the USD debt is cleared, nothing is left owed. That is a hand-to-hand exchange. A rate fixed in advance for future instalments would be an exchange agreed today with delivery later, which is a forward.
 
 > [!valid]
 > Aisha owes **USD 1,000** a month under a Murabahah. On the payment day the rate is USD 1 = RM 4.68, so she pays **RM 4,680**, and that instalment is settled at once.
@@ -264,9 +265,7 @@ explanation: "Clause 2/5 allows payment in another currency, agreed at the time 
 | Let a customer repay in ringgit | Fixed conversion rate | Spot rate on each payment day (2/5) |
 
 > [!example] At the treasury desk
-> A **treasury officer** (the person at a bank who manages its money and currencies) sees that the bank must pay a large amount in US dollars in three months. She cannot use a forward. Under SS 1 she has two options:
-> - ask a **correspondent bank** (a bank abroad that her bank regularly works with) to make back-to-back interest-free loans with her bank; or
-> - ask the bank's **trade finance team** (the staff who arrange financing for customers' imports and exports) to make Murabahah sales priced in US dollars, with the customers paying before the bank's own payment date.
+> A treasury officer at an Islamic bank sees a large USD payment due in three months. She cannot book a forward. Her options under SS 1: ask a correspondent bank for back-to-back interest-free loans, or have the trade finance team arrange USD-priced Murabahah sales due before the payment date.
 
 > [!link] Related standards
 > - **SS 8** (Murabahah): the sale used in method B.
@@ -298,10 +297,12 @@ explanation: "Clause 2/5 allows payment in another currency, agreed at the time 
 ## Case study resolved, and summary
 
 > [!case] The exporter's dilemma: the case again
-> A Malaysian exporter will receive **USD 200,000 in three months** and fears the dollar will weaken. Its finance manager wants a **forward contract** with its bank: the bank would buy the USD 200,000 in three months at today's rate, "only to protect the company, not to speculate". Is this permissible, and if not, what can the company do?
+> A Malaysian exporter has shipped goods to a buyer in the United States and will receive **USD 200,000 in three months**. Its finance manager expects the US dollar to weaken against the ringgit. He proposes a **forward contract** with the company's bank: the bank would buy the USD 200,000 in three months at today's rate of USD 1 = RM 4.70, "only to protect the company, not to speculate".
+>
+> **Question:** Is the forward permissible under SS 1? If not, what could the company do instead?
 
 > [!case] The answer
-> **The forward is not permissible.** Both amounts are deferred (clause 2/2), and the protective purpose does not change the ruling (clause 2/3). The exporter could use a permitted method under clause 2/4 instead, for example back-to-back interest-free loans with another bank, with no extra benefit and no contractual link between the two loans.
+> **The forward is not permissible.** Both amounts are deferred (clause 2/2), and the protective purpose does not change the ruling (clause 2/3). The exporter could use a permitted method under clause 2/4 instead, for example back-to-back interest-free loans with a counterparty, with no extra benefit and no contractual link between the two loans.
 
 > [!mistake]
 > "Hedging is prohibited in Islamic finance." Hedging is permitted; certain tools are not.
@@ -314,7 +315,7 @@ explanation: "Clause 2/5 allows payment in another currency, agreed at the time 
 
 **Summary**
 
-1. **Forwards are prohibited.** A forward currency contract is not allowed, and neither is an exchange of debts in two currencies due on a future date (2/2).
-2. **Hedging is allowed, but only with permitted methods.** A business may protect itself against currency risk with back-to-back interest-free loans (2/4/1), or by selling goods on credit or by Murabahah in the currency it must pay later (2/4/2).
-3. **A forward is never a permitted method.** It stays prohibited even when its only purpose is protection, because the structure of the contract decides the ruling, not the intention (2/3).
-4. **Instalments in another currency.** An instalment may be paid in another currency at the spot rate on the day of payment, agreed on that day (2/5).
+1. **Forwards are prohibited.** Forward currency contracts are not allowed, and neither are exchanges of deferred debts (2/2).
+2. **Hedging is allowed, but only with permitted methods:** back-to-back interest-free loans (2/4/1), or credit and Murabahah sales in the currency of an account payable (2/4/2).
+3. **A forward is never a permitted method.** It stays prohibited even when its only purpose is hedging, because the structure of the contract decides the ruling, not the intention (2/3).
+4. **Instalments in another currency** may be paid at the spot rate on the day of payment, agreed on that day (2/5).

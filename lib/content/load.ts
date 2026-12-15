@@ -290,3 +290,39 @@ function termsFrom(slug: string, forId: string, all = false): Term[] {
     ];
   });
 }
+
+/** The pseudo-standard slug that expressions are filed under (word bank, flashcards). */
+export const WORDS_SLUG = "words";
+
+/**
+ * Real-world and exam-style expressions (content/expressions.yaml), as Term
+ * cards so the word bank and flashcards can show them like terms.
+ */
+export const getExpressions = cache((): Term[] => {
+  let raw: Raw;
+  try {
+    raw = (parseYaml(read("expressions.yaml")) ?? {}) as Raw;
+  } catch {
+    return [];
+  }
+  const list = Array.isArray(raw.expressions) ? (raw.expressions as Raw[]) : [];
+  const seen = new Set<string>();
+  return list.flatMap((e) => {
+    const id = str(e.id);
+    if (!id || seen.has(id)) return [];
+    seen.add(id);
+    return [
+      {
+        id,
+        term: str(e.phrase),
+        search: strList(e.search),
+        category: "finance" as TermCategory,
+        meaning: str(e.meaning),
+        example: e.example ? str(e.example) : undefined,
+        clauses: [],
+        related: [],
+        home: WORDS_SLUG,
+      } satisfies Term,
+    ];
+  });
+});

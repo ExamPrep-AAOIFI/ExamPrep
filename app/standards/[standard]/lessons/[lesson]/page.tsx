@@ -20,7 +20,7 @@ import { LessonMarksProvider } from "@/components/study/lesson-marks";
 import { LessonTabBar } from "@/components/study/lesson-tab-bar";
 import { ReadingTip } from "@/components/study/reading-tip";
 import { lessonParams, loadLessonPage } from "@/lib/content/lesson-page";
-import { getTerms } from "@/lib/content/load";
+import { getExpressions, getTerms, WORDS_SLUG } from "@/lib/content/load";
 import { routes } from "@/lib/content/routes";
 
 const ARTICLE_ID = "lesson-article";
@@ -31,8 +31,32 @@ function annotationTerms(slug: string): AnnotationTerm[] {
     const base = t.term.replace(/\s*\(.*\)\s*$/, "").replace(/^['’ʿ]/, "").trim();
     const inner = /\(([^)]+)\)/.exec(t.term)?.[1]?.trim();
     const surfaces = [...new Set([base, inner, ...t.search].filter((s): s is string => !!s && s.length >= 4))];
-    return { id: t.id, term: t.term, arabic: t.arabic, meaning: t.meaning, example: t.example, clauses: t.clauses, surfaces };
+    return {
+      kind: "term" as const,
+      home: t.home ?? slug,
+      id: t.id,
+      term: t.term,
+      arabic: t.arabic,
+      meaning: t.meaning,
+      example: t.example,
+      clauses: t.clauses,
+      surfaces,
+    };
   });
+}
+
+/** Real-world expressions (content/expressions.yaml), tappable like terms. */
+function annotationExpressions(): AnnotationTerm[] {
+  return getExpressions().map((e) => ({
+    kind: "expression" as const,
+    home: WORDS_SLUG,
+    id: e.id,
+    term: e.term,
+    meaning: e.meaning,
+    example: e.example,
+    clauses: [],
+    surfaces: e.search.filter((s) => s.length >= 4),
+  }));
 }
 
 export function generateStaticParams() {
@@ -153,7 +177,7 @@ export default async function LessonPage({
             <CardStage>
               <LessonMarkdown markdown={lesson.body} />
             </CardStage>
-            <LessonAnnotations standard={slug} lesson={position} articleId={ARTICLE_ID} terms={annotationTerms(slug)} />
+            <LessonAnnotations standard={slug} lesson={position} articleId={ARTICLE_ID} terms={[...annotationTerms(slug), ...annotationExpressions()]} />
 
             <PageModeOnly>
               <div className="pb-20">

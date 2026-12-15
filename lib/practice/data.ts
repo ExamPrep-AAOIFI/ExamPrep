@@ -2,7 +2,7 @@ import "server-only";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-import { getLessons, getStandard, getStandards } from "@/lib/content/load";
+import { getLessons, getStandard, getStandards, WORDS_SLUG } from "@/lib/content/load";
 import { readProgressRows } from "@/lib/learning/attempts";
 
 import { getDeck, type DeckCard } from "./flashcards";
@@ -71,6 +71,8 @@ export function studySession(cards: DeckCard[]): DeckCard[] {
 
 /** Whether a review item's standard and lesson are visible to students. */
 export function isVisibleItem(standard: string, lesson: number | null): boolean {
+  // Expressions from the word bank are filed under WORDS_SLUG, not a standard.
+  if (standard === WORDS_SLUG) return lesson === null;
   if (!getStandard(standard)) return false;
   return lesson === null || lesson <= getLessons(standard).length;
 }

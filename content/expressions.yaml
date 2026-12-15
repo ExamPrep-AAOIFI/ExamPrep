@@ -1,0 +1,204 @@
+# Real-world and exam-style expressions used in the lessons. Lessons keep
+# this professional wording; the app underlines each expression (first
+# mention per card), and tapping it shows the meaning below. A student who
+# taps "Understood" no longer sees it underlined, and it joins their word
+# bank and flashcards. Our own words; one entry per expression.
+#
+#   id:       stable, never renamed (saved in students' word banks)
+#   phrase:   how it is shown
+#   search:   the exact forms found in the lessons (whole words, at least 4 letters;
+#             never a common word that also means something else in the lessons)
+#   meaning:  plain English
+#   example:  optional, one short sentence
+expressions:
+  - id: change-hands
+    phrase: change hands
+    search: [changes hands, change hands, changed hands]
+    meaning: "When money or goods change hands, they pass from one person to another: something is actually paid or delivered."
+    example: "Nothing changes hands today: neither side pays anything until June."
+
+  - id: on-the-spot
+    phrase: on the spot
+    search: [on the spot]
+    meaning: "Immediately, at that moment, with no delay."
+    example: "She paid RM 470 and received USD 100 on the spot."
+
+  - id: fall-due
+    phrase: fall due
+    search: [fall due, falls due, fell due, falling due]
+    meaning: "A payment falls due when the date for paying it arrives. From then on, the debtor must pay it."
+    example: "An instalment that falls due on 1 May must be paid on 1 May."
+
+  - id: credit-deal
+    phrase: credit deal
+    search: [credit deal, credit deals]
+    meaning: "A deal in which the buyer receives the goods now and pays the price later, often in instalments."
+
+  - id: overdue
+    phrase: overdue
+    search: [overdue]
+    meaning: "Not paid by the date it was due; late."
+    example: "An instalment due on 1 May and still unpaid on 10 May is overdue."
+
+  - id: pay-off
+    phrase: pay off (a debt)
+    search: [pay off, pays off, paid off]
+    meaning: "To pay off a debt is to repay all of it."
+
+  - id: settle
+    phrase: settle (a debt or a deal)
+    search: [settle, settles, settled, settling, settlement]
+    meaning: "To settle a debt or a deal is to pay or deliver what is owed, so that nothing is left owing."
+
+  - id: set-off-verb
+    phrase: set off (two debts)
+    search: [set off]
+    meaning: "To set off two debts is to cancel them against each other, so that only the difference, if any, is still owed."
+
+  - id: netting
+    phrase: netting
+    search: [netting]
+    meaning: "Adding up what two parties owe each other and settling only the difference."
+
+  - id: clearing
+    phrase: clearing (debts)
+    search: [clearing]
+    meaning: "Settling debts so that nothing more is owed, for example by cancelling them against each other."
+
+  - id: walk-away
+    phrase: walk away
+    search: [walk away, walks away]
+    meaning: "To leave a deal and choose not to go ahead with it."
+    example: "If both sides are bound by their promises, neither can walk away."
+
+  - id: cash-in-hand
+    phrase: cash in hand
+    search: [cash in hand, coins in hand]
+    meaning: "Physical money that a person is actually holding, as opposed to a balance in an account or an amount owed."
+
+  - id: lock-in
+    phrase: lock in (a rate)
+    search: [lock in, locks in, locked in]
+    meaning: "To fix something today, such as an exchange rate, so that it cannot change later."
+
+  - id: book-a-forward
+    phrase: book a forward
+    search: [book a forward]
+    meaning: "To enter into a forward contract with a bank."
+
+  - id: look-alikes
+    phrase: look-alikes
+    search: [look-alikes, look-alike]
+    meaning: "Arrangements that look different but work in the same way as the thing being discussed."
+
+  - id: dressed-up
+    phrase: dressed up
+    search: [dressed up]
+    meaning: "Presented or packaged so that it looks different from what it really is."
+
+  - id: ends-up
+    phrase: ends up (doing)
+    search: [ends up, end up]
+    meaning: "In the end, after everything, it does or becomes this."
+
+  - id: straight-from
+    phrase: straight from
+    search: [straight from]
+    meaning: "Directly from."
+
+  - id: outset
+    phrase: at the outset
+    search: [at the outset, outset]
+    meaning: "At the very beginning, for example when a contract is first made."
+
+  - id: stipulate
+    phrase: stipulate
+    search: [stipulate, stipulates, stipulated, stipulating, stipulation]
+    meaning: "To set something as a condition in a contract, so that the parties are bound by it."
+    example: "The contract stipulates that the customer pays all collection costs."
+
+  - id: prevailing-rate
+    phrase: prevailing rate
+    search: [prevailing rate, rate prevailing, then prevailing]
+    meaning: "The rate in force at that moment: the market rate on that day."
+
+  - id: counterparty
+    phrase: counterparty
+    search: [counterparty, counterparties]
+    meaning: "The other party in a deal: the person or institution on the other side of the contract."
+
+  - id: maturity
+    phrase: maturity
+    search: [at maturity, maturity]
+    meaning: "The date when a loan or a contract ends and the amount owed must be repaid."
+
+  - id: in-kind
+    phrase: in kind
+    search: [in kind]
+    meaning: "In goods, services or some other benefit, rather than in money."
+    example: "Compensation in kind could be free use of a car instead of a cash payment."
+
+  - id: pledge
+    phrase: pledge
+    search: [pledge, pledged]
+    meaning: "An asset a debtor gives a creditor as security for a debt. If the debt is not paid, the creditor may have the asset sold to recover what it is owed."
+
+  - id: overdraft
+    phrase: overdraft
+    search: [overdraft]
+    meaning: "Spending more than the money in an account: the bank lets the balance go below zero, which is a loan to the customer. Conventional banks charge interest on it."
+
+  - id: rolls-over
+    phrase: rolls over (credit)
+    search: [rolls over, roll over]
+    meaning: "Credit rolls over when the unpaid part of what you owe is carried into the next period and you can keep borrowing up to your limit."
+
+  - id: spreads
+    phrase: spread (in currency dealing)
+    search: [spreads]
+    meaning: "The difference between the rate at which a dealer buys a currency and the rate at which it sells it; part of the dealer's earnings."
+
+  - id: quote-rate
+    phrase: quote (a rate)
+    search: [quotes a firm rate, rate quoted, quote]
+    meaning: "To quote a rate is to state the rate at which you are willing to deal."
+
+  - id: interbank
+    phrase: interbank
+    search: [interbank]
+    meaning: "Between banks: deals or transfers that banks make with each other."
+
+  - id: money-changer
+    phrase: money changer
+    search: [money changer, money changers]
+    meaning: "A licensed business that exchanges one currency for another, usually over the counter."
+
+  - id: treasury-desk
+    phrase: treasury desk
+    search: [corporate treasury desk, treasury desk]
+    meaning: "The team in a bank or a company that manages its money: its cash, currencies and short-term funding."
+
+  - id: treasury-officer
+    phrase: treasury officer
+    search: [treasury officer]
+    meaning: "A person on the treasury desk who manages the organisation's money and currencies."
+
+  - id: correspondent-bank
+    phrase: correspondent bank
+    search: [correspondent bank, correspondent banks]
+    meaning: "A bank in another country that a bank works with regularly, to make payments and hold accounts in that country's currency."
+
+  - id: trade-finance
+    phrase: trade finance
+    search: [trade finance team, trade finance]
+    meaning: "The part of a bank that arranges financing for customers' imports and exports, such as paying suppliers abroad."
+
+  - id: exposure-draft
+    phrase: exposure draft
+    search: [exposure draft]
+    meaning: "A first draft of a standard, shared so that experts can comment on it before the final version is approved."
+
+  - id: juristic-study
+    phrase: juristic study
+    search: [juristic study]
+    meaning: "A research paper on the fiqh (Islamic jurisprudence) of a topic, prepared before a standard is drafted."

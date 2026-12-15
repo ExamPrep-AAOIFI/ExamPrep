@@ -267,7 +267,7 @@ questions:
     - text: Futures are standardised contracts traded on an exchange, in fixed amounts and for fixed dates
       correct: true
       why: Both are forward-type contracts; futures are standardised and traded.
-    - text: Futures are always settled immediately
+    - text: Futures are always settled on the spot
       correct: false
       why: Futures are settled on a future date.
     - text: Futures are interest-free, so they are permitted
@@ -388,7 +388,7 @@ questions:
     difficulty: medium
     clause: 2/5
     section: instalments
-    prompt: On the due date of a USD instalment, a customer and the bank agree that she will pay in RM at that day's spot rate, immediately. Which clause permits this?
+    prompt: On the due date of a USD instalment, a customer and the bank agree that she will pay in RM at that day's spot rate, on the spot. Which clause permits this?
     options:
     - text: Clause 2/5
       correct: true
@@ -453,7 +453,7 @@ questions:
     section: instalments
     prompt: Farah owes USD 800 per month under a Murabahah. On the due date the spot rate is USD 1 = RM 4.60. Which payment complies with clause 2/5?
     options:
-    - text: RM 3,680, paid immediately that day
+    - text: RM 3,680, paid on the spot that day
       correct: true
       why: 800 × 4.60 = 3,680, at the spot rate on the day of payment.
     - text: RM 3,760, using the rate of USD 1 = RM 4.70 from the day the Murabahah was signed

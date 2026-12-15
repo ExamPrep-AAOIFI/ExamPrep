@@ -9,6 +9,7 @@ export const profileRoutes = {
   dailyGoal: "/profile/daily-goal",
   dailyReview: "/profile/daily-review",
   bookmarks: "/profile/bookmarks",
+  words: "/profile/words",
   reports: "/profile/reports",
   appearance: "/profile/appearance",
   notifications: "/profile/notification-settings",

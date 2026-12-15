@@ -183,7 +183,7 @@ When a debtor who is **able to pay** defaults, that default is **ḥarām** (pro
 > [!plain] Ḥarām (حرام)
 > Prohibited by the Shari'ah; a sin.
 
-**Why?** A debt must be paid on the date it is due. Holding back money that belongs to someone else, when you are able to pay, is an injustice to them. Appendix B gives the evidence:
+**Why?** A debt must be paid when it falls due. Holding back money that belongs to someone else, when you are able to pay, is an injustice to them. Appendix B gives the evidence:
 
 - The Prophet ﷺ said that delay in payment by a **solvent** person is **injustice** (reported by al-Bukhārī and Muslim).
 - He ﷺ also said that such delay makes it lawful to **dishonour and punish** the debtor (reported by Aḥmad and others).
