@@ -262,21 +262,21 @@ questions:
     difficulty: medium
     clause: "2/2"
     section: forward
-    prompt: What distinguishes currency futures from a privately agreed forward?
+    prompt: A bank's treasury proposes exchange-traded currency futures instead of a private forward, because futures are standard contracts with a clearing house. What does SS 1 say?
     options:
-      - text: Futures are settled on the spot, so delivery is never late
+      - text: Futures are allowed, because a clearing house removes the risk of default
         correct: false
-        why: Futures are settled on a future date, like forwards.
-      - text: Futures are standard contracts traded on an exchange
+        why: The problem is deferred delivery, not default risk.
+      - text: Both are prohibited, because each defers delivery
         correct: true
-        why: Both are forward-type contracts; futures come in fixed amounts and dates and are traded.
-      - text: Futures carry no interest, so SS 1 treats them as permitted
+        why: Clause 2/1/5 bars forward and futures markets, and 2/2 bars forward contracts.
+      - text: Futures are allowed, because the contract is traded and not agreed privately
         correct: false
-        why: Futures are barred because delivery is deferred (clause 2/1/5).
-      - text: Futures have no rate until the day they are settled
+        why: Trading on an exchange does not cure the deferment.
+      - text: Futures are allowed if the bank uses them only to hedge a real payment
         correct: false
-        why: The rate is fixed when the contract is made.
-    explanation: Futures are standardised forward-type contracts traded on an exchange. Both forms defer delivery and are prohibited (SS 1, clauses 2/1/5 and 2/2).
+        why: Clause 2/3 keeps the prohibition even for hedging.
+    explanation: SS 1 bars dealing in forward and futures markets (clause 2/1/5) and forward contracts (2/2), even for hedging (2/3), because delivery is put off to a later date.
 
   - id: SS01-L2-Q17
     type: mcq

@@ -154,7 +154,7 @@ questions:
     difficulty: hard
     clause: "2/6/2"
     section: one-side
-    prompt: A company transfers RM 47,000 to its bank for USD 10,000. The bank's system confirms the USD "will be released after the compliance check", which takes two days; until then the company cannot use it. The call ends. What is the position?
+    prompt: A company transfers RM 47,000 to its bank for USD 10,000. The bank confirms the USD but, under its own terms for large deals, will release it only after a 30-day holding period; until then the company cannot use it. The call ends. What is the position?
     options:
       - text: Valid, because the company paid its side in full
         correct: false

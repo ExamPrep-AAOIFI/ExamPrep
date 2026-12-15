@@ -132,21 +132,21 @@ questions:
     difficulty: easy
     clause: "2/1/2"
     section: same-vs-different
-    prompt: The condition that a same-currency exchange must be in equal amounts mainly prevents which of these?
+    prompt: Under clause 2/1/2, when must the two amounts in a currency exchange be equal?
     options:
-      - text: Riba of excess (ribā al-faḍl)
+      - text: When both amounts are in the same currency
         correct: true
-        why: Any difference between two amounts of one currency is an excess, and equality prevents it.
-      - text: Riba of delay (ribā al-nasī'ah)
+        why: Equality is required only when the two countervalues are one currency, such as notes for coins.
+      - text: In every exchange, whatever the two currencies are, at the official rate
         correct: false
-        why: Delay is prevented by possession before parting (clause 2/1/1), not by equality.
-      - text: Excessive uncertainty (gharar)
+        why: Different currencies may be exchanged in unequal amounts at an agreed rate.
+      - text: Only when one of the two parties is an Islamic financial institution
         correct: false
-        why: Gharar is a different prohibition; equality in clause 2/1/2 is about excess.
-      - text: Monopoly of a currency (iḥtikār)
+        why: The rule does not depend on who the parties are.
+      - text: Only when the exchange is made in cash at a counter, not by account transfer
         correct: false
-        why: Monopoly is the subject of clause 2/1/4, not of the equality condition.
-    explanation: Equal amounts prevent riba of excess; receiving both amounts before parting prevents riba of delay (SS 1, clauses 2/1/1 and 2/1/2).
+        why: The channel does not change the rule; the currencies do.
+    explanation: SS 1, clause 2/1/2 requires equal amounts when both countervalues are in the same currency, even when one side is in notes and the other in coins.
 
   - id: SS01-L1-Q09
     type: mcq
@@ -188,7 +188,7 @@ questions:
       - text: Valid, because the guest agreed to pay the charge
         correct: false
         why: Consent does not make an unequal same-currency exchange valid.
-    explanation: SS 1, clause 2/1/2 requires equal amounts in a same-currency exchange, even notes for coins. A fee is allowed only for a real, separate service.
+    explanation: SS 1, clause 2/1/2 requires equal amounts in a same-currency exchange, even notes for coins. Calling the difference a fee does not change that.
 
   - id: SS01-L1-Q11
     type: which_clause
@@ -272,9 +272,9 @@ questions:
       - text: Only the buyer of the foreign currency receives before parting
         correct: false
         why: The learner applied the condition to one side only; both countervalues must be received.
-      - text: Both amounts are paid within three working days of the deal
+      - text: Both amounts are paid on a date the contract sets three days later
         correct: false
-        why: A delay of days is a deferment, which clause 2/1/3 does not allow.
+        why: A later date set in the contract is a deferment, which clause 2/1/3 does not allow.
       - text: Both parties sign a written contract before they leave
         correct: false
         why: Writing was mistaken for possession; the condition is that both amounts are received.
@@ -362,7 +362,7 @@ questions:
       - text: Section 1 (Scope)
         correct: false
         why: The exchange is within the scope of SS 1, so the learner looked in the wrong place.
-    explanation: SS 1, clause 2/1/2 requires equal amounts when both countervalues are in the same currency. A fee must be for a separate, real service.
+    explanation: SS 1, clause 2/1/2 requires equal amounts when both countervalues are in the same currency. Calling the difference a fee does not change that.
 
   - id: SS01-L1-Q21
     type: mcq

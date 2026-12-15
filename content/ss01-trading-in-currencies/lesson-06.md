@@ -40,7 +40,7 @@ explanation: "Clause 2/5 (Lesson 2) uses the spot rate on the day of payment. Th
 
 ```checkpoint
 type: true_false
-question: "From Lesson 3: a currency exchange is valid when it is completed by constructive possession, such as a credit recorded on an account."
+question: "From Lesson 3: a currency exchange can be completed by constructive possession, such as a credit recorded on an account."
 answer: true
 explanation: "Clause 2/6 (Lesson 3) accepts constructive possession. In this lesson, a remittance relies on it too: the exchange is recorded on a draft or receipt before the transfer starts."
 ```
@@ -97,7 +97,7 @@ A debt may be paid in a **different currency** from the one it was taken in, **a
 > Ali owes Farid **USD 2,000**. On the payment day the rate is USD 1 = RM 4.65. Ali pays **RM 9,300** on the spot, and the debt is cleared.
 
 > [!invalid]
-> Ali pays RM 4,000 today and promises "the rest in ringgit next month". The settlement must be a complete spot transaction, not leave part of the exchange owed.
+> Ali pays RM 4,000 today and agrees to pay "the rest in ringgit next month, at today's rate". Fixing today's rate for a later payment leaves part of the exchange owed; the unpaid part should stay a USD debt.
 
 > [!invalid]
 > Ali pays RM using the rate from the day he borrowed, which was USD 1 = RM 4.40. The rate must be the spot rate on the day of payment.
@@ -113,7 +113,7 @@ options:
     correct: false
   - text: "Ali pays RM 9,300 on the spot"
     correct: true
-  - text: "Ali pays RM 4,000 now and the balance in RM next month"
+  - text: "Ali pays RM 4,000 now and the balance in RM next month, at today's rate"
     correct: false
 explanation: "Clause 2/10/2 requires a spot transaction at the spot rate on the day of payment."
 ```
@@ -176,7 +176,7 @@ Among the forms of currency dealing through Institutions that are **not permitte
 
 *SS 1, clause 2/12/2*
 
-An Institution may **not lend** a customer money **on condition** that the customer's currency dealing is done **with that Institution** and no other. **Without such a condition**, there is no Shari'ah objection. The condition would make it **a loan that brings a benefit** (qarḍ jarra nafʿan, قرض جرّ نفعًا) to the lender, which is a form of riba.
+An Institution may **not lend** a customer money **on condition** that the customer's currency dealing is done **with that Institution** and no other. **Without such a condition**, there is no Shari'ah objection. The condition would make it **a loan that brings a benefit** (qarḍ jarra nafʿan, قرض جرّ نفعًا) to the lender, which Appendix B says is not permissible.
 
 **Why does the condition matter so much?** Without it, the loan is a plain qarḍ: the customer owns the money and may trade anywhere. With it, the bank gains business, and fees or spreads on every trade, **because of the loan**. The loan has become a tool for profit, which is a loan that brings a benefit.
 
@@ -299,7 +299,7 @@ explanation: "Clause 2/10/1 allows set-off fully or partly. USD 3,000 at RM 4.70
 | Loan without such a condition | Yes | SS 1, clause 2/12/2 |
 
 > [!basis]
-> **Exchanging debts.** This is allowed because it **settles** the debts by clearing them, and involves no prohibited sale of debt. Some of the forms are a kind of set-off, which is permitted (SS 1, Appendix B).
+> **Exchanging debts.** Appendix B's point: the exchange ends existing debts rather than selling them, and some of these forms are simply set-off, which is allowed.
 
 > [!basis]
 > **Hadith of ʿAbdullāh ibn ʿUmar** (may Allah be pleased with them both), reported by Abū Dāwūd, al-Tirmidhī, al-Nasā'ī, Ibn Mājah and al-Ḥākim: taking payment in the other currency at that day's rate is permitted, as long as the parties do not part while something is still owed between them (SS 1, Appendix B).

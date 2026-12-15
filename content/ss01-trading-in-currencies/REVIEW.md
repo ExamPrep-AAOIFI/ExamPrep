@@ -23,7 +23,7 @@ About 25 minutes to check.
 
 ## Left out because the text was unclear
 
-- **Riba names**: L1 explains why the same-currency and different-currency rules differ using the names ribā al-faḍl and ribā al-nasī'ah. SS 1 itself does not use these names; they are standard fiqh vocabulary, kept as explanation only. No question asks for them by SS 1 clause.
+- **Riba names**: L1 has a short "deeper" box naming ribā al-faḍl and ribā al-nasī'ah as general fiqh background. SS 1 itself does not use these names. The box and both term cards say so, and no graded question depends on them (L1 Q08 was rewritten to test clause 2/1/2 itself).
 - **Exact hadith wording** (App. B, pp. 62–65): all hadith are paraphrased, never quoted from AAOIFI's translation.
 - **Footnote sources in Appendix B** (book editions and page numbers): not taught.
 
@@ -33,11 +33,16 @@ About 25 minutes to check.
 - **Public hearing** (p. 60): "29–30 Dhul-Hajjah 1421 AH = 4–5 April 2000"; 1421 looks like it should be 1420. The lesson says only "April 2000".
 - **Appendix A** (p. 60): gives "11 Dhul-Qa'dah 1419 AH" for both 27 February 1998 and 27 February 1999. Not taught.
 
+## Doubts we teach cautiously
+
+- **How far the transfer delay in 2/6/5 (a) reaches** (pp. 54–55): SS 1 allows the Institution a delay in making a transfer, in line with currency-market custom, and bars the payee from using the money until it arrives. It is not clear whether this covers all three situations in (a) or only transfers to another account (a)(3). Lessons now mark a credit as "not possession" only where the delay comes from a term of the deal or clearly goes beyond market custom (for example a 30-day hold). They never treat a short, customary settlement delay as invalid.
+
 ## Open questions for the lecturers
 
 1. **2/9/2**: is a "parallel purchase and sale" always two deals between the same two parties, or could it include a package with a third party? We teach only the same-parties example.
 2. **2/12/1**: App. B gives the ruling on trading beyond one's own funds without a full reason. We say the problem is dealing in currency the customer does not hold, on credit from the Institution that runs the trades. Is that a fair summary?
-3. **2/11**: in a remittance app, does the receipt shown on screen count as the "bank draft" for constructive possession? We teach that the exchange must be recorded (draft or receipt) before the transfer starts.
+3. **2/6/5 (a)**: is a normal one- or two-day settlement delay on an in-app currency purchase within the tolerated transfer delay? See the doubt above.
+4. **2/11**: in a remittance app, does the receipt shown on screen count as the "bank draft" for constructive possession? We teach that the exchange must be recorded (draft or receipt) before the transfer starts.
 
 ## Arabic to check
 
@@ -48,4 +53,5 @@ About 25 minutes to check.
 
 - **Transliteration**: ʿayn is now written ʿ (U+02BF) in SS 1. Term cards keep their ids; their `search:` lists hold both the new forms and the old ones, which SS 2 and SS 3 lessons still use.
 - **Card keys**: new "Before you start" cards (Lessons 2–6) and checkpoint cards shift the `card-N` keys of later unheaded checkpoint cards. On the day of the rewrite, no student had a bookmark, note or highlight on an SS 1 `card-N` key.
-- **Overlap check**: no lesson, key point or term sentence shares 8 or more words in a row with the PDF text.
+- **Overlap check**: no lesson, key point or term sentence shares 8 or more words in a row with the PDF text. In the question files the only 8-word matches are the full names of cited resolutions.
+- **Shari'ah review**: the independent reviewer's first pass found 0 blockers, 6 majors, 1 doubt, 18 minors and 2 notes. All the majors and minors were fixed; the doubt is logged above. Note 27 (standard.yaml is already `status: published` while the question files are `in_review`) is unchanged from before this rewrite and is for the owner.

@@ -28,7 +28,7 @@ questions:
       - text: "The dealing is not aimed at monopoly or at harming individuals or society."
         correct: false
         why: "This is a condition, but it is not the only one listed here."
-      - text: "All of the above are true."
+      - text: "All of the above."
         correct: true
         why: "The conditions in clause 2/1 are cumulative: possession before parting, no option or deferment, and no monopoly or harm."
     explanation: "SS 1, clause 2/1 sets cumulative conditions for trading in currencies, including possession before parting (2/1/1), no option or deferment (2/1/3) and no monopoly or harm (2/1/4). Equality is required only when both countervalues are in the same currency (2/1/2)."
@@ -63,7 +63,7 @@ questions:
     difficulty: medium
     clause: "2/5"
     section: instalments
-    prompt: "An IFI sold a car by Murabahah for instalments payable in USD. On a due date, the customer asks to pay that instalment in RM. The IFI may:"
+    prompt: "An Institution sold a car by Murabahah for instalments payable in USD. On a due date, the customer asks to pay that instalment in RM. The Institution may:"
     options:
       - text: "Accept RM at that day's spot rate, paid in full at once."
         correct: true
@@ -71,7 +71,7 @@ questions:
       - text: "Accept RM at the exchange rate that was fixed in the Murabahah contract at the start."
         correct: false
         why: "A rate fixed in advance for a future payment amounts to a forward exchange."
-      - text: "Accept RM at any rate the IFI chooses, since the customer asked for the change."
+      - text: "Accept RM at any rate the Institution chooses, since the customer asked for the change."
         correct: false
         why: "The rate must be the spot rate on the day of payment, not a rate chosen by one party."
       - text: "Refuse, because a debt may only be paid in the currency in which it was incurred."
@@ -87,7 +87,7 @@ questions:
     clause: "2/3, 2/4/1, 2/4/2"
     section: method-a
     shuffle_options: false
-    prompt: "Which of the following are permissible ways for an IFI to protect itself against currency risk under SS 1? (a) Back-to-back interest-free loans in two different currencies, with no contractual link between them. (b) Credit or Murabahah sales priced in the currency of an amount the IFI owes. (c) A forward contract to buy the currency later at today's rate."
+    prompt: "Which of the following are permissible ways for an Institution to protect itself against currency risk under SS 1? (a) Back-to-back interest-free loans in two different currencies, with no contractual link between them. (b) Credit or Murabahah sales priced in the currency of an amount the Institution owes. (c) A forward contract to buy the currency later at today's rate."
     options:
       - text: "(a) only."
         correct: false
@@ -98,7 +98,7 @@ questions:
       - text: "(b) and (c)."
         correct: false
         why: "A forward contract is prohibited even when its purpose is hedging."
-      - text: "All of the above are true."
+      - text: "All of the above."
         correct: false
         why: "Method (c) is a forward, which clause 2/3 prohibits."
     explanation: "SS 1 prohibits forward currency dealing even for hedging (2/3), but permits back-to-back interest-free loans with no extra benefit and no contractual link (2/4/1), and credit or Murabahah sales priced in the currency owed (2/4/2)."
@@ -133,7 +133,7 @@ questions:
     difficulty: hard
     clause: "2/6/2"
     section: partial
-    prompt: "An IFI agreed to sell a customer USD 2,000 for RM 9,200 (USD 1 = RM 4.60) and received the RM in full. Its counter could hand over only USD 1,500 before the customer left. As the IFI's Shari'ah adviser, your ruling is:"
+    prompt: "An Institution agreed to sell a customer USD 2,000 for RM 9,200 (USD 1 = RM 4.60) and received the RM in full. Its counter could hand over only USD 1,500 before the customer left. As the Institution's Shari'ah adviser, your ruling is:"
     options:
       - text: "The whole exchange is void, including the USD 1,500 delivered."
         correct: false
@@ -170,7 +170,7 @@ questions:
       - text: "It is valid only if both parties appoint agents in the same city."
         correct: false
         why: "No agents are needed; the parties may contract directly by modern means."
-    explanation: "SS 1, clause 2/8/1: exchanges concluded by telephone, live video or other modern means have the same legal effect as face-to-face contracts. The session is the call itself, and the possession rules still apply."
+    explanation: "SS 1, clause 2/8/1: exchanges concluded by telephone, live video or other modern means have the same legal effect as face-to-face contracts. The possession rules still apply, so both amounts must be received before the call ends."
 
   - id: SS01-MOCK-Q08
     paper: 8
@@ -249,9 +249,9 @@ questions:
     difficulty: medium
     clause: "2/12/2"
     section: conditional-loan
-    prompt: "Which of the following is NOT permissible for an IFI?"
+    prompt: "Which of the following is NOT permissible for an Institution?"
     options:
-      - text: "Lending money on condition that the borrower trades through the IFI."
+      - text: "Lending money on condition that the borrower trades through the Institution."
         correct: true
         why: "A loan conditional on trading with the lender is prohibited (clause 2/12/2)."
       - text: "Charging a customer a fee for sending a remittance abroad in another currency."

@@ -212,7 +212,7 @@ questions:
     section: promises
     prompt: A non-binding promise from both parties to exchange currencies in the future is permitted.
     answer: true
-    explanation: Only a binding bilateral promise is prohibited. Non-binding promises, from one or both parties, are permitted (SS 1, clause 2/9/1).
+    explanation: SS 1, clause 2/9/1 prohibits a bilateral promise only when it is binding. Appendix B notes that banks often treat promises as binding in practice, so the promises must be truly non-binding.
 
   - id: SS01-L5-Q13
     type: true_false
@@ -419,7 +419,7 @@ questions:
     - text: Permitted only if the bank also gives a written guarantee of the rate
       correct: false
       why: No guarantee is needed.
-    explanation: Under SS 1, clause 2/9/1, non-binding promises from one or both parties are permitted.
+    explanation: SS 1, clause 2/9/1 prohibits promises from both parties only when they are binding. Here neither party is bound.
 
   - id: SS01-L5-Q24
     type: scenario

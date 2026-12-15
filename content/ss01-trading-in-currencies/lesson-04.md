@@ -106,7 +106,9 @@ This is one of the trickiest points in SS 1.
 
 When an agent is appointed **only to receive**, the moment that matters is when the **principals** part, not when the agent leaves (Appendix B). Receiving by the agents must be finished **before the principals separate**.
 
-**Why the principals?** The contract is between the principals: their offer and acceptance made it, so their session is the contract session. A receiving agent is only an arm for taking delivery. If the principals walk away while money is still uncollected, the deal has ended with something still owed, which is a deferred exchange.
+**Why the principals?** In forms 2 and 3 the agent's role is limited: in form 2 the agent cannot receive, and in form 3 the agent only collects after the deal. Clauses 2/7/2 and 2/7/3 therefore tie the deadline to the deal closing, before the principal parties separate. If they walk away while money is still uncollected, the deal has ended with something still owed, which is a deferred exchange.
+
+**Form 1 is different.** A full agent makes the deal and receives the money, so the ordinary rule applies to the agent as the contracting party: both amounts must be received before the agent and the other party part (clause 2/1/1).
 
 | Who left first? | Collected before that? | Result |
 | --- | --- | --- |
@@ -115,7 +117,7 @@ When an agent is appointed **only to receive**, the moment that matters is when 
 | Receiving agent left, principals still together | Collection already done | Valid |
 
 > [!mistake]
-> Using an agent does not relax the main rule. Possession must still be completed before the principals part.
+> Using an agent does not relax the main rule. In forms 2 and 3, possession must still be completed when the deal closes, before the principals part.
 
 <!-- card: checkpoint -->
 
@@ -145,7 +147,7 @@ pairs:
     right: "Form 2: the agent makes the deal only (2/7/2)"
   - left: "Two traders agree an exchange, then send assistants to collect the money"
     right: "Form 3: agents receive after the deal (2/7/3)"
-explanation: "The forms differ in what the agent is authorised to do. In all three, receiving is finished before the principals part."
+explanation: "The forms differ in what the agent is authorised to do. In each, both amounts are received before the deal ends: before the agent and the other party part in form 1, and before the principals part in forms 2 and 3."
 ```
 
 <!-- card: content -->
@@ -180,7 +182,7 @@ The contract is **not complete** until both of these have happened:
 **Why is acceptance not enough?** In a currency exchange, receiving both amounts is part of completing the deal itself (Lesson 1). An "Accepted" email with no money moving is an unfinished exchange.
 
 > [!invalid]
-> The client accepts at 3 pm and the bank credits the USD at once, but the client pays the RM the next day. One amount was deferred, so the exchange is invalid (clauses 2/1/1 and 2/1/3).
+> The client accepts at 3 pm and the bank credits the USD at once, but the client chooses to pay the RM a week later. One amount was deferred, so the exchange is not complete (clauses 2/1/1 and 2/8/2).
 
 <!-- card: checkpoint -->
 
@@ -221,7 +223,7 @@ explanation: "Under clause 2/8/2, the contract is complete only on acceptance an
 2. **Contract by phone (clause 2/8/1):** same effect as a face-to-face deal: **met**.
 3. **Offer and acceptance (clause 2/8/2):** both given on the call: **met**.
 4. **RM side received:** the bank received the RM during the call: **met**.
-5. **USD side received before the principals parted (clause 2/7/2):** the session ended at 9:06; the USD came at 9:40: **not met**.
+5. **USD side received at the closing of the transaction (clauses 2/7/2 and 2/1/1):** the deal closed with the call at 9:06, and the call was its only session; the USD came at 9:40, after the deal had ended: **not met**.
 
 **Ruling:** the exchange is **not valid**. Step 5 decided it. Crediting the USD during the call, as the RM was debited, would have completed the deal.
 
@@ -268,7 +270,7 @@ explanation: "When an agent is appointed only to receive, the rule looks at the 
 | Situation | Role | What makes it valid |
 | --- | --- | --- |
 | Corporate client calls the dealing room | Client's treasurer is the agent; the call is the session | Both accounts debited and credited before the call ends |
-| Bank exchanges currency for a customer's payment abroad | Bank acts as the customer's agent | The exchange is completed at once, then the transfer follows (Lesson 6) |
+| Customer sends a relative to the counter to change money | The relative is a full agent (2/7/1) | Both amounts change hands at the counter before the relative leaves |
 | Online FX platform | The platform screen is the session | Rate quoted, accepted and both balances updated together |
 | Email quotation "valid until 5 pm" | Bank is bound until 5 pm | Deal completes only on acceptance plus simultaneous settlement |
 
@@ -295,7 +297,7 @@ explanation: "When an agent is appointed only to receive, the rule looks at the 
 | Acceptance without both parties receiving | Contract not complete | SS 1, clause 2/8/2 |
 
 > [!basis]
-> **Agency.** Agency is allowed in any act the principal could do personally, so a person who may exchange currency may authorise another to do it. Because receiving straight after the contract is a condition, the parties must complete it, themselves or through agents. Where the agency is only for receiving, the rule looks at the principals leaving before possession, not at the agent (SS 1, Appendix B).
+> **Agency.** Appendix B starts from a general principle: what you may do yourself, you may appoint someone to do. So an agent may exchange currency for you. The possession condition does not change: receipt must still be completed at once, by the parties or their agents. For an agent appointed only to receive, Appendix B looks at when the principals part, not at the agent.
 
 > [!basis]
 > **Modern communication.** Appendix B cites the **International Islamic Fiqh Academy, Resolution No. 52 (3/6)**, which confirmed what jurists had accepted: a contract may be made in writing and by any clearly understood communication, which covers modern means such as telex, fax and the internet.
@@ -339,6 +341,6 @@ explanation: "Receiving must be complete before the principals part (clauses 2/7
 **Summary**
 
 1. **Three forms of agency.** An agent may make the deal, receive and deliver (2/7/1); make the deal only, with the principal or another agent receiving (2/7/2); or be appointed to receive after the deal (2/7/3).
-2. **The principals' parting counts.** In every form, receiving is finished before the principals part, because the contract is theirs.
+2. **Whose parting counts.** A full agent must complete receipt before parting from the other party (2/1/1). Where the agent only makes the deal, or only collects, receipt is completed when the deal closes, before the principals part (2/7/2, 2/7/3).
 3. **Distance is no obstacle.** Deals made by modern means between parties in different places have the same effect as face-to-face deals (2/8/1).
 4. **Offers and completion.** An offer open for a stated period binds the offeror; the deal completes only on acceptance and possession by both parties (2/8/2).

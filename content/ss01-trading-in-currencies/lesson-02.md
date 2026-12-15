@@ -67,7 +67,7 @@ explanation: "Both amounts are left for later, so nothing is received before par
 
 *SS 1, clause 2/2*
 
-A **forward contract** is an agreement made today to exchange currencies on a later date, at a rate fixed today. In fiqh terms, delivery of both amounts is postponed: a **deferment** (ta'jīl, تأجيل).
+A **forward contract** is an agreement made today to exchange currencies on a later date, at a rate fixed today. In fiqh terms, delivery is postponed: a **deferment** (ta'jīl, تأجيل). SS 1 treats any currency deal as deferred when one or both amounts are left for later.
 
 > [!example]
 > On 1 March, a company agrees with a bank: "On 1 June, we will pay you **RM 470,000** and you will pay us **USD 100,000**." Nothing changes hands on 1 March. Both payments happen in June, at the rate agreed in March.
@@ -114,7 +114,7 @@ Clause 2/2 makes clear that the ban covers two **look-alikes**:
 
 This chance of a loss caused only by a change in an exchange rate is **currency risk**, also called **exposure**.
 
-**Hedging as such is permitted.** Clause 2/4 expressly allows an Institution to hedge against a currency losing value. What SS 1 prohibits are certain **tools**, above all forwards and futures.
+**SS 1 lets an Institution hedge** against a currency losing value, by the methods in clause 2/4. It prohibits certain **tools**: forwards, futures and binding two-sided promises (Lesson 5).
 
 <!-- card: content -->
 
@@ -384,7 +384,7 @@ explanation: "Back-to-back interest-free loans with no extra benefit and no cont
 > **The forward is not permissible.** Both amounts are deferred (clause 2/2), and the protective purpose does not change the ruling: this is the very case of clause 2/3, a forward to protect the profit on a deal in a currency expected to fall. Instead, Bank A may hedge with **back-to-back interest-free loans** in different currencies, with no extra benefit and no contractual link (clause 2/4/1). Method B (clause 2/4/2) does not fit here: it is for exposure on an account payable, while Bank A is owed dollars.
 
 > [!mistake]
-> "Hedging is prohibited in Islamic finance." Hedging is permitted; certain tools are not.
+> "SS 1 bans hedging." SS 1 lets an Institution hedge by the methods in clause 2/4; certain tools are not allowed.
 
 > [!mistake]
 > "Back-to-back loans are fine even if one is a condition of the other." They must not be tied by contract (clause 2/4/1).

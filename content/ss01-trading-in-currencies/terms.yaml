@@ -55,7 +55,7 @@ terms:
     category: arabic
     meaning: Possession without physical handover, where you have control and can use the asset now.
     example: You exchange RM for USD in your bank's app, and the USD appears in your account at once, ready to use.
-    non_example: The bank says the USD will be credited in 3 days and cannot be used until then.
+    non_example: The bank's own terms hold the USD for 30 days, and it cannot be used until then.
     opposite: qabd-haqiqi
     appears_in: [{standard: SS01, clause: "2/6/5"}, {standard: SS02, clause: "4/4"}, {standard: SS18, clause: "whole standard"}]
     related: [qabd, qabd-haqiqi, tasarruf]
@@ -96,7 +96,7 @@ terms:
     related: [tajil]
 
   - id: tajil
-    term: "Deferment (taʿjīl)"
+    term: "Deferment (ta'jīl)"
     search: [tajil, deferment]
     arabic: تأجيل
     category: arabic
@@ -127,7 +127,7 @@ terms:
     example: An RM 50 note exchanged for RM 48 in coins.
     non_example: RM 470 for USD 100, since these are different kinds.
     opposite: riba-al-nasiah
-    appears_in: [{standard: SS01, clause: "2/1/2"}]
+    appears_in: [{standard: SS01, clause: "Background to 2/1/2 (the name is not used in SS 1)"}]
     related: [riba-al-nasiah]
 
   - id: riba-al-nasiah
@@ -140,7 +140,7 @@ terms:
     example: RM paid today for USD delivered next week.
     non_example: RM and USD exchanged on the spot.
     opposite: riba-al-fadl
-    appears_in: [{standard: SS01, clause: "2/1/1, 2/2"}]
+    appears_in: [{standard: SS01, clause: "Background to 2/1/1 and 2/2 (the name is not used in SS 1)"}]
     related: [riba-al-fadl, tajil]
 
   - id: forward
@@ -193,7 +193,7 @@ terms:
     arabic: قرض جرّ نفعًا
     category: arabic
     general_fiqh_term: true
-    meaning: A loan in which the lender gets an extra benefit because of the loan; this counts as riba.
+    meaning: A loan in which the lender gets an extra benefit because of the loan; this is not permitted, and in general fiqh it is treated as riba.
     example: A bank lends on condition the borrower trades currencies only with that bank.
     non_example: A loan with no conditions or extra benefit.
     appears_in: [{standard: SS01, clause: "2/12/2"}]
@@ -204,7 +204,7 @@ terms:
     search: [murabahah, murabaha, cost-plus sale]
     arabic: مرابحة
     category: arabic
-    meaning: A credit sale in which the seller tells the buyer the original cost and adds an agreed profit.
+    meaning: A sale in which the seller tells the buyer the original cost and adds an agreed profit; the price is often paid later.
     example: A bank buys goods for USD 450,000 and sells them for USD 500,000 payable in 6 months.
     non_example: A loan with interest.
     appears_in: [{standard: SS01, clause: "2/4/2, 2/5"}, {standard: SS08, clause: "whole standard"}, {standard: SS03, clause: "2/1/7, 2/1/8"}]
@@ -228,7 +228,7 @@ terms:
     category: arabic
     meaning: Being able to use something as you wish, such as spending, transferring or withdrawing it.
     example: Spending USD as soon as it is credited.
-    non_example: Money shown as pending that you cannot use yet.
+    non_example: Money a bank holds back under its own terms, so you cannot use it yet.
     appears_in: [{standard: SS01, clause: "2/6/5"}]
     related: [qabd-hukmi]
 
@@ -417,7 +417,7 @@ terms:
     search: [institution, institutions]
     arabic: null
     category: finance
-    meaning: "In AAOIFI standards, short for an Islamic financial institution, such as an Islamic bank or an Islamic window of a bank."
+    meaning: "In AAOIFI standards, short for Islamic financial institutions, including Islamic banks."
     example: "An Islamic bank in Kuala Lumpur that exchanges currencies for its customers."
     non_example: "A conventional bank that charges interest."
     appears_in: [{standard: SS01, clause: "Preface, Section 1"}, {standard: SS02, clause: "Section 1"}, {standard: SS03, clause: "Section 1"}]
@@ -442,7 +442,7 @@ terms:
     meaning: "The exchange rate on the day itself, for an exchange done immediately."
     example: "On 1 June the bank's rate is RM 4.70 for USD 1, and the customer exchanges at that rate that day."
     non_example: "A rate fixed in March for an exchange in June."
-    appears_in: [{standard: SS01, clause: "2/5, 2/9/1"}]
+    appears_in: [{standard: SS01, clause: "2/5, 2/10/2"}]
     related: [forward]
 
   - id: blocked-balance

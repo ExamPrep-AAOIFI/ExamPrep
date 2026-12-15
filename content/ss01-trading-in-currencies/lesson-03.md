@@ -111,26 +111,28 @@ Possession can be **actual** (physical) or **constructive**. How it happens depe
 | Situation | Control? | Use now? | Possession? |
 | --- | --- | --- | --- |
 | Instant credit, available balance | Yes | Yes | Yes |
-| Credit shown as "pending", cannot be used | No | No | No |
+| Credit held back by the bank's own terms (for example 30 days), cannot be used | No | No | No |
 | Cheque with funds blocked for it | Yes | Yes | Yes |
 | Cheque, funds not blocked | No | Not guaranteed | No |
+
+A transfer that is simply still on its way, within the normal time the market takes, is a separate case with its own rule (see "The rule on transfer delays").
 
 Clause 2/6/5 then lists forms accepted by both Shari'ah and business custom: **(a)** crediting an account, **(b)** receiving a cheque, and **(c)** a card payment slip.
 
 <!-- card: checkpoint -->
 
 ```checkpoint
-question: "A customer hands over RM 4,700 in cash. The bank shows a USD 1,000 credit in his account, marked 'pending' for two days, during which he cannot use it. Before he leaves, what is the position?"
+question: "A customer hands over RM 4,700 in cash. The bank shows a USD 1,000 credit in his account, but its terms hold the credit for 30 days, during which he cannot use it. Before he leaves, what is the position?"
 options:
   - text: "Valid, because the RM side was fully received by the bank"
     correct: false
-  - text: "Not valid, because a pending credit he cannot use is not possession"
+  - text: "Not valid, because a credit held back by the bank's terms is not possession"
     correct: true
   - text: "Valid, because the bank has already recorded the USD for him"
     correct: false
   - text: "Valid for half the amount, and invalid for the other half"
     correct: false
-explanation: "One side received without the other does not make the exchange permissible (clause 2/6/2). Constructive possession needs the ability to use the amount (clause 2/6/5)."
+explanation: "One side received without the other does not make the exchange permissible (clause 2/6/2). Constructive possession needs the ability to use the amount (clause 2/6/5). A hold set by the bank's own terms, far beyond normal settlement, is not the transfer delay that 2/6/5 (a) tolerates."
 ```
 
 <!-- card: checkpoint -->
@@ -165,7 +167,7 @@ A credit to a customer's account counts as constructive possession in three situ
 > Mariam has RM in her account. In the bank's app she buys USD 500 at the spot rate. The RM leaves and the USD arrives at the same moment, and she can spend it straight away.
 
 > [!invalid]
-> The app takes Mariam's RM at once but shows the USD as "processing" until the next day, with no way to use it meanwhile.
+> The app takes Mariam's RM at once, but its terms hold the USD for a 14-day "review period" the bank has chosen, with no way to use it meanwhile.
 
 <!-- card: content -->
 
@@ -286,13 +288,13 @@ explanation: "Clause 2/6/2: taking possession of part is valid for that part onl
 | Channel | When the customer has "received" | Watch out for |
 | --- | --- | --- |
 | **Branch counter** | Notes handed over | Running out of one currency and promising the rest later |
-| **Mobile app or internet banking** | Credit shows as available balance | "Pending" or "processing" credits that cannot be used |
+| **Mobile app or internet banking** | Credit shows as available balance | Credits held back by the app's own terms, beyond normal settlement |
 | **Interbank transfer** | When the transfer takes effect | Using the money before it has arrived |
 | **Cheque** | Funds available and blocked | Accepting an unblocked cheque |
 | **Card abroad** | Merchant: signed slip, issuer pays without deferment | Settlement arrangements that defer payment to the merchant |
 
 > [!example] A design choice for app teams
-> An Islamic bank building a currency feature in its app has two options: show the converted amount only once it is really available, or refuse the exchange when the system cannot credit it at once. Showing "converted" while holding the money back fails the test of constructive possession.
+> An Islamic bank building a currency feature in its app can credit the converted amount at once, or, where a transfer must travel, show it as on its way and block its use until it arrives, within normal settlement time. Holding the money back by the bank's own choice, beyond that, fails the test of constructive possession.
 
 > [!link] Related standards
 > - **SS 2** on debit, charge and credit cards, and **SS 61** on payment cards: more on card settlement.
@@ -316,7 +318,7 @@ explanation: "Clause 2/6/2: taking possession of part is valid for that part onl
 | Signed card slip, issuer pays without deferment | Yes | SS 1, clause 2/6/5 (c) |
 
 > [!basis]
-> **Constructive possession stands level with actual possession.** The Shari'ah did not set one method of receiving, so the custom of the business community decides. What matters is that the receiver can **use the currency** for its purpose and that its **risk** (ḍamān, ضمان) has passed to them (SS 1, Appendix B).
+> **Constructive possession stands level with actual possession.** Two tests matter, says Appendix B: the receiver can **use the currency** as intended, and its **risk** (ḍamān, ضمان) is now theirs. How receipt happens is left to business custom, because the Shari'ah fixed no single method.
 
 > [!deeper] Sources for the forms of constructive possession
 > Appendix B refers to a resolution of the **International Islamic Fiqh Academy, Resolution No. 53 (3/6)**, on the forms of constructive possession. Fatwa committees added others, such as the card slip: **Al Baraka Seminar No. 12, Fatwa (12/6)** treats a slip signed by the cardholder like receiving a cheque, and as even stronger, because it binds the merchant and clears the cardholder's debt at once.
@@ -328,7 +330,7 @@ type: scenario
 scenario: "Each customer below pays for USD 1,000 and then leaves the counter or ends the session."
 question: "Which customer has received the whole USD amount before parting?"
 options:
-  - text: "Customer W: USD 1,000 credited at once, shown 'pending' for a day"
+  - text: "Customer W: USD 1,000 credited, but held for 30 days by the bank's terms"
     correct: false
   - text: "Customer X: a USD 1,000 cheque, funds available but not blocked"
     correct: false
@@ -336,7 +338,7 @@ options:
     correct: true
   - text: "Customer Z: USD 900 in cash now and USD 100 in cash tomorrow"
     correct: false
-explanation: "Only an instant, usable credit is constructive possession of the whole amount (clauses 2/6/1 and 2/6/5 (a)). Choosing W means treating a bank entry as possession, without the ability to use it. Choosing X means thinking available funds are enough; a cheque also needs them blocked (2/6/5 (b)). Choosing Z means treating 'nearly all' as enough; the USD 100 fails (2/6/2)."
+explanation: "Only an instant, usable credit is constructive possession of the whole amount (clauses 2/6/1 and 2/6/5 (a)). Choosing W means treating a bank entry as possession when the bank's own terms keep it from him for a month. Choosing X means thinking available funds are enough; a cheque also needs them blocked (2/6/5 (b)). Choosing Z means treating 'nearly all' as enough; the USD 100 fails (2/6/2)."
 ```
 
 <!-- card: summary -->

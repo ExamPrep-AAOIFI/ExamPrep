@@ -276,7 +276,7 @@ questions:
       - text: The period until the bank's statement shows the deal
         correct: false
         why: A statement is a record, not the session.
-    explanation: In a contract by modern means between parties in different places, the live communication itself is the contract session (SS 1, clause 2/8/1).
+    explanation: SS 1, clause 2/8/1 gives a contract by modern means the same effect as one made face to face; it does not define the session. In general fiqh terms, when the parties are apart, the live communication itself is treated as their session.
 
   - id: SS01-L4-Q17
     type: mcq
@@ -430,21 +430,21 @@ questions:
     difficulty: hard
     clause: "2/8/2, 2/1/1"
     section: offer-period
-    prompt: Bank U's online platform shows a firm rate for 30 seconds. Aina clicks "Accept" within the 30 seconds. The platform debits her RM at once, but credits the USD only when the bank's end-of-day batch runs that evening. What is the position?
+    prompt: Bank U's online platform shows a firm rate for 30 seconds. Aina clicks "Accept" within the 30 seconds. The platform debits her RM at once, but its terms say USD bought online is credited seven days later. What is the position?
     options:
       - text: Complete, because she accepted while the rate was still firm
         correct: false
         why: The learner treats acceptance within the period as completion; possession by both is also needed (clause 2/8/2).
-      - text: Complete, because the USD reaches her account on the same day
+      - text: Complete, because the USD reaches her account within the week
         correct: false
-        why: Same-day credit was mistaken for receipt in the session; the USD came after parting.
-      - text: Not complete, because the USD side was received only that evening
+        why: A credit a week later, set by the platform's terms, is not receipt before parting.
+      - text: Not complete, because the USD side is deferred by a week
         correct: true
         why: Acceptance plus possession by both is required; the USD was deferred (clauses 2/8/2 and 2/1/1).
       - text: Not complete, because a 30-second offer is too short to bind the bank
         correct: false
         why: Any stated period binds the offeror; the defect is the late USD.
-    explanation: Under SS 1, clause 2/8/2, the contract completes only on acceptance and possession by both parties. A USD credit hours later leaves one side deferred.
+    explanation: Under SS 1, clause 2/8/2, the contract completes only on acceptance and possession by both parties. A USD credit set by the terms for a week later leaves one side deferred.
 
   - id: SS01-L4-Q25
     type: scenario

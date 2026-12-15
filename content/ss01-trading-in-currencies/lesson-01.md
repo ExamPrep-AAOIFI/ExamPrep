@@ -66,7 +66,7 @@ SS 1 deals with seven areas. Each one is taught in this course:
 
 *SS 1, Section 1; Section 3; Adoption; Appendix A*
 
-Four topics are left out, because no currency is exchanged or because they belong to another subject:
+Four topics are left out:
 
 | Excluded | What it means |
 | --- | --- |
@@ -121,7 +121,7 @@ Trading in currencies is **permitted**, as long as the deal meets **all five con
 **Why such strict conditions?** Appendix B treats paper money like the gold and silver of the Prophet's ﷺ time. Such money may be exchanged only under the rules for those metals. Without the conditions, a currency exchange could quietly become a loan with interest.
 
 > [!deeper] Two kinds of riba the conditions prevent
-> Fiqh names two kinds of **riba** (prohibited excess) that the conditions shut out:
+> General fiqh names two kinds of **riba** (prohibited excess) that these conditions shut out. SS 1 itself does not use these names; they are background, not part of the standard's rules:
 > - **Riba of excess** (ribā al-faḍl, ربا الفضل): more on one side when two amounts of the same kind are exchanged, such as RM 100 for RM 98.
 > - **Riba of delay** (ribā al-nasī'ah, ربا النسيئة): one side of the exchange is paid later.
 
@@ -200,7 +200,7 @@ caption: "In both cases Condition 1 applies: each side receives its amount befor
 > [!invalid]
 > An **RM 50 note** exchanged for **RM 48 in coins**, with RM 2 kept as a "fee".
 
-**A fee is not a way around it.** SS 1 allows a fee for a real, separate service, such as sending money abroad (clause 2/11, Lesson 6). It never allows an unequal exchange of the same currency.
+**A fee is not a way around it.** SS 1 mentions a fee only for a remittance, for the transfer itself (clause 2/11, Lesson 6). It never allows unequal amounts of one currency.
 
 <!-- card: checkpoint -->
 
@@ -230,7 +230,7 @@ options:
     correct: true
   - text: "set by the money changer"
     correct: false
-explanation: "Same currency, same kind: any difference is an excess (clause 2/1/2). A fee is allowed only for a real, separate service."
+explanation: "Same currency: the amounts must be equal (clause 2/1/2). SS 1 mentions a fee only for a remittance (clause 2/11), never as part of a same-currency exchange."
 ```
 
 ```checkpoint
@@ -277,7 +277,7 @@ The contract must be **final and immediate** from the moment it is made. It may 
 > [!invalid]
 > A large trader buys huge amounts of USD with the aim of controlling its market price.
 
-**Condition 5: no forward or futures markets** *(clause 2/1/5).* Currency transactions must not take place in **forward or futures markets**, where both amounts are delivered on a future date.
+**Condition 5: no forward or futures markets** *(clause 2/1/5).* Currency transactions must not take place in **forward or futures markets**, where delivery of one or both amounts is put off to a later date.
 
 **Why?** In those markets, delivery of both sides is postponed, which breaks Condition 1. Lesson 2 explains this in full.
 
@@ -383,7 +383,7 @@ Here is where the five conditions show up in everyday banking:
 | **Interbank dealing** | Banks trade currencies with each other | No forward or futures contracts; no deals aimed at cornering a currency |
 
 > [!example] A typical review finding
-> An app shows "Exchange complete" but the USD appears in the account the next day. Reviewers treat this as a deferred exchange unless the customer could use the USD at once (Lesson 3 explains constructive possession).
+> An app shows "Exchange complete", but its terms let the bank release the USD only a week later. Reviewers treat this as a deferred exchange: the delay is the bank's own term, not the normal time a transfer takes (Lesson 3 explains constructive possession and transfer delays).
 
 > [!link] Related standards
 > - **SS 2** on debit, charge and credit cards, and **SS 61** on payment cards: paying by card abroad involves a currency exchange.
@@ -444,7 +444,7 @@ explanation: "Both amounts must be received in full before parting (clause 2/1/1
 > "Different currencies have no conditions." The rate is free, but both amounts must still be received before parting.
 
 > [!mistake]
-> "A small difference in a same-currency exchange is fine as a fee." The amounts must be equal; a fee is allowed only for a real, separate service.
+> "A small difference in a same-currency exchange is fine as a fee." The amounts must be equal; SS 1 mentions a fee only for a remittance (2/11), never inside a same-currency exchange.
 
 > [!mistake]
 > "SS 1 covers selling gold jewellery." The effect of goldsmithery is outside its scope.

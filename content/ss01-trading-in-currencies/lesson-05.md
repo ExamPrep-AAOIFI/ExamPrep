@@ -83,7 +83,7 @@ A promise is not yet a contract. It is a statement about the future: "I will sel
 
 | | Promise from one party | Promises from both parties |
 | --- | --- | --- |
-| Not binding | Permitted | Permitted |
+| Not binding | Permitted | Not prohibited (only a binding one is) |
 | Binding | Permitted | **Prohibited** |
 
 **Why the difference?** Think about what each party can do tomorrow:
@@ -113,7 +113,7 @@ explanation: "Clause 2/9/1 permits a unilateral promise even if it is binding. Z
 type: true_false
 question: "A bilateral promise to exchange currencies is permitted as long as neither promise is binding."
 answer: true
-explanation: "Clause 2/9/1 prohibits a bilateral promise only when it is binding. Non-binding promises from both sides leave each party free, so no deferred exchange exists."
+explanation: "Clause 2/9/1 prohibits a bilateral promise only when it is binding. Appendix B notes that banks often treat promises as binding in practice, so check that both sides really are free."
 ```
 
 <!-- card: content -->
@@ -151,7 +151,7 @@ Two forms of partnership come up here. In a **partnership** (mushārakah, مشا
 - A partner in a Musharakah or Mudarabah **may not guarantee the other partner** against losses from dealing in currencies.
 - A **third party** may **volunteer** such a guarantee, **as long as it is not stated in the partnership contract**.
 
-**What the rule protects.** SS 1 states the rule and supports it with **Al Baraka Seminar No. 9** (Appendix B). A guarantee from one partner would move the venture's currency risk onto that partner alone, which cuts across the sharing of risk that SS 12 and SS 13 explain in full. A volunteer outside the partnership changes nothing in the partners' own terms, and keeping the guarantee out of the contract keeps it that way.
+**The basis.** SS 1 states the rule and supports it with **Al Baraka Seminar No. 9** (Appendix B); it gives no further reason. One way to see it: a guarantee from one partner would move the venture's currency risk onto that partner alone. The general rules on sharing risk in a partnership are in SS 12 and SS 13.
 
 > [!invalid]
 > The managing partner in a Mudarabah signs a clause promising to cover the investor's loss if the US dollar falls against the ringgit.
@@ -205,7 +205,7 @@ explanation: "Clause 2/9/3: a partner may not guarantee the other against curren
 2. **The bank's promise (clause 2/9/1):** binding, from one party. Alone, this is permitted: **met**.
 3. **The importer's promise (clause 2/9/1):** also binding, so **both** parties are bound: **not met**.
 4. **The hedging purpose (clause 2/9/1):** a binding bilateral promise stays prohibited even for hedging, so the aim does not help.
-5. **Settlement on 1 September (clause 2/9/2 (a)):** both amounts would move at once then, so this step alone would pass.
+5. **Settlement on 1 September (clause 2/1/1):** both amounts would move at once then, so this step alone would pass.
 
 **Ruling:** FX Shield is **not permitted**. Step 3 decided it. Removing the importer's undertaking, so that only the bank is bound, would leave a permitted unilateral promise.
 
@@ -281,10 +281,10 @@ explanation: "Clause 2/9/3 permits a third party to volunteer a guarantee agains
 | Third party volunteering a guarantee not stated in the contract | Yes | SS 1, clause 2/9/3 |
 
 > [!basis]
-> **Bilateral promises.** Appendix B reports that most jurists prohibit a binding bilateral promise in currency exchange, for two reasons: binding promises from both sides are equal to a contract, and possession does not follow at once, because the parties do not intend to receive anything at that time.
+> **Why both sides bound is a problem.** In the lesson's terms: once both are bound, the deal is already made, and the money still moves only later. Appendix B gives these two points as the reasons behind the majority view, so it treats the arrangement as a forward in another form.
 
 > [!basis]
-> **Unilateral promises.** Appendix B notes that financial institutions usually treat promises as binding in practice, even where they formally are not. A one-sided promise, unlike a two-sided one, is allowed in currency exchange even when it binds the promisor.
+> **Why one side bound is allowed, and a caution.** With only one side bound, no deal exists until the free party chooses to go ahead, so Appendix B allows a binding one-sided promise. It also notes that banks usually treat promises as binding in practice. In practice, then, a bilateral promise that is "non-binding" on paper needs a close look: if both sides are bound in fact, the prohibition applies.
 
 > [!basis]
 > **Partner guarantees.** Appendix B cites **Al Baraka Seminar No. 9 (9/5)**, which confirmed that one party in a Mudarabah or Musharakah may not guarantee the other against currency risk.
