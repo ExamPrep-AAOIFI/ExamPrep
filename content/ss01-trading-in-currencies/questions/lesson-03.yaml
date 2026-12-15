@@ -228,7 +228,7 @@ questions:
     section: form-b
     prompt: Receiving a cheque counts as constructive possession only if the amount is available in the cheque's currency and blocked for its payment.
     answer: true
-    explanation: "SS 1, clause 2/6/5 (b) sets both conditions: the funds must be available in the currency of the cheque, and the Institution must have blocked them."
+    explanation: "SS 1, clause 2/6/5 (b) sets both conditions: the funds must be available in the cheque's own currency, and the Institution must have blocked them."
 
   - id: SS01-L3-Q14
     type: true_false
