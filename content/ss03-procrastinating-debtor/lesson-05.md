@@ -31,7 +31,7 @@ goals:
 > - a **current account** in **ringgit** with **RM 8,000**, and
 > - an **investment account** in **US dollars** with **USD 5,000**.
 >
-> An instalment of **RM 12,000** fell due last week. The bank sent its usual demand. Encik Daud has not paid and has not shown that he cannot pay. Later, when he settles, he offers the bank an extra **RM 500** "as thanks for its patience".
+> An instalment of **RM 12,000** was due last week. The bank sent its usual demand. Encik Daud has not paid and has not shown that he cannot pay. Later, when he settles, he offers the bank an extra **RM 500** "as thanks for its patience".
 >
 > **Question:** Is Encik Daud in default? What may the bank take from his accounts? May it accept the RM 500?
 >
@@ -176,7 +176,7 @@ Default in payment is **established** when:
 type: flow
 title: Establishing default
 steps:
-  - label: The debt falls due
+  - label: The debt becomes due
     note: "The due date arrives"
   - label: A normal demand
     note: "The creditor asks for payment in the usual way"
@@ -247,7 +247,17 @@ explanation: "These are the general rulings in clause 2/5 and the rule on establ
 
 ## Case study resolved, and summary
 
-> [!case] Encik Daud's accounts: the answer
+> [!case] Encik Daud's accounts: the case again
+> Encik Daud has a Murabahah debt with an Islamic bank. His contract lets the bank recover overdue amounts from any of his accounts with it. He has:
+>
+> - a **current account** in **ringgit** with **RM 8,000**, and
+> - an **investment account** in **US dollars** with **USD 5,000**.
+>
+> An instalment of **RM 12,000** was due last week. The bank sent its usual demand. Encik Daud has not paid and has not shown that he cannot pay. Later, when he settles, he offers the bank an extra **RM 500** "as thanks for its patience".
+>
+> **Question:** Is Encik Daud in default? What may the bank take from his accounts? May it accept the RM 500?
+
+> [!case] The answer
 > - **In default?** Yes. The instalment is due, the bank made its usual demand, and he has not paid or proved that he is insolvent (**clause 2/6**).
 > - **His accounts:** under the contract's set-off clause, the bank may take **RM 8,000** from his ringgit **current account** without further consent. For the remaining **RM 4,000** it may use his dollar **investment account**, converting at the **rate prevailing at the time** (**clause 2/5/3**).
 > - **The extra RM 500:** the bank may accept it, as long as there was **no condition** (written or verbal), **custom** or **agreement** about it (**clause 2/5/2**).
@@ -259,5 +269,7 @@ explanation: "These are the general rulings in clause 2/5 and the rule on establ
 
 - An Institution may monitor and investigate a defaulting debtor by permissible and lawful means (2/5/1).
 - It may accept an extra payment if there is no condition (written or verbal), custom or agreement about it (2/5/2).
-- It may stipulate recovery from the customer's current or investment accounts: without further consent in the same currency, at the then prevailing rate in another currency (2/5/3).
+- It may stipulate in the contract that, if the debtor is late, it can recover the amount due from the customer's current or investment accounts with it (2/5/3):
+  - from an account in the **same currency** as the debt, without any further consent from the debtor;
+  - from an account in a **different currency**, at the exchange rate prevailing at that time.
 - Default is established when, after a normal demand, a debtor who has not proved he is insolvent fails to pay on the due date (2/6).

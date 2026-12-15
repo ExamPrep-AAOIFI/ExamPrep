@@ -246,7 +246,12 @@ explanation: "Under clause 2/8/2, the contract completes only on acceptance and 
 
 ## Case study resolved, and summary
 
-> [!case] The emailed offer: the answer
+> [!case] The emailed offer: the case again
+> At 10 am, an Islamic bank emails a corporate client: "We offer **USD 100,000 for RM 470,000**. This offer is open until **5 pm today**." At 2 pm the market moves and the bank wants to withdraw the offer. At 3 pm the client replies "Accepted".
+>
+> **Questions:** Could the bank withdraw at 2 pm? And is the exchange complete at 3 pm?
+
+> [!case] The answer
 > **The bank could not withdraw at 2 pm.** An offer open for a stated period binds the offeror until the period ends (clause 2/8/2). **The exchange is not complete at 3 pm by acceptance alone.** It completes only when **both** amounts are received, for example when the bank debits the client's RM account and credits its USD account at the same time.
 
 > [!mistake]

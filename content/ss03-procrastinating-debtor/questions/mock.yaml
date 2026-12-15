@@ -61,7 +61,7 @@ questions:
     difficulty: medium
     clause: "2/1/6"
     section: instalments
-    prompt: "An Islamic bank's instalment sale contract provides that all outstanding instalments fall due if one instalment is not paid. In which case may this clause NOT be applied?"
+    prompt: "An Islamic bank's instalment sale contract provides that all outstanding instalments become due if one instalment is not paid. In which case may this clause NOT be applied?"
     options:
       - text: "When the failure to pay was caused by force majeure"
         correct: true
@@ -141,7 +141,7 @@ questions:
     difficulty: medium
     clause: "2/2 (a)"
     section: claim
-    prompt: "A debt owed to an Islamic bank is guaranteed. The guarantee contains no condition about the order of claims. From whom may the bank demand payment when the debt falls due?"
+    prompt: "A debt owed to an Islamic bank is guaranteed. The guarantee contains no condition about the order of claims. From whom may the bank demand payment when the debt becomes due?"
     shuffle_options: false
     options:
       - text: "From the debtor only"

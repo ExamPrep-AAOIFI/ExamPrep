@@ -262,7 +262,16 @@ explanation: "Clause 2/4: a warning may be sent when there is an inquiry from ot
 
 ## Case study resolved, and summary
 
-> [!case] The late warehouse: the answer
+> [!case] The late warehouse: the case again
+> An Islamic bank in Shah Alam ordered a warehouse from **Bina Teguh Sdn Bhd** under an **Istiṣnā'** contract for **RM 2,000,000**. The contract says Bina Teguh pays **RM 5,000 for each week** it finishes late. The bank still owes Bina Teguh the last **RM 200,000** of the price.
+>
+> Bina Teguh finishes **six weeks late** and refuses to pay the penalty.
+>
+> Separately, **Encik Lim** guaranteed a customer's Murabahah debt. The customer stopped paying, and Encik Lim, who is solvent, also refuses to pay.
+>
+> **Question:** What may the bank do about Bina Teguh and Encik Lim?
+
+> [!case] The answer
 > - **Bina Teguh**: the penalty clause in the Istiṣnā' contract is valid (**clause 2/3**). Six weeks late gives **RM 30,000**. As the bank still owes Bina Teguh **RM 200,000**, it may **deduct** the RM 30,000 and pay **RM 170,000**. Since Bina Teguh refuses to pay, the rules on debtors in default apply to it (**clause 2/3**).
 > - **Encik Lim**: the bank may ask him to pay, unless he stipulated that the debtor be asked first (**clause 2/2 a**). As a solvent guarantor in default, **every** rule on defaulting debtors applies to him (**clause 2/2 b**), and the bank may put him on its black list (**clause 2/4**).
 

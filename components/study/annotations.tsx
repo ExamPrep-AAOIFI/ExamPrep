@@ -2,7 +2,8 @@
 
 import { BookA, Highlighter, LogIn, Trash2, X } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/client";
@@ -173,6 +174,9 @@ export function LessonAnnotations({
   const [openHighlight, setOpenHighlight] = useState<Highlight | null>(null);
   const [openTerm, setOpenTerm] = useState<AnnotationTerm | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  // The word that was tapped: the box opens right next to it, not far away.
+  const anchorRange = useRef<Range | null>(null);
+  const [anchor, setAnchor] = useState<DOMRect | null>(null);
   const ranges = useRef<{ highlights: { h: Highlight; range: Range }[]; terms: { t: AnnotationTerm; range: Range }[] }>({
     highlights: [],
     terms: [],
@@ -300,21 +304,57 @@ export function LessonAnnotations({
         }
         return null;
       };
-      const h = hit(ranges.current.highlights, (i) => ranges.current.highlights[i].h);
+      const h = hit(ranges.current.highlights, (i) => ranges.current.highlights[i]);
       if (h) {
+        anchorRange.current = h.range;
+        setAnchor(h.range.getBoundingClientRect());
         setOpenTerm(null);
-        setOpenHighlight(h);
+        setOpenHighlight(h.h);
         return;
       }
-      const t = hit(ranges.current.terms, (i) => ranges.current.terms[i].t);
+      const t = hit(ranges.current.terms, (i) => ranges.current.terms[i]);
       if (t) {
+        anchorRange.current = t.range;
+        setAnchor(t.range.getBoundingClientRect());
         setOpenHighlight(null);
-        setOpenTerm(t);
+        setOpenTerm(t.t);
       }
     };
     article.addEventListener("click", onClick);
     return () => article.removeEventListener("click", onClick);
   }, [articleId]);
+
+  // Keep the box next to its word while the page scrolls; close it when the
+  // word leaves the screen (another card in Slides or Book).
+  const anchored = openTerm !== null || openHighlight !== null;
+  useEffect(() => {
+    if (!anchored) return;
+    const follow = () => {
+      const range = anchorRange.current;
+      if (!range) return;
+      const rect = range.getBoundingClientRect();
+      if ((rect.width === 0 && rect.height === 0) || rect.bottom < 0 || rect.top > window.innerHeight) {
+        setOpenTerm(null);
+        setOpenHighlight(null);
+        return;
+      }
+      setAnchor(rect);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpenTerm(null);
+        setOpenHighlight(null);
+      }
+    };
+    window.addEventListener("scroll", follow, { passive: true, capture: true });
+    window.addEventListener("resize", follow);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("scroll", follow, { capture: true });
+      window.removeEventListener("resize", follow);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [anchored]);
 
   const add = async (color: Color) => {
     if (!selection || !userId) return;
@@ -352,9 +392,14 @@ export function LessonAnnotations({
 
   const sheet = "fixed inset-x-3 z-40 mx-auto max-w-md animate-fade-in rounded-xl border border-border bg-card p-3 shadow-soft sm:inset-x-auto sm:left-1/2 sm:w-[28rem] sm:-translate-x-1/2";
   const bottom = { bottom: "calc(var(--bottom-bar-height, 0px) + 5.5rem)" };
+  const near = nearWord(anchor) ?? bottom;
+
+  // Rendered on <body>: a transformed ancestor (page and card animations)
+  // would otherwise make "fixed" boxes follow the lesson, not the screen.
+  const onBody = (box: ReactNode) => (typeof document === "undefined" ? null : createPortal(box, document.body));
 
   if (selection) {
-    return (
+    return onBody(
       <div role="toolbar" aria-label="Highlight" className={sheet} style={bottom} data-no-annotate="">
         {userId ? (
           <div className="flex items-center gap-2">
@@ -386,8 +431,8 @@ export function LessonAnnotations({
   }
 
   if (openHighlight) {
-    return (
-      <div role="dialog" aria-label="Your highlight" className={sheet} style={bottom} data-no-annotate="">
+    return onBody(
+      <div role="dialog" aria-label="Your highlight" className={cn(sheet, "overflow-y-auto")} style={near} data-no-annotate="">
         <div className="flex items-center gap-1">
           <span className="text-sm font-medium">Your highlight</span>
           <span className="flex-1" />
@@ -416,8 +461,8 @@ export function LessonAnnotations({
   }
 
   if (openTerm) {
-    return (
-      <div role="dialog" aria-label={`Term: ${openTerm.term}`} className={sheet} style={bottom} data-no-annotate="">
+    return onBody(
+      <div role="dialog" aria-label={`Term: ${openTerm.term}`} className={cn(sheet, "overflow-y-auto")} style={near} data-no-annotate="">
         <div className="flex items-start gap-2">
           <BookA aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />
           <div className="min-w-0 flex-1">
@@ -449,4 +494,18 @@ export function LessonAnnotations({
   }
 
   return null;
+}
+
+/** Where to put a box for the tapped word: just below it, or just above it
+ * when there is more room there. Null before anything is tapped. */
+function nearWord(rect: DOMRect | null): CSSProperties | null {
+  if (!rect || typeof window === "undefined") return null;
+  const gap = 8;
+  const margin = 12;
+  const below = window.innerHeight - rect.bottom - margin;
+  const above = rect.top - margin;
+  if (below >= 240 || below >= above) {
+    return { top: rect.bottom + gap, maxHeight: Math.max(160, below - gap) };
+  }
+  return { bottom: window.innerHeight - rect.top + gap, maxHeight: Math.max(160, above - gap) };
 }

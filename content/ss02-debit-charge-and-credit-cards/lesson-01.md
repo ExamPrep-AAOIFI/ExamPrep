@@ -293,7 +293,15 @@ explanation: "Clause 2/1/5: the commission is charged to the party accepting pay
 
 ## Case study resolved, and summary
 
-> [!case] Aina's first card: the answer
+> [!case] Aina's first card: the case again
+> Aina is a university student in Shah Alam. Her Islamic bank gives her a **debit card** linked to her savings account, which holds **RM 1,200**. The bank charges her **RM 12** to issue the card.
+>
+> - At a bookshop she pays **RM 300** with the card. The shop owner tells her the bank keeps **1%** of each card payment the shop receives.
+> - A week later she tries to pay **RM 1,500** for a laptop with the same card, and the payment is refused.
+>
+> **Question:** Which features of a debit card in SS 2 explain what happened?
+
+> [!case] The answer
 > - The **RM 12** fee is an **issuing fee**: an Institution may charge one or issue the card free (**clause 2/1/4**).
 > - The **1%** kept from the bookshop is a **commission charged to the merchant**, which some issuers take as a percentage of card payments (**clause 2/1/5**). Aina pays nothing extra for her purchase (**clause 2/1/3**).
 > - The **RM 1,500** laptop payment was refused because a debit card works only **up to the available balance** and gives **no credit** (**clause 2/1/2**). After the RM 300 purchase, Aina had only RM 900.

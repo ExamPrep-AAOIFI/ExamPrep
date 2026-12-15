@@ -42,7 +42,7 @@ goals:
 > [!plain] Debt (dayn, دين)
 > An amount that a person owes and must pay.
 
-Sometimes the currencies being "exchanged" are not cash in hand but **debts that already exist**. SS 1 allows exchanging such debts **when doing so settles both of them**, instead of a fresh exchange of money, so that the obligations are cleared. Clause 2/10 covers two cases.
+Sometimes the currencies being "exchanged" are not physical cash but **debts that already exist**. SS 1 allows exchanging such debts **when doing so settles both of them**, instead of a fresh exchange of money, so that the obligations are cleared. Clause 2/10 covers two cases.
 
 **Why is this allowed when a forward is not?** In a forward, two new debts are **created** for the future. Here, existing debts are **ended** today. Nothing is left owed afterwards, so there is no deferment to worry about.
 
@@ -71,12 +71,12 @@ When one party owes the other in one currency (for example dinars) and the other
 
 *SS 1, clause 2/10/2*
 
-A debt may be paid in a **different currency** from the one it was taken in, **as long as** the payment is made **on the spot**, at the **spot rate of the day of payment**.
+A debt may be paid in a **different currency** from the one it was taken in, **as long as** the payment is made **immediately**, at the **spot rate of the day of payment**.
 
-**Why the day's rate, and on the spot?** Paying a USD debt with RM is really an exchange: RM given now for the USD owed. Using today's rate and paying in full at once keeps it hand to hand. Using an old rate, or leaving part for later, reopens the door to riba.
+**Why the day's rate, and why immediately?** Paying a USD debt with RM is really an exchange: RM given now for the USD owed. Using today's rate and paying in full at once keeps it hand to hand. Using an old rate, or leaving part for later, reopens the door to riba.
 
 > [!valid]
-> Ali owes Farid **USD 2,000**. On the payment day the rate is USD 1 = RM 4.65. Ali pays **RM 9,300** on the spot, and the debt is cleared.
+> Ali owes Farid **USD 2,000**. On the payment day the rate is USD 1 = RM 4.65. Ali pays **RM 9,300** immediately, and the debt is cleared.
 
 > [!invalid]
 > Ali pays RM 4,000 today and promises "the rest in ringgit next month". The settlement must be a complete spot transaction, not leave part of the exchange owed.
@@ -89,7 +89,7 @@ A debt may be paid in a **different currency** from the one it was taken in, **a
 ```checkpoint
 question: "Ali owes Farid USD 2,000. On the payment day the spot rate is USD 1 = RM 4.65. Which settlement is valid?"
 options:
-  - text: "Ali pays RM 9,300 on the spot"
+  - text: "Ali pays RM 9,300 immediately"
     correct: true
   - text: "Ali pays RM 9,000, because Farid agrees to a better rate as a favour"
     correct: false
@@ -103,7 +103,7 @@ explanation: "Clause 2/10/2 requires a spot transaction at the spot rate on the 
 <!-- card: checkpoint -->
 
 ```checkpoint
-question: "Company A owes Company B USD 10,000. Company B owes Company A RM 23,500. They set off at USD 1 = RM 4.70. What is left afterwards?"
+question: "Company A owes Company B USD 10,000. Company B owes Company A RM 23,500. They cancel the two debts against each other at USD 1 = RM 4.70. What is left afterwards?"
 options:
   - text: "Nothing; both debts are fully cleared"
     correct: false
@@ -159,7 +159,7 @@ Among the forms of currency dealing through Institutions that are **not permitte
 > A customer holds USD 1,000, but the bank's platform lets him trade USD 100,000 of currencies using the bank's credit.
 
 > [!valid]
-> A customer holds USD 1,000 and trades only within that USD 1,000, with each trade settled on the spot.
+> A customer holds USD 1,000 and trades only within that USD 1,000, with each trade settled immediately.
 
 <!-- card: content -->
 
@@ -236,14 +236,14 @@ explanation: "Clause 2/11 allows the Institution to charge a fee for the transfe
 | Situation | Allowed? | Clause |
 | --- | --- | --- |
 | Set-off of debts in different currencies at an agreed rate | Yes | SS 1, clause 2/10/1 |
-| Settling a debt in another currency, on the spot, at that day's spot rate | Yes | SS 1, clause 2/10/2 |
+| Settling a debt in another currency, immediately, at that day's spot rate | Yes | SS 1, clause 2/10/2 |
 | Remittance in another currency, with a transfer fee | Yes | SS 1, clause 2/11 |
 | Trading beyond one's own funds using the Institution's credit | No | SS 1, clause 2/12/1 |
 | Loan conditional on trading with the lender | No | SS 1, clause 2/12/2 |
 | Loan without such a condition | Yes | SS 1, clause 2/12/2 |
 
 > [!basis]
-> **Exchanging debts.** This is allowed because it **settles** the debts by clearing them, and involves no prohibited sale of debt. Some of the forms are a kind of set-off, which is permitted (SS 1, Appendix B).
+> **Exchanging debts.** This is allowed because it **settles** the debts by cancelling them against each other, and involves no prohibited sale of debt. Some of the forms are a kind of set-off, which is permitted (SS 1, Appendix B).
 
 > [!basis]
 > **Hadith of 'Abdullāh ibn 'Umar** (may Allah be pleased with them both), reported by Abū Dāwūd, al-Tirmidhī, al-Nasā'ī, Ibn Mājah and al-Ḥākim: taking the other currency **"at the price of the day"** is permitted, as long as the parties do not part with something still owed between them (SS 1, Appendix B).
@@ -258,7 +258,15 @@ explanation: "Clause 2/11 allows the Institution to charge a fee for the transfe
 
 ## Case study resolved, and summary
 
-> [!case] The trading platform: the answer
+> [!case] The trading platform: the case again
+> An Islamic bank plans to launch a currency trading platform. Its product team proposes two features:
+>
+> - **Feature 1:** a customer with USD 1,000 may trade up to **USD 100,000** of currencies, using a credit line from the bank.
+> - **Feature 2:** customers may take an interest-free loan from the bank, **on condition** that they do their currency trading only through the bank.
+>
+> **Question:** Are these features permissible under SS 1?
+
+> [!case] The answer
 > **Feature 1 is not permitted:** it lets customers trade beyond their own funds using the bank's credit (clause 2/12/1). **Feature 2 is not permitted:** the loan is conditional on trading with the bank (clause 2/12/2). The bank could instead offer an interest-free loan **with no condition** about where the customer trades, and let customers trade only within funds they own.
 
 > [!mistake]

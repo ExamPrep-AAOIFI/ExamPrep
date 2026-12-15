@@ -28,7 +28,7 @@ goals:
 > [!case] Delima Furniture's overdue Murabahah
 > An Islamic bank in Kuala Lumpur sold Delima Furniture a delivery lorry by **Murabahah** for **RM 240,000**, payable in **24 monthly instalments of RM 10,000**. Delima also **mortgaged** its showroom to the bank as security. The contract says:
 >
-> - If Delima misses an instalment, **all** remaining instalments fall due.
+> - If Delima misses an instalment, **all** remaining instalments become due: Delima must pay all of them at once.
 > - If Delima delays, it will **donate 5%** of the overdue amount to charity through the bank.
 >
 > Delima is solvent but stops paying after the 6th instalment.
@@ -97,7 +97,7 @@ steps:
 caption: "SS 3, clause 2/1/6; Appendix B. See also SS 5 (Guarantees), item 5/1."
 ```
 
-**Why?** Appendix B gives three reasons: the **International Islamic Fiqh Academy** (Resolution No. 51) allows a seller on credit to make instalments due early if the debtor delays, **as long as the debtor agreed to this when the contract was made**; there is **no Shari'ah text against it**; and it serves a **lawful interest** of the creditor. Appendix B describes the prior notice as a **reminder** that gives the debtor reasonable time to pay.
+**Why?** Appendix B gives three reasons: the **International Islamic Fiqh Academy** (Resolution No. 51) allows a seller on credit to make instalments due early if the debtor delays, **as long as the debtor agreed to this when the contract was made**; there is **no Shari'ah text against it**; and it serves a **lawful purpose** of the creditor. Appendix B describes the prior notice as a **reminder** that gives the debtor reasonable time to pay.
 
 > [!example]
 > A customer owes **RM 120,000** in 12 instalments of RM 10,000. He has paid 4 and, with no force majeure, skips the 5th. Under the clause, after notice and a reasonable time, the remaining **RM 80,000** becomes due at once. The debt is **not increased**: only its **timing** changes.
@@ -105,11 +105,11 @@ caption: "SS 3, clause 2/1/6; Appendix B. See also SS 5 (Guarantees), item 5/1."
 <!-- card: checkpoint -->
 
 ```checkpoint
-question: "A customer's factory is destroyed by an earthquake, and he misses an instalment. His contract says all instalments fall due if one is missed. What does SS 3 say?"
+question: "A customer's factory is destroyed by an earthquake, and he misses an instalment. His contract says all instalments become due if one is missed. What does SS 3 say?"
 options:
   - text: "The clause may not be applied, because the failure was caused by force majeure"
     correct: true
-  - text: "All instalments fall due at once, whatever the cause"
+  - text: "All instalments become due at once, whatever the cause"
     correct: false
   - text: "The bank may add a charge for the missed instalment"
     correct: false
@@ -209,7 +209,7 @@ question: "Match each protection to its clause."
 pairs:
   - left: "A mandate to sell the mortgaged asset without going to court"
     right: "2/1/5"
-  - left: "All outstanding instalments fall due when one is missed"
+  - left: "All outstanding instalments become due when one is missed"
     right: "2/1/6"
   - left: "Taking back a Murabahah asset from a buyer who became bankrupt"
     right: "2/1/7"
@@ -227,7 +227,7 @@ explanation: "These are the four protections in clauses 2/1/5 to 2/1/8."
 | Contract term | Allowed? | Clause |
 | --- | --- | --- |
 | The customer mortgages land as security; the bank may sell it without a court order | Yes | 2/1/5 |
-| All instalments fall due when one is missed, unless the cause is force majeure | Yes; preferably after notice and a reasonable time | 2/1/6 |
+| All instalments become due when one is missed, unless the cause is force majeure | Yes; preferably after notice and a reasonable time | 2/1/6 |
 | The bank may take back the sold machine if the buyer defaults, later becomes bankrupt, and the machine is still as it was sold | Yes | 2/1/7 |
 | The customer undertakes to donate a percentage of an overdue amount to charity through the bank | Yes | 2/1/8 |
 | The customer pays the bank a percentage of an overdue amount as compensation | No | 2/1/2 (Lesson 2) |
@@ -250,13 +250,23 @@ explanation: "These are the four protections in clauses 2/1/5 to 2/1/8."
 | The debtor may undertake to donate to charity, through the Institution, if he delays | SS 3, clause 2/1/8 |
 
 > [!basis]
-> Selling a pledge is the creditor's right, and a mandate speeds it up. **IIFA Resolution No. 51** allows instalments to fall due early if the debtor agreed when the contract was made; there is no text against it and it serves a lawful interest. The hadith of **Abu Hurayrah** gives the seller more right to his item, if found with a bankrupt buyer, than other creditors. The undertaking to donate is a **commitment to make a donation**, well established in the **Mālikī** school (SS 3, Appendix B).
+> Selling a pledged asset (property given as security for a debt) is the creditor's right, and a mandate speeds it up. **IIFA Resolution No. 51** allows instalments to become due early if the debtor agreed when the contract was made; there is no text against it and it serves a lawful purpose. The hadith of **Abu Hurayrah** gives the seller more right to his item, if found with a bankrupt buyer, than other creditors. The undertaking to donate is a **commitment to make a donation**, well established in the **Mālikī** school (SS 3, Appendix B).
 
 <!-- card: summary -->
 
 ## Case study resolved, and summary
 
-> [!case] Delima Furniture's overdue Murabahah: the answer
+> [!case] Delima Furniture's overdue Murabahah: the case again
+> An Islamic bank in Kuala Lumpur sold Delima Furniture a delivery lorry by **Murabahah** for **RM 240,000**, payable in **24 monthly instalments of RM 10,000**. Delima also **mortgaged** its showroom to the bank as security. The contract says:
+>
+> - If Delima misses an instalment, **all** remaining instalments become due: Delima must pay all of them at once.
+> - If Delima delays, it will **donate 5%** of the overdue amount to charity through the bank.
+>
+> Delima is solvent but stops paying after the 6th instalment.
+>
+> **Question:** What can the bank do?
+
+> [!case] The answer
 > - The bank may apply for the **sale of the showroom** to pay the debt, and could have stipulated a **mandate** to sell it without going to court (**clause 2/1/5**).
 > - With no force majeure, the bank may make the remaining **RM 180,000** due at once. It is preferable to **notify** Delima and allow a **reasonable time** first (**clause 2/1/6**).
 > - Delima's undertaking to **donate 5%** of the overdue amount is valid; the money is spent on **charitable causes** through the bank (**clause 2/1/8**).
