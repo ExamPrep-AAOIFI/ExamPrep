@@ -8,7 +8,8 @@
     "build": "next build",
     "prebuild": "node scripts/generate-licences.mjs",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --conditions=react-server --import ./scripts/test-loader.mjs --test \"tests/unit/*.test.ts\""
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
