@@ -38,6 +38,7 @@ export const en = {
   },
   offline: {
     banner: "You're offline. Saved lessons still open; quizzes need internet.",
+    needsInternet: "You're offline. This needs an internet connection.",
     back: "You're back online.",
     dismiss: "Close",
     download: "Download for offline",

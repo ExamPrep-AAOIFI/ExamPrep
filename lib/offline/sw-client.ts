@@ -43,11 +43,25 @@ export async function askWorker(
   });
 }
 
+/** The worker's cache of saved pages (keyed by path; see public/sw.js). */
+const PAGES_CACHE = "studyhub-pages-v1";
+
+/** Whether a page (a path, no query string) is saved on this device. */
+export async function isPageSaved(path: string): Promise<boolean> {
+  if (!offlineSupported()) return false;
+  try {
+    const cache = await caches.open(PAGES_CACHE);
+    return Boolean(await cache.match(path));
+  } catch {
+    return false;
+  }
+}
+
 /** Forgets every page saved on this device (sign-out, or another account). */
 export async function clearOfflineData(): Promise<void> {
   if (!offlineSupported()) return;
   try {
-    await caches.delete("studyhub-pages-v1");
+    await caches.delete(PAGES_CACHE);
   } catch {
     // Storage blocked: nothing was saved anyway.
   }

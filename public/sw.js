@@ -5,8 +5,11 @@
  * build installs a fresh worker. What it keeps, only on the student's own
  * device:
  *   - PAGES: study pages (Home, Learn, a standard's pages and its lessons,
- *     with their Key points and Terms tabs). Network first; when offline
- *     (or the network takes too long) the saved copy is shown.
+ *     with their Key points and Terms tabs) and the app's main screens
+ *     (Practice, Challenge, Profile and its groups, Progress, Plan), so the
+ *     app opens and looks the same offline. Network first; when offline (or
+ *     the network takes too long) the saved copy is shown. Taps on anything
+ *     that needs the internet get a small note instead (OfflineSupport).
  *   - STATIC: the app's built files (/_next/static/...: scripts, styles,
  *     fonts) that saved pages need. They never change (their names carry a
  *     hash), so they are served from the device first.
@@ -24,8 +27,16 @@ const NETWORK_TIMEOUT_MS = 4000;
 const STUDY_PAGE =
   /^\/(?:|learn|standards\/[a-z0-9-]+(?:\/(?:key-points|terms)|\/lessons\/\d+(?:\/(?:key-points|terms))?)?)$/;
 
+/** The app's main screens, saved as they are opened (never downloaded in bulk). */
+const APP_PAGE =
+  /^\/(?:practice|challenge|challenge\/more|profile|profile\/(?:learning|settings|support)|progress|plan)$/;
+
 const isStudyPage = (url) =>
   url.origin === self.location.origin && url.search === "" && STUDY_PAGE.test(url.pathname);
+const isSavedPage = (url) =>
+  url.origin === self.location.origin &&
+  url.search === "" &&
+  (STUDY_PAGE.test(url.pathname) || APP_PAGE.test(url.pathname));
 const isStatic = (url) =>
   url.origin === self.location.origin && url.pathname.startsWith("/_next/static/");
 
@@ -63,7 +74,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
   if (request.mode === "navigate") {
-    if (isStudyPage(url)) event.respondWith(networkFirst(event, request, url));
+    if (isSavedPage(url)) event.respondWith(networkFirst(event, request, url));
     else event.respondWith(fetch(request).catch(() => offlinePage()));
   }
   // Everything else (RSC requests, APIs, images): straight to the network.
