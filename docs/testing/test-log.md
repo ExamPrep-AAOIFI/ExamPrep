@@ -123,3 +123,15 @@ points, certificate ids, content, redirects and avatar URLs.
 - Section 4: cross-account access re-checked (no unexpected access); lesson quiz with the new lesson features: no answers before submitting.
 - Section 5: every page as visitor, student, learn-mode student and admin at 375/768/1280 px and in every theme; accessibility 24/24 (signed out).
 - Section 6: no runtime errors since the grants migration on 14 Dec; the keep-awake job ran at 03:54 UTC today and saved its time; the daily-ready job ran.
+- Signed-in sweeps (student and learn mode, 360 page loads each): 357 clean; the 3 others were Home's hydration error #418 at 375px, during the production deploys of #70 (03:57 UTC) and #71 (04:12 UTC), so L5 again. Re-run on the stable build afterwards: 8 of 8 Home loads clean.
+
+## Changes merged by the other work stream during the test (#70–#76)
+
+- Study helper (AI, `app/ai/actions.ts`): signed in only; card text only (no question files reach it); at most 10 a day through the atomic `take_ai_question` (service role only, checked); paused while a quiz, test, mock or challenge is open (every column it reads exists). Migration `20270108000000_ai_helper.sql` is applied.
+- Note: it shares the timestamp `20270108000000` with `..._no_direction_overrides_in_names.sql`. Both are applied and independent, so the order doesn't matter; future migrations should use a new timestamp.
+- On the merged code: lint, `npx tsc --noEmit` and `npm run test` (47) pass.
+
+## Cleanup (15 Dec)
+
+- Deleted the 5 test accounts (`qa+21479e{a,b,l,rev,adm}@example.com`, ids listed above), so everything they created went with them (profiles, attempts, reviews, reports, messages, matches, notifications), plus the 1 test screenshot in `feedback/` and the 5 Activity log rows about them (2 exports, 1 reply, 2 role changes).
+- Checked afterwards: no `qa+` account, no `qa_` profile, no file in their folders, no log row, report, message or team of theirs, no orphan notifications, no empty match or team.
