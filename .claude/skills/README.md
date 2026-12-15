@@ -1,7 +1,7 @@
 # Skills for Claude Code
 
 Claude Code loads these automatically in this repo. They are instructions only
-(Markdown, plus small helper scripts in webapp-testing, systematic-debugging and ui-ux-pro-max, which run only when Claude Code chooses to and were read before adding). Copied as they were from their GitHub sources, with
+(Markdown, plus small helper scripts in webapp-testing, systematic-debugging, ui-ux-pro-max and skill-creator, which run only when Claude Code chooses to and were read before adding). Copied as they were from their GitHub sources, with
 their licences kept.
 
 | Skill | Use it for | Source (commit) | Licence |
@@ -9,6 +9,17 @@ their licences kept.
 | memory-retrieval-learning | Checking review, quizzes and mocks against learning science | lyndonkl/claude (c30b331) | MIT |
 | spaced-practice-scheduler | Review spacing across a study plan | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
 | individual-spacing-algorithm-explainer | Personal review timing from each student's results | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
+| **Islamic finance (our own, written for StudyHub)** | | | |
+| aaoifi-standards-map | Correct standard numbers, titles, modules and status, from our catalogue | StudyHub | Ours |
+| islamic-finance-terminology | One card, one spelling per term across all standards | StudyHub | Ours |
+| shariah-content-reviewer | Shari'ah accuracy check before anything is published | StudyHub | Ours |
+| islamic-finance-case-writer | Realistic cases in USD and RM, for lessons and the case bank | StudyHub | Ours |
+| **Building and improving skills** | | | |
+| skill-creator | Building and testing our own skills | anthropics/skills (c82f95b) | Apache-2.0 |
+| **Measuring and security** | | | |
+| analytics | Measuring what learners actually do | coreyhaines31/marketingskills (913b902) | MIT |
+| ab-testing | Comparing two versions fairly | coreyhaines31/marketingskills (913b902) | MIT |
+| security-threat-model | What could be attacked once people pay | lyndonkl/claude (c30b331) | MIT |
 | **Teaching and lesson writing** | | | |
 | explicit-instruction-sequence-builder | Lesson order: explain, model, guided practice, check | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
 | lesson-opening-designer | Strong lesson openings that link to prior lessons | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
@@ -61,6 +72,9 @@ their licences kept.
 | legal-risk-assessment | Ranking legal risks by severity and likelihood | anthropics/knowledge-work-plugins (f25a35d) | Apache-2.0 |
 | review-contract | Contracts with universities and training centres | anthropics/knowledge-work-plugins (f25a35d) | Apache-2.0 |
 | **Product and growth** | | | |
+| copywriting | Button labels, onboarding text, landing page | coreyhaines31/marketingskills (913b902) | MIT |
+| copy-editing | Tightening existing app and page text | coreyhaines31/marketingskills (913b902) | MIT |
+| churn-prevention | Keeping subscribers (Phase 6) | coreyhaines31/marketingskills (913b902) | MIT |
 | onboarding | First-session experience and activation | coreyhaines31/marketingskills (913b902) | MIT |
 | product-marketing | Shared product context the other marketing skills read | coreyhaines31/marketingskills (913b902) | MIT |
 | pricing | What to charge, free vs paid split | coreyhaines31/marketingskills (913b902) | MIT |
