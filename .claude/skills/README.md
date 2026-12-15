@@ -2,7 +2,10 @@
 
 Claude Code loads these automatically in this repo. They are instructions only
 (Markdown, plus small helper scripts in webapp-testing, systematic-debugging, ui-ux-pro-max and skill-creator, which run only when Claude Code chooses to and were read before adding). Copied as they were from their GitHub sources, with
-their licences kept.
+their licences kept. Exception: `claim-extractor`, `cross-reference-claim` and
+`glossary-alignment-check` were written for another project's essay drafts and
+looked up outside sources, so they were rewritten for StudyHub (the AAOIFI
+standard is the only source); the original MIT licence applies.
 
 | Skill | Use it for | Source (commit) | Licence |
 |---|---|---|---|
@@ -52,9 +55,9 @@ their licences kept.
 | progressive-hint-ladder | Hints before answers | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
 | **Accuracy and research** | | | |
 | ai-hallucination-fact-check-protocol | Checking AI-written content against the standard | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
-| claim-extractor | Listing every claim a lesson makes | lyndonkl/claude (c30b331) | MIT |
-| cross-reference-claim | Checking each claim against its source clause | lyndonkl/claude (c30b331) | MIT |
-| glossary-alignment-check | Terms used the same way across all standards | lyndonkl/claude (c30b331) | MIT |
+| claim-extractor | Listing every claim a lesson makes | StudyHub, rewritten from lyndonkl/claude (c30b331) | MIT |
+| cross-reference-claim | Checking each claim against its clause in the attached standard only | StudyHub, rewritten from lyndonkl/claude (c30b331) | MIT |
+| glossary-alignment-check | Terms used the same way across all standards | StudyHub, rewritten from lyndonkl/claude (c30b331) | MIT |
 | learning-analytics-interpretation-guide | Reading Admin stats and question quality | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
 | discovery-interviews-surveys | Interviewing learners and the study group | lyndonkl/claude (c30b331) | MIT |
 | **Law** (setup: `.claude/legal/`, see CLAUDE.md "Legal skills") | | | |

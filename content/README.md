@@ -48,6 +48,8 @@ you rename a heading.
 
 Markdown with YAML front matter: `id`, `standard`, `order`, `title`, `covers` (clauses), `status`, `goals`.
 
+**Exemplar.** `ss01-trading-in-currencies/lesson-01.md` and its question file, once rewritten with v5 in Stage 1 step 2, are the model. Until then, the rules below win over any published lesson that differs.
+
 Special blocks use GitHub alert syntax. The app should render each as its own styled box:
 
 | Block | Meaning | Suggested look |
@@ -143,6 +145,30 @@ Rules for the app:
 
 Options are shuffled in every quiz. A question whose options point at each other ("All of the above", "None of the above", "Both A and B", "Options A and C") must keep its order: add `shuffle_options: false` and write the options in the order A–D. The editor and the build both refuse such a question without it (`lib/learning/option-order.ts`). Only true/false questions never need it.
 
+## Question rules
+
+Pass 3 of the prompt and `scripts/check-content-quality.mjs` check these.
+
+Q1. **One defensible answer.** Exactly one option is correct under the standard, and the wrong ones are clearly wrong, not arguable.
+
+Q2. **Wrong options come from real misconceptions**: a dropped condition, a rule from the wrong contract, an exception taken as the rule, a near-miss number. No filler.
+
+Q3. **`why` names the misconception.** For a wrong option: what the learner probably thought, and why it fails, with the clause, in one sentence. For the correct option: the deciding reason.
+
+Q4. **Similar options.** The four options have similar length, grammar and detail. In each bank, the correct option is the longest in at most about a third of the 4-option questions.
+
+Q5. **Fresh surface.** A quiz question never re-asks a lesson checkpoint, and a mock question never re-asks a quiz question, with only names or numbers changed. Change the situation, the parties and which condition is in play.
+
+Q6. **Difficulty by definition.**
+   - `easy`: recall or recognise one rule, as taught.
+   - `medium`: apply one rule to a plain, new case.
+   - `hard`: two rules interact, an exception decides it, or the case holds a tempting fact that doesn't matter.
+   Bank mix: about **30% easy, 40% medium, 30% hard**.
+
+Q7. **True/false balance.** About half true, half false, with no "always" or "never" giveaways.
+
+Q8. **Few clause-number questions.** At most 2 `which_clause` questions per lesson bank. Test the same knowledge as "Which rule decides this case?": a `scenario` or `mcq` whose options name the rules in words ("the possession condition", "the equality condition"), with the clause in each `why`.
+
 ## Mock exam bank (`questions/mock.yaml`)
 
 Optional, one per standard: questions written only for the mock exam (Practice → Mock exam), never shown in lesson quizzes. Same fields as a lesson question file, plus on each question:
@@ -152,11 +178,20 @@ Optional, one per standard: questions written only for the mock exam (Practice �
 
 Its `sections:` map may be left out: a question's `section` is then looked up in its lesson's file. The build fails if a mock question has no valid `lesson`. The mock exam draws across every standard with a bank, spread evenly (at least one from each), with the true/false share from Admin → Exam settings. If the banks hold fewer questions than the setting, students get a "mini mock" of everything available.
 
-Fixed papers: add `paper: N` (1 to 10) to put a question in Mock N. Each paper always has the same questions (shuffled each time) and students may take it as often as they like. Spread each standard's questions across the papers, so every paper covers every module; a question without `paper` is used only by the mixed mock. A paper with no questions shows as "Being written".
+Fixed papers: add `paper: N` (1 to 10) to put a question in Mock N. Each paper always has the same questions (shuffled each time) and students may take it as often as they like. Give each standard about 16 questions, 1–2 per paper across papers 1–10, so every paper covers every module and no paper passes the exam's 100 questions once all 61 standards are live; a question without `paper` is used only by the mixed mock. A paper with no questions shows as "Being written".
 
 ## Terms (`terms.yaml`)
 
 One card per term: `term` ("English (transliteration)" for Islamic finance terms, e.g. "Custom ('urf)"), `search` (the only words underlined in lessons: the English names and the transliteration), `arabic`, `category`, `meaning`, `example`, `non_example`, `opposite`, `appears_in`, `related`. Every term is also a flashcard (front: term and Arabic; back: meaning, example, clause).
+
+## Transliteration
+
+- ʿayn is written `ʿ` (ʿurf, ʿiwaḍ). Hamzah is written `'` (ta'jīl, istiṣnā'). Long vowels are ā ī ū; emphatics are ṣ ḍ ṭ ẓ ḥ.
+- Contract names in running text follow `catalogue.yaml` (Murabahah, Istisna'a); the transliteration in brackets on first use follows this convention.
+- One Arabic spelling per term, decided once in its card (with or without shaddah).
+- The PDFs have no Arabic, so every new Arabic form is listed in the standard's `REVIEW.md` under "Arabic to check".
+
+*(Existing spellings in SS 1–3, such as 'urf → ʿurf, change in the step 2 rewrite. Term `id`s never change.)*
 
 ## Status
 
@@ -206,5 +241,21 @@ Students learn alone, with no teacher to ask. If a sentence confuses them, they 
     - `SS 8` for a whole standard.
     Write numbers with slashes only (`3/1/2`, not `3.1.2` or `3-1-2`). Only refer to clauses that exist in the standard, and make sure every clause you cite appears in `standard.yaml` `contents:` or in a lesson's `covers:`, so the link has somewhere to go. A resolution or fatwa number in brackets, like "Resolution No. 21 (9/3)", is fine: the app knows it is not a clause.
 13. **Don't write a "new terms" list.** The app adds "New terms in this lesson" at the end of each lesson by itself, from the terms and expressions first used there.
+14. **Give every number the answer needs.** A checkpoint or quiz question states every figure needed to answer it (the exchange rate, amounts, dates), even when it could be worked out. Example: "RM 9,400 for USD 2,000, a rate of RM 4.70 for each USD 1".
 
-The full prompt for writing a new standard is in `docs/content/standards-prompt.md`.
+15. **A worked example where the core test weighs several conditions.** It is one content card headed `## Worked example: <subject>`, and it **replaces** one valid/invalid pair, so the lesson doesn't grow. It takes one realistic case and reasons through it, one short step per condition, each step with its clause: "Possession (clause 2/1/1): the RM left on 1 March and the USD arrives on 8 March, so this condition is **not met**." It ends with the ruling and the step that decided it. The card names its subject in full, because Ask reads one card at a time. Next comes a checkpoint with a new case (other people, amounts and condition) where the steps are given and the learner picks the last step and the ruling. Never re-solve the opening case, which is answered in the summary. Scope, history and definition lessons don't need one.
+
+16. **Spot the error, right after the worked example.** A `scenario` checkpoint shows a short piece of flawed reasoning, such as a junior reviewer's note, with exactly one realistic error (a dropped condition, a rule applied too broadly, an exception taken as the rule). The options name possible errors, and the explanation gives the corrected reasoning with the clause.
+
+17. **Open with recall, close with a hinge.**
+    - From Lesson 2 on, the first checkpoint card after the overview is headed **Before you start**: 2–3 quick recall checkpoints (`true_false`, `fill_blank` or `short_answer`) on earlier lessons of this standard, or on a published standard it builds on. Never one that isn't published.
+    - The last checkpoint before the summary is the **hinge**: one `mcq` or `scenario` on the core test. Each wrong option matches a real misconception, and the explanation says what each wrong pick shows.
+    - In checkpoints, place the correct option in varied positions by hand: the app does not shuffle checkpoints.
+
+18. **Length limits (pass 4 and the script check them).**
+    - A lesson has about **2,200 words or fewer** of prose (the script counts text outside checkpoints, tables and diagrams; SS 1–3 lessons run 1,400–2,100), so it fits its `estimated_minutes`.
+    - A content card has about **250 words or fewer**, tables and diagrams excluded. The script flags anything over 300. Split a longer card into two ideas.
+    - At most **3 new terms** are introduced in one card.
+    - At least **3 kinds of checkpoint** per lesson.
+
+The full prompt for writing a new standard is in `docs/content/standards-prompt.md` (run it with `/new-standard NN` in Claude Code). Check a standard with `node scripts/check-content-quality.mjs content/ssNN-…`.
