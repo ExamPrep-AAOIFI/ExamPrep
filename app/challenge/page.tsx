@@ -1,4 +1,4 @@
-import { CalendarDays, ChevronDown, History, LogIn, Swords, Trophy, Users, Zap } from "lucide-react";
+import { CalendarDays, LayoutGrid, LogIn, Swords, Trophy, Users } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -18,11 +18,8 @@ import {
   CHALLENGE_TIME_ZONE_LABEL,
   DAILY_QUESTIONS,
   LIVE_QUESTION_COUNTS,
-  SPEED_ROUND_LENGTHS,
-  TEAM_MAX_MEMBERS,
-  TEAM_MIN_MEMBERS,
 } from "@/lib/challenge/settings";
-import { bestSpeed, getTodayRun, runSeconds } from "@/lib/challenge/solo";
+import { getTodayRun } from "@/lib/challenge/solo";
 import { listMyTeams } from "@/lib/challenge/teams";
 import { leagueTable } from "@/lib/league/data";
 import { leagueWeek } from "@/lib/league/week";
@@ -76,11 +73,10 @@ async function ChallengeHome() {
 
   const supabase = await createClient();
   const admin = createAdminClient();
-  let today, best, invites, teams, league;
+  let today, invites, teams, league;
   try {
-    [today, best, invites, teams, league] = await Promise.all([
+    [today, invites, teams, league] = await Promise.all([
       getTodayRun(supabase, user.id),
-      bestSpeed(supabase, user.id),
       admin ? pendingInvites(admin, user.id) : Promise.resolve([]),
       admin ? listMyTeams(admin, user.id) : Promise.resolve([]),
       myLeagueRow(supabase, user.id),
@@ -91,7 +87,6 @@ async function ChallengeHome() {
   }
 
   const teamInvites = teams.filter((t) => t.myStatus === "invited");
-  const myTeams = teams.filter((t) => t.myStatus === "member");
   return (
     <>
       <InviteListener userId={user.id} />
@@ -165,36 +160,16 @@ async function ChallengeHome() {
             title="Weekly league"
             details={league?.me ? `${ordinalRank(league.me.rank)} this week · ${league.me.points} points` : "Earn points from every challenge"}
           />
+          <ListRow
+            href={challengeRoutes.more}
+            icon={<LayoutGrid />}
+            tone="muted"
+            title="More challenges"
+            details="Speed round, teams, results"
+          />
         </ListGroup>
       </PageSection>
 
-      <details className="group mt-10">
-        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-lg px-1 font-semibold text-heading [&::-webkit-details-marker]:hidden">
-          More
-          <ChevronDown aria-hidden className="size-5 text-muted-foreground transition-transform group-open:rotate-180" />
-        </summary>
-        <ListGroup className="mt-3">
-          <ListRow
-            href={challengeRoutes.speed}
-            icon={<Zap />}
-            tone="gold"
-            title="Speed round"
-            details={best ? `Best ${best.points} points · ${runSeconds(best)} s` : `${SPEED_ROUND_LENGTHS.join(", ")} seconds on the clock`}
-          />
-          <ListRow
-            href={challengeRoutes.teams}
-            icon={<Users />}
-            tone="soft"
-            title="Team challenge"
-            details={
-              myTeams.length > 0
-                ? `${myTeams.length === 1 ? myTeams[0].name : `${myTeams.length} teams`} · team vs team`
-                : `Teams of ${TEAM_MIN_MEMBERS}–${TEAM_MAX_MEMBERS} · team vs team`
-            }
-          />
-          <ListRow href={challengeRoutes.mine} icon={<History />} tone="muted" title="My challenges" details="Scores, duels and team results" />
-        </ListGroup>
-      </details>
     </>
   );
 }
