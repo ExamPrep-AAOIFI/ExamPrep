@@ -37,7 +37,8 @@ status: published
 ## Agency and communication (clauses 2/7 and 2/8)
 
 - An agent may contract, receive and deliver (2/7/1).
-- An agent may contract only, if the principal or another agent receives before the principals part (2/7/2, 2/7/3).
+- An agent may make the deal only, if the principal or another agent receives when it closes, before the principals part (2/7/2).
+- Agents may be appointed after the deal to receive, if they finish before the principals part (2/7/3).
 - Contracts at a distance by modern means have the same effect as face to face (2/8/1).
 - An offer with a stated period binds the offeror; the contract completes only on acceptance plus possession by both (2/8/2).
 

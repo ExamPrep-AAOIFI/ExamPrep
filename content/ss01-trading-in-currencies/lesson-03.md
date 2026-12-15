@@ -338,7 +338,7 @@ options:
     correct: true
   - text: "Customer Z: USD 900 in cash now and USD 100 in cash tomorrow"
     correct: false
-explanation: "Only an instant, usable credit is constructive possession of the whole amount (clauses 2/6/1 and 2/6/5 (a)). Choosing W means treating a bank entry as possession when the bank's own terms keep it from him for a month. Choosing X means thinking available funds are enough; a cheque also needs them blocked (2/6/5 (b)). Choosing Z means treating 'nearly all' as enough; the USD 100 fails (2/6/2)."
+explanation: "Of these four, only Customer Y's instant, usable credit is constructive possession of the whole amount (clauses 2/6/1 and 2/6/5 (a)). Choosing W means treating a bank entry as possession when the bank's own terms keep it from him for a month. Choosing X means thinking available funds are enough; a cheque also needs them blocked (2/6/5 (b)). Choosing Z means treating 'nearly all' as enough; the USD 100 fails (2/6/2)."
 ```
 
 <!-- card: summary -->

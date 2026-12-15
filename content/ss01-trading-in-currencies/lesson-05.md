@@ -281,10 +281,10 @@ explanation: "Clause 2/9/3 permits a third party to volunteer a guarantee agains
 | Third party volunteering a guarantee not stated in the contract | Yes | SS 1, clause 2/9/3 |
 
 > [!basis]
-> **Why both sides bound is a problem.** In the lesson's terms: once both are bound, the deal is already made, and the money still moves only later. Appendix B gives these two points as the reasons behind the majority view, so it treats the arrangement as a forward in another form.
+> **Why both sides bound is a problem.** In the lesson's terms: once both are bound, the deal is already made, and the money still moves only later. Appendix B gives these two points as the reasons behind the majority view. In the lesson's terms, the arrangement works like a forward in another form.
 
 > [!basis]
-> **Why one side bound is allowed, and a caution.** With only one side bound, no deal exists until the free party chooses to go ahead, so Appendix B allows a binding one-sided promise. It also notes that banks usually treat promises as binding in practice. In practice, then, a bilateral promise that is "non-binding" on paper needs a close look: if both sides are bound in fact, the prohibition applies.
+> **Why one side bound is allowed, and a caution.** Appendix B allows a binding one-sided promise. In the lesson's terms, with only one side bound, no deal exists until the free party chooses to go ahead. It also notes that banks usually treat promises as binding in practice. In practice, then, a bilateral promise that is "non-binding" on paper needs a close look: if both sides are bound in fact, the prohibition applies.
 
 > [!basis]
 > **Partner guarantees.** Appendix B cites **Al Baraka Seminar No. 9 (9/5)**, which confirmed that one party in a Mudarabah or Musharakah may not guarantee the other against currency risk.

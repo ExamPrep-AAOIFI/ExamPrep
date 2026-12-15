@@ -123,11 +123,11 @@ terms:
     arabic: ربا الفضل
     category: arabic
     general_fiqh_term: true
-    meaning: Riba through excess when exchanging the same kind, such as RM 50 for RM 48.
+    meaning: Riba through excess when exchanging the same kind, such as RM 50 for RM 48. A general fiqh name; SS 1 itself does not use it.
     example: An RM 50 note exchanged for RM 48 in coins.
     non_example: RM 470 for USD 100, since these are different kinds.
     opposite: riba-al-nasiah
-    appears_in: [{standard: SS01, clause: "Background to 2/1/2 (the name is not used in SS 1)"}]
+    appears_in: [{standard: SS01, clause: "2/1/2"}]
     related: [riba-al-nasiah]
 
   - id: riba-al-nasiah
@@ -136,11 +136,11 @@ terms:
     arabic: ربا النسيئة
     category: arabic
     general_fiqh_term: true
-    meaning: Riba through delay, when one side of an exchange of ribawi items is deferred.
+    meaning: Riba through delay, when one side of an exchange of ribawi items is deferred. A general fiqh name; SS 1 itself does not use it.
     example: RM paid today for USD delivered next week.
     non_example: RM and USD exchanged on the spot.
     opposite: riba-al-fadl
-    appears_in: [{standard: SS01, clause: "Background to 2/1/1 and 2/2 (the name is not used in SS 1)"}]
+    appears_in: [{standard: SS01, clause: "2/1/1, 2/2"}]
     related: [riba-al-fadl, tajil]
 
   - id: forward

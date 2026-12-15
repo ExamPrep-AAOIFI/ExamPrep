@@ -136,7 +136,7 @@ Compare two deals:
 | Deal | Permitted? | Why |
 | --- | --- | --- |
 | A car sold today, price paid in six months | Yes | A credit sale of goods is ordinary trade |
-| USD sold today, RM paid in six months | No | Money for money with a delay is riba of delay |
+| USD sold today, RM paid in six months | No | Money for money with a delay is a deferred exchange (2/1/1) |
 
 **The reason:** when money is exchanged for money with a delay, the deal looks like a sale but works like a loan. One side hands over money now; the other returns money later, at a rate that already prices in time. Requiring a **hand-to-hand** exchange keeps a currency deal a true trade.
 
@@ -187,7 +187,7 @@ columns:
     items:
       - "RM for RM, USD for USD"
       - "Amounts must be exactly equal"
-      - "Any difference is riba of excess"
+      - "Any difference is an excess on one side (2/1/2)"
   - title: Different currencies
     tone: valid
     items:
@@ -279,7 +279,7 @@ The contract must be **final and immediate** from the moment it is made. It may 
 
 **Condition 5: no forward or futures markets** *(clause 2/1/5).* Currency transactions must not take place in **forward or futures markets**, where delivery of one or both amounts is put off to a later date.
 
-**Why?** In those markets, delivery of both sides is postponed, which breaks Condition 1. Lesson 2 explains this in full.
+**Why?** In those markets, delivery of one or both sides is postponed, which breaks Condition 1. Lesson 2 explains this in full.
 
 <!-- card: checkpoint -->
 

@@ -165,9 +165,9 @@ questions:
       - text: Not valid, because only the RM side was received
         correct: true
         why: The company had no use of the USD before parting, so possession was one-sided (clause 2/6/2).
-      - text: Valid for half, since half the time has passed
+      - text: Valid, because the hold is the bank's normal practice for large deals
         correct: false
-        why: Partial validity follows the amount received, and no USD was received.
+        why: A 30-day hold set by the bank's own terms goes far beyond the customary transfer delay; no USD was received.
     explanation: Possession of one countervalue without the other does not make the exchange permissible (SS 1, clause 2/6/2).
 
   - id: SS01-L3-Q10

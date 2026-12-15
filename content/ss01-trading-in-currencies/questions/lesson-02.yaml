@@ -260,7 +260,7 @@ questions:
   - id: SS01-L2-Q16
     type: mcq
     difficulty: medium
-    clause: "2/2"
+    clause: "2/1/5, 2/2, 2/3"
     section: forward
     prompt: A bank's treasury proposes exchange-traded currency futures instead of a private forward, because futures are standard contracts with a clearing house. What does SS 1 say?
     options:
