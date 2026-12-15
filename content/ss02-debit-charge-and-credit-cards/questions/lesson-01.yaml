@@ -420,7 +420,7 @@ questions:
         why: Clause 2/1/3 says a debit cardholder does not normally pay charges for using the card.
       - text: The friend, since the bank should charge interest instead
         correct: false
-        why: There is no credit on a debit card, so no interest can arise (clauses 2/1/2 and 3/1).
+        why: A debit card gives no credit (clause 2/1/2), so there is no amount on which interest would be due.
       - text: Neither of them, as debit cards fall outside SS 2
         correct: false
         why: The debit card is the first of the three cards in the scope of SS 2 (Section 1).

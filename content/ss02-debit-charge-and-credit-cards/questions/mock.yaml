@@ -280,7 +280,7 @@ questions:
         why: Blocking it with no return is like a loan that draws a benefit (Appendix B, item 9).
       - text: permissible if the Institution pays the holder a fixed annual rate on it
         correct: false
-        why: A fixed rate on money held by the Institution would be interest.
+        why: SS 2 requires investment by Mudarabah with profit shared, not a fixed rate.
       - text: impermissible in all cases, as no card may require any deposit
         correct: false
         why: SS 2 does not ban deposits; it rules on how a blocked one is treated.

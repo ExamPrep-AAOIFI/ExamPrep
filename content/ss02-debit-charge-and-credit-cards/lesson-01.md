@@ -122,7 +122,7 @@ steps:
 caption: "A debit card spends only the money in the account and gives no credit (SS 2, clause 2/1/2)."
 ```
 
-**Why does this matter?** Our explanation: because the cardholder spends **their own money**, no loan is created, and so no interest can arise. This is what makes the debit card the simplest card from a Shari'ah point of view (Lesson 3).
+**Why does this matter?** Our explanation: because the cardholder spends **their own money**, no loan is created, so no interest should arise while the balance is respected. This is what makes the debit card the simplest card from a Shari'ah point of view (Lesson 3).
 
 > [!valid]
 > Aisyah has **RM 800** in her account and pays **RM 250** for groceries with her debit card. RM 250 is debited at once; RM 550 remains.
@@ -177,7 +177,7 @@ The standard names the exceptions where a charge may apply: using the card to **
 
 *SS 2, clauses 2/1/4 and 2/1/5*
 
-**Issuing fee** *(clause 2/1/4).* The issuer is free to ask a **fee** for the card, or to give the card **free of charge**. Both are found in practice.
+**Issuing fee** *(clause 2/1/4).* The issuer is free to ask a **fee** for the card, or to give the card **free of charge**.
 
 **Merchant commission** *(clause 2/1/5).* **Some** issuers take a **commission** from the merchant (the party accepting the card). It is worked out as a **percentage** of the card payments the merchant receives.
 
@@ -247,7 +247,7 @@ explanation: "Clause 2/1/5: the commission is charged to the party accepting pay
 >
 > - The Shari'ah Board put the standard high on its list. A Shari'ah consultant then wrote a **juristic study** (a research paper on the fiqh) and an **exposure draft** (a first version published for comments).
 > - The **Shari'ah Studies Committee** discussed the study and the draft and asked for changes. The Shari'ah Board then made further changes and sent the draft to specialists for comments.
-> - A **public hearing** was held in Bahrain in **April 2000**, with more than 30 participants, among them central bankers, Institutions, accountants, academics and Shari'ah scholars.
+> - A **public hearing** was held in Bahrain in **April 2000**, with more than 30 participants, among them central banks, Institutions, accounting firms, academics and Shari'ah scholars.
 > - The Shari'ah Board **adopted** the standard at its meeting No. (4) in Al-Madinah Al-Munawwarah, 25–27 Ṣafar 1421 AH (29–31 May 2000). Some paragraphs were adopted **unanimously**, others **by majority**.
 
 <!-- card: content -->

@@ -118,7 +118,7 @@ questions:
     options:
       - text: A fixed annual return guaranteed by the bank
         correct: false
-        why: A guaranteed fixed return on money given to the bank works like interest.
+        why: SS 2 requires investment by Mudarabah with profit shared, not a fixed return.
       - text: Mudarabah, with profit shared at an agreed rate
         correct: true
         why: Clause 3/2/2 names Mudarabah, with profit shared at a specified percentage.
@@ -145,7 +145,7 @@ questions:
         why: Appendix B, item 9, gives this reason and proposes profit-and-loss sharing instead.
       - text: Because card deposits must always earn a fixed rate
         correct: false
-        why: A fixed rate would be interest; App. B proposes profit sharing.
+        why: Appendix B proposes profit-and-loss sharing, not a fixed rate.
       - text: Because only the central bank may hold card deposits
         correct: false
         why: SS 2 says nothing about who may hold deposits.
@@ -391,7 +391,7 @@ questions:
     options:
       - text: Pay the holder a fixed return of 3% a year
         correct: false
-        why: A fixed return is interest; clause 3/2/2 calls for profit sharing.
+        why: Clause 3/2/2 calls for profit sharing by Mudarabah, not a fixed return.
       - text: Invest it for the holder by Mudarabah and share profit
         correct: true
         why: Clause 3/2/2 requires investment for the holder by Mudarabah at an agreed percentage.

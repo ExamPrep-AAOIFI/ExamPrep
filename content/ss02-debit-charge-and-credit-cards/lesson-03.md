@@ -16,7 +16,7 @@ goals:
 <!-- card: overview -->
 
 > [!exam] Exam focus
-> Expect questions on: the **two conditions** for the debit card (stay **within the balance**, **no interest**); the **three conditions** for the charge card (**no interest on late payment**, a required **deposit invested for the cardholder** with the profit shared, a ban on **prohibited use** with the right to **withdraw the card**); the prohibition of credit cards with **interest-bearing revolving credit**; and the point in Appendix B that a credit card **free from interest and from any other prohibition** is permissible.
+> Expect questions on: the **two conditions** for the debit card (stay **within the balance**, **no interest**); the **three conditions** for the charge card (**no interest on late payment**, a required **deposit invested for the cardholder** with the profit shared, a ban on **prohibited use** with the right to **withdraw the card**); the prohibition of credit cards with **interest-bearing revolving credit**; and the point in Appendix B that a credit card **free from riba and from any other prohibition** is permissible.
 
 > [!link] Where this lesson fits
 > Lessons 1 and 2 **described** the three cards. This lesson gives the **rulings**: which cards an Institution may issue, and on what conditions. Lesson 4 then covers fees, cash, gold and currency, and privileges.
@@ -141,7 +141,7 @@ explanation: "Clause 3/2/1: the holder must never be bound to pay interest for p
 
 *SS 2, clause 3/2/2*
 
-A bank may hold back some of the customer's money as **security** for the card, out of the customer's reach. When it does, the card terms must state two things:
+If a bank requires some of the customer's money as **security** for the card, held out of the customer's reach, the card terms must state two things:
 
 - the bank **invests that money for the customer** through an **investment partnership** (muḍārabah, مضاربة): the customer provides the money, the bank manages it, and profit is shared; and
 - any **profit** is divided at a **ratio fixed beforehand**.
@@ -217,7 +217,7 @@ options:
     correct: false
   - text: "Invest it for the cardholder by Mudarabah, sharing profit at an agreed rate"
     correct: true
-explanation: "Clause 3/2/2 and Appendix B, item 9: a deposit not available to the cardholder must be invested for their benefit on a Mudarabah (profit-sharing) basis. Fixed interest and late-payment interest are both riba."
+explanation: "Clause 3/2/2 and Appendix B, item 9: a deposit not available to the cardholder must be invested for their benefit on a Mudarabah (profit-sharing) basis. SS 2 requires investment by Mudarabah with profit shared, not a fixed return."
 ```
 
 <!-- card: content -->

@@ -152,4 +152,9 @@ L1 and L2 are description lessons: no worked example.
 - Mock: 20 questions kept (ids), 2 per paper 1–10; exam style (4 T/F 2 true/2 false, 2 scenarios, 3 combined with the combined option right in 2).
 - Terms: `riba` search no longer has "interest"; SS02 added to SS 1's qard-jarra-nafan. Expressions: high-on-its-list, atm, small-business-owner.
 - Final script run with `--pdf-text`: all checks passed. lint ✓, test 55/55 ✓, build ✓, Vercel preview ✓.
-- Shari'ah review: in progress.
+- Shari'ah review (SS 2 PDF only): pass 1 not ready (0/6/13/5: blockers/majors/minors/doubts), pass 2 not ready (0/4/14/1), pass 3 not ready (0/3/11/0), pass 4 **ready to publish** (0/0/17/0). Fixes and the pass 4 minors left for later are in REVIEW.md ("Shari'ah review"). After the fixes: script ✓, overlap at 8 words only the IIFA resolution name, lint ✓, test 55/55 ✓, build ✓.
+- **SS 2 done.** PR #90 open, not merged. Next: SS 3.
+
+### SS 3 (branch `ccr-20b13a36-qhcglc-ss03`, from main)
+
+- Not started. On main the script flags 43 problems (longest-correct share, easy 40%, 4 which_clause per lesson, T/F balance, no combined mock options, 3 quiz≈checkpoint and 3 mock≈quiz pairs, 16 overlaps). Lessons have no v5 cards yet (Before you start, worked example, hinge).

@@ -169,7 +169,7 @@ questions:
         why: Appendix B, item 7, following IIFA Resolution No. 53 (4/6), treats an accounting entry as constructive possession.
       - text: Because the jeweller trusts the cardholder to pay later
         correct: false
-        why: Trust and later payment are what clause 4/4 rules out; the price must not be deferred.
+        why: Trust and later payment are what clause 4/4 rules out; the issuer's payment to the jeweller must not be delayed.
       - text: Because the merchant commission completes the exchange
         correct: false
         why: The commission (clause 4/2) has nothing to do with possession.
@@ -415,7 +415,7 @@ questions:
     options:
       - text: Yes, because the customer took the bar in hand
         correct: false
-        why: The customer's side is complete, but the price is deferred; both sides matter.
+        why: The customer's side is complete, but the issuer's payment to the merchant is delayed; both sides matter.
       - text: Yes, because charge cards are named in clause 4/4
         correct: false
         why: The card type is only half the rule; the no-delay condition also applies.

@@ -50,6 +50,21 @@ key, term id and question id from the earlier version is kept. About 25 minutes 
 - **SS 61 (Payment Cards)**: the catalogue notes it may revise SS 2. This course teaches SS 2 as in the 2015 edition; L1 mentions that SS 61 is a later standard on payment cards.
 - **Terms**: Qarḍ, Muḍārabah and Qabḍ Ḥukmī already have cards in SS 1; SS02 was added to their `appears_in`. Since Part 2 (December 2026) the app also shows such shared cards in SS 2's Terms tab and underlines them in SS 2 lessons.
 - **2/2/4** (p. 73): the clause notes that an interest charge is imposed on a late cardholder, and that the Institutions impose none; it does not say who imposes the first. After the first Shari'ah review the lessons, key points and questions state it in that neutral way, and L2-Q09 tests only the second half. Please confirm whether the first half means conventional issuers.
-- **Date of issuance**: L1 says SS 2 was issued the same day as SS 1 (27 Ṣafar 1421 AH); the SS 1 date comes from SS 1's own PDF and lesson, not from the SS 2 PDF.
+- **Date of issuance**: L1 gives SS 2's date (Section 5) and adds that SS 1 gives the same date for itself; that SS 1 date comes from SS 1's own PDF and lesson, not from the SS 2 PDF.
 - **3/1 and 4/5/1**: see point 4. **SS 61**: please confirm before going live whether it revises SS 2.
 - **Part 2 re-check (December 2026)**: all four lessons re-read against the PDF (coverage and accuracy); no rule or answer key changed.
+
+## Shari'ah review (December 2026)
+
+Four passes of the independent Shari'ah reviewer, each with the SS 2 PDF only:
+
+| Pass | Blockers | Majors | Minors | Doubts | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 0 | 6 | 13 | 5 | not ready |
+| 2 | 0 | 4 | 14 | 1 | not ready |
+| 3 | 0 | 3 | 11 | 0 | not ready |
+| 4 | 0 | 0 | 17 | 0 | **ready to publish** |
+
+Every Blocker, Major and Doubt was fixed or hedged and logged above. Of the pass 4 minors, these were fixed: debit card "no interest should arise" wording (L1, L1-Q23), "found in practice" cut, central banks and accounting firms (App. A), "short" period removed (L2), "free from riba and from any other prohibition" (L3 exam focus, L4 recall card), the conditional 3/2/2 wording, "not a fixed return" in place of "a fixed return is riba" (L3 checkpoint, L3-Q09, Q10, Q22, mock Q13), the cardholder fee note shortened, "in proportion to the service" (L4 diagram), and the 4/4 whys now speak of the issuer's payment to the merchant (L4-Q11, Q23).
+
+Left for the next edit (all minor): short clause restatements in L2 (2/3/2), L1-Q12, L2-Q09, L2-Q22 and L3-Q14; the `general_fiqh_term` note on SS 1's qard-jarra-nafan card; adding "credit limit" to the credit-limit card's `search:` (needs a rule 11 check); Appendix B item 1 is taught in L1 (basis box, L1-Q17) and listed in L3's `covers:`; Section 5, Adoption and Appendix A are taught in L1, as in SS 1. Outside the PDF: whether SS 61 revises SS 2.

@@ -48,7 +48,7 @@ explanation: "Lesson 2: clause 2/2/5 says the issuer takes no percentage commiss
 
 ```checkpoint
 type: short_answer
-question: "In one sentence: what is the difference between the ruling on a credit card with interest-bearing revolving credit and one free from interest and from any other prohibition?"
+question: "In one sentence: what is the difference between the ruling on a credit card with interest-bearing revolving credit and one free from riba and from any other prohibition?"
 model_answer: "The first may not be issued (clause 3/3); the second is permissible, as Appendix B, item 3, says."
 explanation: "Lesson 3, clause 3/3 and Appendix B, item 3. This lesson turns to fees and extras that apply across the cards."
 ```
@@ -151,7 +151,7 @@ The issuing Institution **may charge the cardholder**:
 - **renewal fees**, and
 - **replacement fees**.
 
-**Why?** Appendix B explains that these fees buy the customer **the right to hold the card and use what it offers** (SS 2, Appendix B, item 6). Our note: they are a price for a service, not a charge for time on a debt, and a so-called "membership fee" that grows with the amount owed and the time taken to pay would no longer be a price for the card; it would be a charge for time on a debt.
+**Why?** Appendix B explains that these fees buy the customer **the right to hold the card and use what it offers** (SS 2, Appendix B, item 6). Our note: they are a price for the card's services.
 
 <!-- card: checkpoint -->
 
@@ -228,7 +228,7 @@ columns:
     items:
       - "RM 10 per withdrawal"
       - "Same fee for RM 100 or RM 1,000"
-      - "Reflects the cost of the service"
+      - "In proportion to the service"
   - title: Not permitted
     tone: invalid
     items:

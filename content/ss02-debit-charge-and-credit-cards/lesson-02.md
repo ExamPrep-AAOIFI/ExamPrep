@@ -104,7 +104,7 @@ steps:
 caption: "A charge card gives credit for a set period only; it does not revolve (SS 2, clauses 2/2/1 and 2/2/3)."
 ```
 
-**Why does it matter that the credit does not revolve?** Our explanation: the cardholder repays exactly what was spent, within a short, fixed period. The card works as short-term credit for purchases, not as a running line of credit. Appendix B permits the charge card because its contract does not give credit in exchange for interest (Lesson 3).
+**Why does it matter that the credit does not revolve?** Our explanation: the cardholder repays exactly what was spent, within a fixed period. The card works as credit for purchases over a set period, not as a running line of credit. Appendix B permits the charge card because its contract does not give credit in exchange for interest (Lesson 3).
 
 <!-- card: content -->
 
