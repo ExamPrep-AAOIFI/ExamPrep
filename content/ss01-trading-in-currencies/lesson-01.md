@@ -10,13 +10,13 @@ goals:
   - Explain the purpose of SS 1 and what it does and does not cover
   - State the five conditions for a valid currency exchange, and the reason behind each
   - Distinguish the rules for the same currency and for different currencies
-  - Spot an invalid exchange in a bank, money changer or app
+  - Check a real exchange against all five conditions and name the one that decides it
 ---
 
 <!-- card: overview -->
 
 > [!exam] Exam focus
-> Expect questions on: what falls **outside** the scope of SS 1; the **five conditions** in clause 2/1; the difference between **same-currency** and **different-currency** exchanges; whether **constructive possession** satisfies the possession requirement; and whether an **option or deferment clause** spoils an exchange even when both amounts were delivered.
+> Expect questions on: what falls **outside** the scope of SS 1; the **five conditions** in clause 2/1; the difference between **same-currency** and **different-currency** exchanges; whether **constructive possession** satisfies the possession condition; and whether an **option or deferment term** spoils an exchange even when both amounts were delivered.
 
 > [!link] Where this lesson fits
 > Everything else in SS 1 builds on the five conditions in this lesson. Lessons 2 to 6 apply them to forwards, possession, agency, promises, debts and bank practices.
@@ -26,9 +26,9 @@ goals:
 ## Case study
 
 > [!case] Omar's exchange
-> Omar, a customer of an Islamic bank in Kuala Lumpur, asks the bank to change **RM 4,700 into USD 1,000** at USD 1 = RM 4.70. The bank takes the RM from his account on **1 March**, and tells him the USD will reach his account on **8 March**.
+> Omar, a customer of an Islamic bank in Kuala Lumpur, asks the bank to change **RM 4,700 into USD 1,000**, a rate of RM 4.70 for each USD 1. The bank takes the RM from his account on **1 March**, and tells him the USD will reach his account on **8 March**.
 >
-> **Question:** Under SS 1, is this a valid currency exchange (ṣarf)?
+> **Question:** Under SS 1, is this a valid currency exchange?
 >
 > Keep this case in mind. We return to it at the end of the lesson.
 
@@ -38,9 +38,9 @@ goals:
 
 *SS 1, Preface*
 
-SS 1 is AAOIFI's rulebook for **buying and selling currencies**, which the fiqh calls **currency exchange** (ṣarf, صرف). It says which deals are allowed, which are not, and what every currency exchange needs in order to be valid. It also looks at how an **Institution** (an Islamic financial institution, such as an Islamic bank) handles currency in practice.
+SS 1 sets out AAOIFI's rulings on buying and selling currencies, which the fiqh calls **currency exchange** (ṣarf, صرف). It explains which currency deals are permitted, which are not, and the conditions every exchange must meet. It also reviews some practices of the **Institution**: SS 1's short name for an Islamic financial institution, including an Islamic bank.
 
-**Why a whole standard for currencies?** Currency is not like a car or a phone. In Islamic law, money belongs to a special group of assets where **riba** can easily slip in. A small change in timing or amount can turn a normal trade into a prohibited one. SS 1 draws those lines clearly.
+**Why a whole standard for currencies?** In Islamic law, money is not traded like a car or a phone. A small change in timing or amount can turn an ordinary currency deal into a prohibited one. SS 1 marks those lines clearly, so that banks, money changers and customers know where they stand.
 
 <!-- card: content -->
 
@@ -48,7 +48,7 @@ SS 1 is AAOIFI's rulebook for **buying and selling currencies**, which the fiqh 
 
 *SS 1, Section 1*
 
-SS 1 deals with seven areas. Each one has a lesson in this course:
+SS 1 deals with seven areas. Each one is taught in this course:
 
 | Area | A typical situation | Lesson |
 | --- | --- | --- |
@@ -64,52 +64,49 @@ SS 1 deals with seven areas. Each one has a lesson in this course:
 
 ## Scope: what SS 1 does not cover
 
-*SS 1, Section 1*
+*SS 1, Section 1; Section 3; Adoption; Appendix A*
 
-Four topics are left out, usually because another standard deals with them or because no currency is being exchanged:
+Four topics are left out:
 
-| Excluded | What it means | Why it is outside |
-| --- | --- | --- |
-| Cases with no trading in currencies | Nothing is exchanged money for money | No ṣarf takes place |
-| The effect of goldsmithery on selling gold and silver | Whether a jeweller's workmanship changes the rules for selling jewellery | A gold and silver question, not a currency one |
-| Transfers of debt with no currency exchange | Moving a debt to someone else, in the same currency | Covered by SS 7 (Hawalah) |
-| Discounting bills of exchange | Selling a paper that promises future payment, for less than its face value today | A separate topic, linked to commercial papers (SS 16) |
+| Excluded | What it means |
+| --- | --- |
+| Cases with no trading in currencies | Nothing is exchanged money for money |
+| The effect of goldsmithery on selling gold and silver | Whether a jeweller's workmanship changes the rules for selling jewellery |
+| Transfers of debt with no currency exchange | Moving a debt to someone else, in the same currency (SS 7 deals with transfers of debt) |
+| Discounting bills of exchange | Buying a paper that promises a future payment, for less than its face value today |
 
 **Date of issuance** *(SS 1, Section 3):* SS 1 was issued on **27 Ṣafar 1421 AH (31 May 2000)**.
 
 > [!deeper] How the standard was prepared
 > *SS 1, Adoption of the Standard and Appendix A*
 >
-> - The Shari'ah Board made SS 1 a priority and asked a Shari'ah consultant to prepare a research study and a first draft.
-> - The draft was discussed and changed by the Shari'ah committee, then by the Shari'ah Board, and sent to specialists for comments.
+> - The Shari'ah Board made SS 1 a priority and asked a Shari'ah consultant to prepare a **juristic study** (a research paper on the fiqh) and an **exposure draft** (a first version published for comments).
+> - Shari'ah committees and the Board discussed and amended the draft, then sent it to specialists for comments.
 > - A **public hearing** took place in Bahrain in April 2000, with more than 30 participants: central banks, Institutions, accounting firms, Shari'ah scholars and academics.
-> - The Shari'ah Board adopted the standard **by majority vote** at its meeting No. (4) in Al-Madinah Al-Munawwarah, 29–31 May 2000.
+> - The Board adopted the standard **by majority vote** at its meeting No. (4) in Al-Madinah Al-Munawwarah, 29–31 May 2000.
 
 <!-- card: checkpoint -->
 
 ```checkpoint
 question: "A company and its supplier owe each other money: the company owes USD 10,000 and the supplier owes RM 47,000. They agree a rate and cancel both debts. Does this fall within the scope of SS 1?"
 options:
-  - text: "Yes. Exchanging currencies to settle debts owed by the parties is within scope"
+  - text: "No. Any transaction about debts is left out of SS 1"
+    correct: false
+  - text: "Yes. Exchanging currencies to settle debts the parties owe each other is covered"
     correct: true
-  - text: "No. Debt-related transactions are excluded from SS 1"
+  - text: "No. Only SS 7 deals with debts between two companies"
     correct: false
-  - text: "No. This is covered only by SS 7 (Hawalah)"
+  - text: "Only if an Islamic bank is one of the two parties"
     correct: false
-  - text: "Only if a bank is involved"
-    correct: false
-explanation: "SS 1 covers exchanges of currencies to settle debts owed by the parties (Section 1). What is excluded is a transfer of debt that involves no currency exchange."
+explanation: "SS 1 covers exchanging currencies to settle debts owed by the parties (Section 1). What it leaves out is a transfer of debt that involves no currency exchange."
 ```
 
 <!-- card: checkpoint -->
 
 ```checkpoint
-question: "True or false: a bank buying a customer's bill of exchange for less than its face value is governed by SS 1."
-options:
-  - text: "True"
-    correct: false
-  - text: "False"
-    correct: true
+type: true_false
+question: "A bank buying a customer's bill of exchange for less than its face value is governed by SS 1."
+answer: false
 explanation: "Discounting bills of exchange is one of the four topics SS 1 expressly leaves out of its scope (Section 1)."
 ```
 
@@ -119,15 +116,14 @@ explanation: "Discounting bills of exchange is one of the four topics SS 1 expre
 
 *SS 1, clause 2/1*
 
-Buying and selling currencies is **allowed**. Trade is permitted in Islam, and currency is no exception. But the deal must meet **all five conditions** in clause 2/1. They work like a chain: if one link breaks, the whole exchange is invalid.
+Trading in currencies is **permitted**, as long as the deal meets **all five conditions** in clause 2/1. The conditions work like a chain: if one link breaks, the exchange is not valid.
 
-**Why such strict conditions?** Money is a **ribawi item**: a type of asset where **riba** (prohibited excess) can arise. The conditions exist to stop a currency exchange from quietly becoming a loan with interest, or a bet on future prices.
+**Why such strict conditions?** Appendix B treats paper money like the gold and silver of the Prophet's ﷺ time. Such money may be exchanged only under the rules for those metals. Without the conditions, a currency exchange could quietly become a loan with interest.
 
-> [!deeper] Two kinds of riba
-> - **Riba of excess** (ribā al-faḍl, ربا الفضل): an excess when two amounts of the same kind are exchanged, such as RM 100 for RM 98.
-> - **Riba of delay** (ribā al-nasī'ah, ربا النسيئة): riba that comes from delay, when one side of an exchange of ribawi items is paid later.
->
-> The five conditions in this lesson are designed to block both.
+> [!deeper] Two kinds of riba the conditions prevent
+> General fiqh names two kinds of **riba** (prohibited excess) that these conditions shut out. SS 1 itself does not use these names; they are background, not part of the standard's rules:
+> - **Riba of excess** (ribā al-faḍl, ربا الفضل): more on one side when two amounts of the same kind are exchanged, such as RM 100 for RM 98.
+> - **Riba of delay** (ribā al-nasī'ah, ربا النسيئة): one side of the exchange is paid later.
 
 <!-- card: content -->
 
@@ -137,12 +133,12 @@ Buying and selling currencies is **allowed**. Trade is permitted in Islam, and c
 
 Compare two deals:
 
-| Deal | Allowed? | Why |
+| Deal | Permitted? | Why |
 | --- | --- | --- |
-| A car sold today, price paid in six months | Yes | A credit sale of goods is normal trade |
-| USD sold today, RM paid in six months | No | Money for money with a delay is riba al-nasī'ah |
+| A car sold today, price paid in six months | Yes | A credit sale of goods is ordinary trade |
+| USD sold today, RM paid in six months | No | Money for money with a delay is a deferred exchange (2/1/1) |
 
-**The reason:** when money is exchanged for money with a delay, the deal looks like a sale but works like a loan. One side hands over money now; the other returns money later, at a rate that already includes the value of time. That is exactly what riba is. Insisting on **hand-to-hand** exchange keeps a currency deal a true trade.
+**The reason:** when money is exchanged for money with a delay, the deal looks like a sale but works like a loan. One side hands over money now; the other returns money later, at a rate that already prices in time. Requiring a **hand-to-hand** exchange keeps a currency deal a true trade.
 
 <!-- card: content -->
 
@@ -150,7 +146,7 @@ Compare two deals:
 
 *SS 1, clause 2/1/1*
 
-Both sides must **receive the two countervalues** ('iwaḍān, عوضان), the amounts being exchanged, **before parting** (tafarruq, تفرّق): before they leave the counter, end the call or close the exchange. The deal is closed in one sitting: no one walks away still waiting for their money.
+Each party must **take possession** of its **countervalue** (ʿiwaḍ, عوض; the two together are the ʿiwaḍān, عوضان), meaning the amount it receives, **before parting** (tafarruq, تفرّق): before they leave the counter, end the call or close the session. No one walks away still waiting for their money.
 
 ```diagram
 type: flow
@@ -165,18 +161,12 @@ steps:
 caption: "If anyone parts while still waiting for their amount, the exchange is not valid (SS 1, clause 2/1/1)."
 ```
 
-"Receiving" (qabḍ, قبض) can happen in two ways:
+**Possession** (qabḍ, قبض) may be:
 
-- **actual possession** (qabḍ ḥaqīqī, قبض حقيقي): the money is physically handed over, such as cash at a counter
-- **constructive possession** (qabḍ ḥukmī, قبض حكمي): no cash moves, but the receiver controls the money and can use it at once, such as an instant credit to their account (Lesson 3)
+- **actual possession** (qabḍ ḥaqīqī, قبض حقيقي): cash passed across a counter;
+- **constructive possession** (qabḍ ḥukmī, قبض حكمي): no cash moves, but the receiver controls the money and can use it at once, such as an instant credit to an account (Lesson 3).
 
-**Why?** The Prophet ﷺ required currency to be exchanged "hand to hand". If one side is left owed, the exchange turns into a deferred deal, and riba al-nasī'ah enters.
-
-> [!valid]
-> Aisha hands a licensed money changer **RM 470** and receives **USD 100** at the same counter, in the same visit.
-
-> [!invalid]
-> A customer's RM is taken from his account today, but the USD arrives a week later. One side was deferred.
+**Why?** The Hadith cited in Appendix B require gold and silver to change hands in the same sitting, and scholars apply this to currencies. If one side is left owed, the exchange becomes a deferred deal.
 
 <!-- card: content -->
 
@@ -184,9 +174,9 @@ caption: "If anyone parts while still waiting for their amount, the exchange is 
 
 *SS 1, clause 2/1/2*
 
-When both sides are in the **same currency**, the amounts must be **exactly equal**. This applies even when one side is notes and the other coins of the same country.
+When both sides are in the **same currency**, the amounts must be **exactly equal**. This holds even when one side is notes and the other is coins of the same country, such as a one-ringgit note for a one-ringgit coin.
 
-**Why?** Any difference between two amounts of the same currency is a pure excess: one party gets more money for the same money. That is riba al-faḍl. Different currencies are different kinds, so there the rate is free (see the comparison table later in this lesson).
+**Why?** Any difference between two amounts of the same currency is a pure excess: one party gets more money for the same money. Different currencies are different kinds, so their rate is free (Appendix B).
 
 ```diagram
 type: compare
@@ -197,7 +187,7 @@ columns:
     items:
       - "RM for RM, USD for USD"
       - "Amounts must be exactly equal"
-      - "Any difference is riba al-faḍl"
+      - "Any difference is an excess on one side (2/1/2)"
   - title: Different currencies
     tone: valid
     items:
@@ -207,54 +197,53 @@ columns:
 caption: "In both cases Condition 1 applies: each side receives its amount before the parties part (SS 1, clauses 2/1/1 and 2/1/2)."
 ```
 
-> [!valid]
-> An **RM 50 note** exchanged for **RM 50 in coins**.
-
 > [!invalid]
 > An **RM 50 note** exchanged for **RM 48 in coins**, with RM 2 kept as a "fee".
 
-**Earning income legitimately.** A money changer may charge for a **real, separate service**, for example a clearly stated fee for a transfer. It may not earn by making a same-currency exchange unequal.
+**A fee is not a way around it.** SS 1 mentions a fee only for a remittance, for the transfer itself (clause 2/11, Lesson 6). It never allows unequal amounts of one currency.
 
 <!-- card: checkpoint -->
 
 ```checkpoint
-question: "A customer exchanges RM for USD in her bank's mobile app. Her RM is debited and the USD credited instantly, and she can use the USD at once. No cash changes hands. Is the exchange valid?"
+type: scenario
+scenario: "Lina changes RM 1,000 into Singapore dollars at a money changer. The changer's rate is less favourable to her than the bank rate she saw online. She hands over the RM and receives the SGD in the same visit."
+question: "Is the exchange valid under SS 1?"
 options:
-  - text: "No. Cash must change hands for possession to occur"
+  - text: "No. The rate must match the published market rate"
     correct: false
-  - text: "No. Exchanges through apps fall outside SS 1"
+  - text: "No. The two amounts must be equal in value"
     correct: false
-  - text: "Yes. Constructive possession took place on the spot"
+  - text: "Yes, but only if the changer charges no separate fee"
+    correct: false
+  - text: "Yes. Different currencies may be exchanged at any agreed rate"
     correct: true
-  - text: "Yes, but only if the RM and USD amounts are equal"
-    correct: false
-explanation: "Possession may be actual or constructive (clause 2/1/1). The last option is wrong because the currencies differ, so the amounts need not be equal."
+explanation: "RM and SGD are different kinds, so the parties may agree any rate (clause 2/1/2 applies only to the same currency). Both amounts were received before parting (clause 2/1/1), so the exchange is valid."
 ```
 
 ```checkpoint
 type: fill_blank
 question: "When RM notes are exchanged for RM coins, the two amounts must be ___."
 options:
-  - text: "exactly equal"
-    correct: true
   - text: "within a 2% fee"
     correct: false
+  - text: "exactly equal"
+    correct: true
   - text: "set by the money changer"
     correct: false
-explanation: "Same currency, same kind: any difference is an excess, which is riba al-faḍl (clause 2/1/2). A fee is allowed only for a real, separate service."
+explanation: "Same currency: the amounts must be equal (clause 2/1/2). SS 1 mentions a fee only for a remittance (clause 2/11), never as part of a same-currency exchange."
 ```
 
 ```checkpoint
 type: matching
 question: "Match each term to its meaning."
 pairs:
-  - left: "Qabḍ ḥaqīqī"
+  - left: "Actual possession (qabḍ ḥaqīqī)"
     right: "Cash handed over in person"
-  - left: "Qabḍ ḥukmī"
+  - left: "Constructive possession (qabḍ ḥukmī)"
     right: "An instant credit you can use at once"
-  - left: "Tafarruq"
+  - left: "Parting (tafarruq)"
     right: "The end of the contract session"
-  - left: "Countervalues"
+  - left: "Countervalues (ʿiwaḍān)"
     right: "The two amounts being exchanged"
 explanation: "These four terms come back in every lesson of SS 1."
 ```
@@ -265,21 +254,15 @@ explanation: "These four terms come back in every lesson of SS 1."
 
 *SS 1, clause 2/1/3*
 
-The contract must be **final and immediate** from the moment it is made. Two kinds of terms are not allowed:
+The contract must be **final and immediate** from the moment it is made. It may not contain:
 
-- a **conditional option** (khiyār al-sharṭ, خيار الشرط): a written right to cancel within a set time, such as "the customer may cancel within three days"
-- a **deferment term** (ta'jīl, تأجيل): a term that delays delivery of one or both amounts, such as "the USD will be delivered next week"
+- a **conditional option** (khiyār al-sharṭ, خيار الشرط): a written right to cancel within a set time, such as "the customer may cancel within three days";
+- a **deferment term** (ta'jīl, تأجيل): a term that delays delivery of one or both amounts, such as "the USD will be delivered next week".
 
-**Why?** An option keeps the deal open: ownership is not settled until the option period ends, so possession at the counter is not final possession. A deferment term builds the delay into the contract itself.
-
-> [!valid]
-> A customer changes RM 4,700 into USD 1,000. Both amounts are handed over, and the receipt states the deal is final.
-
-> [!invalid]
-> Same exchange, both amounts handed over, but the contract adds: "The customer may return the USD within 24 hours for a full refund."
+**Why?** An option keeps the deal open, so the possession taken at the counter is not yet final. A deferment term writes the delay into the contract itself.
 
 > [!mistake]
-> An option clause spoils the exchange **even if both amounts were delivered on the spot**.
+> An option term spoils the exchange **even if both amounts were delivered on the spot**.
 
 <!-- card: content -->
 
@@ -287,34 +270,33 @@ The contract must be **final and immediate** from the moment it is made. Two kin
 
 *SS 1, clauses 2/1/4 and 2/1/5*
 
-**Condition 4: no monopoly and no harm** *(clause 2/1/4).* Currency dealing must not aim to **corner the market** (iḥtikār, احتكار) or cause harm to people or society.
+**Condition 4: no monopoly and no harm** *(clause 2/1/4).* Currency dealing must not aim to **monopolise** a currency (iḥtikār, احتكار), and must not lead to harm for individuals or society.
 
-**Why?** Currencies affect everyone: prices, wages, savings. Buying up a currency to control its price hurts the public, even if each single trade is hand to hand.
+**Why?** Currencies affect prices, wages and savings. Buying up a currency to control its price harms the public, even if each single trade is hand to hand.
 
 > [!invalid]
 > A large trader buys huge amounts of USD with the aim of controlling its market price.
 
-> [!valid]
-> An importer buys the USD it actually needs to pay its suppliers this month.
+**Condition 5: no forward or futures markets** *(clause 2/1/5).* Currency transactions must not take place in **forward or futures markets**, where delivery of one or both amounts is put off to a later date.
 
-**Condition 5: no forward or futures markets** *(clause 2/1/5).* Currencies must not be traded in **forward or futures markets**, where the exchange is completed on a future date.
-
-**Why?** In those markets, delivery of both sides is postponed, which breaks Condition 1. Lesson 2 explains this in full.
+**Why?** In those markets, delivery of one or both sides is postponed, which breaks Condition 1. Lesson 2 explains this in full.
 
 <!-- card: checkpoint -->
 
 ```checkpoint
-question: "RM 4,700 is exchanged for USD 1,000. Both amounts are delivered immediately, but the contract lets the customer cancel within 24 hours. What is the ruling?"
+type: scenario
+scenario: "RM 4,700 is exchanged for USD 1,000, a rate of RM 4.70 for each USD 1. Both amounts are delivered immediately, but the contract lets the customer cancel within 24 hours."
+question: "What is the ruling?"
 options:
   - text: "Valid, because possession took place on the spot"
     correct: false
   - text: "Valid, because the cancellation right protects the customer"
     correct: false
-  - text: "Invalid, because a conditional option is not permitted in currency exchange"
+  - text: "Invalid, because a conditional option is not allowed in the exchange"
     correct: true
-  - text: "Invalid, because the amounts are unequal"
+  - text: "Invalid, because the two amounts are not equal"
     correct: false
-explanation: "Clause 2/1/3 prohibits any conditional option. The conditions are cumulative, so on-the-spot possession does not cure the defect. Different currencies may be exchanged in unequal amounts, so the last option is wrong."
+explanation: "Clause 2/1/3 rules out any conditional option. The conditions apply together, so on-the-spot possession does not cure the defect. Different currencies may be exchanged in unequal amounts, so the last option is wrong."
 ```
 
 <!-- card: checkpoint -->
@@ -326,11 +308,63 @@ options:
     correct: false
   - text: "Condition 2: equal amounts"
     correct: false
-  - text: "Condition 4: no monopoly and no harm"
-    correct: true
   - text: "None, because each deal is hand to hand"
     correct: false
-explanation: "Each deal meets the possession rule, but the aim of controlling the market breaks clause 2/1/4. All five conditions must be met together."
+  - text: "Condition 4: no monopoly and no harm"
+    correct: true
+explanation: "Each deal meets the possession condition, but the aim of controlling the market breaks clause 2/1/4. All five conditions must be met together."
+```
+
+<!-- card: content -->
+
+## Worked example: checking a currency exchange against the five conditions
+
+*SS 1, clauses 2/1/1 to 2/1/5*
+
+**The deal.** Nurul is a **treasury officer** at a trading company. On 3 June she buys **USD 20,000 for RM 94,000** (RM 4.70 for each USD 1) from Bank A, to pay a supplier's invoice. At 11:02 the bank debits the company's RM account and credits its USD account, and the USD can be used at once. The deal confirmation adds: "Bank A may cancel this deal within two days if the market moves."
+
+**The check, one condition at a time:**
+
+1. **Possession (clause 2/1/1):** both accounts were updated at 11:02, and the USD was usable at once. Constructive possession by both sides: **met**.
+2. **Equal amounts (clause 2/1/2):** RM and USD are different currencies, so the rate is free. This condition **does not apply**.
+3. **No option, no deferment (clause 2/1/3):** the bank kept a two-day right to cancel. That is a conditional option: **not met**.
+4. **No monopoly or harm (clause 2/1/4):** the company buys what it needs for one invoice: **met**.
+5. **No forward or futures market (clause 2/1/5):** a spot deal between the company and its bank: **met**.
+
+**Ruling:** the exchange is **not valid**. Step 3 decided it: the deal was not final when it was made, even though both amounts moved at once. Removing the cancellation term would make it valid.
+
+<!-- card: checkpoint -->
+
+```checkpoint
+type: scenario
+scenario: "Hafiz feeds an RM 500 note into a coin machine at a shopping centre and receives RM 495 in coins at once. Steps 1 to 4 are done: possession (2/1/1) met, no option or deferment (2/1/3) met, no monopoly or harm (2/1/4) met, no forward or futures market (2/1/5) met."
+question: "What is the last step, equal amounts (clause 2/1/2), and the ruling?"
+options:
+  - text: "Does not apply, because notes and coins are different kinds: valid"
+    correct: false
+  - text: "Not met, because RM 500 was exchanged for RM 495: not valid"
+    correct: true
+  - text: "Met, because the RM 5 difference is a service fee: valid"
+    correct: false
+  - text: "Not met, but on-the-spot possession makes up for it: valid"
+    correct: false
+explanation: "Notes and coins of the same country are the same currency, so the amounts must be equal (clause 2/1/2). Calling the RM 5 a fee does not change that, and possession cannot make up for a missing condition: all five must be met."
+```
+
+```checkpoint
+type: scenario
+scenario: "A junior Shari'ah reviewer writes: 'Bank A's app converted Mr Tan's RM 2,350 into USD 500 (RM 4.70 for each USD 1). The RM was debited and the USD credited at the same moment, and he could use it at once. No cash changed hands, so possession did not take place. The exchange is not valid.'"
+question: "What is the error in the note?"
+options:
+  - text: "The amounts should have been equal, because both are paid by app"
+    correct: false
+  - text: "The app should have given Mr Tan a right to cancel the deal"
+    correct: false
+  - text: "An instant, usable credit is constructive possession, which counts"
+    correct: true
+  - text: "Exchanges made in an app fall outside the scope of SS 1 entirely"
+    correct: false
+explanation: "Possession may be actual or constructive (clause 2/1/1). An instant credit that Mr Tan could use at once is constructive possession, so the exchange is valid. The reviewer treated cash as the only form of possession."
 ```
 
 <!-- card: content -->
@@ -344,20 +378,22 @@ Here is where the five conditions show up in everyday banking:
 | Where | What happens | What Shari'ah reviewers check |
 | --- | --- | --- |
 | **Money changer counter** | Cash for cash | Both amounts handed over in the same visit; no "collect the rest tomorrow" |
-| **Mobile banking app** | Customer converts RM to USD | Debit and credit happen at the same moment; the USD is usable at once |
-| **Corporate treasury desk** | A company buys USD 2 million for an import payment | The deal is spot, not for a future date; no cancellation window |
+| **Mobile banking app** | Customer converts RM to USD | Debit and credit at the same moment; the USD usable at once |
+| **Corporate treasury desk** | A company buys USD 2 million for an import payment | A spot deal, not for a future date; no cancellation window |
 | **Interbank dealing** | Banks trade currencies with each other | No forward or futures contracts; no deals aimed at cornering a currency |
 
 > [!example] A typical review finding
-> An app shows "Exchange complete" but the USD appears in the account the next day. Reviewers would treat this as a deferred exchange unless the customer can actually use the USD immediately (Lesson 3 explains constructive possession).
+> An app shows "Exchange complete", but its terms let the bank release the USD only a week later. Reviewers treat this as a deferred exchange: the delay is the bank's own term, not the normal time a transfer takes (Lesson 3 explains constructive possession and transfer delays).
 
 > [!link] Related standards
-> - **SS 2** (Debit Card, Charge Card and Credit Card) and **SS 61** (Payment Cards): card payments abroad involve currency exchange.
+> - **SS 2** on debit, charge and credit cards, and **SS 61** on payment cards: paying by card abroad involves a currency exchange.
 > - **SS 19** (Loan, Qard): why a loan must not bring the lender any extra benefit.
 
 <!-- card: content -->
 
 ## Same currency vs different currencies, and the Shari'ah basis
+
+*SS 1, clauses 2/1/1 and 2/1/2; Appendix B*
 
 | | Same currency (RM for RM) | Different currencies (RM for USD) |
 | --- | --- | --- |
@@ -366,39 +402,57 @@ Here is where the five conditions show up in everyday banking:
 | Option or deferment term allowed? | No | No |
 
 > [!basis]
-> **The starting point is permission.** Currency trading falls under the general permission to trade for profit, unless a specific reason makes a deal prohibited. Whenever one of the conditions is missing, the deal is not permitted (SS 1, Appendix B).
+> **The starting point is permission.** Trading in currencies falls under the general permission to trade for profit, unless a specific reason makes a deal prohibited or disliked. When any one of the conditions is missing, the deal is not permitted (SS 1, Appendix B).
 
 > [!basis]
-> **Hadith of 'Ubādah ibn al-Ṣāmit** (may Allah be pleased with him), in *Ṣaḥīḥ Muslim*: the Prophet ﷺ said: *"Gold for gold, silver for silver… like for like, equal for equal, hand to hand. If the kinds differ, sell as you wish, provided it is hand to hand."* This is the source of both rules: equality within the same kind, and hand-to-hand exchange in every case.
+> **The Hadith.** Appendix B cites a Hadith narrated by ʿUbādah ibn al-Ṣāmit (in *Ṣaḥīḥ Muslim*) in which the Prophet ﷺ required gold for gold and silver for silver to be exchanged in equal amounts and in the same sitting, and allowed different kinds to be exchanged as the parties wish, provided it is still in the same sitting. This is the source of both rules: equality within one kind, and hand-to-hand exchange in every case.
 
 > [!deeper] Why each country's currency is a separate kind
-> Contemporary scholars treat paper money like gold and silver. The **International Islamic Fiqh Academy, Resolution No. 21 (9/3)**, treats each country's currency as a **separate kind**. So USD may be exchanged for RM at any agreed rate, while RM for RM must be equal. Appendix B also cites a fatwa of the Kuwaiti fatwa authority applying the same reasoning to the US dollar and the Indian rupee: unequal amounts are allowed between the two currencies, but not rupee for rupee.
+> Appendix B explains that contemporary scholars treat paper money by analogy with gold and silver money. Following the **International Islamic Fiqh Academy, Resolution No. 21 (9/3)**, each country's currency is a **separate kind**. So USD may be exchanged for RM at any agreed rate, while RM for RM must be equal. Appendix B also cites a Kuwaiti fatwa that applies the same reasoning to the US dollar and the Indian rupee.
+
+<!-- card: checkpoint -->
+
+```checkpoint
+type: scenario
+scenario: "Siti pays RM 940 in cash at a money changer for USD 200, a rate of RM 4.70 for each USD 1. The changer hands her USD 150 and asks her to collect the other USD 50 tomorrow. There is no cancellation right, and she is buying for a holiday."
+question: "Under the five conditions, what is the ruling on the deal as agreed?"
+options:
+  - text: "Valid, because different currencies may be exchanged at any rate"
+    correct: false
+  - text: "Valid, because most of the USD was received and the rest is small"
+    correct: false
+  - text: "Not valid as agreed, because the RM and USD amounts are unequal"
+    correct: false
+  - text: "Not valid as agreed, because USD 50 is left for after parting"
+    correct: true
+explanation: "Both amounts must be received in full before parting (clause 2/1/1). Choosing 'any rate' means mixing up the free rate with freedom from possession. Choosing 'most of it' means treating near-complete possession as enough. Choosing 'unequal amounts' means applying the same-currency rule (clause 2/1/2) to two different currencies. Lesson 3 shows what happens to the part that was received."
+```
 
 <!-- card: summary -->
 
 ## Case study resolved, and summary
 
 > [!case] Omar's exchange: the case again
-> Omar, a customer of an Islamic bank in Kuala Lumpur, asks the bank to change **RM 4,700 into USD 1,000** at USD 1 = RM 4.70. The bank takes the RM from his account on **1 March**, and tells him the USD will reach his account on **8 March**.
+> Omar, a customer of an Islamic bank in Kuala Lumpur, asks the bank to change **RM 4,700 into USD 1,000**, a rate of RM 4.70 for each USD 1. The bank takes the RM from his account on **1 March**, and tells him the USD will reach his account on **8 March**.
 >
-> **Question:** Under SS 1, is this a valid currency exchange (ṣarf)?
+> **Question:** Under SS 1, is this a valid currency exchange?
 
 > [!case] The answer
-> Omar's RM left his account on 1 March, but his USD arrived on 8 March. **The exchange is not valid.** One side was deferred, so possession did not happen before the parties parted (**clause 2/1/1**), and the delay amounts to deferred delivery (**clause 2/1/3**). To be valid, the USD should have been credited, and usable, **at the same time** as the RM was taken.
+> **The exchange is not valid.** Omar's RM left his account on 1 March, but his USD arrives on 8 March, so both amounts were not received before the parties parted (**clause 2/1/1**). Because the bank set the 8 March date when the deal was made, the deal also carries a deferment term (**clause 2/1/3**). To be valid, the USD should have been credited, and usable, **at the same time** as the RM was taken.
 
 > [!mistake]
 > "Different currencies have no conditions." The rate is free, but both amounts must still be received before parting.
 
 > [!mistake]
-> "A small difference in a same-currency exchange is fine as a fee." The amounts must be equal; any fee must be for a real, separate service.
+> "A small difference in a same-currency exchange is fine as a fee." The amounts must be equal; SS 1 mentions a fee only for a remittance (2/11), never inside a same-currency exchange.
 
 > [!mistake]
 > "SS 1 covers selling gold jewellery." The effect of goldsmithery is outside its scope.
 
 **Summary**
 
-- Currency trading is permitted, subject to five conditions that must all be met (clause 2/1).
-- Both amounts must be received before parting, actually or constructively (2/1/1).
-- Same currency requires equal amounts (2/1/2).
-- No option or deferment term (2/1/3), no monopoly or harm (2/1/4), no forward or futures markets (2/1/5).
-- The reason behind all five: keeping a currency deal a true, hand-to-hand trade, free of riba.
+1. **Permitted, with conditions.** Trading in currencies is permitted when all five conditions are met together (2/1).
+2. **Possession before parting.** Both amounts are received before the parties part, actually or constructively (2/1/1).
+3. **Same currency, equal amounts.** Notes for coins of one currency included; different currencies may use any agreed rate (2/1/2).
+4. **Final and immediate.** No conditional option and no deferment term, even when both amounts were delivered (2/1/3).
+5. **No monopoly, no forward markets.** No aim to monopolise or cause harm (2/1/4), and no forward or futures markets (2/1/5).

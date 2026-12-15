@@ -85,3 +85,40 @@ pp.94–100; Appendix C (Definitions) p.101. No Arabic title in the PDF.
    (the loader now picks up cards whose `appears_in` names the standard).
 2. SS 3 clause 2/1/8: may the Institution itself benefit from the donated amount, or must all of it go to charity? The PDF says only "spent for charitable causes through the Institution"; the lesson says no more.
 3. SS 3 clause 2/1/4: may a contract set a fixed "recovery fee", or only expenses actually incurred? Not addressed in the lesson.
+
+## SS 1: v5 rewrite (December 2026)
+
+Branch `claude/serene-dijkstra-v9nygp`. Source: the attached PDF only (AAOIFI Shari'ah
+Standards, English, 2015 edition, SS 1, book pp. 47–66). The one-time v5 rewrite under
+hard rule 6: every card heading, card key, term id and question id is kept.
+
+PDF pages (book numbering): Preface p.51; Statement pp.52–57 (Scope 52; 2/1 52–53;
+2/2–2/5 53; 2/6 53–55; 2/7 55; 2/8 55–56; 2/9 56; 2/10 56–57; 2/11 57; 2/12 57);
+Section 3 Date p.58; Adoption p.59; Appendix A pp.60–61; Appendix B pp.62–66.
+
+### Clause map (unchanged lesson split; v5 cards added)
+
+| Lesson | Clauses | Core test | New v5 cards |
+| --- | --- | --- | --- |
+| 1 Basic conditions | Preface, Section 1, Section 3, Adoption, App. A, 2/1–2/1/5, App. B (kinds, equality, possession) | Is this exchange valid under the five conditions of 2/1? | Worked example: one exchange checked against the five conditions; complete-the-last-step; spot the error; hinge |
+| 2 Forwards and hedging | 2/2, 2/3, 2/4/1, 2/4/2, 2/5 | Is this way of managing currency risk permitted? | Before you start; Worked example: a hedge checked step by step; spot the error; hinge |
+| 3 Possession | 2/6, 2/6/1–2/6/5 (a)–(c) | Has each party really received the whole amount? | Before you start; Worked example: a cheque-funded exchange; spot the error; hinge |
+| 4 Agency and communication | 2/7/1–2/7/3, 2/8/1–2/8/2 | Was the exchange completed before the principals parted? | Before you start; Worked example: an exchange through agents by phone; spot the error; hinge |
+| 5 Promises, parallel deals, guarantees | 2/9/1–2/9/3 | Does this arrangement lock in a future exchange, or shift partnership risk wrongly? | Before you start; Worked example: a rate-protection product; spot the error; hinge |
+| 6 Debts, remittances, practices | 2/10–2/10/2, 2/11, 2/12/1–2/12/2 | Is this debt settlement, remittance or product permitted? | Before you start; Worked example: settling a USD debt in RM; spot the error; hinge |
+
+Card keys: new cards are placed after existing checkpoint cards where the order allows.
+"Before you start" (Lessons 2–6) shifts the position-based `card-N` keys of later
+unheaded checkpoint cards; a read-only check of the database (15 Dec 2026) found no saved
+bookmark, note or highlight on any `card-N` key of SS 1.
+
+### Progress and check log
+
+- Lesson 1 (exemplar): pass 1 ✓ (coverage), pass 2 ✓ (fixed: Q21, Q22 from which_clause to mcq; four quiz questions given new situations), pass 3 ✓ (writing rules), pass 4 ✓ (hadith paraphrased, not quoted), script ✓.
+- Lesson 2: pass 1 ✓, pass 2 ✓ (fixed: case reframed so 2/4 applies to an Institution; 2/5 basis note), pass 3 ✓ (cut to 2177 words), pass 4 ✓, script ✓.
+- Lesson 3: pass 1 ✓, pass 2 ✓, pass 3 ✓ (fixed: one sentence too close to the PDF; distractors lengthened), pass 4 ✓, script ✓.
+- Lesson 4: pass 1 ✓, pass 2 ✓ (fixed: Q24 no longer relies on an inference about lapsed offers), pass 3 ✓, pass 4 ✓, script ✓.
+- Lesson 5: pass 1 ✓, pass 2 ✓ (fixed: partner-guarantee reason softened to App. B's basis; "parallel purchase and sale" described, not defined), pass 3 ✓ (fixed: three sentences too close to the PDF), pass 4 ✓, script ✓.
+- Lesson 6: pass 1 ✓, pass 2 ✓ (fixed: margin-trading reason kept to App. B; remittance Q26 rewritten so the exchange is clearly deferred), pass 3 ✓ (fixed: standard title in Related standards), pass 4 ✓, script ✓.
+- Mock: 16 questions on papers 1–10 (Q16 new, on 2/8/2); Q15 given a new situation. Key points, terms (ʿ forms added to `search:`), REVIEW.md, six new expressions. Final script run with `--pdf-text`: all checks passed, 0 overlaps.
+- Shari'ah review (`shariah-reviewer`, with the PDF): pass 1 found 0 blockers, 6 majors, 1 doubt, 18 minors and 2 notes; all fixed and the doubt logged in REVIEW.md. Pass 2: **ready to publish** (0 blockers, 0 majors); its 8 minor points fixed too. Note 27 (standard status vs question files `in_review`) is left for the owner.

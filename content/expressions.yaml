@@ -208,3 +208,38 @@ expressions:
     search: [concessionaire, concessionaires]
     meaning: "A company given the right, under an agreement with a government or another owner, to build or run a project, and often to earn income from it."
     example: "The concessionaire builds the highway and collects the tolls for 30 years."
+
+  - id: side-letter
+    phrase: side letter
+    search: [side letter, side letters]
+    meaning: "A separate letter signed alongside a main contract, adding or changing terms without putting them in the contract itself."
+    example: "The manager's promise to cover losses was in a side letter, not in the Mudarabah contract."
+
+  - id: credit-line
+    phrase: credit line
+    search: [credit line, credit lines]
+    meaning: "An amount a bank agrees to let a customer borrow or use when needed, up to a set limit."
+    example: "With a credit line of USD 100,000, she could trade far more than her own USD 1,000."
+
+  - id: handling-charge
+    phrase: handling charge
+    search: [handling charge, handling charges]
+    meaning: "A fee for processing or arranging something, charged on top of the main amount."
+
+  - id: rate-lock
+    phrase: rate lock
+    search: [rate lock]
+    meaning: "A product name banks use for fixing an exchange rate now for a deal the customer may make later."
+    example: "In the rate lock, only the bank is bound; the customer may still walk away."
+
+  - id: account-payable
+    phrase: account payable
+    search: [account payable, accounts payable]
+    meaning: "An amount a business owes and must pay on a later date."
+    example: "The bank's USD account payable falls due in six months."
+
+  - id: receivable
+    phrase: receivable
+    search: [receivable, receivables]
+    meaning: "An amount others owe a business, which it expects to receive on a later date."
+    example: "Bank A's dollar receivable is the USD 200,000 its customer will pay."

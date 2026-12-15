@@ -19,7 +19,7 @@ questions:
     section: remittance
     prompt: An Islamic bank may charge a fee for a remittance sent in a currency different from the one the customer paid in.
     answer: true
-    explanation: SS 1, clause 2/11 permits the Institution to charge a fee for the transfer.
+    explanation: SS 1, clause 2/11 lets the Institution take a fee for sending the money.
 
   - id: SS01-L6-Q02
     type: true_false
@@ -28,7 +28,7 @@ questions:
     section: case-2
     prompt: A debt in USD may be settled in RM at any rate both parties agree, as long as it is paid on the spot.
     answer: false
-    explanation: SS 1, clause 2/10/2 requires the spot exchange rate on the day of settlement, not any agreed rate.
+    explanation: SS 1, clause 2/10/2 requires the spot rate of the payment day, not any rate the parties like.
 
   - id: SS01-L6-Q03
     type: true_false
@@ -44,21 +44,21 @@ questions:
     difficulty: medium
     clause: "2/10/1"
     section: case-1
-    prompt: Company A owes Company B USD 10,000; Company B owes Company A RM 23,500. They agree USD 1 = RM 4.70 and set off the debts. What remains?
+    prompt: Company C owes Company D EUR 6,000. Company D owes Company C RM 15,600. They agree EUR 1 = RM 5.20 and set off as much as they can. What is left?
     options:
-      - text: Nothing; both debts cancel completely
+      - text: Nothing, because a set-off always clears both debts completely
         correct: false
-        why: RM 23,500 covers only USD 5,000.
-      - text: A still owes B USD 5,000
+        why: RM 15,600 covers only EUR 3,000.
+      - text: C still owes D EUR 3,000
         correct: true
-        why: RM 23,500 ÷ 4.70 = USD 5,000 set off.
-      - text: B still owes A RM 23,500
+        why: RM 15,600 ÷ 5.20 = EUR 3,000 set off.
+      - text: D still owes C RM 15,600, because only C's debt was reduced
         correct: false
-        why: B's debt is fully used in the set-off.
-      - text: The set-off is invalid because it is only partial
+        why: D's debt is fully used in the set-off.
+      - text: Nothing can be set off, because the set-off would be only partial
         correct: false
-        why: Clause 2/10/1 allows wholly or partially.
-    explanation: SS 1, clause 2/10/1 allows debts to be extinguished wholly or partially at an agreed rate.
+        why: Clause 2/10/1 allows full or partial set-off.
+    explanation: SS 1, clause 2/10/1 allows debts to be cleared fully or partly at an agreed rate.
 
   - id: SS01-L6-Q05
     type: mcq
@@ -67,40 +67,40 @@ questions:
     section: margin
     prompt: A customer has USD 1,000. The bank's platform lets him trade USD 100,000 of currency using the bank's credit. What is the ruling?
     options:
-      - text: Permitted, as long as each trade is settled on the spot
+      - text: Permitted, as long as each trade on the platform is settled on the spot
         correct: false
-        why: Trading beyond what he owns using the Institution's credit is forbidden.
-      - text: Not permitted, because he trades more than he owns using the Institution's credit facilities
+        why: Trading beyond what he owns on the Institution's credit is forbidden.
+      - text: Not permitted, because he trades beyond his own funds on the bank's credit
         correct: true
         why: Clause 2/12/1.
-      - text: Permitted, if the bank charges no interest
+      - text: Permitted, as long as the bank charges no interest on the credit it gives
         correct: false
         why: The prohibition is on the structure itself.
-      - text: Permitted, if he trades only major currencies
+      - text: Permitted, as long as he trades only the major, widely traded currencies
         correct: false
         why: The currency type does not matter.
-    explanation: SS 1, clause 2/12/1 forbids trading currencies beyond what the customer owns using the Institution's credit facilities.
+    explanation: SS 1, clause 2/12/1 forbids trading currencies beyond what the customer owns using the Institution's credit.
 
   - id: SS01-L6-Q06
     type: mcq
     difficulty: hard
     clause: "2/12/2; Appendix B"
     section: basis
-    prompt: Why is a loan conditional on trading currencies with the lender forbidden?
+    prompt: According to Appendix B, why is a loan conditional on trading currencies with the lender forbidden?
     options:
-      - text: It combines a loan with an exchange contract, bringing a benefit to the lender
+      - text: The condition ties the loan to the dealings, so the lender gains from the loan
         correct: true
         why: SS 1, Appendix B.
-      - text: Banks may never lend to customers who trade currencies
+      - text: An Islamic bank may never lend money to customers who trade currencies
         correct: false
         why: A loan without the condition is permitted.
-      - text: Currency trading is always forbidden
+      - text: Currency trading through an Institution is forbidden in all of its forms
         correct: false
         why: It is permitted under its conditions.
-      - text: The loan amount is too large
+      - text: Loans given for trading must always be smaller than the customer's own funds
         correct: false
         why: Size is not the reason.
-    explanation: The condition creates a benefit for the lender from the loan, which is not permitted (SS 1, Appendix B).
+    explanation: The condition makes the loan bring a benefit to the lender, which is not permitted (SS 1, Appendix B).
 
   - id: SS01-L6-Q07
     type: mcq
@@ -109,61 +109,61 @@ questions:
     section: remittance
     prompt: In a remittance in another currency, what happens first, according to SS 1?
     options:
-      - text: The transfer, then the currency exchange at the destination
+      - text: The transfer is sent, and the currency is exchanged when it arrives abroad
         correct: false
         why: The exchange comes first.
-      - text: The currency exchange, completed by possession through a bank draft, then the transfer
+      - text: The exchange, completed through a draft, then the transfer
         correct: true
         why: Clause 2/11 and IIFA Resolution No. 48 (1/9).
-      - text: A loan from the bank, repaid later in the new currency
+      - text: The bank lends the new currency, and the customer repays it later in ringgit
         correct: false
         why: No loan is involved.
-      - text: Both happen a week later
+      - text: Both the exchange and the transfer are made together a week after payment
         correct: false
-        why: The exchange must be completed by possession.
-    explanation: The exchange takes place first, evidenced by a bank draft, then the amount is transferred (SS 1, clause 2/11).
+        why: The exchange must be completed by possession first.
+    explanation: The exchange takes place first, recorded on a bank draft or receipt, then the amount is transferred (SS 1, clause 2/11).
 
   - id: SS01-L6-Q08
     type: mcq
     difficulty: hard
     clause: "2/10/2"
     section: case-2
-    prompt: Ali owes Farid USD 2,000. On the settlement day the rate is USD 1 = RM 4.65. Which settlement is valid?
+    prompt: Mariam owes Hana SGD 1,000. On the day she pays, the spot rate is SGD 1 = RM 3.50. Hana agrees to take ringgit. Which settlement is valid?
     options:
-      - text: Ali pays RM 9,300 on the spot
+      - text: RM 3,000 now and RM 500 at the end of the month, both at today's rate
+        correct: false
+        why: Part of the exchange would stay owed.
+      - text: RM 3,500, paid in full that day
         correct: true
         why: Spot settlement at the day's spot rate.
-      - text: Ali pays RM 4,000 now and the rest in RM next month
+      - text: RM 3,300, at the rate of the day the money was first lent to her
         correct: false
-        why: The settlement must be a complete spot transaction.
-      - text: Ali pays RM 9,000, since Farid agrees to a discount on the rate
+        why: It must be the spot rate on the day of payment.
+      - text: RM 3,600, because Hana asks for a little extra in case the ringgit falls
         correct: false
-        why: It must be the spot rate on the day.
-      - text: Ali pays RM at the rate on the day the debt began
-        correct: false
-        why: It must be the rate on the day of settlement.
-    explanation: SS 1, clause 2/10/2 requires a spot settlement at the spot rate on the day of settlement.
+        why: It must be the spot rate on the day, with nothing added.
+    explanation: SS 1, clause 2/10/2 requires a spot settlement at the spot rate on the day of payment.
 
   - id: SS01-L6-Q09
     type: mcq
     difficulty: medium
     clause: "2/10; Appendix B"
     section: basis
-    prompt: Exchanging currencies that are debts owed by the parties is permitted mainly because
+    prompt: According to Appendix B, exchanging currencies the parties already owe each other as debts is permitted mainly because
     options:
-      - text: It settles the debts by discharging them, without any prohibited sale of debt
+      - text: It settles the debts by clearing them, with no prohibited sale of debt
         correct: true
         why: SS 1, Appendix B.
-      - text: Debts are not ribawi items
+      - text: Debts owed between two parties are never treated as ribawi items
         correct: false
         why: That is not the reason given.
-      - text: Banks always prefer set-off
+      - text: Banks and companies always prefer set-off to paying in cash
         correct: false
         why: Preference is not the Shari'ah basis.
-      - text: Possession is not required for debts
+      - text: No settlement on the spot is needed when the amounts are debts
         correct: false
-        why: The settlement must still be immediate.
-    explanation: The exchange results in settling both debts, which is permitted (SS 1, Appendix B).
+        why: Settlement in another currency must still be on the spot.
+    explanation: The exchange settles both debts, which is permitted (SS 1, Appendix B).
 
   - id: SS01-L6-Q10
     type: which_clause
@@ -191,18 +191,18 @@ questions:
     difficulty: hard
     clause: "2/11"
     section: remittance
-    prompt: Salmah pays her bank RM 4,700 plus a RM 20 fee to send USD 1,000 to her son abroad. The bank exchanges her RM for USD at the agreed rate, issues a receipt showing the rate and USD amount, then sends the USD. Is this permitted?
+    prompt: Daud pays his bank RM 4,700 plus a RM 20 fee to send USD 1,000 to a supplier abroad. The bank exchanges his RM for USD at the agreed rate, gives a receipt showing the rate and the USD amount, then sends the USD. Is this permitted?
     options:
-      - text: Yes; the exchange is completed through the draft or receipt, then transferred, and the fee is allowed
+      - text: Yes, since the exchange is recorded first and the fee is allowed
         correct: true
         why: Clause 2/11.
-      - text: No, because a fee makes the exchange unequal
+      - text: No, because adding a fee makes the two sides of the exchange unequal
         correct: false
         why: The fee is for the transfer service, and the currencies differ.
-      - text: No, because her son receives the USD later
+      - text: No, because the supplier receives the USD only after Daud has paid
         correct: false
         why: The exchange is completed first; the transfer follows.
-      - text: Yes, but only without the fee
+      - text: Yes, but only if the bank drops the fee it charges for the transfer
         correct: false
         why: A transfer fee is allowed.
     explanation: SS 1, clause 2/11 permits a remittance in another currency, with the exchange completed first and a fee for the transfer.
@@ -210,89 +210,89 @@ questions:
   - id: SS01-L6-Q12
     type: true_false
     difficulty: easy
-    clause: 2/10/1
+    clause: "2/10/1"
     section: case-1
     prompt: Two parties who owe each other debts in different currencies may set them off against each other at an agreed rate.
     answer: true
-    explanation: SS 1, clause 2/10/1 permits set-off of debts in different currencies at an agreed rate, wholly or partially.
+    explanation: SS 1, clause 2/10/1 permits set-off of debts in different currencies at an agreed rate, fully or partly.
 
   - id: SS01-L6-Q13
     type: true_false
     difficulty: medium
-    clause: 2/10/1
+    clause: "2/10/1"
     section: case-1
-    prompt: A set-off under clause 2/10/1 must extinguish both debts in full; a partial set-off is not allowed.
+    prompt: A set-off under clause 2/10/1 must clear both debts in full; a partial set-off is not allowed.
     answer: false
-    explanation: Clause 2/10/1 allows the parties to extinguish the debts wholly or partially.
+    explanation: Clause 2/10/1 allows the parties to clear the debts fully or partly.
 
   - id: SS01-L6-Q14
     type: true_false
     difficulty: easy
-    clause: 2/12/1
+    clause: "2/12/1"
     section: margin
-    prompt: A customer may trade currencies through an Institution for amounts larger than his own money, using credit facilities from that Institution.
+    prompt: A customer may trade currencies through an Institution for amounts larger than his own money, using credit from that Institution.
     answer: false
-    explanation: SS 1, clause 2/12/1 prohibits trading beyond one's own funds using the credit facilities of the Institution handling the trading.
+    explanation: SS 1, clause 2/12/1 prohibits trading beyond one's own funds using credit from the Institution handling the trading.
 
   - id: SS01-L6-Q15
     type: mcq
     difficulty: easy
-    clause: 2/11
+    clause: "2/11"
     section: remittance
     prompt: A remittance in a currency different from the one the customer pays in combines which two elements?
     options:
     - text: A currency exchange and a transfer
       correct: true
       why: This is how clause 2/11 describes it.
-    - text: A loan and a transfer
+    - text: A loan from the bank and a later repayment
       correct: false
       why: No loan is involved.
-    - text: A promise and a sale
+    - text: A promise to sell and a later sale
       correct: false
       why: No promise is involved.
-    - text: A guarantee and an exchange
+    - text: A guarantee of the rate and an exchange
       correct: false
       why: No guarantee is involved.
-    explanation: 'SS 1, clause 2/11: the transaction combines a currency exchange, completed by possession evidenced by a bank draft, and the transfer of the amount bought.'
+    explanation: "SS 1, clause 2/11: the deal combines a currency exchange, completed by possession recorded in a bank draft, and the transfer of the amount bought."
 
   - id: SS01-L6-Q16
     type: mcq
     difficulty: medium
-    clause: 2/11; Appendix B
+    clause: "2/11; Appendix B"
     section: remittance
     prompt: In a remittance in another currency, what makes the currency exchange valid before the money is sent?
     options:
-    - text: Possession, actual or constructive, evidenced by a bank draft
+    - text: Possession, actual or constructive, recorded in a draft
       correct: true
       why: The exchange is completed first, through the draft.
-    - text: The customer's verbal agreement
+    - text: The customer saying aloud at the counter that he agrees to the rate
       correct: false
       why: Agreement alone is not possession.
-    - text: Payment of the transfer fee
+    - text: The customer paying the transfer fee before the money is sent
       correct: false
       why: The fee is for the transfer, not the exchange.
-    - text: The recipient confirming receipt abroad
+    - text: The person abroad confirming that the money has arrived
       correct: false
       why: The exchange must be completed before the transfer.
-    explanation: 'SS 1, clause 2/11 and Appendix B (IIFA Resolution No. 48 (1/9)): the exchange takes place first, and constructive possession through the draft makes it valid.'
+    explanation: "SS 1, clause 2/11 and Appendix B (IIFA Resolution No. 48 (1/9)): the exchange takes place first, and constructive possession through the draft makes it valid."
 
   - id: SS01-L6-Q17
     type: mcq
     difficulty: medium
-    clause: 2/10/2
+    clause: "2/10/2"
     section: case-2
     prompt: Clause 2/10/2 requires a debt paid in a different currency to be settled
     options:
-    - text: As a spot transaction at the spot exchange rate on the day of settlement
+    - text: On the spot, at the spot rate of the day of payment
       correct: true
       why: Both conditions are required.
-    - text: At the rate on the day the debt arose
+    - text: At the exchange rate that applied on the day the debt first arose
       correct: false
-      why: The rate must be that of the settlement day.
-    - text: At any rate both parties agree
+      why: The rate must be that of the payment day.
+    - text: At any rate both parties agree, as long as both of them are content
       correct: false
-      why: That is set-off under 2/10/1, not settlement in another currency.
-    - text: Within 30 days, at an average rate
+      why: An agreed rate belongs to set-off under 2/10/1, not to paying in another currency.
+    - text: Within 30 days of the due date, at the average rate for that month
       correct: false
       why: Settlement must be on the spot.
     explanation: SS 1, clause 2/10/2.
@@ -300,49 +300,49 @@ questions:
   - id: SS01-L6-Q18
     type: mcq
     difficulty: hard
-    clause: 2/12; Appendix B
+    clause: "2/12; Appendix B"
     section: conditional-loan
-    prompt: According to Appendix B, what is the permissible alternative for a customer who wants to trade larger amounts than his own funds?
+    prompt: According to Appendix B, what is the permitted route for a customer who wants to trade larger amounts than his own funds?
     options:
-    - text: The Institution lends him money with no condition, so that he trades with amounts he owns
+    - text: An unconditional loan, so that he trades with money he owns
       correct: true
       why: The loan must not be conditional on trading with the lender.
-    - text: A credit line limited to ten times his balance
+    - text: A credit line from the bank, limited to ten times his own balance
       correct: false
       why: Any credit facility for trading beyond his funds is prohibited.
-    - text: Margin trading with no interest charged
+    - text: Leveraged trading on the bank's credit with no interest charged on it
       correct: false
       why: It is still trading beyond his own funds.
-    - text: A binding bilateral promise to settle the trades later
+    - text: A binding bilateral promise with the bank to settle the trades later
       correct: false
       why: That is prohibited by clause 2/9/1.
-    explanation: 'SS 1, Appendix B: the permissible alternative is an unconditional loan, so the customer deals in amounts he owns. A loan conditional on trading with the lender is prohibited (clause 2/12/2).'
+    explanation: "SS 1, Appendix B: the permitted route is an unconditional loan, so the customer deals in amounts he owns. A loan conditional on trading with the lender is prohibited (clause 2/12/2)."
 
   - id: SS01-L6-Q19
     type: mcq
     difficulty: medium
-    clause: 2/12/1
+    clause: "2/12/1"
     section: margin
     prompt: What is the main problem with leveraged trading on an Institution's credit under clause 2/12/1?
     options:
-    - text: The customer deals in amounts he does not own, using the Institution's credit facilities
+    - text: The customer deals in amounts he does not own, on the bank's credit
       correct: true
       why: This is what the clause prohibits.
-    - text: The customer trades too many currencies
+    - text: The customer trades too many different currencies in the same account
       correct: false
       why: The number of currencies is not the issue.
-    - text: The fees are too high
+    - text: The fees that the bank charges for each trade are too high for customers
       correct: false
       why: Fees are not the reason.
-    - text: The trading takes place online
+    - text: The trading takes place online, not face to face at a branch counter
       correct: false
       why: Online dealing is valid (clause 2/8/1).
-    explanation: SS 1, clause 2/12/1 prohibits trading currencies for amounts exceeding one's own money using credit facilities from the Institution.
+    explanation: SS 1, clause 2/12/1 prohibits trading currencies for amounts above one's own money using credit from the Institution.
 
   - id: SS01-L6-Q20
     type: which_clause
     difficulty: easy
-    clause: 2/11
+    clause: "2/11"
     section: remittance
     prompt: Which clause permits an Institution to charge a fee for a remittance in another currency?
     options:
@@ -361,64 +361,64 @@ questions:
     explanation: SS 1, clause 2/11.
 
   - id: SS01-L6-Q21
-    type: which_clause
+    type: mcq
     difficulty: medium
-    clause: 2/10/1
+    clause: "2/10/1"
     section: case-1
-    prompt: Two companies cancel USD and RM debts they owe each other at an agreed rate. Which clause permits this?
+    prompt: Two banks clear USD and RM amounts they owe each other at an agreed rate, and no money moves. What is the ruling?
     options:
-    - text: Clause 2/10/1
+    - text: Permitted, as a set-off of debts
       correct: true
-      why: Set-off of debts in different currencies.
-    - text: Clause 2/10/2
+      why: Clause 2/10/1 allows set-off at an agreed rate.
+    - text: Not permitted, because no currency was handed over by either bank that day
       correct: false
-      why: That clause concerns paying one debt in another currency.
-    - text: Clause 2/4/1
+      why: A set-off clears existing debts; no new exchange is left owed.
+    - text: Not permitted, because the rate must be the official central bank rate
       correct: false
-      why: That clause concerns back-to-back loans.
-    - text: Clause 2/9/2 (a)
+      why: Clause 2/10/1 lets the parties agree the rate.
+    - text: Permitted only if the two debts are exactly equal at the agreed rate
       correct: false
-      why: That clause concerns parallel purchase and sale.
-    explanation: SS 1, clause 2/10/1.
+      why: Partial set-off is allowed too.
+    explanation: SS 1, clause 2/10/1 permits set-off of debts in different currencies at an agreed rate, fully or partly.
 
   - id: SS01-L6-Q22
-    type: which_clause
+    type: mcq
     difficulty: medium
-    clause: 2/12/2
+    clause: "2/12/2"
     section: conditional-loan
-    prompt: A bank lends a customer USD 20,000 as qarḍ with no conditions, and the customer later chooses to trade through that bank. Which clause confirms there is no prohibition?
+    prompt: A bank lends a customer USD 20,000 as qarḍ with no conditions, and the customer later chooses to trade currencies through that bank. What is the ruling?
     options:
-    - text: Clause 2/12/2
+    - text: Permitted, because the loan carries no condition
       correct: true
-      why: Without a condition, there is no Shari'ah prohibition.
-    - text: Clause 2/12/1
+      why: Without a condition, there is no Shari'ah objection.
+    - text: Not permitted, because the bank still earns spreads from the borrower's trades
       correct: false
-      why: That clause prohibits trading on the Institution's credit.
-    - text: Clause 2/11
+      why: The objection is to a condition, not to business the customer freely chooses.
+    - text: Not permitted, because this is trading beyond his own funds on the bank's credit
       correct: false
-      why: That clause concerns remittances.
-    - text: Clause 2/4/1
+      why: A loan makes the money his own; that is the permitted route.
+    - text: Permitted only if the customer trades at another bank for the first month
       correct: false
-      why: That clause concerns back-to-back loans for hedging.
-    explanation: SS 1, clause 2/12/2 prohibits a loan conditional on trading with the lender, and states that without such a condition there is no prohibition.
+      why: No such rule exists.
+    explanation: SS 1, clause 2/12/2 prohibits a loan conditional on trading with the lender, and states that without such a condition there is no objection.
 
   - id: SS01-L6-Q23
     type: scenario
     difficulty: easy
-    clause: 2/10/1
+    clause: "2/10/1"
     section: case-1
     prompt: Company A owes Company B USD 4,000. Company B owes Company A RM 18,800. They agree USD 1 = RM 4.70 and set off the debts. What remains?
     options:
-    - text: 'Nothing: both debts are fully extinguished'
+    - text: Nothing, since both debts end
       correct: true
       why: 4,000 × 4.70 = 18,800.
-    - text: A still owes B USD 1,000
+    - text: A still owes B USD 1,000, because a set-off covers only part of a debt
       correct: false
       why: The amounts match exactly.
-    - text: B still owes A RM 4,700
+    - text: B still owes A RM 4,700, which is one dollar's worth for every thousand
       correct: false
       why: The amounts match exactly.
-    - text: Nothing can be set off without exchanging cash
+    - text: Nothing can be set off unless cash is handed over by both companies
       correct: false
       why: Set-off needs no cash.
     explanation: SS 1, clause 2/10/1 permits set-off at an agreed rate. Here the amounts are equal at that rate, so both debts end.
@@ -426,83 +426,83 @@ questions:
   - id: SS01-L6-Q24
     type: scenario
     difficulty: medium
-    clause: 2/10/1
+    clause: "2/10/1"
     section: case-1
-    prompt: Company A owes Company B USD 10,000. Company B owes Company A RM 28,200. They agree USD 1 = RM 4.70 and set off as much as possible. What remains?
+    prompt: Bank X owes Bank Y RM 9,400. Bank Y owes Bank X USD 3,000. They agree USD 1 = RM 4.70 and set off as much as they can. Afterwards, who owes what?
     options:
-    - text: A still owes B USD 4,000
+    - text: Bank X still owes Bank Y RM 4,700, since only half of its debt was used
+      correct: false
+      why: RM 9,400 is fully used against USD 2,000.
+    - text: Bank Y still owes Bank X USD 1,000
       correct: true
-      why: 28,200 ÷ 4.70 = 6,000, so USD 6,000 of A's debt is extinguished.
-    - text: A still owes B USD 6,000
+      why: RM 9,400 ÷ 4.70 = USD 2,000 set off; USD 1,000 remains.
+    - text: Bank Y still owes Bank X USD 2,000, the amount that the ringgit covered
       correct: false
-      why: USD 6,000 is the part extinguished, not the remainder.
-    - text: B still owes A RM 18,800
-      correct: false
-      why: B's RM debt is fully used in the set-off.
-    - text: Nothing remains
+      why: USD 2,000 is the part cleared, not the remainder.
+    - text: Neither bank owes anything, because the set-off cancels both debts
       correct: false
       why: The debts are not equal at this rate.
-    explanation: SS 1, clause 2/10/1 allows debts to be extinguished wholly or partially.
+    explanation: SS 1, clause 2/10/1 allows debts to be cleared fully or partly; the rest stays owed in its own currency.
 
   - id: SS01-L6-Q25
     type: scenario
     difficulty: hard
-    clause: 2/10/2
+    clause: "2/10/2"
     section: case-2
-    prompt: Hakim owes USD 1,500. On the settlement day the spot rate is USD 1 = RM 4.60. The lender asks him to pay RM 7,200 (USD 1 = RM 4.80) to cover an "expected loss". Which settlement complies with SS 1?
+    prompt: Hakim owes USD 1,500. On the payment day the spot rate is USD 1 = RM 4.60. The lender asks him to pay RM 7,200 (USD 1 = RM 4.80) to cover an "expected loss". Which settlement complies with SS 1?
     options:
     - text: RM 6,900, paid on the spot
       correct: true
       why: 1,500 × 4.60 = 6,900, at the spot rate on the day.
-    - text: RM 7,200, if Hakim agrees
+    - text: RM 7,200, as long as Hakim agrees to the lender's higher rate freely
       correct: false
-      why: The rate must be the spot rate on the settlement day.
-    - text: RM 7,200, because the lender may protect himself
+      why: The rate must be the spot rate on the payment day.
+    - text: RM 7,200, because a lender may always protect himself against a loss
       correct: false
       why: An extra amount over the debt is not permitted.
-    - text: RM 6,900, paid over two weeks
+    - text: RM 6,900, paid in equal parts over the next two weeks
       correct: false
       why: The settlement must be a spot transaction.
-    explanation: Under SS 1, clause 2/10/2, a debt may be paid in another currency as a spot transaction at the spot rate on the day of settlement.
+    explanation: Under SS 1, clause 2/10/2, a debt may be paid in another currency as a spot transaction at the spot rate on the day of payment.
 
   - id: SS01-L6-Q26
     type: scenario
     difficulty: hard
-    clause: 2/11
+    clause: "2/11"
     section: remittance
-    prompt: A bank takes RM from a customer and promises to send USD abroad next week, applying "next week's rate". No exchange takes place today. Does this follow SS 1?
+    prompt: A bank takes RM 9,400 from a customer today and fixes a rate of RM 4.70 for USD 2,000 to be sent abroad. No draft or receipt shows any USD amount today; the bank says it will buy the USD and record it only when it sends the money next week. Does this follow SS 1?
     options:
-    - text: No. The exchange must be completed first, by possession evidenced by a draft, and then the amount transferred
-      correct: true
-      why: Here the exchange itself is deferred.
-    - text: Yes, because remittances are permitted
+    - text: Yes, because remittances in another currency are permitted
       correct: false
       why: Only when the exchange is completed first.
-    - text: Yes, if the bank charges no fee
+    - text: Yes, as long as the bank charges no fee for sending the money
       correct: false
       why: The fee is not the problem.
-    - text: Yes, because the rate will be the market rate
+    - text: No, because the exchange is not completed today
+      correct: true
+      why: "Rate fixed today, USD recorded next week: the exchange itself is deferred."
+    - text: Yes, because the rate fixed today is the market rate of the day
       correct: false
-      why: Leaving the exchange to next week defers it.
-    explanation: 'SS 1, clause 2/11: a remittance in another currency is a currency exchange completed by actual or constructive possession, evidenced by a bank draft, followed by a transfer.'
+      why: A fair rate does not cure the deferred possession.
+    explanation: "SS 1, clause 2/11: a remittance in another currency is an exchange completed by actual or constructive possession, recorded in a bank draft, and then a transfer."
 
   - id: SS01-L6-Q27
     type: scenario
     difficulty: medium
-    clause: 2/12/1, 2/12/2
+    clause: "2/12/1, 2/12/2"
     section: conditional-loan
     prompt: A customer has RM 10,000 and wants to trade more currency. The bank offers (1) a margin line letting him trade RM 200,000, or (2) an unconditional interest-free loan of RM 20,000, which he then trades with. Which is permissible?
     options:
     - text: Only option 2
       correct: true
       why: An unconditional loan lets him trade with funds he owns.
-    - text: Only option 1
+    - text: Only option 1, since the bank keeps control of its money
       correct: false
       why: Trading on the Institution's credit is prohibited (clause 2/12/1).
-    - text: Both options
+    - text: Both options, since both give him more money to trade
       correct: false
       why: Option 1 is prohibited.
-    - text: Neither option
+    - text: Neither option, since any extra trading money is barred
       correct: false
-      why: Option 2 is the permissible alternative.
+      why: Option 2 is the permitted route.
     explanation: SS 1, clause 2/12/1 prohibits trading beyond one's own funds on the Institution's credit. A loan without a condition is permitted (clause 2/12/2).
