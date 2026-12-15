@@ -4,7 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { CONTACT_EMAIL } from "@/lib/legal";
 
-import { prefsOf, PUSH_BATCH, PUSH_MAX_AGE_MINUTES, PUSH_SWITCHES, PUSH_TTL_SECONDS, PUSH_TYPE_SWITCH } from "./settings";
+import { isPushServiceEndpoint, prefsOf, PUSH_BATCH, PUSH_MAX_AGE_MINUTES, PUSH_SWITCHES, PUSH_TTL_SECONDS, PUSH_TYPE_SWITCH } from "./settings";
 import { sendPush, type VapidKeys } from "./webpush";
 
 type Db = SupabaseClient;
@@ -61,7 +61,8 @@ export async function deliverPush(admin: Db): Promise<{ sent: number; skipped: n
   ]);
   const prefs = new Map(((profiles ?? []) as unknown as Record<string, unknown>[]).map((p) => [p.id as string, prefsOf(p)]));
   const byUser = new Map<string, SubscriptionRow[]>();
-  for (const s of (subs ?? []) as SubscriptionRow[]) byUser.set(s.user_id, [...(byUser.get(s.user_id) ?? []), s]);
+  // Never call an endpoint that isn't a browser push service (rows saved before the check).
+  for (const s of ((subs ?? []) as SubscriptionRow[]).filter((r) => isPushServiceEndpoint(r.endpoint))) byUser.set(s.user_id, [...(byUser.get(s.user_id) ?? []), s]);
 
   let sent = 0;
   let skipped = 0;

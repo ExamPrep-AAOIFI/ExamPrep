@@ -5,6 +5,7 @@ import { getLessons, getStandard } from "@/lib/content/load";
 import { routes } from "@/lib/content/routes";
 import { isFeedbackStatus, type FeedbackStatus } from "@/lib/help/feedback";
 import { REPORT_STATUSES, type ReportStatus } from "@/lib/reports";
+import { safeNextPath } from "@/lib/safe-path";
 import { createClient } from "@/lib/supabase/server";
 
 import { summariseStreaks, todayIn, type ActivityDay, type StreakSummary } from "./dates";
@@ -222,7 +223,7 @@ export async function getMyReports(user: CurrentUser): Promise<MyReport[]> {
       (r.card_title as string | null) ??
       (r.key_point as string | null) ??
       (r.question_id ? "Quiz question" : null),
-    href: String(r.page_path),
+    href: safeNextPath(r.page_path, "/profile/reports"),
     type: String(r.type),
     message: String(r.message),
     status: (REPORT_STATUSES as readonly string[]).includes(String(r.status))

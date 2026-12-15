@@ -21,7 +21,7 @@ import { modeFromGoal } from "@/lib/mode";
 import { setModeCookie } from "@/lib/mode-server";
 import { planRoutes } from "@/lib/plan/routes";
 import { REVIEW_SIZES } from "@/lib/practice/settings";
-import { PUSH_MAX_DEVICES, PUSH_SWITCHES } from "@/lib/push/settings";
+import { isPushServiceEndpoint, PUSH_MAX_DEVICES, PUSH_SWITCHES } from "@/lib/push/settings";
 import { USERNAME_COOKIE } from "@/lib/auth/username-gate";
 import { FEEDBACK_BUCKET } from "@/lib/help/feedback";
 import { usernameProblem } from "@/lib/auth/username";
@@ -393,7 +393,9 @@ export async function savePushSubscription(input: {
   } catch {
     return "This browser gave us an invalid subscription.";
   }
-  if (url.protocol !== "https:" || endpoint.length > 1000) return "This browser gave us an invalid subscription.";
+  if (url.protocol !== "https:" || endpoint.length > 1000 || !isPushServiceEndpoint(endpoint)) {
+    return "This browser gave us an invalid subscription.";
+  }
   if (!/^[A-Za-z0-9_-]{80,100}$/.test(p256dh) || !/^[A-Za-z0-9_-]{16,40}$/.test(auth)) {
     return "This browser gave us an invalid subscription.";
   }
