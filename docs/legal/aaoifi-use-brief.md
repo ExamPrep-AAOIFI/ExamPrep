@@ -40,7 +40,7 @@ Our written method for every standard (`docs/content/standards-prompt.md`, `cont
 
 ## 3. Evidence from the new SS 1
 
-SS 1 (Trading in Currencies) was rewritten in December 2026 under this method. Its English text is about 4,600 words (book pp. 47–66). StudyHub's SS 1 content is about 52,600 words: 6 lessons, 162 quiz questions, 16 mock-exam questions, key points, term cards and a contents list.
+SS 1 (Trading in Currencies) was rewritten in December 2026 under this method. Its English text is about 4,600 words (book pp. 47–66). StudyHub's SS 1 content is about 53,000 words: 6 lessons, 162 quiz questions, 16 mock-exam questions, key points, term cards and a contents list.
 
 **Overlap check results (counts only):**
 
