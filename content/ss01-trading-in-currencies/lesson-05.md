@@ -38,14 +38,12 @@ goals:
 
 *SS 1, clause 2/9*
 
-> [!plain] Unilateral promise (wa'd, وعد)
-> A promise from one party only. For example, the bank promises to sell USD later; the customer promises nothing.
+A promise can come from one side or from both:
 
-> [!plain] Bilateral promise (muwā'adah, مواعدة)
-> Promises from both parties to each other. For example, the bank promises to sell and the customer promises to buy.
+- A **unilateral promise** (wa'd, وعد) comes from one party only. For example, the bank promises to sell USD later; the customer promises nothing.
+- A **bilateral promise** (muwā'adah, مواعدة) is made by both parties to each other. For example, the bank promises to sell and the customer promises to buy.
 
-> [!plain] Binding (mulzim, ملزم)
-> A promise that must be kept and can be enforced.
+A promise is **binding** (mulzim, ملزم) when it must be kept and can be enforced.
 
 A promise is not yet a contract. It is a statement about the future: "I will sell", "I will buy". The question SS 1 answers is: **when does a promise about a future exchange become, in effect, the exchange itself?**
 
@@ -108,8 +106,7 @@ explanation: "Clause 2/9/1 prohibits a bilateral promise only when it is binding
 
 *SS 1, clause 2/9/2*
 
-> [!plain] Parallel purchase and sale
-> Two currency deals arranged together as one package, such as a bank buying USD from a customer today and, as part of the same arrangement, selling USD back to that customer later.
+A **parallel purchase and sale** is two currency deals arranged together as one package, such as a bank buying USD from a customer today and, as part of the same arrangement, selling USD back to that customer later.
 
 Parallel purchase and sale of currencies is **not permitted**, because it always has **at least one** of these defects:
 
@@ -133,11 +130,7 @@ Parallel purchase and sale of currencies is **not permitted**, because it always
 
 *SS 1, clause 2/9/3*
 
-> [!plain] Musharakah (مشاركة) and Mudarabah (مضاربة)
-> Two forms of partnership. In Musharakah, partners contribute capital and share profit and loss (SS 12). In Mudarabah, one party provides capital and the other manages it for an agreed share of profit (SS 13).
-
-> [!plain] Guarantee (ḍamān, ضمان)
-> A commitment to cover someone else's loss.
+Two forms of partnership come up here. In a **partnership** (mushārakah, مشاركة), partners contribute capital and share profit and loss (SS 12). In an **investment partnership** (muḍārabah, مضاربة), one party provides capital and the other manages it for an agreed share of profit (SS 13). A **guarantee** here (ḍamān, ضمان) is a commitment to cover someone else's loss.
 
 - A partner in a Musharakah or Mudarabah **may not guarantee the other partner** against losses from currency movements.
 - A **third party** may **voluntarily** give such a guarantee, **as long as it is not written into the partnership contract**.

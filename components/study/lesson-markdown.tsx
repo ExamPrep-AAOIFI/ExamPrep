@@ -31,7 +31,7 @@ const components: Components = {
       return (
         <h2
           {...props}
-          className="mt-16 mb-5 scroll-mt-32 text-[1.625rem] leading-tight font-semibold tracking-tight first:mt-4 md:text-[1.875rem]"
+          className="mt-16 mb-5 scroll-mt-32 text-[calc(1.625rem*var(--lesson-scale))] leading-tight font-semibold tracking-tight first:mt-4 md:text-[calc(1.875rem*var(--lesson-scale))]"
         >
           <span className="mb-2 block font-sans text-xs font-semibold tracking-[0.14em] text-primary uppercase">
             {part[1]}
@@ -43,7 +43,7 @@ const components: Components = {
     return (
       <h2
         {...props}
-        className="mt-14 mb-4 scroll-mt-32 text-[1.5rem] leading-tight font-semibold tracking-tight first:mt-4 md:text-[1.75rem]"
+        className="mt-14 mb-4 scroll-mt-32 text-[calc(1.5rem*var(--lesson-scale))] leading-tight font-semibold tracking-tight first:mt-4 md:text-[calc(1.75rem*var(--lesson-scale))]"
       >
         {children}
       </h2>
@@ -54,7 +54,7 @@ const components: Components = {
     return (
       <h3
         {...props}
-        className="mt-12 mb-3 scroll-mt-32 text-[1.25rem] leading-snug font-semibold tracking-tight md:text-[1.375rem]"
+        className="mt-12 mb-3 scroll-mt-32 text-[calc(1.25rem*var(--lesson-scale))] leading-snug font-semibold tracking-tight md:text-[calc(1.375rem*var(--lesson-scale))]"
       />
     );
   },
@@ -63,7 +63,7 @@ const components: Components = {
     return (
       <h4
         {...props}
-        className="mt-10 mb-2 scroll-mt-32 text-[1.125rem] leading-snug font-semibold"
+        className="mt-10 mb-2 scroll-mt-32 text-[calc(1.125rem*var(--lesson-scale))] leading-snug font-semibold"
       />
     );
   },
@@ -235,7 +235,7 @@ export function LessonMarkdown({
   return (
     <div
       className={cn(
-        "text-[1.0625rem] leading-[1.7] text-foreground/90 md:text-lg",
+        "text-[calc(1.0625rem*var(--lesson-scale))] leading-[1.7] text-foreground/90 md:text-[calc(1.125rem*var(--lesson-scale))]",
         className,
       )}
     >

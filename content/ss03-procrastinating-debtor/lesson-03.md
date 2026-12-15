@@ -43,15 +43,9 @@ goals:
 
 *SS 3, clause 2/1/5*
 
-The creditor may apply for the **sale** of any asset **mortgaged** as security for the debt, so that the debt can be paid from the proceeds.
+The creditor may apply for the **sale** of any asset **mortgaged** (rahn, رهن) as security for the debt, so that the debt can be paid from the proceeds.
 
-The creditor may also stipulate that the debtor gives it a **mandate** (authority) to **sell the mortgaged asset itself**, **without going to court**.
-
-> [!plain] Mortgage (rahn, رهن)
-> An asset given to the creditor as security for a debt. If the debt is not paid, the debt can be paid from the asset's value.
-
-> [!plain] Mandate (wakālah, وكالة)
-> Authority given by one person to another to act on his behalf, here to sell an asset.
+The creditor may also stipulate that the debtor gives it a **mandate** (wakālah, وكالة), the authority to act on the debtor's behalf, to **sell the mortgaged asset itself**, **without going to court**.
 
 **Why?** Appendix B explains that selling the asset is a right the creditor already has, and a mandate simply **speeds up** the sale. Appendix B adds that the creditor may ask for the sale of the mortgaged asset, and of other property belonging to the debtor, to recover the debt.
 
@@ -67,18 +61,12 @@ The creditor may also stipulate that the debtor gives it a **mandate** (authorit
 
 *SS 3, clause 2/1/6*
 
-A contract may stipulate that if a **procrastinating debtor** fails to pay **one** instalment, **all** the outstanding instalments become due at once. This is **not** allowed if the failure to pay was caused by **force majeure**.
+A contract may stipulate that if a **procrastinating debtor** fails to pay **one** instalment, **all** the outstanding **instalments** (qisṭ, قسط), the parts in which the debt is paid over time, become due at once. This is **not** allowed if the failure to pay was caused by **force majeure**: an event beyond the debtor's control, such as a natural disaster.
 
 It is **preferable** to apply this clause only **after**:
 
 1. **notifying** the debtor, and
 2. allowing a **reasonable period of time** to pass.
-
-> [!plain] Force majeure
-> An event beyond a person's control that prevents him from doing what he agreed, such as a natural disaster.
-
-> [!plain] Instalment (qisṭ, قسط)
-> One of several parts in which a debt is paid over time.
 
 ```diagram
 type: flow
@@ -131,16 +119,10 @@ explanation: "Clause 2/1/6: it is preferable to implement the clause only after 
 
 *SS 3, clause 2/1/7*
 
-In a **Murabahah** sale, the seller (the Institution) may **take back** the asset it sold, **instead of** starting proceedings for a **bankruptcy order**, if:
+In a **cost-plus sale** (murābaḥah, مرابحة), a sale at cost plus an agreed profit with the price often paid in instalments, the seller (the Institution) may **take back** the asset it sold, **instead of** starting proceedings for a **bankruptcy order**, if:
 
 1. the asset is **still available**, in the **condition in which it was sold**, and
 2. the buyer **defaulted** on paying the price, and **later became bankrupt**.
-
-> [!plain] Bankrupt
-> Declared unable to pay one's debts, so that one's property is divided among one's creditors.
-
-> [!plain] Murabahah (مرابحة)
-> A sale at cost plus an agreed profit, often with the price paid in instalments.
 
 **Why?** Appendix B relies on a hadith reported by **Abu Hurayrah**: if someone sells an item and the buyer becomes bankrupt, and the seller finds his item still there, he has **more right to it** than the other creditors. Appendix B applies this to a sale by **Murabahah or another sales contract**.
 
@@ -186,10 +168,7 @@ explanation: "Clause 2/1/7: the buyer has defaulted and has later become bankrup
 
 *SS 3, clause 2/1/8*
 
-In contracts that create a **debt** (such as **Murabahah**), the contract may include an **undertaking by the debtor** that, if he **delays** payment, he will **donate** an amount, or a **percentage** of the debt, to be spent on **charitable causes** through the Institution.
-
-> [!plain] Undertaking (iltizām, التزام)
-> A promise that binds the person who makes it.
+In contracts that create a **debt** (such as **Murabahah**), the contract may include an **undertaking** (iltizām, التزام), a promise that binds the debtor, that, if he **delays** payment, he will **donate** an amount, or a **percentage** of the debt, to be spent on **charitable causes** through the Institution.
 
 **Why?** Appendix B explains that this is a **commitment to make a donation**, which is well established in the **Mālikī** school. It is the view of two Mālikī jurists, **Abū 'Abdullāh Ibn Nāfi'** and **Muḥammad ibn Ibrāhīm ibn Dīnār**. Appendix B describes the donation as an amount **in addition to the debt**, spent by the creditor (the Institution) on charitable causes.
 

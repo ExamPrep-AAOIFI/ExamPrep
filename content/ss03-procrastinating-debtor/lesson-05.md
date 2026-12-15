@@ -126,16 +126,10 @@ explanation: "Clause 2/5/2 refers to a contractual condition 'whether written or
 
 *SS 3, clause 2/5/3*
 
-In a contract that creates a debt, the Institution may stipulate that, if the debtor is **late**, it may **recover** the amount due from **any** of the customer's **accounts** with it, whether **current accounts** or **investment accounts**.
+In a contract that creates a debt, the Institution may stipulate that, if the debtor is **late**, it may **recover** the amount due from **any** of the customer's **accounts** with it, by **set-off** (muqāṣṣah, مقاصة) against the money it holds for the customer. This covers **current accounts**, which the customer can withdraw from at any time, and **investment accounts**, whose money the Institution invests for the customer.
 
 - If the account is in the **same currency** as the debt, this may be done **without any further consent** from the debtor.
 - If it is in a **different currency**, the exchange must be at the **rate prevailing at that time**.
-
-> [!plain] Set-off (muqāṣṣah, مقاصة)
-> Settling a debt by cancelling it against an amount owed the other way, here the money the Institution holds for the customer.
-
-> [!plain] Current account and investment account
-> A **current account** holds money the customer can withdraw at any time. An **investment account** holds money the Institution invests for the customer.
 
 **Why?** Appendix B explains that this stipulation is **valid**, because **believers are bound by their stipulations**. It rests on the right to take what one is owed **fairly**, shown in the hadith in which the Prophet ﷺ told the **wife of Abū Sufyān**: "Take from his wealth what is enough for you and your child, in a fair way" (reported by al-Bukhārī and Muslim).
 

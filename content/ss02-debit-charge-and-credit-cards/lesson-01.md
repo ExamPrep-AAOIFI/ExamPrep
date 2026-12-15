@@ -41,19 +41,13 @@ goals:
 
 *SS 2, Preface*
 
-SS 2 is AAOIFI's standard on **payment cards** issued by Islamic banks. It does three things:
+SS 2 is AAOIFI's standard on **payment cards** issued by an **Institution** (an Islamic financial institution, such as an Islamic bank) to its customer, the **cardholder**. It does three things:
 
 1. It explains the **types** of card and their **features**.
 2. It sets the **Shari'ah principles** that apply when Islamic financial institutions issue cards, and when their customers hold and use them.
 3. It gives the **Shari'ah rulings** on using cards in different situations, such as buying gold or withdrawing cash.
 
 **Why a standard on cards?** Cards are part of daily life. A single tap can involve a payment, a loan, a fee and a currency exchange at the same time. Some of these are fine; others, such as interest on late payment, are riba. SS 2 shows which features an Islamic bank may offer and which it may not.
-
-> [!plain] Institution
-> In all AAOIFI standards, "Institution" means an Islamic financial institution, such as an Islamic bank.
-
-> [!plain] Cardholder
-> The customer to whom the card is issued and who uses it.
 
 <!-- card: content -->
 
@@ -75,10 +69,7 @@ It names three types:
 | **Charge card** | Gives credit for a set period; the full bill must then be paid | 2 |
 | **Credit card** | Gives **revolving** credit: you may pay part and carry the rest forward | 2 |
 
-**How Section 2 is organised.** Section 2 describes the features of each card. Some features are shared by more than one type of card; others belong to one type only. Section 2 only **describes** the cards. The **rulings** (what an Institution may and may not do) come in Sections 3 and 4.
-
-> [!plain] Merchant
-> The party that accepts payment by card, such as a shop, hotel or airline. SS 2 calls it "the party accepting the card".
+**How Section 2 is organised.** Section 2 describes the features of each card. Some features are shared by more than one type of card; others belong to one type only. Section 2 only **describes** the cards. The **rulings** (what an Institution may and may not do) come in Sections 3 and 4. Throughout, the **merchant** is the party that accepts payment by card, such as a shop, hotel or airline; SS 2 calls it "the party accepting the card".
 
 <!-- card: content -->
 
@@ -105,9 +96,6 @@ The debit card gives its holder the right to:
 - **pay for goods or services**,
 
 up to the limit of the **available funds** (the credit balance) in the account. The account is **debited immediately**, and the card gives the cardholder **no credit at all**.
-
-> [!plain] Credit balance
-> Money in your account that belongs to you, available to spend.
 
 ```diagram
 type: flow

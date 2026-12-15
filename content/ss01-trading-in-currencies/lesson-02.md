@@ -34,14 +34,12 @@ goals:
 
 ## What is a forward contract?
 
-> [!plain] Forward
-> An agreement made today to exchange currencies on a later date, at a rate fixed today. In fiqh terms, delivery of both amounts is postponed (ta'jīl, تأجيل).
+A **forward contract** is an agreement made today to exchange currencies on a later date, at a rate fixed today. In fiqh terms, delivery of both amounts is postponed: a **deferment** (ta'jīl, تأجيل).
 
 > [!example]
 > On 1 March, a company agrees with a bank: "On 1 June, we will pay you **RM 470,000** and you will pay us **USD 100,000**." Nothing changes hands on 1 March. Both payments happen in June, at the rate agreed in March.
 
-> [!plain] Futures
-> Standard forward-type contracts traded on an exchange, in fixed amounts and for fixed dates. Because a futures contract can be resold, traders often sell it to someone else before the date, keep the gain or loss from the change in price, and never exchange any currency at all.
+**Futures** are standard forward-type contracts traded on an exchange, in fixed amounts and for fixed dates. Because a futures contract can be resold, traders often sell it to someone else before the date, keep the gain or loss from the change in price, and never exchange any currency at all.
 
 > [!example]
 > In March, a trader buys a futures contract to receive **USD 100,000** in June at RM 4.70 per dollar. In May the dollar has risen, so the contract is worth more. The trader sells the contract to another trader and keeps the gain. He never pays ringgit and never receives dollars.
@@ -71,8 +69,7 @@ Clause 2/2 makes clear that the ban also covers two look-alikes:
 
 ## What is hedging, and is it permitted?
 
-> [!plain] Hedging
-> Taking steps today to protect yourself from a loss that may come later from a change in prices. It works like insurance against a bad movement.
+**Hedging** means taking steps today to protect yourself from a loss that may come later from a change in prices. It works like insurance against a bad movement.
 
 **The problem hedging solves.** A company in Malaysia bought goods from a US supplier and must pay **USD 100,000** in six months. An amount a business owes and must pay at a later date is an **account payable**.
 
@@ -135,10 +132,7 @@ explanation: "Clause 2/3: dealing in the forward market is prohibited even when 
 
 *SS 1, clause 2/4/1*
 
-An Institution may protect itself against a currency falling by arranging **two separate interest-free loans in different currencies**, one in each direction.
-
-> [!plain] Qarḍ (قرض)
-> An interest-free loan. The lender gets back exactly what was lent, nothing more.
+An Institution may protect itself against a currency falling by arranging **two separate interest-free loans** (qarḍ, قرض) **in different currencies**, one in each direction. In each loan, the lender gets back exactly what was lent, nothing more.
 
 **How it works, step by step:**
 
@@ -182,11 +176,7 @@ The idea: if you must **pay** dollars later, arrange to **receive** the same dol
 
 So when the risk comes from an **account payable** (money owed in a foreign currency later), the Institution may **sell goods on credit or by Murabahah, priced in that same currency**, due around the same time.
 
-> [!plain] Credit sale
-> A sale in which the buyer receives the goods now and pays the price later.
-
-> [!plain] Murābaḥah (مرابحة)
-> A sale in which the seller buys the goods, tells the buyer what they cost, and sells them for that cost plus an agreed profit; the price is often paid later. You will study it fully in SS 8.
+In a **credit sale**, the buyer receives the goods now and pays the price later. A **cost-plus sale** (murābaḥah, مرابحة) is a sale in which the seller tells the buyer what the goods cost and sells them for that cost plus an agreed profit, often with the price paid later. You will study it fully in SS 8.
 
 > [!example]
 > A bank must pay a foreign supplier **USD 500,000** in six months.
@@ -203,10 +193,7 @@ So when the risk comes from an **account payable** (money owed in a foreign curr
 
 *SS 1, clause 2/5*
 
-When instalments of a credit deal (such as a Murabahah) fall due, the Institution and the customer may agree, **at the time of payment**, that the customer pays in **another currency** at the **spot rate of that day**.
-
-> [!plain] Spot rate
-> The exchange rate on the day itself, for immediate exchange.
+When instalments of a credit deal (such as a Murabahah) fall due, the Institution and the customer may agree, **at the time of payment**, that the customer pays in **another currency** at the **spot rate** of that day: the exchange rate on the day itself, for an exchange done immediately.
 
 **Why only on the day?** On payment day, the debt is settled at once: the customer hands over RM, the USD debt is cleared, nothing is left owed. That is a hand-to-hand exchange. A rate fixed in advance for future instalments would be an exchange agreed today with delivery later, which is a forward.
 

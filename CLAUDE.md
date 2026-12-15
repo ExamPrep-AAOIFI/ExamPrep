@@ -427,9 +427,13 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   `--primary-foreground`, `--ring`, `--secondary(-foreground)` and `--glow`;
   content-box colours never change. Saved in `localStorage`
   (`studyhub:accent`, `studyhub:special-days`, `studyhub:hijri-offset`).
-- Text size: Small, Default, Large, Extra large. `lib/text-size.ts` sets
-  `data-text-size` on `<html>` before first paint (saved as
-  `studyhub:text-size`); `app/globals.css` scales the root font size. So use
+- Text size: two settings in `lib/text-size.ts`, both set on `<html>`
+  before first paint. App text size (`data-text-size`, `studyhub:text-size`):
+  Extra small, Small, Default, Large, Extra large; `app/globals.css` scales
+  the root font size, and Extra small / Small go smaller only on phones
+  (below 768px). Lesson text size (`data-lesson-size`,
+  `studyhub:lesson-size`): sets `--lesson-scale`, used by `LessonMarkdown`'s
+  text and headings, on phones and tablets only (below 1024px). So use
   rem-based sizes (Tailwind's defaults or `text-[1.0625rem]`), not px, for
   any text that should scale.
 - Appearance settings (`components/appearance/`): `AppearanceSettings`
@@ -627,7 +631,11 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   reading modes (`ViewSwitch` in the top bar's "Aa" menu; saved in
   `localStorage` as `studyhub:lesson-view`): Slides (`cards`, default: one
   card at a time, progress line along the top of the Back/Next bar, swipe, arrow keys), Book
-  (`book`: one page at a time, "Page n of N" and a Contents list) and
+  (`book`: real pages: `BookPages` flows the lesson into CSS columns one page
+  wide and exactly as tall as the screen above the Back / Next bar, each card
+  starting a new page; Back / Next, swipes and arrow keys turn pages; the
+  page number in the bar opens the Contents; re-measured on resize, text
+  size and content changes; the saved place keeps the page) and
   Scroll (`page`: the whole lesson, reading progress line along the top of
   the lesson bar); see "Continue where you left off" below.
   `isPaged(mode)` is true for Slides and Book. Each card section carries
@@ -649,12 +657,17 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
 - Expressions and "Understood" (migration `20270107100000_understood_words.sql`):
   lessons keep real, exam-style wording; `content/expressions.yaml`
   (`getExpressions()`, filed under `WORDS_SLUG` = `words`) lists real-world
-  expressions and jargon, underlined like terms (the standard's terms first,
-  then expressions; first mention per card). The tap box (rendered on
+  expressions and jargon, underlined more lightly than terms (`sh-word`;
+  the standard's terms first, then expressions; first mention per card).
+  Terms are **always** underlined (`sh-term`) and their box has no
+  Understood button; only words in `terms.yaml` `search:` are matched (the
+  term's name is not added). The tap box (rendered on
   `<body>`, placed right below or above the word, following it on scroll)
-  has an **Understood** button: it writes `understood_words` (own rows, RLS,
-  written from the browser; at most 3000) and the word is no longer
-  underlined for that student. Understood words join the flashcards
+  of an expression has an **Understood** button: it writes `understood_words` (own rows, RLS,
+  written from the browser; at most 3000) and the expression is no longer
+  underlined for that student (older rows for terms are ignored, and the
+  word bank lists expressions only). Lessons never use `[!plain]` boxes:
+  terms are written inline, English first ("**Custom** ('urf, عرف)"). Understood words join the flashcards
   (`getDeck`) and Profile → My learning → Word bank (`/profile/words`,
   "Underline it again" = `forgetWord`). Writing rules for content are in
   `content/README.md` ("Writing rules"); the standards prompt is

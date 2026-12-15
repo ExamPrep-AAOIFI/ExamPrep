@@ -44,10 +44,7 @@ goals:
 
 *SS 2, clause 4/1/1*
 
-An Institution **may join** international card organisations (the networks that run card systems across countries), **provided** it **avoids any Shari'ah violations** that those organisations may require.
-
-> [!plain] International card organisation
-> A body that licenses card issuers and runs the system that lets a card be used by merchants and banks around the world, including settling the amounts between them.
+An Institution **may join** international card organisations (the bodies that license card issuers and run the systems that let a card be used by merchants and banks around the world), **provided** it **avoids any Shari'ah violations** that those organisations may require.
 
 **Why is joining allowed?** Appendix B explains that the Institution's contracts with these organisations are **free from Shari'ah violations**. Its dealings with them cover **debit and charge cards free of interest**, not the prohibited kind of credit card (SS 2, Appendix B, item 4).
 
@@ -160,10 +157,7 @@ explanation: "SS 2, Appendix B, items 4, 5 and 6."
 
 A cardholder **may buy gold, silver or currency** with a **debit card** or a **charge card**, **where the issuing Institution can pay the merchant the amount due without any delay**.
 
-**Why the condition?** Buying gold, silver or currency with money is an exchange that must be **hand to hand**, with both sides received in the same sitting (the rule SS 1 applies to currencies). Appendix B explains that paying with a debit card counts as **constructive possession**: when the buyer receives the gold, silver or currency, uses the card and signs the payment slip in the merchant's favour, the price is treated as received. This follows a resolution of the **International Islamic Fiqh Academy** that an accounting entry counts as constructive possession (SS 2, Appendix B, item 7). If the issuer could **not** pay the merchant without delay, the price would be deferred, and the exchange would fail.
-
-> [!plain] Constructive possession (qabḍ ḥukmī, قبض حكمي)
-> Possession without physical handover: the receiver has control of the money and can use it, such as through an accounting entry in their favour.
+**Why the condition?** Buying gold, silver or currency with money is an exchange that must be **hand to hand**, with both sides received in the same sitting (the rule SS 1 applies to currencies). Appendix B explains that paying with a debit card counts as **constructive possession** (qabḍ ḥukmī, قبض حكمي), possession without physical handover: when the buyer receives the gold, silver or currency, uses the card and signs the payment slip in the merchant's favour, the price is treated as received. This follows a resolution of the **International Islamic Fiqh Academy** that an accounting entry counts as constructive possession (SS 2, Appendix B, item 7). If the issuer could **not** pay the merchant without delay, the price would be deferred, and the exchange would fail.
 
 > [!valid]
 > Nurul buys a **10 g gold bar** at a jeweller in Kuala Lumpur with her debit card. The jeweller hands her the bar, she signs the slip, and the issuer pays the jeweller without delay.
@@ -187,10 +181,7 @@ A cardholder **may withdraw cash**:
 
 **provided no interest is charged**.
 
-**Why?** Appendix B explains: withdrawing from your own available funds is simply **taking your own money**. Withdrawing **more** than your funds, when the issuer agrees and **no interest is stipulated**, is a **permissible loan** (SS 2, Appendix B, item 8).
-
-> [!plain] Qarḍ (قرض)
-> An interest-free loan: the borrower repays exactly what was borrowed, nothing more.
+**Why?** Appendix B explains: withdrawing from your own available funds is simply **taking your own money**. Withdrawing **more** than your funds, when the issuer agrees and **no interest is stipulated**, is a **permissible loan**: an **interest-free loan** (qarḍ, قرض), in which the borrower repays exactly what was borrowed, nothing more (SS 2, Appendix B, item 8).
 
 > [!valid]
 > Imran has **RM 300** in his account. His bank agrees to let him withdraw **RM 500**. He later repays the extra RM 200, with **no interest**.
@@ -271,14 +262,11 @@ explanation: "Clause 4/5/1. Appendix B, item 8 calls this a permissible loan. A 
 
 *SS 2, clause 4/6/1*
 
-An Institution **may not** give cardholders **privileges that the Shari'ah prohibits**. The standard gives three examples:
+An Institution **may not** give cardholders **privileges** (extra benefits, such as a discount, a gift or priority service) **that the Shari'ah prohibits**. The standard gives three examples:
 
 - **conventional life insurance**,
 - **entry to prohibited places**, and
 - **prohibited gifts**.
-
-> [!plain] Privilege
-> An extra benefit given to cardholders, such as a discount, a gift or priority service.
 
 **Why?** The privilege is part of what the Institution offers with the card. If the Institution itself provides something the Shari'ah prohibits, it takes part in that prohibition.
 
