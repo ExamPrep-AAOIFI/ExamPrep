@@ -89,7 +89,7 @@ explanation: "Section 2 only describes the features of the three cards. The ruli
 
 An Institution issues a debit card to a customer who **has funds available** in their account. The card is linked to that account.
 
-**Why?** A debit card does not lend money. It only lets the customer use money that is already theirs, so there must be money in the account to begin with.
+**Why?** SS 2 states the rule without a reason. Our explanation: a debit card does not lend money. It only lets the customer use money that is already theirs, so there must be money in the account to begin with.
 
 > [!example]
 > Farhan opens a current account at an Islamic bank in Johor Bahru and deposits **RM 2,000**. The bank issues him a debit card linked to that account.
@@ -150,7 +150,7 @@ explanation: "A debit card is limited to the available funds, the account is deb
 type: true_false
 question: "A debit card is issued to a customer who has funds available in their account."
 answer: true
-explanation: "Clause 2/1/1: the Institution issues the debit card to a customer with available funds in their account."
+explanation: "Clause 2/1/1: a debit card goes to a customer who already has money available in the account it is linked to."
 ```
 
 <!-- card: content -->
@@ -247,7 +247,7 @@ explanation: "Clause 2/1/5: the commission is charged to the party accepting pay
 >
 > - The Shari'ah Board put the standard high on its list. A Shari'ah consultant then wrote a **juristic study** (a research paper on the fiqh) and an **exposure draft** (a first version published for comments).
 > - The **Shari'ah Studies Committee** discussed the study and the draft and asked for changes. The Shari'ah Board then made further changes and sent the draft to specialists for comments.
-> - A **public hearing** was held in Bahrain in **April 2000**, with more than 30 participants: central banks, Institutions, accounting firms, Shari'ah scholars and academics.
+> - A **public hearing** was held in Bahrain in **April 2000**, with more than 30 participants, among them central bankers, Institutions, accountants, academics and Shari'ah scholars.
 > - The Shari'ah Board **adopted** the standard at its meeting No. (4) in Al-Madinah Al-Munawwarah, 25–27 Ṣafar 1421 AH (29–31 May 2000). Some paragraphs were adopted **unanimously**, others **by majority**.
 
 <!-- card: content -->
@@ -283,7 +283,7 @@ explanation: "Clause 2/1/5: the commission is charged to the party accepting pay
 | Some issuers charge the merchant a percentage commission | SS 2, clause 2/1/5 |
 
 > [!basis]
-> **Debit cards raise no Shari'ah objection.** Appendix B explains that issuing debit cards is permitted, subject to the conditions in the standard, because it involves nothing the Shari'ah prohibits (SS 2, Appendix B, item 1). The cardholder spends money that is already theirs, so no loan, and therefore no interest, is involved. Lesson 3 gives the full ruling (clause 3/1).
+> **Debit cards raise no Shari'ah objection.** Appendix B explains that issuing debit cards is permitted, subject to the conditions in the standard, because it involves nothing the Shari'ah prohibits (SS 2, Appendix B, item 1). Our note: the cardholder spends money that is already theirs, so no loan, and therefore no interest, is involved. Lesson 3 gives the full ruling (clause 3/1).
 
 <!-- card: checkpoint -->
 

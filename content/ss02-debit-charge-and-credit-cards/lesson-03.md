@@ -3,7 +3,7 @@ id: SS02-L3
 standard: SS02
 order: 3
 title: Shari'ah rulings on the three cards
-covers: ["3", "3/1", "3/2", "3/2/1", "3/2/2", "3/2/3", "3/3", "Appendix B"]
+covers: ["3", "3/1", "3/2", "3/2/1", "3/2/2", "3/2/3", "3/3", "Appendix B, item 1", "Appendix B, item 2", "Appendix B, item 3", "Appendix B, item 9"]
 status: published
 estimated_minutes: 20
 goals:
@@ -16,7 +16,7 @@ goals:
 <!-- card: overview -->
 
 > [!exam] Exam focus
-> Expect questions on: the **two conditions** for the debit card (stay **within the balance**, **no interest**); the **three conditions** for the charge card (**no interest on late payment**, a required **deposit invested by Mudarabah** for the cardholder, a ban on **prohibited use** with the right to **withdraw the card**); the prohibition of credit cards with **interest-bearing revolving credit**; and the point in Appendix B that a credit card **free from riba** is permissible.
+> Expect questions on: the **two conditions** for the debit card (stay **within the balance**, **no interest**); the **three conditions** for the charge card (**no interest on late payment**, a required **deposit invested for the cardholder** with the profit shared, a ban on **prohibited use** with the right to **withdraw the card**); the prohibition of credit cards with **interest-bearing revolving credit**; and the point in Appendix B that a credit card **free from interest** is permissible.
 
 > [!link] Where this lesson fits
 > Lessons 1 and 2 **described** the three cards. This lesson gives the **rulings**: which cards an Institution may issue, and on what conditions. Lesson 4 then covers fees, cash, gold and currency, and privileges.
@@ -34,7 +34,7 @@ explanation: "Lesson 2: the charge card does not revolve; the amount due is paid
 
 ```checkpoint
 type: fill_blank
-question: "When a charge cardholder pays late, conventional issuers charge interest, but Institutions impose ___."
+question: "Clause 2/2/4 notes that interest is charged when a charge cardholder pays late, but says that Institutions impose ___."
 options:
   - text: "a lower rate"
     correct: false
@@ -42,7 +42,7 @@ options:
     correct: true
   - text: "a fixed fee"
     correct: false
-explanation: "Lesson 2: clause 2/2/4 describes interest on late payment as conventional practice that Institutions do not follow. This lesson turns it into a condition (clause 3/2/1)."
+explanation: "Lesson 2: clause 2/2/4 says Institutions impose no interest on late payment. This lesson turns it into a condition (clause 3/2/1)."
 ```
 
 <!-- card: case -->
@@ -71,7 +71,7 @@ An Institution **may issue debit cards**, on two conditions:
 1. the cardholder **does not go beyond the balance** available in their account, and
 2. **no interest** arises from the transaction.
 
-**Why?** When the cardholder spends only their own money, nothing is lent and nothing is owed, so there is no place for riba. The two conditions keep the debit card that way: going beyond the balance would turn it into credit, and interest would turn that credit into riba.
+**Why?** Appendix B gives the reason in the box below. In plain terms (our explanation): when the holder spends only their own money, nothing is lent and nothing is owed, so there is no place for **usury or interest** (ribā, ربا), an extra charged for time on a debt. The two conditions keep the debit card that way.
 
 > [!basis]
 > Appendix B: issuing debit cards is permissible, subject to the conditions in the standard, because it involves nothing the Shari'ah prohibits (SS 2, Appendix B, item 1).
@@ -80,7 +80,7 @@ An Institution **may issue debit cards**, on two conditions:
 > Farah pays **RM 120** with her debit card from a balance of **RM 900**. No interest or penalty is involved.
 
 > [!invalid]
-> A debit card that lets the holder go **RM 500 below zero** and charges **interest** on the overdrawn amount. Both conditions of clause 3/1 are broken.
+> A debit card that charges **interest** whenever a payment takes the account below zero. Whatever view is taken of the overdraft itself, the interest breaks clause 3/1.
 
 <!-- card: content -->
 
@@ -107,7 +107,7 @@ An Institution **may issue charge cards**, on **three conditions** (clauses 3/2/
 
 The cardholder must **not be obliged to pay interest** if they are late in paying the amount due.
 
-**Why?** The amount on the statement is a **debt** the cardholder owes the issuer. Charging extra because the debt is paid later is charging for time on a debt, which is **usury or interest** (ribā, ربا), prohibited in Islam. This is the line between a charge card an Institution may issue and a conventional one (Lesson 2, clause 2/2/4). A term such as "unpaid amounts attract 1.5% a month" breaks this condition, whatever the rate.
+**Why?** The amount on the statement is a **debt** the cardholder owes the issuer. Charging extra because the debt is paid later is charging for time on a debt, which is riba, prohibited in Islam. This is the line between a charge card an Institution may issue and a conventional one (Lesson 2, clause 2/2/4). A term such as "unpaid amounts attract 1.5% a month" breaks this condition, whatever the rate.
 
 > [!link]
 > **SS 3** (Procrastinating Debtor) deals with what a creditor may do when a debtor who is able to pay delays payment.
@@ -125,14 +125,14 @@ options:
     correct: false
   - text: "The merchant pays a commission, and the holder pays interest only on cash"
     correct: false
-explanation: "Clause 3/1: debit cards may be issued as long as the cardholder does not exceed the available balance and no interest arises from the transaction."
+explanation: "Clause 3/1: debit cards are permitted when the holder stays within the balance and no interest comes out of the transaction."
 ```
 
 ```checkpoint
 type: true_false
 question: "A charge card may be issued even if its terms oblige the cardholder to pay interest on late payment, as long as the interest rate is low."
 answer: false
-explanation: "Clause 3/2/1 makes it a condition that the cardholder is not obliged to pay interest for delay. The rate does not matter."
+explanation: "Clause 3/2/1: the holder must never be bound to pay interest for paying late. The size of the rate makes no difference."
 ```
 
 <!-- card: content -->
@@ -146,7 +146,7 @@ Some Institutions require the cardholder to place a **sum of money as a guarante
 - it will **invest the money for the cardholder's benefit** on the basis of an **investment partnership** (muḍārabah, مضاربة), in which the cardholder provides the money, the Institution manages it, and profit is shared, and
 - the two of them will split any **profit** at a **percentage agreed in advance**.
 
-**Why?** Appendix B explains that the Institution may **not stop the cardholder from investing** the deposit. Keeping the money blocked with no return for the cardholder would amount to **a loan that brings a benefit** (qarḍ jarra nafʿan, قرض جرّ نفعًا) to the lender, which is not permitted. The proper alternative is to invest the deposit for the cardholder on a **profit-and-loss sharing** basis (SS 2, Appendix B, item 9).
+**Why?** Appendix B explains that the Institution may **not stop the cardholder from investing** the deposit. Keeping the money blocked with no return for the cardholder would amount to **a loan that brings a benefit** (qarḍ jarra nafʿan, قرض جرّ نفعًا), which is not permitted. The proper alternative is to invest the deposit for the cardholder on a **profit-and-loss sharing** basis (SS 2, Appendix B, item 9).
 
 ```diagram
 type: compare
@@ -335,7 +335,7 @@ When a Shari'ah reviewer checks a card product, the rulings in Section 3 give a 
 
 | Card | Question to ask | If the answer is wrong | Clause |
 | --- | --- | --- | --- |
-| Debit | Can the holder go beyond the balance? Does any interest arise? | Remove the overdraft interest | 3/1 |
+| Debit | Can the holder go beyond the balance? Does any interest arise? | Keep spending within the balance and remove any interest | 3/1 |
 | Charge | Is there any interest on late payment? | Remove the interest clause | 3/2/1 |
 | Charge | Is a blocked deposit required? Is it invested for the cardholder? | Invest it by Mudarabah with an agreed profit share | 3/2/2 |
 | Charge | Do the terms ban prohibited use and allow the card to be withdrawn? | Add the condition | 3/2/3 |
@@ -343,7 +343,7 @@ When a Shari'ah reviewer checks a card product, the rulings in Section 3 give a 
 
 > [!link] Related standards
 > - **SS 13** (Mudarabah): the rules of the profit-sharing investment used for card deposits.
-> - **SS 19** (Loan, Qard): why a loan may not bring the lender an extra benefit.
+> - **SS 19** (Loan, Qard): the standard on loans.
 
 <!-- card: content -->
 
@@ -374,7 +374,7 @@ When a Shari'ah reviewer checks a card product, the rulings in Section 3 give a 
 
 ```checkpoint
 type: scenario
-scenario: "Bank E's charge card has no interest on late payment. It requires no deposit. Its terms ban prohibited use and let Bank E withdraw the card if the ban is broken. Bank E also charges an RM 120 yearly fee."
+scenario: "Bank E's charge card has no interest on late payment. It requires no deposit. Its terms ban prohibited use and let Bank E withdraw the card if the ban is broken."
 question: "May Bank E issue this charge card under clause 3/2?"
 options:
   - text: "No, because a charge card may be issued only with a deposit"
@@ -383,9 +383,9 @@ options:
     correct: true
   - text: "No, because the right to withdraw the card is unfair to holders"
     correct: false
-  - text: "No, because any yearly fee on a credit-giving card is interest"
+  - text: "No, because the terms should set a low interest rate for late payment"
     correct: false
-explanation: "Clause 3/2/1 and 3/2/3 are met, and 3/2/2 does not apply because no deposit is required, so the card may be issued. Choosing 'only with a deposit' reads 3/2/2 as a requirement when it is a rule for if a deposit is taken. Choosing 'unfair' rejects a right the standard requires (3/2/3). Choosing 'yearly fee' confuses a fee for holding the card, which Lesson 4 shows is permitted (clause 4/3), with a charge for time on a debt."
+explanation: "Clause 3/2/1 and 3/2/3 are met, and 3/2/2 does not apply because no deposit is required, so the card may be issued. Choosing 'only with a deposit' reads 3/2/2 as a requirement when it is a rule for if a deposit is taken. Choosing 'unfair' rejects a right the standard requires (3/2/3). Choosing 'a low interest rate' assumes some interest for delay is allowed, which clause 3/2/1 rules out."
 ```
 
 <!-- card: summary -->

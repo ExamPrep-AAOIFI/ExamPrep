@@ -89,7 +89,7 @@ questions:
       - text: Nothing, as only cardholders may be charged by issuers
         correct: false
         why: Clause 4/2 expressly permits a charge to the merchant.
-    explanation: Clause 4/2 permits a commission to the party accepting the card, at a percentage of the purchase price.
+    explanation: Clause 4/2 permits the issuer to take a commission from the merchant, set as a percentage of the price of what is bought with the card.
 
   - id: SS02-L4-Q08
     type: mcq
@@ -131,7 +131,7 @@ questions:
       - text: The merchant's commission, passed on to the holder
         correct: false
         why: The merchant commission is borne by the merchant (clause 4/2).
-    explanation: "Appendix B, item 6: these fees are in exchange for the right given to the customer to carry the card and benefit from its services."
+    explanation: "Appendix B, item 6: these fees buy the customer the right to hold the card and use what it offers."
 
   - id: SS02-L4-Q10
     type: mcq
@@ -278,7 +278,7 @@ questions:
       - text: Discounts on hotel reservations
         correct: false
         why: Hotel discounts are permitted (clause 4/6/2).
-    explanation: "Clause 4/6/1: conventional life insurance, entrance to prohibited places and prohibited gifts are not permitted privileges."
+    explanation: "Clause 4/6/1: privileges the Shari'ah prohibits are not permitted; its examples are conventional life insurance, entry to prohibited places and prohibited gifts."
 
   - id: SS02-L4-Q17
     type: mcq
@@ -299,7 +299,7 @@ questions:
       - text: The rule against interest-bearing credit cards
         correct: false
         why: Clause 3/3 is about revolving credit, not withdrawal fees.
-    explanation: SS 2, clause 4/5/2 permits a flat fee proportionate to the service, but not a fee that varies with the amount withdrawn.
+    explanation: SS 2, clause 4/5/2 allows a flat fee that matches the service, and rules out a fee that grows with the amount taken out.
 
   - id: SS02-L4-Q18
     type: which_clause
@@ -362,7 +362,7 @@ questions:
       - text: Clause 3/2/1
         correct: false
         why: Clause 3/2/1 is about interest on late payment.
-    explanation: "SS 2, clause 4/6/1: privileges prohibited by the Shari'ah, such as entrance to prohibited places, may not be granted."
+    explanation: "SS 2, clause 4/6/1: privileges the Shari'ah prohibits, such as entry to prohibited places, may not be granted."
 
   - id: SS02-L4-Q21
     type: scenario
@@ -437,9 +437,9 @@ questions:
       - text: He repays RM 200 plus 1% for each month it is owed
         correct: false
         why: Any increase for time is interest, which clause 4/5/1 rules out.
-      - text: He repays RM 210, as agreed at the time of withdrawal
+      - text: He repays RM 200 plus 5% of the extra amount
         correct: false
-        why: A fixed extra agreed in advance is still interest on the loan.
+        why: An extra tied to the amount borrowed is interest on the loan, which clause 4/5/1 rules out.
       - text: He repays exactly RM 200, with no interest
         correct: true
         why: Clause 4/5/1 permits cash beyond the funds only with no interest; Appendix B, item 8, calls it a permissible loan.

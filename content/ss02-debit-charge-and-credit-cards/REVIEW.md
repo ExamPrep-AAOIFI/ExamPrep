@@ -10,19 +10,19 @@ key, term id and question id from the earlier version is kept. About 25 minutes 
 | # | Clause (page) | What we teach | Why check |
 | --- | --- | --- | --- |
 | 1 | 2/1/3 (p. 72) | The debit cardholder normally pays no charge; the exceptions are cash withdrawal, or buying another currency, "through another Institution" than the issuer. | The English can be read with "through another Institution" applying to both cases or to the currency case only. The lesson states both readings in a "Go deeper" note; no quiz question depends on the choice. |
-| 2 | 2/3/4 (p. 74) | The three charge card features that also apply to credit cards are 2/2/5, 2/2/6 and 2/2/7. | The text says items "2/2 (e), (f) and (g)", but 2/2 is numbered 2/2/1–2/2/7. We read (e)–(g) as the 5th–7th items. No quiz question depends on this mapping. |
+| 2 | 2/3/4 (p. 74) | The three charge card features that also apply to credit cards are 2/2/5, 2/2/6 and 2/2/7. | The text says items "2/2 (e), (f) and (g)", but 2/2 is numbered 2/2/1–2/2/7. We read (e)–(g) as the 5th–7th items, hedged in L2 and key points ("not certain", "on our reading"). After the first Shari'ah review no graded question depends on it: L2-Q06 now tests 2/3/1–2/3/2, and the whys of L2-Q12, Q14, Q16 and Q25 no longer cite 2/3/4. |
 | 3 | 2/2/6–2/2/7 (pp. 73–74) | Example: a cardholder's complaint about a hotel does not remove the issuer's duty to pay the hotel, or the cardholder's duty to repay the issuer. | Our application of "independent of the relationship". Used in L2 (Q18, Q20, Q24) and mock Q08. |
-| 4 | 3/1 and 4/5/1 (pp. 74, 76) | 3/1: debit cards are permissible if the cardholder does not exceed the balance and no interest arises. 4/5/1: cash beyond the available funds is permitted by the issuer's agreement, with no interest. | The two clauses sit side by side. We teach each as written and say in L1 that 4/5/1 covers withdrawals beyond the balance; we do not try to reconcile them further. |
+| 4 | 3/1 and 4/5/1 (pp. 74, 76) | 3/1: debit cards are permissible if the cardholder does not exceed the balance and no interest arises. 4/5/1: cash beyond the available funds is permitted by the issuer's agreement, with no interest. | The two clauses sit side by side. We teach each as written and do not try to reconcile them. Since an agreed overdraft can be argued either way, L3-Q16 uses a payment beyond the balance **with no agreement**, and the L3 debit [!invalid] box rests on the interest alone. |
 | 5 | 3/2/2 and App. B item 9 (pp. 74–75, 81–82) | A blocked deposit must be invested for the cardholder by Mudarabah; keeping it idle would be "like a loan that brings an extra benefit". | We do not say who lends to whom, because App. B does not. Please confirm the wording. |
 | 6 | 4/1/2 (p. 75) | Fees to card organisations are permitted if no interest is included, even indirectly, e.g. a service charge raised "to cater for the granted credit". | It is not clear who grants the credit. We kept the standard's own words and did not say. |
 | 7 | 4/4 (p. 76) | Gold, silver and currency may be bought with a **debit or charge** card if the issuer pays the merchant without delay. | The clause does not mention the credit card. We teach only what it says and never state a ruling for credit cards here. |
-| 8 | 4/5/2 (p. 76) | Flat cash withdrawal fee, in proportion to the service, not varying with the amount. Our "Why?": a fee tied to the amount is tied to the money, and where the cash is borrowed it would work like interest. | The "Why?" is our explanation; the standard gives no reason. |
+| 8 | 4/5/2, 4/6/1 (p. 76); App. B item 1 (p. 80) | Our reasons under rules the standard gives without one: the flat cash fee (4/5/2), prohibited privileges (4/6/1), the debit card's link to an account (2/1/1), and "no loan, so no interest" next to App. B item 1. | Each is now labelled "SS 2 gives no reason… Our explanation" or "Our note". L1-Q17 asks only for App. B item 1's own reason. |
 | 9 | 3/3 and App. B item 3 (pp. 75, 80) | Interest-bearing revolving credit is prohibited; a credit card free from riba is permissible. L3 Q25, the L3 spot-the-error checkpoint and the L4 recall card treat a riba-free revolving card as permissible. | Please confirm the framing ("the interest is the problem, not the revolving credit itself"). |
 | 10 | 3/2/2 (pp. 74–75), L3 worked example and hinge | 3/2/2 applies only **if** the Institution requires a deposit the holder cannot use; a charge card with no deposit is not in breach (L3 Q05, worked example, hinge). | We read the clause's "If…" as conditional. Please confirm. Examples of prohibited use (alcohol, gambling, a casino lounge in L4 Q20) are ours, not the standard's. |
 
 ## Left out because the text was unclear
 
-- **2/2/1 "a means of repayment"** (p. 73): the clause says the charge card provides credit "as well as providing a means of repayment". It is unclear whether "payment" is meant (as in 2/3/1). We left this phrase out; 2/2/2 already teaches that the card pays for goods and services.
+- **2/2/1, the card as a means of "repayment"** (p. 73): it is unclear whether "payment" is meant (as in 2/3/1). We left this phrase out; 2/2/2 already teaches that the card pays for goods and services.
 - **Hijri dates of the early meetings in Appendix A** (p. 78): see below. We give only the public hearing month (April 2000) and the adoption meeting.
 
 ## Where the standard itself is ambiguous or inconsistent
@@ -36,7 +36,7 @@ key, term id and question id from the earlier version is kept. About 25 minutes 
 - **Card keys**: new cards shift the position-based `card-N` keys of later unheaded checkpoint cards. A read-only check of the database (15 December 2026) found no bookmark, note or highlight on any SS 2 or SS 3 card.
 - **Word budget**: to fit L4's worked example, the valid/invalid example pairs on network fees, cardholder fees, gold and cash were cut to one line or one box each.
 - **Questions**: every bank rebalanced to the question rules (at most 2 `which_clause` per lesson, about 30/40/30 easy/medium/hard, the correct option rarely the longest). The mock bank now follows "Exam style": 4 true/false (one from the reviewer's view), 2 short cases, 3 combined-option questions (the combined option right in 2), no clause numbers.
-- **Overlap check**: no lesson or key-point sentence shares 8 or more words in a row with the PDF text.
+- **Overlap check**: after the first Shari'ah review, no lesson, checkpoint, key point, term or question shares 8 or more words in a row with the PDF text, except the name "International Islamic Fiqh Academy Resolution No. 53 (4/6)" in L4's In practice notes.
 - **Terms**: `riba` no longer lists "interest" in `search:` (writing rule 11: a common word with other meanings). SS02 added to SS 1's `qard-jarra-nafan` card, which L3 now uses inline. SS 1's `qard` card underlines "loan" in SS 2 lessons too; every such use is a plain loan, so the meaning fits.
 - **Expressions added**: high-on-its-list, atm, small-business-owner.
 
@@ -47,8 +47,8 @@ key, term id and question id from the earlier version is kept. About 25 minutes 
 
 ## Other notes
 
-- **Arabic title** (standard.yaml): بطاقة الحسم وبطاقة الائتمان. It is not in the English PDF; it comes from our knowledge of AAOIFI's Arabic edition. Please confirm.
 - **SS 61 (Payment Cards)**: the catalogue notes it may revise SS 2. This course teaches SS 2 as in the 2015 edition; L1 mentions that SS 61 is a later standard on payment cards.
 - **Terms**: Qarḍ, Muḍārabah and Qabḍ Ḥukmī already have cards in SS 1; SS02 was added to their `appears_in`. Since Part 2 (December 2026) the app also shows such shared cards in SS 2's Terms tab and underlines them in SS 2 lessons.
-- **2/2/4** (p. 73): the English says an interest charge "is imposed on the cardholder but none is imposed by the Institutions". We read the first half as conventional practice and teach: conventional issuers charge interest on late payment; Institutions do not (L2). Please confirm this reading.
+- **2/2/4** (p. 73): the clause notes that an interest charge is imposed on a late cardholder, and that the Institutions impose none; it does not say who imposes the first. After the first Shari'ah review the lessons, key points and questions state it in that neutral way, and L2-Q09 tests only the second half. Please confirm whether the first half means conventional issuers.
+- **3/1 and 4/5/1**: see point 4. **SS 61**: please confirm before going live whether it revises SS 2.
 - **Part 2 re-check (December 2026)**: all four lessons re-read against the PDF (coverage and accuracy); no rule or answer key changed.

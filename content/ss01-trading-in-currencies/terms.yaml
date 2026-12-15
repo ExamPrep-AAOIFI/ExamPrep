@@ -57,7 +57,7 @@ terms:
     example: You exchange RM for USD in your bank's app, and the USD appears in your account at once, ready to use.
     non_example: The bank's own terms hold the USD for 30 days, and it cannot be used until then.
     opposite: qabd-haqiqi
-    appears_in: [{standard: SS01, clause: "2/6/5"}, {standard: SS02, clause: "4/4"}, {standard: SS18, clause: "whole standard"}]
+    appears_in: [{standard: SS01, clause: "2/6/5"}, {standard: SS02, clause: "4/4, Appendix B, item 7"}, {standard: SS18, clause: "whole standard"}]
     related: [qabd, qabd-haqiqi, tasarruf]
 
   - id: tafarruq
@@ -453,7 +453,7 @@ terms:
     meaning: "An amount set aside in an account so that it cannot be used for anything else."
     example: "The bank blocks RM 10,000 in the account to pay a certified cheque."
     non_example: "Money in the account that the holder can still spend."
-    appears_in: [{standard: SS01, clause: "2/6/5"}, {standard: SS02, clause: "Appendix B"}]
+    appears_in: [{standard: SS01, clause: "2/6/5"}, {standard: SS02, clause: "3/2/2"}]
     related: [qabd-hukmi]
 
   - id: parallel-purchase-and-sale

@@ -144,7 +144,7 @@ questions:
     section: charge-late
     prompt: According to SS 2, Institutions do not impose an interest charge on a charge cardholder who pays after the period of free credit.
     answer: true
-    explanation: Clause 2/2/4 describes interest on late payment in conventional practice, and says none is imposed by the Institutions.
+    explanation: Clause 2/2/4 notes that an interest charge is imposed on late payment, and says none is imposed by the Institutions.
 
   - id: SS02-MOCK-Q08
     type: mcq
@@ -177,7 +177,7 @@ questions:
     paper: 9
     clause: "2/3/3"
     section: credit-free-period
-    prompt: "……… is the time after the statement during which purchases on a credit card may be paid for with no interest charged."
+    prompt: "……… is a period during which purchases on a credit card may be paid for with no interest charged."
     options:
       - text: The free credit period
         correct: true
@@ -261,7 +261,7 @@ questions:
       - text: charge a flat fee for each cash withdrawal
         correct: false
         why: A flat cash fee is permissible (clause 4/5/2).
-    explanation: "SS 2, clause 3/3: it is not permissible to issue credit cards that provide an interest-bearing revolving credit facility."
+    explanation: "SS 2, clause 3/3: an Institution may not issue a credit card whose revolving credit bears interest."
 
   - id: SS02-MOCK-Q13
     type: scenario
@@ -307,7 +307,7 @@ questions:
       - text: the merchant is not charged any commission at all
         correct: false
         why: A merchant commission is permitted (clause 4/2).
-    explanation: "SS 2, clause 3/1: debit cards may be issued as long as the cardholder does not exceed the balance and no interest arises."
+    explanation: "SS 2, clause 3/1: debit cards are permitted when the holder stays within the balance and no interest comes out of the transaction."
 
   - id: SS02-MOCK-Q15
     type: true_false
@@ -341,7 +341,7 @@ questions:
       - text: interest on any amount beyond the balance
         correct: false
         why: Cash beyond the balance is permitted only with no interest (clause 4/5/1).
-    explanation: "SS 2, clause 4/5/2: a flat service fee for cash withdrawal, proportionate to the service, but not a fee that varies with the amount withdrawn."
+    explanation: "SS 2, clause 4/5/2: for a cash withdrawal, a flat fee that matches the service is allowed; a fee that grows with the amount taken out is not."
 
   - id: SS02-MOCK-Q17
     type: scenario
@@ -398,7 +398,7 @@ questions:
     section: org-fees
     prompt: Under SS 2, the fees an Institution pays to an international card organisation may include interest, as long as the interest is built indirectly into the service charge.
     answer: false
-    explanation: Clause 4/1/2 permits the fees only if they include no interest, even in an indirect way, such as a service charge increased to cater for granted credit.
+    explanation: Clause 4/1/2 permits the fees only if they include no interest, not even indirectly, for example by raising a service charge to cover credit given.
 
   - id: SS02-MOCK-Q20
     type: mcq

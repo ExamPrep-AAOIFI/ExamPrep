@@ -18,7 +18,7 @@ questions:
     difficulty: easy
     clause: "3/1"
     section: debit-ruling
-    prompt: An Institution may issue debit cards, as long as the cardholder does not exceed the available balance and no interest arises from the transaction.
+    prompt: An Institution may issue debit cards, provided the holder stays within the available balance and no interest comes out of the transaction.
     answer: true
     explanation: These are the two conditions in SS 2, clause 3/1.
 
@@ -47,7 +47,7 @@ questions:
     section: credit-ruling
     prompt: According to Appendix B of SS 2, the prohibition of riba covers the party that pays it as well as the party that receives it.
     answer: true
-    explanation: Appendix B, item 3, says riba is prohibited in terms of either taking or giving.
+    explanation: Appendix B, item 3, says riba is prohibited both to the one who takes it and to the one who pays it.
 
   - id: SS02-L3-Q05
     type: true_false
@@ -107,7 +107,7 @@ questions:
       - text: The right to charge interest if the ban is broken
         correct: false
         why: Interest is never the remedy; the remedy in clause 3/2/3 is withdrawing the card.
-    explanation: "Clause 3/2/3: the card may not be used for purposes prohibited by the Shari'ah, and the Institution has the right to withdraw it if this is violated."
+    explanation: "Clause 3/2/3: the holder may not use the card for anything the Shari'ah prohibits, and the Institution keeps the right to take the card back if this happens."
 
   - id: SS02-L3-Q09
     type: mcq
@@ -149,7 +149,7 @@ questions:
       - text: Because only the central bank may hold card deposits
         correct: false
         why: SS 2 says nothing about who may hold deposits.
-    explanation: "Appendix B, item 9: blocking the deposit would be tantamount to a loan that draws an extra benefit, so it is invested for the cardholder on a profit-and-loss sharing basis."
+    explanation: "Appendix B, item 9: blocking the deposit would amount to a loan that brings an extra benefit, so the deposit is invested for the cardholder on a profit-and-loss sharing basis."
 
   - id: SS02-L3-Q11
     type: mcq
@@ -261,7 +261,7 @@ questions:
     difficulty: hard
     clause: "3/1"
     section: debit-ruling
-    prompt: A bank's debit card lets holders go RM 300 below zero and adds interest on the overdrawn amount until it is repaid. Which part of clause 3/1 does this break?
+    prompt: A bank's debit card lets a payment go through when the account does not hold enough, with no agreement from the holder, and adds interest on the shortfall until it is repaid. Which part of clause 3/1 does this break?
     options:
       - text: Only the condition that no interest arises
         correct: false
@@ -272,10 +272,10 @@ questions:
       - text: "Both conditions: the balance and the interest"
         correct: true
         why: Clause 3/1 needs both; this card breaks each.
-      - text: Neither, since the holder agreed to the overdraft
+      - text: Neither, since the bank chose to cover the payment
         correct: false
-        why: Consent does not satisfy clause 3/1.
-    explanation: Clause 3/1 permits debit cards only if the holder does not exceed the balance and no interest arises; this card fails both.
+        why: The bank's choice to cover it does not keep the card within clause 3/1.
+    explanation: Clause 3/1 permits debit cards only if the holder does not exceed the balance and no interest arises. Here the payment goes beyond the balance without any agreement, and interest is added, so the card fails both.
 
   - id: SS02-L3-Q17
     type: mcq
@@ -338,7 +338,7 @@ questions:
       - text: Clause 3/2/2
         correct: false
         why: Clause 3/2/2 is about the security deposit.
-    explanation: "SS 2, clause 3/2/3: the Institution must stipulate the ban and keep the right to withdraw the card."
+    explanation: "SS 2, clause 3/2/3: the Institution must set the ban as a term and keep the right to take the card back."
 
   - id: SS02-L3-Q20
     type: scenario
@@ -450,7 +450,7 @@ questions:
     difficulty: hard
     clause: "3/3; Appendix B, item 3"
     section: credit-ruling
-    prompt: An Islamic bank's credit card charges merchants a commission and holders a yearly fee, and adds nothing at all for time when a holder pays only part of the balance. A colleague says that because it is called a "credit card", the bank may not issue it. Who is right?
+    prompt: An Islamic bank's credit card lets holders pay only part of the balance and carry the rest, and adds nothing at all for time on what is carried. A colleague says that because it is called a "credit card", the bank may not issue it. Who is right?
     options:
       - text: The colleague, since SS 2 bans all credit cards
         correct: false
@@ -458,9 +458,9 @@ questions:
       - text: The bank, since nothing is charged for time on the debt
         correct: true
         why: Clause 3/3 targets interest-bearing revolving credit; without interest the card is permissible.
-      - text: The colleague, since the yearly fee is a form of interest
+      - text: The colleague, since carrying a balance is itself riba
         correct: false
-        why: A fee for holding the card is not a charge for time on a debt (clause 4/3).
+        why: Carrying a balance is credit; riba would be an extra charged for the time (clause 3/3).
       - text: Neither, since only charge cards may be issued
         correct: false
         why: Debit cards and riba-free credit cards may be issued too.

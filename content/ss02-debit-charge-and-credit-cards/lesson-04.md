@@ -3,7 +3,7 @@ id: SS02-L4
 standard: SS02
 order: 4
 title: General provisions on fees, cash, gold and privileges
-covers: ["4", "4/1", "4/1/1", "4/1/2", "4/2", "4/3", "4/4", "4/5", "4/5/1", "4/5/2", "4/6", "4/6/1", "4/6/2", "Appendix B"]
+covers: ["4", "4/1", "4/1/1", "4/1/2", "4/2", "4/3", "4/4", "4/5", "4/5/1", "4/5/2", "4/6", "4/6/1", "4/6/2", "Appendix B, item 4", "Appendix B, item 5", "Appendix B, item 6", "Appendix B, item 7", "Appendix B, item 8"]
 status: published
 estimated_minutes: 22
 goals:
@@ -48,7 +48,7 @@ explanation: "Lesson 2: clause 2/2/5 says the issuer takes no percentage commiss
 
 ```checkpoint
 type: short_answer
-question: "In one sentence: what is the difference between the ruling on a credit card with interest-bearing revolving credit and one free from riba?"
+question: "In one sentence: what is the difference between the ruling on a credit card with interest-bearing revolving credit and one with no interest at all?"
 model_answer: "The first may not be issued (clause 3/3); the second is permissible, as Appendix B, item 3, says, because the problem is the interest, not the credit."
 explanation: "Lesson 3, clause 3/3 and Appendix B, item 3. This lesson turns to fees and extras that apply across the cards."
 ```
@@ -90,7 +90,7 @@ An Institution **may pay** these organisations **membership fees, service charge
 
 The standard gives an example of indirect interest: **raising the service charge to cover the credit granted**.
 
-**Why?** Appendix B explains that these fees pay for **real services** given by the organisations, such as **granting a licence** and **carrying out the set-off** (netting) of transactions between members. A fee for a service is permitted. But if a fee is raised to pay for **credit**, the extra is really interest under another name (SS 2, Appendix B, item 4).
+**Why?** Appendix B explains that these fees pay for **real services** given by the organisations, such as **granting a licence** and **carrying out the set-off** (netting) of transactions between members. A fee for a service is permitted; the limit on indirect interest above is clause 4/1/2's own.
 
 > [!invalid]
 > A network's contract adds an amount to its service charge **to cover credit granted**. The increase is interest in disguise.
@@ -104,7 +104,7 @@ The standard gives an example of indirect interest: **raising the service charge
 type: true_false
 question: "An Institution may pay an international card organisation a service charge that has been increased to cover credit granted to it, because the charge is not called interest."
 answer: false
-explanation: "Clause 4/1/2: fees may be paid only if they include no interest, even indirectly. Increasing the service charge to cater for granted credit is the standard's own example of indirect interest."
+explanation: "Clause 4/1/2: fees may be paid only if they include no interest, even indirectly. Raising the service charge to cover credit given is the standard's own example of indirect interest."
 ```
 
 ```checkpoint
@@ -149,7 +149,7 @@ The issuing Institution **may charge the cardholder**:
 - **renewal fees**, and
 - **replacement fees**.
 
-**Why?** Appendix B explains that these fees buy the customer **the right to hold the card and use what it offers** (SS 2, Appendix B, item 6). They are a price for a service, not a charge for time on a debt. A so-called "membership fee" that grows with the amount owed and the time taken to pay would be interest under another name (clause 3/2/1).
+**Why?** Appendix B explains that these fees buy the customer **the right to hold the card and use what it offers** (SS 2, Appendix B, item 6). They are a price for a service, not a charge for time on a debt. Our note: a so-called "membership fee" that grows with the amount owed and the time taken to pay would no longer be a price for the card; it would be a charge for time on a debt.
 
 <!-- card: checkpoint -->
 
@@ -174,10 +174,10 @@ explanation: "SS 2, Appendix B, items 4, 5 and 6."
 
 A cardholder may use a **debit card** or a **charge card** to **buy gold, silver or currency**, as long as the issuer **is able to pay the merchant at once, with no delay**.
 
-**Why the condition?** Buying gold, silver or currency with money is an exchange that must be **hand to hand**, with both sides received in the same sitting (the rule SS 1 applies to currencies). Appendix B explains that paying with a debit card counts as **constructive possession** (qabḍ ḥukmī, قبض حكمي), possession without physical handover: when the buyer receives the gold, silver or currency, uses the card and signs the payment slip in the merchant's favour, the price is treated as received. This follows a resolution of the **International Islamic Fiqh Academy** that an accounting entry counts as constructive possession (SS 2, Appendix B, item 7). If the issuer could **not** pay the merchant without delay, the price would be deferred, and the exchange would fail.
+**Why is the card payment accepted?** Appendix B explains that paying with a debit card counts as **constructive possession** (qabḍ ḥukmī, قبض حكمي), possession without physical handover: when the buyer receives the gold, silver or currency, uses the card and signs the payment slip in the merchant's favour, the price is treated as received. This follows a resolution of the **International Islamic Fiqh Academy** that an accounting entry counts as constructive possession (SS 2, Appendix B, item 7). The full rules for exchanging currencies are not in SS 2: **SS 1** deals with them.
 
 > [!invalid]
-> A jeweller sells gold by card under an arrangement where the issuer pays the jeweller only **next month**. The price of the gold is deferred.
+> A jeweller sells gold by card under an arrangement where the issuer pays the jeweller only **next month**. The issuer cannot pay the jeweller without delay, so the condition of clause 4/4 is not met.
 
 > [!link]
 > **SS 1** (Trading in Currencies), Lesson 3, explains constructive possession, including card payment slips.
@@ -209,7 +209,7 @@ For a cash withdrawal, the issuer may take a fee that passes three tests. It mus
 - **in proportion to the service** given, and
 - **the same whatever amount is withdrawn**.
 
-**Why?** A flat fee, in proportion to the service, pays for the service of providing cash. A fee that grows with the amount withdrawn is tied to the money rather than the service; where the cash is borrowed, it would work like interest on the loan.
+**Why?** SS 2 gives no reason for this rule. Our explanation: a flat fee, in proportion to the service, pays for the service of providing cash. A fee that grows with the amount withdrawn is tied to the money rather than the service; where the cash is borrowed, it would work like interest on the loan.
 
 ```diagram
 type: compare
@@ -248,7 +248,7 @@ options:
     correct: false
   - text: "Neither bank"
     correct: false
-explanation: "Clause 4/5/2 permits a flat service fee in proportion to the service, but not a fee that varies with the amount withdrawn."
+explanation: "Clause 4/5/2 allows a flat fee that matches the service, and rules out a fee that grows or shrinks with the amount taken out."
 ```
 
 ```checkpoint
@@ -270,7 +270,7 @@ explanation: "Clause 4/5/1. Appendix B, item 8 calls this a permissible loan. A 
 
 *SS 2, clauses 4/5/1 and 4/5/2*
 
-**The arrangement.** Siti holds a charge card from Bank A. Her linked account has **RM 500**, and Bank A has agreed in her card terms that she may withdraw up to **RM 1,000** in cash. She withdraws **RM 800** at an ATM. Bank A charges a flat **RM 8** for any withdrawal, large or small. The terms add: "Any amount withdrawn beyond your funds is repaid within 30 days, plus **1% a month** on what is still owed."
+**The arrangement.** Siti holds a debit card from Bank A. Her account has **RM 500**, and Bank A has agreed in her card terms that she may withdraw up to **RM 1,000** in cash. She withdraws **RM 800** at an ATM. Bank A charges a flat **RM 8** for any withdrawal, large or small. The terms add: "Any amount withdrawn beyond your funds is repaid within 30 days, plus **1% a month** on what is still owed."
 
 **The check, one rule at a time:**
 
@@ -326,7 +326,7 @@ An Institution **may not** give cardholders **privileges** (extra benefits, such
 - **entry to prohibited places**, and
 - **prohibited gifts**.
 
-**Why?** The privilege is part of what the Institution offers with the card. If the Institution itself provides something the Shari'ah prohibits, it takes part in that prohibition.
+**Why?** SS 2 gives no reason for this rule. Our explanation: the privilege is part of what the Institution offers with the card. If the Institution itself provides something the Shari'ah prohibits, it takes part in that prohibition.
 
 > [!invalid]
 > A premium card that includes free **conventional life insurance** for the cardholder.
@@ -365,7 +365,7 @@ explanation: "SS 2, clauses 4/6/1 and 4/6/2."
 | International network membership | No Shari'ah violation is accepted | 4/1/1 |
 | Network fees | No interest is included, even indirectly | 4/1/2 |
 | Merchant commission | It is a percentage of the purchase price | 4/2 |
-| Annual, renewal and replacement fees | Charged for holding the card and its services | 4/3 |
+| Membership, renewal and replacement fees | Charged for holding the card and its services | 4/3 |
 | Buying gold, silver or currency | Debit or charge card, and the issuer pays the merchant without delay | 4/4 |
 | Cash withdrawal | Within the balance, or beyond it by agreement, with no interest | 4/5/1 |
 | Cash withdrawal fee | Flat; does not vary with the amount | 4/5/2 |
@@ -373,7 +373,7 @@ explanation: "SS 2, clauses 4/6/1 and 4/6/2."
 
 > [!link] Related standards
 > - **SS 1** (Trading in Currencies): exchanging currencies and constructive possession.
-> - **SS 19** (Loan, Qard): loans and the ban on extra benefit for the lender.
+> - **SS 19** (Loan, Qard): the standard on loans.
 
 <!-- card: content -->
 

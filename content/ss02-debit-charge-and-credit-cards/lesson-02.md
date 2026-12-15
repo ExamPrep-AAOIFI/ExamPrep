@@ -17,7 +17,7 @@ goals:
 <!-- card: overview -->
 
 > [!exam] Exam focus
-> Expect questions on: the charge card's **credit for a set period** and the duty to **pay in full** after the statement (no **revolving** credit); **interest on late payment**, which conventional issuers charge but **Institutions do not**; who pays the **percentage commission**; the issuer's **direct and independent** duty to pay the merchant and right to be repaid by the cardholder; and the credit card's **revolving credit**, **free credit period** and the rule that **cash withdrawals get no free period**.
+> Expect questions on: the charge card's **credit for a set period** and the duty to **pay in full** after the statement (no **revolving** credit); **interest on late payment**, which the standard notes is charged but **Institutions do not impose**; who pays the **percentage commission**; the issuer's **direct and independent** duty to pay the merchant and right to be repaid by the cardholder; and the credit card's **revolving credit**, **free credit period** and the rule that **cash withdrawals get no free period**.
 
 > [!link] Where this lesson fits
 > Lesson 1 covered the debit card, which gives no credit. This lesson describes the two cards that **do** give credit. Lesson 3 then gives the Shari'ah ruling on each card.
@@ -114,14 +114,16 @@ caption: "A charge card gives credit for a set period only; it does not revolve 
 
 What if the cardholder pays **after** the **free credit period** ends: the time between the statement and the payment date, during which the cardholder owes the amount but is charged nothing extra?
 
-- With conventional charge cards, the cardholder is charged **interest** on the late amount.
-- **Institutions** (Islamic financial institutions) impose **no** such interest.
+- The clause notes that an **interest** charge is imposed on a cardholder who pays late.
+- It adds that **Institutions** (Islamic financial institutions) impose **no** such interest.
+
+Clause 2/2/4 does not say who charges the interest; read it as a description of how charge cards often work, set against what Institutions do.
 
 > [!valid]
 > Hafiz pays his RM 2,400 statement **five days late**. His Islamic bank charges **no interest** on the late payment.
 
 > [!invalid]
-> A charge card contract that adds **2% a month** on any amount paid after the due date. This is the conventional practice that clause 2/2/4 says Institutions do not follow.
+> A charge card contract that adds **2% a month** on any amount paid after the due date. This is the interest charge that clause 2/2/4 says Institutions do not impose.
 
 > [!link]
 > Lesson 3 turns this into a **condition** for issuing charge cards: the cardholder must not be obliged to pay interest on late payment (clause 3/2/1).
@@ -146,7 +148,7 @@ explanation: "Clauses 2/2/1 to 2/2/3: a charge card gives credit up to a ceiling
 type: true_false
 question: "Under SS 2, Institutions charge interest when a charge cardholder pays after the free credit period."
 answer: false
-explanation: "Clause 2/2/4: conventional issuers charge interest for late payment, but none is imposed by the Institutions."
+explanation: "Clause 2/2/4 notes that interest is charged on late payment, and says that the Institutions impose none."
 ```
 
 <!-- card: content -->
@@ -197,7 +199,7 @@ columns:
 caption: "Each relationship stands on its own (SS 2, clauses 2/2/6 and 2/2/7)."
 ```
 
-**Why keep them separate?** Merchants accept the card because they know the **issuer** will pay them. The issuer pays because it knows it can claim the money back **directly** from the cardholder. If either duty depended on the other relationship, the card could not work as a reliable means of payment.
+**Why might they be kept separate?** SS 2 itself gives no reason; here is one way to see it. Merchants accept the card because they know the **issuer** will pay them. The issuer pays because it knows it can claim the money back **directly** from the cardholder. If either duty depended on the other relationship, the card could not work as a reliable means of payment.
 
 > [!example]
 > Ali pays **RM 900** for a hotel stay in Melaka with his charge card. The issuer must pay the hotel, and Ali must repay the issuer. If Ali later complains that the room was poor, that complaint is between **Ali and the hotel**. It does not remove the issuer's duty to pay the hotel, or Ali's duty to repay the issuer.
@@ -223,8 +225,8 @@ explanation: "Clause 2/2 describes the charge card in seven features; these are 
 
 ```checkpoint
 type: short_answer
-question: "In your own words: why does SS 2 make the issuer's duty to pay the merchant independent of the merchant's dealings with the cardholder?"
-model_answer: "So that the merchant can rely on being paid by the issuer. Any dispute about the goods is between the cardholder and the merchant; it does not change the issuer's direct duty to pay (clause 2/2/6). In the same way, the cardholder's duty to repay the issuer does not depend on those dealings (clause 2/2/7)."
+question: "In your own words: why might it help that the issuer's duty to pay the merchant does not depend on the merchant's dealings with the cardholder?"
+model_answer: "SS 2 gives no reason, but one is easy to see: the merchant can rely on being paid by the issuer. Any dispute about the goods is between the cardholder and the merchant; it does not change the issuer's direct duty to pay (clause 2/2/6). In the same way, the cardholder's duty to repay the issuer does not depend on those dealings (clause 2/2/7)."
 explanation: "Clauses 2/2/6 and 2/2/7 describe two direct relationships, each independent of the dealings between cardholder and merchant."
 ```
 
@@ -281,7 +283,7 @@ caption: "Clause 2/3/3 describes the credit card as found in the market. Lesson 
 
 *SS 2, clause 2/3/4*
 
-Clause 2/3/4 says that **three features of the charge card also apply to the credit card**. The standard refers to them as items **(e), (f) and (g)** of clause 2/2. Counted in order, these are the fifth, sixth and seventh features of the charge card:
+Clause 2/3/4 says that **three features of the charge card also apply to the credit card**, which it calls items **(e), (f) and (g)** of clause 2/2. Clause 2/2 is numbered, not lettered, so the reference is not certain. Read in order, (e) to (g) would be the fifth, sixth and seventh features:
 
 | Charge card feature | Clause |
 | --- | --- |
@@ -290,7 +292,7 @@ Clause 2/3/4 says that **three features of the charge card also apply to the cre
 | The issuer has a **direct** right to be **repaid by the cardholder**, independent of the cardholder's dealings with the merchant | 2/2/7 |
 
 > [!deeper] Why letters instead of numbers?
-> Clause 2/2 is numbered 2/2/1 to 2/2/7, but clause 2/3/4 refers to items "(e), (f) and (g)". Letters (a) to (g) match the seven items in order, so (e), (f) and (g) are the fifth, sixth and seventh. This course reads the reference that way.
+> Clause 2/2 is numbered 2/2/1 to 2/2/7, but clause 2/3/4 refers to items "(e), (f) and (g)". Letters (a) to (g) would match the seven items in order. This course reads the reference that way, but treats it as a reading, not as certain, and no graded question depends on it.
 
 <!-- card: checkpoint -->
 
@@ -318,7 +320,7 @@ options:
     correct: false
   - text: "revolving"
     correct: true
-explanation: "Clause 2/3/1: the credit card provides a revolving credit facility within the credit limit and credit period set by the issuer."
+explanation: "Clause 2/3/1: the credit card gives credit that rolls over, up to a limit and for a period the issuer sets."
 ```
 
 <!-- card: content -->
@@ -332,7 +334,7 @@ explanation: "Clause 2/3/1: the credit card provides a revolving credit facility
 | Whose money is spent? | The cardholder's own balance | The issuer's, repaid later | The issuer's, repaid later |
 | Credit given? | No | Yes, up to a ceiling for a set period | Yes, revolving, within a limit |
 | Must the full amount be paid after the statement? | Not applicable (debited at once) | Yes, by the end of the credit period | No, part may be carried forward |
-| Interest on late or deferred payment | Not applicable | Conventional issuers: yes. Institutions: no | Conventional practice: yes, for the period of credit |
+| Interest on late or deferred payment | Not applicable | Noted as charged; Institutions impose none (2/2/4) | Described as charged for the period of credit (2/3/3) |
 | Cash withdrawal | From own balance | Yes | Yes, with no free credit period |
 | Clauses | 2/1 | 2/2 | 2/3 |
 
@@ -361,10 +363,10 @@ explanation: "Clause 2/3/1: the credit card provides a revolving credit facility
 | --- | --- | --- |
 | Credit | Up to a ceiling, for a set period (2/2/1) | Revolving, within a limit and period (2/3/1) |
 | Uses | Purchases and cash (2/2/2) | Purchases and cash, within the limit (2/3/2) |
-| Repayment | In full by the end of the credit period (2/2/3) | Part may be deferred; interest in conventional practice (2/3/3) |
+| Repayment | In full by the end of the credit period (2/2/3) | Part may be deferred; described as carrying interest (2/3/3) |
 | Cash withdrawal | Allowed (2/2/2) | No free credit period (2/3/3) |
-| Percentage commission | From the merchant, not the cardholder (2/2/5) | The same (2/3/4) |
-| Issuer's duty to pay the merchant; issuer's right against the cardholder | Direct and independent (2/2/6, 2/2/7) | The same (2/3/4) |
+| Percentage commission | From the merchant, not the cardholder (2/2/5) | The same, on our reading of 2/3/4 |
+| Issuer's duty to pay the merchant; issuer's right against the cardholder | Direct and independent (2/2/6, 2/2/7) | The same, on our reading of 2/3/4 |
 
 > [!basis]
 > Section 2 **describes** the cards; it does not rule on them. The Shari'ah basis for each card's ruling is in Appendix B, items 2 and 3, covered in Lesson 3. The key point to carry forward: Appendix B permits the charge card because it **does not give credit in exchange for interest**, and prohibits the credit card **when** its revolving credit involves **interest** (SS 2, Appendix B, items 2 and 3).
@@ -373,10 +375,10 @@ explanation: "Clause 2/3/1: the credit card provides a revolving credit facility
 
 ```checkpoint
 type: scenario
-scenario: "A bank's card has a limit of RM 6,000. Each month the holder must pay the whole statement amount within 25 days and cannot carry any part forward. The bank takes 1.5% of each purchase from the shop, and must pay shops even when a customer disputes a purchase."
+scenario: "A bank's card has a limit of RM 6,000. Each month the holder must pay the whole statement amount within 25 days and cannot carry any part forward. The card can also be used to take cash."
 question: "Which card is this, as SS 2 describes the cards?"
 options:
-  - text: "A credit card, because the bank takes a commission from shops and must pay them"
+  - text: "A credit card, because it can be used for cash as well as purchases"
     correct: false
   - text: "A debit card, because the holder cannot carry any balance forward"
     correct: false
@@ -384,7 +386,7 @@ options:
     correct: false
   - text: "A charge card: credit for a set period, paid in full, with no revolving"
     correct: true
-explanation: "Credit up to a ceiling for a set period, paid in full after the statement, with no revolving credit, is a charge card (clauses 2/2/1 and 2/2/3). The commission and the duty to pay shops are shared by both credit-giving cards (2/2/5 to 2/2/7, applied to the credit card by 2/3/4), so they cannot decide it. A limit alone does not make a credit card; revolving credit does (2/3/1). A debit card gives no credit at all (2/1/2)."
+explanation: "Credit up to a ceiling for a set period, paid in full after the statement, with no revolving credit, is a charge card (clauses 2/2/1 and 2/2/3). Cash use cannot decide it, because both credit-giving cards allow cash (2/2/2 and 2/3/2). A limit alone does not make a credit card; revolving credit does (2/3/1). A debit card gives no credit at all (2/1/2)."
 ```
 
 <!-- card: summary -->
@@ -401,7 +403,7 @@ explanation: "Credit up to a ceiling for a set period, paid in full after the st
 > [!case] The answer
 > - **Hafiz's charge card** gives credit up to RM 10,000 for a set period (**clause 2/2/1**). It does not revolve: he must pay the full amount due by the end of the credit period after his statement (**clause 2/2/3**).
 > - If Hafiz pays late, **his Islamic bank does not charge interest** (**clause 2/2/4**).
-> - **Mei Ling's conventional credit card** gives revolving credit: she paid part and carried the rest forward (**clauses 2/3/1 and 2/3/3**). The interest she paid is the conventional practice that SS 2 describes. Her cash withdrawal had **no free credit period** at all (**clause 2/3/3**). Lesson 3 explains why an Institution may not issue a card like hers.
+> - **Mei Ling's conventional credit card** gives revolving credit: she paid part and carried the rest forward (**clauses 2/3/1 and 2/3/3**). The interest she paid is the market practice that clause 2/3/3 describes. Her cash withdrawal had **no free credit period** at all (**clause 2/3/3**). Lesson 3 explains why an Institution may not issue a card like hers.
 
 > [!mistake]
 > "A charge card and a credit card are the same." The charge card must be paid in full after each statement; the credit card revolves (clauses 2/2/3 and 2/3/1).
@@ -412,9 +414,9 @@ explanation: "Credit up to a ceiling for a set period, paid in full after the st
 **Summary**
 
 1. **Charge card: credit for a set period.** Credit up to a ceiling for a set period (2/2/1), for purchases and cash (2/2/2). It does not revolve: the amount due is paid by the end of the credit period after the statement (2/2/3).
-2. **Late payment.** Conventional issuers charge interest on late payment; Institutions impose none (2/2/4).
+2. **Late payment.** The standard notes that interest is charged on late payment, and that Institutions impose none (2/2/4).
 3. **Commission from the merchant.** The issuer takes a percentage commission from the merchant, not from the cardholder (2/2/5).
 4. **Two direct relationships.** The issuer's duty to pay the merchant (2/2/6) and its right to be repaid by the cardholder (2/2/7) are direct, and each is independent of the dealings between cardholder and merchant.
 5. **Credit card: revolving credit.** It gives revolving credit within a limit and period, and is a means of payment (2/3/1), for purchases and cash within the limit (2/3/2).
-6. **Free period, interest and cash.** Purchases have a free credit period; in conventional practice, deferred amounts carry interest; cash withdrawals have no free period (2/3/3). This only describes the market: Lesson 3 gives the ruling.
-7. **Shared features.** Clause 2/3/4 applies three charge card features (2/2/5 to 2/2/7) to the credit card.
+6. **Free period, interest and cash.** Purchases have a free credit period; deferred amounts are described as carrying interest; cash withdrawals have no free period (2/3/3). This only describes the market: Lesson 3 gives the ruling.
+7. **Shared features.** Clause 2/3/4 applies three charge card features to the credit card, read here as 2/2/5 to 2/2/7.

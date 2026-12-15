@@ -23,7 +23,7 @@ status: published
 
 - Credit up to a ceiling for a set period (2/2/1); for purchases and cash (2/2/2).
 - No revolving credit: pay by the end of the credit period after the statement (2/2/3).
-- Interest on late payment in conventional practice; none imposed by Institutions (2/2/4).
+- Interest on late payment is noted as charged; none is imposed by Institutions (2/2/4).
 - No percentage commission from the cardholder; a percentage commission from the merchant (2/2/5).
 - The issuer's duty to pay the merchant is direct and independent (2/2/6); its right to be repaid by the cardholder is direct, absolute and independent (2/2/7).
 
@@ -31,8 +31,8 @@ status: published
 
 - Revolving credit within the issuer's limit and period; also a means of payment (2/3/1).
 - Purchases and cash within the approved limit (2/3/2).
-- Purchases: a free credit period; deferred amounts carry interest in conventional practice. Cash: no free credit period (2/3/3).
-- Three charge card features also apply: items (e), (f) and (g) of 2/2, read as 2/2/5 to 2/2/7 (2/3/4).
+- Purchases: a free credit period; deferred amounts are described as carrying interest. Cash: no free credit period (2/3/3).
+- Three charge card features also apply, called items (e), (f) and (g) of 2/2; this course reads them, not as certain, as 2/2/5 to 2/2/7 (2/3/4).
 
 ## Rulings on the cards (clauses 3/1 to 3/3)
 

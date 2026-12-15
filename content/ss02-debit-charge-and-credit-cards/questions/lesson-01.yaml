@@ -20,7 +20,7 @@ questions:
     difficulty: easy
     clause: "Section 1 (Scope)"
     section: scope
-    prompt: The cards covered by SS 2 are issued by Institutions to their customers, and come in three types, the debit card, the charge card and the credit card.
+    prompt: The cards SS 2 covers are ones that Institutions issue to their customers, in three types, the debit card, the charge card and the credit card.
     answer: true
     explanation: Section 1 names exactly these three cards, issued by Institutions to their customers for cash, credit or payment.
 
@@ -67,7 +67,7 @@ questions:
     section: scope
     prompt: According to SS 2, some features are shared by more than one type of card, while others belong to one type only.
     answer: true
-    explanation: The opening of Section 2 says exactly this, which is why the credit card later borrows three charge card features (clause 2/3/4).
+    explanation: The opening of Section 2 says exactly this.
 
   - id: SS02-L1-Q07
     type: mcq
@@ -130,7 +130,7 @@ questions:
       - text: Only to merchants who accept card payments from the public
         correct: false
         why: This confuses the cardholder with the merchant, the party accepting the card.
-    explanation: Clause 2/1/1 says the Institution issues the debit card to a customer with available funds in the account.
+    explanation: Clause 2/1/1 says the debit card goes to a customer who already has money available in the linked account.
 
   - id: SS02-L1-Q10
     type: mcq
@@ -214,28 +214,28 @@ questions:
       - text: A share of the florist's yearly profit, agreed in advance
         correct: false
         why: The commission is tied to card payments, not to the merchant's profit (clause 2/1/5).
-    explanation: Clause 2/1/5 says some Institutions charge the party accepting the card a commission calculated as a percentage of the payments, here 1% of RM 8,000.
+    explanation: Clause 2/1/5 says some issuers take a commission from the merchant, worked out as a share of its card payments; here 1% of RM 8,000.
 
   - id: SS02-L1-Q14
     type: mcq
     difficulty: medium
     clause: "Section 1 (Scope)"
     section: scope
-    prompt: Which card lets the holder pay part of the amount due and carry the rest forward?
+    prompt: Which three cards does Section 1 say SS 2 covers?
     options:
-      - text: The debit card
+      - text: Debit, credit and store cards
         correct: false
-        why: The debit card gives no credit at all (clause 2/1/2), so nothing is carried forward.
-      - text: The charge card
+        why: SS 2 does not name store cards; the charge card is the missing one.
+      - text: Charge, credit and prepaid cards
         correct: false
-        why: The charge card must be paid in full by the end of the credit period (clause 2/2/3).
-      - text: The credit card
+        why: SS 2 does not name prepaid cards; the debit card is the missing one.
+      - text: Debit, charge and prepaid cards
+        correct: false
+        why: SS 2 does not name prepaid cards; the credit card is the missing one.
+      - text: Debit, charge and credit cards
         correct: true
-        why: Revolving credit, paying part and carrying the rest, is the credit card's feature (clause 2/3/1).
-      - text: All three cards
-        correct: false
-        why: Only one of the three cards revolves; the scope table sets them apart.
-    explanation: The credit card gives revolving credit; the charge card must be paid in full, and the debit card gives no credit.
+        why: Section 1 names exactly these three, as the standard's title does.
+    explanation: Section 1 says SS 2 covers the debit card, the charge card and the credit card that Institutions issue to their customers.
 
   - id: SS02-L1-Q15
     type: mcq
@@ -284,21 +284,21 @@ questions:
     difficulty: hard
     clause: "2/1/2; Appendix B, item 1"
     section: basis
-    prompt: Why does a debit card used as SS 2 describes it raise no Shari'ah objection?
+    prompt: What reason does Appendix B give for permitting the issue of debit cards?
     options:
-      - text: Because the issuer may charge a fee for issuing the card to the holder
+      - text: Because the issuer is free to ask the holder for an issuing fee
         correct: false
         why: The fee is a separate feature (clause 2/1/4); it is not the reason the card is permitted.
-      - text: Because the holder spends their own funds, so no loan arises
+      - text: Because it involves nothing that the Shari'ah prohibits
         correct: true
-        why: With no credit there is no debt, and so no room for interest (clause 2/1/2; Appendix B, item 1).
+        why: This is the reason Appendix B, item 1, gives for permitting debit cards.
       - text: Because the merchant, not the holder, pays a commission
         correct: false
         why: Who pays the commission (clause 2/1/5) does not decide whether the card is permitted.
       - text: Because debit cards are used mainly inside one country
         correct: false
         why: Where the card is used plays no part in the reasoning of SS 2.
-    explanation: The debit card spends money already in the account and gives no credit (clause 2/1/2), so it involves nothing the Shari'ah prohibits (Appendix B, item 1).
+    explanation: "Appendix B, item 1, says issuing debit cards is permitted because it involves nothing the Shari'ah prohibits. Clause 2/1/2 adds the feature behind this: the card gives no credit."
 
   - id: SS02-L1-Q18
     type: mcq
@@ -330,7 +330,7 @@ questions:
     options:
       - text: Clause 2/1/4
         correct: true
-        why: Clause 2/1/4 says the issuer may charge a fee for issuing the card, or none.
+        why: Clause 2/1/4 leaves the issuer free to ask an issuing fee or to give the card free.
       - text: Clause 2/1/2
         correct: false
         why: Clause 2/1/2 is about spending up to the balance, not issuing fees.
