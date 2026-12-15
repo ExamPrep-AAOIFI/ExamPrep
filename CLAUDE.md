@@ -1207,6 +1207,16 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
 - The licences page updates itself at build time; mention new packages and
   their licences in the PR description.
 
+## Legal skills
+
+- The legal skills in `.claude/skills/` were written for in-house legal teams
+  and say to load `~/.claude/plugins/config/claude-for-legal/<plugin>/CLAUDE.md`.
+  StudyHub has no such file: read `.claude/legal/<plugin>.md` (the template
+  and its shared guardrails) together with `.claude/legal/studyhub-profile.md`
+  instead. A setting neither answers → ask the owner; matter workspaces are off.
+- Every legal output is a first view for the owner, not legal advice, saved
+  in `docs/legal/`, and names what a qualified Malaysian lawyer should check.
+
 ## Content
 
 - Lesson and question content must never come from copyrighted sources or

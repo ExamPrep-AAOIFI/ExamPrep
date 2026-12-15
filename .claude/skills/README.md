@@ -46,6 +46,20 @@ their licences kept.
 | glossary-alignment-check | Terms used the same way across all standards | lyndonkl/claude (c30b331) | MIT |
 | learning-analytics-interpretation-guide | Reading Admin stats and question quality | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
 | discovery-interviews-surveys | Interviewing learners and the study group | lyndonkl/claude (c30b331) | MIT |
+| **Law** (setup: `.claude/legal/`, see CLAUDE.md "Legal skills") | | | |
+| infringement-triage | Copyright questions, including our use of the AAOIFI standards | anthropics/claude-for-legal (4a6c651) | Apache-2.0 |
+| marketing-claims-review | Checking claims like "pass the CPSS" before they go public | anthropics/claude-for-legal (4a6c651) | Apache-2.0 |
+| launch-review | Legal review before a feature or the paid mode ships | anthropics/claude-for-legal (4a6c651) | Apache-2.0 |
+| feature-risk-assessment | A deeper look at one risky feature | anthropics/claude-for-legal (4a6c651) | Apache-2.0 |
+| is-this-a-problem | Quick "can we do this?" answers | anthropics/claude-for-legal (4a6c651) | Apache-2.0 |
+| pia-generation | Privacy impact assessment for learner data | anthropics/claude-for-legal (4a6c651) | Apache-2.0 |
+| reg-gap-analysis | Our privacy practice against a law such as Malaysia's PDPA | anthropics/claude-for-legal (4a6c651) | Apache-2.0 |
+| use-case-triage | Rules for AI features such as the Ask helper | anthropics/claude-for-legal (4a6c651) | Apache-2.0 |
+| oss-review | Licences of the packages the app uses | anthropics/claude-for-legal (4a6c651) | Apache-2.0 |
+| vendor-agreement-review | Reading Stripe, Vercel and Supabase terms | anthropics/claude-for-legal (4a6c651) | Apache-2.0 |
+| compliance-check | Rules that apply to a planned feature or launch | anthropics/knowledge-work-plugins (f25a35d) | Apache-2.0 |
+| legal-risk-assessment | Ranking legal risks by severity and likelihood | anthropics/knowledge-work-plugins (f25a35d) | Apache-2.0 |
+| review-contract | Contracts with universities and training centres | anthropics/knowledge-work-plugins (f25a35d) | Apache-2.0 |
 | **Product and growth** | | | |
 | onboarding | First-session experience and activation | coreyhaines31/marketingskills (913b902) | MIT |
 | product-marketing | Shared product context the other marketing skills read | coreyhaines31/marketingskills (913b902) | MIT |
