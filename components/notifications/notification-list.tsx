@@ -1,6 +1,7 @@
 import { CalendarDays, ChevronRight, CircleCheck, Flame, Megaphone, MessageSquareText, Swords, Trophy, UserPlus, Users } from "lucide-react";
 import Link from "next/link";
 
+import { safeNextPath } from "@/lib/safe-path";
 import { cn } from "@/lib/utils";
 
 export type NotificationRow = {
@@ -89,8 +90,7 @@ export function NotificationList({ rows }: { rows: NotificationRow[] }) {
             : "border-border bg-card",
         );
         // Links are app paths only (set by our own database trigger).
-        const href =
-          n.link?.startsWith("/") && !n.link.startsWith("//") ? n.link : null;
+        const href = n.link ? safeNextPath(n.link, "") || null : null;
         return (
           <li key={n.id}>
             {href ? (

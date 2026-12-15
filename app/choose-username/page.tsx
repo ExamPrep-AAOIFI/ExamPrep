@@ -6,6 +6,7 @@ import { SignOutForm } from "@/components/offline/sign-out-form";
 import { AuthCard } from "@/components/auth/auth-card";
 import { Button } from "@/components/ui/button";
 import { getCurrentUser } from "@/lib/auth/profile";
+import { safeNextPath } from "@/lib/safe-path";
 
 import { UsernameForm } from "./username-form";
 
@@ -38,7 +39,7 @@ async function Chooser({ searchParams }: Pick<PageProps<"/choose-username">, "se
   const user = await getCurrentUser();
   if (!user) redirect("/login");
   const raw = (await searchParams).next;
-  const next = typeof raw === "string" && raw.startsWith("/") && !raw.startsWith("//") ? raw : "/";
+  const next = safeNextPath(raw);
   if (user.username) redirect(next);
   return <UsernameForm next={next} />;
 }
