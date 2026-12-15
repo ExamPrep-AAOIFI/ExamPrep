@@ -1,7 +1,8 @@
 "use client";
 
-import { ArrowDown, ArrowLeft, ArrowRight, BookOpen, GalleryHorizontal, ListOrdered, Lock, ScrollText } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, BookOpen, GalleryHorizontal, History, ListOrdered, Lock, RotateCcw, ScrollText } from "lucide-react";
 import Link from "next/link";
+import { createPortal } from "react-dom";
 import {
   createContext,
   use,
@@ -25,9 +26,10 @@ import { cn } from "@/lib/utils";
  * this file decides which card is shown. Three reading modes, chosen in the
  * "Aa" menu and remembered per device:
  *   cards (Slides) — one card at a time, swipe or Back / Next
- *   book           — one page at a time with contents and page numbers;
- *                    reopens where the reader left off
- *   page (Scroll)  — the whole lesson on one page; the position is kept
+ *   book           — one page at a time with contents and page numbers
+ *   page (Scroll)  — the whole lesson on one page
+ * In every mode the place is saved as the student reads; reopening the
+ * lesson asks "Continue where you left off" or "Start over".
  */
 
 export type ViewMode = "cards" | "book" | "page";
@@ -71,25 +73,46 @@ function saveView(mode: ViewMode) {
   window.dispatchEvent(new Event(VIEW_EVENT));
 }
 
-// ---- Where the reader left off (Book: the page; Scroll: the position) ----
+// ---- Where the reader left off (every mode) ---------------------------
 
-const positionKey = (kind: "book" | "scroll") => `studyhub:${kind}:${location.pathname}`;
+type Place = { i: number; y: number; mode: ViewMode };
 
-function readPosition(kind: "book" | "scroll"): number | null {
+const placeKey = () => `studyhub:resume:${location.pathname}`;
+
+function readPlace(): Place | null {
   try {
-    const v = Number(localStorage.getItem(positionKey(kind)));
-    return Number.isFinite(v) && v > 0 ? v : null;
+    const v = JSON.parse(localStorage.getItem(placeKey()) ?? "null") as Partial<Place> | null;
+    if (!v || !Number.isInteger(v.i) || (v.i ?? 0) < 0) return null;
+    return { i: v.i!, y: Number(v.y) || 0, mode: v.mode === "page" || v.mode === "book" ? v.mode : "cards" };
   } catch {
     return null;
   }
 }
 
-function savePosition(kind: "book" | "scroll", value: number) {
+function savePlace(place: Place) {
   try {
-    localStorage.setItem(positionKey(kind), String(Math.round(value)));
+    localStorage.setItem(placeKey(), JSON.stringify({ ...place, y: Math.round(place.y) }));
   } catch {
     // Storage blocked: nothing to remember.
   }
+}
+
+function clearPlace() {
+  try {
+    localStorage.removeItem(placeKey());
+  } catch {
+    // Nothing to clear.
+  }
+}
+
+/** The card nearest the top of the screen (Scroll mode). */
+function cardAtTop(): number {
+  let current = 0;
+  document.querySelectorAll<HTMLElement>("section[data-card][data-index]").forEach((s) => {
+    const i = Number(s.dataset.index);
+    if (Number.isInteger(i) && s.getBoundingClientRect().top <= 140) current = i;
+  });
+  return current;
 }
 
 // ---- Context ------------------------------------------------------------
@@ -100,6 +123,7 @@ type Deck = {
   mode: ViewMode;
   overview: React.ReactNode;
   quiz: React.ReactNode;
+  endOfLesson: React.ReactNode;
   next: NextLink;
   go: (index: number) => void;
   setMode: (mode: ViewMode) => void;
@@ -123,6 +147,7 @@ export function CardDeck({
   cards,
   overview,
   quiz = null,
+  endOfLesson = null,
   next,
   children,
 }: {
@@ -130,6 +155,8 @@ export function CardDeck({
   overview: React.ReactNode;
   /** The lesson quiz panel, shown at the end of the summary card. */
   quiz?: React.ReactNode;
+  /** Shown at the end of the summary card, before the tools (new terms). */
+  endOfLesson?: React.ReactNode;
   next: NextLink;
   children: React.ReactNode;
 }) {
@@ -151,10 +178,16 @@ export function CardDeck({
     }
   }, []);
 
+  const [offer, setOffer] = useState<Place | null>(null);
+  const tracking = useRef(false);
+
   const go = useCallback(
     (i: number) => {
       const target = Math.max(0, Math.min(last, i));
       moved.current = true;
+      // Moving on before answering "Continue?" counts as starting from here.
+      tracking.current = true;
+      setOffer(null);
       setIndex(target);
     },
     [last],
@@ -255,32 +288,26 @@ export function CardDeck({
     setIndex(Number(section.dataset.index) || 0);
   }, []);
 
-  // Book: reopen the page the reader left off on (unless a link chose one), and remember it.
-  const restored = useRef(false);
+  // Where the reader left off: offered once when the lesson opens (unless a
+  // link chose a place), then kept up to date while reading.
   useEffect(() => {
-    if (mode !== "book" || restored.current) return;
-    restored.current = true;
-    if (location.hash) return;
-    const saved = readPosition("book");
-    if (saved !== null && saved - 1 <= last && saved - 1 > 0) {
-      moved.current = true;
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- reads storage once, after hydration
-      setIndex(saved - 1);
-    }
-  }, [mode, last]);
+    const saved = location.hash ? null : readPlace();
+    // A place worth offering: past the first card, or well down the page.
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reads storage once, after hydration
+    if (saved && saved.i <= last && (saved.i > 0 || saved.y > 600)) setOffer(saved);
+    else tracking.current = true;
+  }, [last]);
   useEffect(() => {
-    if (mode === "book" && restored.current) savePosition("book", index + 1);
+    if (!tracking.current || !isPaged(mode)) return;
+    savePlace({ i: index, y: 0, mode });
   }, [mode, index]);
-
-  // Scroll: keep the position while reading, and return to it next time.
   useEffect(() => {
     if (mode !== "page") return;
-    const saved = readPosition("scroll");
-    if (saved !== null && !location.hash) requestAnimationFrame(() => window.scrollTo({ top: saved, behavior: "instant" }));
     let timer = 0;
     const onScroll = () => {
+      if (!tracking.current) return;
       window.clearTimeout(timer);
-      timer = window.setTimeout(() => savePosition("scroll", window.scrollY), 300);
+      timer = window.setTimeout(() => savePlace({ i: cardAtTop(), y: window.scrollY, mode: "page" }), 300);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
@@ -288,6 +315,27 @@ export function CardDeck({
       window.removeEventListener("scroll", onScroll);
     };
   }, [mode]);
+
+  const resume = useCallback(() => {
+    if (!offer) return;
+    tracking.current = true;
+    setOffer(null);
+    if (isPaged(mode)) {
+      go(offer.i);
+    } else if (offer.mode === "page" && offer.y > 0) {
+      window.scrollTo({ top: offer.y, behavior: "instant" });
+    } else {
+      document.querySelector<HTMLElement>(`section[data-index="${offer.i}"]`)?.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }, [offer, mode, go]);
+
+  const startOver = useCallback(() => {
+    clearPlace();
+    tracking.current = true;
+    setOffer(null);
+    if (isPaged(mode)) go(0);
+    else window.scrollTo({ top: 0, behavior: "instant" });
+  }, [mode, go]);
 
   // Reaching the last card counts as finishing the lesson (the install
   // invitation listens for this; see components/offline/install-invite.tsx).
@@ -300,11 +348,69 @@ export function CardDeck({
   // Never point past the cards, whatever set the index.
   const safeIndex = Math.max(0, Math.min(last, index));
   const value = useMemo<Deck>(
-    () => ({ cards, index: safeIndex, mode, overview, quiz, next, go, setMode }),
-    [cards, safeIndex, mode, overview, quiz, next, go, setMode],
+    () => ({ cards, index: safeIndex, mode, overview, quiz, endOfLesson, next, go, setMode }),
+    [cards, safeIndex, mode, overview, quiz, endOfLesson, next, go, setMode],
   );
 
-  return <DeckContext value={value}>{children}</DeckContext>;
+  return (
+    <DeckContext value={value}>
+      {children}
+      {offer ? (
+        <ResumePrompt
+          card={offer.i + 1}
+          total={cards.length}
+          title={cards[offer.i]?.title ?? ""}
+          onResume={resume}
+          onStartOver={startOver}
+        />
+      ) : null}
+    </DeckContext>
+  );
+}
+
+/** "Continue where you left off" or "Start over", when a lesson reopens. */
+function ResumePrompt({
+  card,
+  total,
+  title,
+  onResume,
+  onStartOver,
+}: {
+  card: number;
+  total: number;
+  title: string;
+  onResume: () => void;
+  onStartOver: () => void;
+}) {
+  if (typeof document === "undefined") return null;
+  return createPortal(
+    <div
+      role="dialog"
+      aria-label="Continue where you left off"
+      data-hold-updates=""
+      className="fixed inset-x-3 z-40 mx-auto max-w-md animate-fade-in rounded-xl border border-border bg-card p-4 shadow-soft sm:inset-x-auto sm:left-1/2 sm:w-[28rem] sm:-translate-x-1/2"
+      style={{ bottom: "calc(var(--bottom-bar-height, 0px) + 1rem)" }}
+    >
+      <p className="flex items-center gap-2 font-medium text-heading">
+        <History aria-hidden className="size-5 text-primary" />
+        Continue where you left off?
+      </p>
+      <p className="mt-1 text-sm text-muted-foreground">
+        Card {card} of {total}
+        {title ? `: ${title}` : ""}
+      </p>
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <Button type="button" variant="outline" onClick={onStartOver}>
+          <RotateCcw aria-hidden />
+          Start over
+        </Button>
+        <Button type="button" onClick={onResume}>
+          Continue
+        </Button>
+      </div>
+    </div>,
+    document.body,
+  );
 }
 
 // ---- One card -------------------------------------------------------------
@@ -319,7 +425,7 @@ export function LessonCard({
   index: number;
   children: React.ReactNode;
 }) {
-  const { cards, index: current, mode, overview, quiz } = useCardDeck();
+  const { cards, index: current, mode, overview, quiz, endOfLesson } = useCardDeck();
   const active = index === current;
   const cardsMode = isPaged(mode);
   const title = cards[index]?.title ?? "";
@@ -345,6 +451,7 @@ export function LessonCard({
       {children}
       {/* Highlights and term taps only look at the lesson text, not the tools below it. */}
       <div data-no-annotate="">
+        {type === "summary" ? endOfLesson : null}
         <CardTools cardKey={key} title={title} />
         {type === "summary" ? quiz : null}
         {type === "summary" && cardsMode ? <NextLessonCard /> : null}

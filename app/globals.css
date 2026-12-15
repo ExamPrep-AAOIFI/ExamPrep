@@ -687,6 +687,12 @@ html.dark[data-accent="eid"] {
     text-decoration-thickness: 2px;
     text-underline-offset: 4px;
   }
+  /* Clause references: quieter than terms, a thin grey dashed line. */
+  ::highlight(sh-ref) {
+    text-decoration: underline dashed color-mix(in oklch, var(--muted-foreground) 70%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;

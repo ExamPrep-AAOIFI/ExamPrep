@@ -627,9 +627,9 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   reading modes (`ViewSwitch` in the top bar's "Aa" menu; saved in
   `localStorage` as `studyhub:lesson-view`): Slides (`cards`, default: one
   card at a time, progress line along the top of the Back/Next bar, swipe, arrow keys), Book
-  (`book`: one page at a time, "Page n of N" and a Contents list; reopens
-  the last page, `studyhub:book:<path>`) and Scroll (`page`: the whole
-  lesson, reading progress line along the top of the lesson bar, position kept in `studyhub:scroll:<path>`).
+  (`book`: one page at a time, "Page n of N" and a Contents list) and
+  Scroll (`page`: the whole lesson, reading progress line along the top of
+  the lesson bar); see "Continue where you left off" below.
   `isPaged(mode)` is true for Slides and Book. Each card section carries
   `data-key`; its tools and the quiz sit in `[data-no-annotate]`.
   Checkpoints are ungraded and checked in the browser (kinds: multiple
@@ -646,7 +646,7 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   the meaning, example and clauses. Both are painted with the CSS Custom
   Highlight API (`::highlight(sh-…)` in `app/globals.css`), so the lesson
   DOM is never changed. `ReadingTip` explains the modes once per device.
-- Expressions and "Understood" (migration `20270107000000_understood_words.sql`):
+- Expressions and "Understood" (migration `20270107100000_understood_words.sql`):
   lessons keep real, exam-style wording; `content/expressions.yaml`
   (`getExpressions()`, filed under `WORDS_SLUG` = `words`) lists real-world
   expressions and jargon, underlined like terms (the standard's terms first,
@@ -659,6 +659,23 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   "Underline it again" = `forgetWord`). Writing rules for content are in
   `content/README.md` ("Writing rules"); the standards prompt is
   `docs/content/standards-prompt.md`.
+- Clause references (`lib/content/clause-refs.ts`, `getClauseRefData()`):
+  "SS 1, clause 2/3", "clause 2/3", "(2/4/1)" and "SS 8" in lesson text get
+  a thin dashed underline (`::highlight(sh-ref)`); tapping one opens a box
+  with our label for that part, its lesson and "Go to this part" (the
+  clause, else its first sub-clause, else the clause above it, else the
+  lesson that covers it), or "being written, coming soon" for a standard
+  not published. "(9/3)" after "Resolution No." or a fatwa number is not a
+  clause.
+- "New terms in this lesson" (`NewTermsList`, `components/study/new-terms.tsx`,
+  passed to `CardDeck` as `endOfLesson`): terms and expressions used in this
+  lesson and in no earlier lesson of the standard, at the end of the
+  summary card; a tap opens the same box (`OPEN_TERM_EVENT`).
+- Continue where you left off: `CardDeck` saves the place in every mode
+  (`studyhub:resume:<path>`: card, scroll position, mode) and, when the
+  lesson reopens without a link to a part, asks "Continue where you left
+  off?" (`ResumePrompt`: Continue / Start over). Moving to another card
+  first counts as starting from there.
 - Routes (see `lib/content/routes.ts`): `/standards/[standard]`,
   `/standards/[standard]/lessons/[n]`, `/standards/[standard]/key-points`,
   `/standards/[standard]/terms`, and the lesson tabs

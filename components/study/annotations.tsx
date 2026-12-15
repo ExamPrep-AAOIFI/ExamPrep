@@ -1,6 +1,6 @@
 "use client";
 
-import { BookA, Check, Highlighter, LogIn, MessageSquareQuote, Trash2, X } from "lucide-react";
+import { ArrowRight, BookA, Check, Clock, Highlighter, LogIn, MessageSquareQuote, Scale, Trash2, X } from "lucide-react";
 import Link from "next/link";
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
@@ -8,6 +8,9 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Reac
 import { Button } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/client";
 import { getSupabaseEnv } from "@/lib/supabase/env";
+import type { ClauseRefData, RefStandard } from "@/lib/content/clause-refs";
+import { routes } from "@/lib/content/routes";
+import { OPEN_TERM_EVENT, type OpenTermDetail } from "./new-terms";
 import { cn } from "@/lib/utils";
 
 /*
@@ -159,6 +162,65 @@ function pointAt(x: number, y: number): { node: Node; offset: number } | null {
   return r ? { node: r.startContainer, offset: r.startOffset } : null;
 }
 
+// ---- Clause references ----------------------------------------------------------
+
+type ClauseRef = { number: number; clause: string | null; text: string };
+
+const CLAUSE = String.raw`\d+(?:\/\d+)+`;
+const REF_RE = new RegExp(
+  String.raw`\bSS\s?(\d{1,2})(?:,?\s+clauses?\s+(${CLAUSE}))?|\bclauses?\s+(${CLAUSE})|\((${CLAUSE}(?:\s*(?:,|to|and|–)\s*${CLAUSE})*)\)`,
+  "g",
+);
+
+/** Every clause or standard reference in a card's text, with its offsets. */
+function findRefs(text: string, current: number): { start: number; end: number; ref: ClauseRef }[] {
+  const out: { start: number; end: number; ref: ClauseRef }[] = [];
+  for (const m of text.matchAll(REF_RE)) {
+    const at = m.index ?? 0;
+    if (m[1]) {
+      const number = Number(m[1]);
+      if (number < 1 || number > 99) continue;
+      out.push({ start: at, end: at + m[0].length, ref: { number, clause: m[2] ?? null, text: m[0] } });
+    } else if (m[3]) {
+      // "clause 2/3" right after "SS n, " was already taken by the first branch.
+      out.push({ start: at, end: at + m[0].length, ref: { number: current, clause: m[3], text: m[0] } });
+    } else if (m[4]) {
+      // "(9/3)" after "Resolution No. 21" or a fatwa number is not a clause.
+      if (/(No\.|Fatwa|Resolution|Seminar)[^()]{0,12}$/i.test(text.slice(Math.max(0, at - 30), at))) continue;
+      for (const c of m[4].matchAll(new RegExp(CLAUSE, "g"))) {
+        const start = at + 1 + (c.index ?? 0);
+        out.push({ start, end: start + c[0].length, ref: { number: current, clause: c[0], text: c[0] } });
+      }
+    }
+  }
+  return out;
+}
+
+type RefTarget =
+  | { kind: "coming"; standard: RefStandard | null; number: number }
+  | { kind: "part"; standard: RefStandard; lesson: number; card: string | null; label: string | null; lessonTitle: string }
+  | { kind: "standard"; standard: RefStandard };
+
+/** Where a reference leads: the part that teaches it, the standard, or "coming soon". */
+function resolveRef(ref: ClauseRef, data: ClauseRefData): RefTarget {
+  const standard = data.standards.find((s) => s.number === ref.number) ?? null;
+  if (!standard?.slug) return { kind: "coming", standard, number: ref.number };
+  if (!ref.clause) return { kind: "standard", standard };
+  const lessonTitle = (n: number) => standard.lessons[n - 1]?.title ?? `Lesson ${n}`;
+  // The clause itself, then its first sub-clause, then the clause above it.
+  const keys = Object.keys(standard.clauses);
+  let hit = standard.clauses[ref.clause] ?? standard.clauses[keys.find((k) => k.startsWith(`${ref.clause}/`)) ?? ""];
+  for (let c = ref.clause; !hit && c.includes("/"); ) {
+    c = c.slice(0, c.lastIndexOf("/"));
+    hit = standard.clauses[c];
+  }
+  if (hit) return { kind: "part", standard, lesson: hit.lesson, card: hit.card, label: hit.label, lessonTitle: lessonTitle(hit.lesson) };
+  const covers = (c: string) => c === ref.clause || ref.clause!.startsWith(`${c}/`) || c.startsWith(`${ref.clause}/`);
+  const n = standard.lessons.findIndex((l) => l.covers.some(covers)) + 1;
+  if (n > 0) return { kind: "part", standard, lesson: n, card: null, label: null, lessonTitle: lessonTitle(n) };
+  return { kind: "standard", standard };
+}
+
 // ---- Component --------------------------------------------------------------------
 
 export function LessonAnnotations({
@@ -166,17 +228,21 @@ export function LessonAnnotations({
   lesson,
   articleId,
   terms,
+  refs,
 }: {
   standard: string;
   lesson: number;
   articleId: string;
   terms: AnnotationTerm[];
+  /** Clause references: what each one points to (omit to leave them plain). */
+  refs?: ClauseRefData;
 }) {
   const [userId, setUserId] = useState<string | null | undefined>(undefined);
   const [highlights, setHighlights] = useState<Highlight[]>([]);
   const [selection, setSelection] = useState<{ key: string; quote: string; prefix: string } | null>(null);
   const [openHighlight, setOpenHighlight] = useState<Highlight | null>(null);
   const [openTerm, setOpenTerm] = useState<AnnotationTerm | null>(null);
+  const [openRef, setOpenRef] = useState<{ ref: ClauseRef; cardKey: string } | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   // Words this student marked "Understood": no longer underlined.
   const [understood, setUnderstood] = useState<Set<string>>(() => new Set());
@@ -184,6 +250,7 @@ export function LessonAnnotations({
   // The word that was tapped: the box opens right next to it, not far away.
   const anchorRange = useRef<Range | null>(null);
   const [anchor, setAnchor] = useState<DOMRect | null>(null);
+  const refRanges = useRef<{ ref: ClauseRef; range: Range; cardKey: string }[]>([]);
   const ranges = useRef<{ highlights: { h: Highlight; range: Range }[]; terms: { t: AnnotationTerm; range: Range }[] }>({
     highlights: [],
     terms: [],
@@ -238,6 +305,8 @@ export function LessonAnnotations({
     const termRanges: Range[] = [];
     const hl: { h: Highlight; range: Range }[] = [];
     const tr: { t: AnnotationTerm; range: Range }[] = [];
+    const rr: { ref: ClauseRef; range: Range; cardKey: string }[] = [];
+    const refList: Range[] = [];
     for (const section of sections()) {
       const index = indexOf(section);
       const key = section.dataset.key!;
@@ -252,6 +321,16 @@ export function LessonAnnotations({
       // First mention of each term in each card; longer names first, so
       // "constructive possession" wins over "possession" inside it.
       const taken: { start: number; end: number }[] = [];
+      // Clause references ("SS 1, clause 2/3", "(2/4/1)", "SS 8"): every one is tappable.
+      if (refs) {
+        for (const hit of findRefs(index.text, refs.current)) {
+          const range = rangeFor(index, hit.start, hit.end);
+          if (!range) continue;
+          taken.push({ start: hit.start, end: hit.end });
+          rr.push({ ref: hit.ref, range, cardKey: key });
+          refList.push(range);
+        }
+      }
       for (const t of byLongest) {
         const at = findTerm(index, t.surfaces, taken);
         const range = at ? rangeFor(index, at.start, at.end) : null;
@@ -263,14 +342,17 @@ export function LessonAnnotations({
       }
     }
     ranges.current = { highlights: hl, terms: tr };
+    refRanges.current = rr;
     if (!css) return;
+    css.registry.set("sh-ref", css.make(refList));
     for (const c of Object.keys(byColor) as Color[]) css.registry.set(`sh-${c}`, css.make(byColor[c]));
     css.registry.set("sh-term", css.make(termRanges));
     return () => {
       for (const c of Object.keys(byColor)) css.registry.delete(`sh-${c}`);
       css.registry.delete("sh-term");
+      css.registry.delete("sh-ref");
     };
-  }, [highlights, terms, understood, sections]);
+  }, [highlights, terms, understood, sections, refs]);
 
   // A selection inside one card offers the colours.
   useEffect(() => {
@@ -318,10 +400,20 @@ export function LessonAnnotations({
         }
         return null;
       };
+      const ref = hit(refRanges.current, (i) => refRanges.current[i]);
+      if (ref) {
+        anchorRange.current = ref.range;
+        setAnchor(ref.range.getBoundingClientRect());
+        setOpenTerm(null);
+        setOpenHighlight(null);
+        setOpenRef({ ref: ref.ref, cardKey: ref.cardKey });
+        return;
+      }
       const h = hit(ranges.current.highlights, (i) => ranges.current.highlights[i]);
       if (h) {
         anchorRange.current = h.range;
         setAnchor(h.range.getBoundingClientRect());
+        setOpenRef(null);
         setOpenTerm(null);
         setOpenHighlight(h.h);
         return;
@@ -330,6 +422,7 @@ export function LessonAnnotations({
       if (t) {
         anchorRange.current = t.range;
         setAnchor(t.range.getBoundingClientRect());
+        setOpenRef(null);
         setOpenHighlight(null);
         setOpenTerm(t.t);
       }
@@ -338,9 +431,27 @@ export function LessonAnnotations({
     return () => article.removeEventListener("click", onClick);
   }, [articleId]);
 
+  // A word from "New terms in this lesson" opens the same box next to its button.
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const { home, id, el } = (e as CustomEvent<OpenTermDetail>).detail;
+      const t = terms.find((x) => x.home === home && x.id === id);
+      if (!t) return;
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      anchorRange.current = range;
+      setAnchor(el.getBoundingClientRect());
+      setOpenRef(null);
+      setOpenHighlight(null);
+      setOpenTerm(t);
+    };
+    window.addEventListener(OPEN_TERM_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_TERM_EVENT, onOpen);
+  }, [terms]);
+
   // Keep the box next to its word while the page scrolls; close it when the
   // word leaves the screen (another card in Slides or Book).
-  const anchored = openTerm !== null || openHighlight !== null;
+  const anchored = openTerm !== null || openHighlight !== null || openRef !== null;
   useEffect(() => {
     if (!anchored) return;
     const follow = () => {
@@ -350,6 +461,7 @@ export function LessonAnnotations({
       if ((rect.width === 0 && rect.height === 0) || rect.bottom < 0 || rect.top > window.innerHeight) {
         setOpenTerm(null);
         setOpenHighlight(null);
+        setOpenRef(null);
         return;
       }
       setAnchor(rect);
@@ -358,6 +470,7 @@ export function LessonAnnotations({
       if (e.key === "Escape") {
         setOpenTerm(null);
         setOpenHighlight(null);
+        setOpenRef(null);
       }
     };
     window.addEventListener("scroll", follow, { passive: true, capture: true });
@@ -488,6 +601,71 @@ export function LessonAnnotations({
         </div>
         {message ? <p role="alert" className="mt-2 text-sm text-invalid-strong">{message}</p> : null}
       </div>
+    );
+  }
+
+  if (openRef && refs) {
+    const target = resolveRef(openRef.ref, refs);
+    const title =
+      openRef.ref.clause !== null
+        ? `${target.kind === "coming" ? `SS ${target.number}` : target.standard.label}, clause ${openRef.ref.clause}`
+        : target.kind === "coming"
+          ? `SS ${target.number}`
+          : target.standard.label;
+    const here =
+      target.kind === "part" && target.standard.slug === standard && target.lesson === lesson && target.card === openRef.cardKey;
+    const href =
+      target.kind === "part"
+        ? target.standard.slug === standard && target.lesson === lesson
+          ? target.card
+            ? `#${target.card}`
+            : null
+          : `${routes.lesson(target.standard.slug!, target.lesson)}${target.card ? `#${target.card}` : ""}`
+        : target.kind === "standard"
+          ? routes.standard(target.standard.slug!)
+          : null;
+    return onBody(
+      <div role="dialog" aria-label={title} className={cn(sheet, "overflow-y-auto")} style={near} data-no-annotate="">
+        <div className="flex items-start gap-2">
+          <Scale aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />
+          <div className="min-w-0 flex-1">
+            <p className="font-serif text-lg leading-snug font-semibold text-heading">{title}</p>
+            {target.kind === "coming" ? (
+              <>
+                {target.standard ? <p className="mt-1 text-[0.9375rem] leading-relaxed">{target.standard.title}</p> : null}
+                <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground">
+                  <Clock aria-hidden className="size-4" />
+                  This standard is being written. Coming soon.
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="mt-1 text-[0.9375rem] leading-relaxed">
+                  {target.kind === "part" ? (target.label ?? target.lessonTitle) : target.standard.title}
+                </p>
+                {target.kind === "part" ? (
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {target.standard.label} · Lesson {target.lesson}: {target.lessonTitle}
+                  </p>
+                ) : null}
+                {here ? (
+                  <p className="mt-2 text-sm text-muted-foreground">You are reading this part now.</p>
+                ) : href ? (
+                  <Button asChild size="sm" className="mt-3">
+                    <Link href={href} onClick={() => setOpenRef(null)}>
+                      {target.kind === "standard" ? "Open the standard" : "Go to this part"}
+                      <ArrowRight aria-hidden />
+                    </Link>
+                  </Button>
+                ) : null}
+              </>
+            )}
+          </div>
+          <Button type="button" variant="ghost" size="icon" aria-label="Close" onClick={() => setOpenRef(null)}>
+            <X aria-hidden />
+          </Button>
+        </div>
+      </div>,
     );
   }
 
