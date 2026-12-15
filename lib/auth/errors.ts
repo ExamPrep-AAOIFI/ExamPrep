@@ -18,6 +18,11 @@ export function friendlyAuthError(error: unknown): string {
     case "email_exists":
       return "An account with this email already exists. Try logging in instead.";
     case "weak_password":
+      // With leaked password protection on, Supabase refuses passwords
+      // known from data leaks with reason "pwned".
+      if (weakPasswordReasons(error).includes("pwned")) {
+        return "That password has appeared in a data leak, so it isn't safe. Please choose a different one.";
+      }
       return "That password is too weak. Use at least 8 characters, mixing letters and numbers.";
     case "email_address_invalid":
       return "That email address doesn't look right. Check it and try again.";
@@ -36,6 +41,11 @@ export function friendlyAuthError(error: unknown): string {
   }
 
   return GENERIC_ERROR;
+}
+
+function weakPasswordReasons(error: unknown): string[] {
+  const reasons = (error as { reasons?: unknown }).reasons;
+  return Array.isArray(reasons) ? reasons.filter((r): r is string => typeof r === "string") : [];
 }
 
 const GENERIC_ERROR = "Something went wrong. Please try again.";

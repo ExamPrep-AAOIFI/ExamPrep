@@ -24,6 +24,7 @@ export type AuthFormState = {
 const MIN_PASSWORD_LENGTH = 8;
 const MAX_NAME_LENGTH = 80;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const SIGNUP_SUCCESS = "Check your email to confirm your account. Then come back and log in.";
 
 function text(formData: FormData, key: string): string {
   const value = formData.get(key);
@@ -83,17 +84,20 @@ export async function signUp(
     },
   });
 
+  // An email that already has an account gets the same answer as a new one,
+  // so the form never tells anyone whether an email is registered (L6 in
+  // docs/testing/test-log.md). The success screen tells people who already
+  // have an account what to do. Supabase answers such a sign-up either with
+  // one of these codes or as if it worked (a user with no identities, and no
+  // email is sent).
+  if (error && (error.code === "user_already_exists" || error.code === "email_exists")) {
+    return { success: SIGNUP_SUCCESS };
+  }
   if (error) {
     return { error: friendlyAuthError(error), values };
   }
-
-  // Supabase answers a sign-up with an email that already has an account as
-  // if it worked, but sends nothing. It shows as a user with no identities.
   if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
-    return {
-      error: "This email already has an account. Log in, or use \u201cForgot password?\u201d on the log in page.",
-      values,
-    };
+    return { success: SIGNUP_SUCCESS };
   }
 
   // When email confirmation is turned off in Supabase, the user is signed in
@@ -102,10 +106,7 @@ export async function signUp(
     redirect("/profile");
   }
 
-  return {
-    success:
-      "Check your email to confirm your account. Then come back and log in.",
-  };
+  return { success: SIGNUP_SUCCESS };
 }
 
 export async function logIn(

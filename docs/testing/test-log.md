@@ -111,10 +111,16 @@ points, certificate ids, content, redirects and avatar URLs.
 | L2 | Low | `savePushSubscription` accepted any `https:` endpoint, and the server later POSTs to it (a request to a site of the student's choosing). | `app/profile/actions.ts`, `lib/push/deliver.ts` | Fixed: only browser push services (`isPushServiceEndpoint`) |
 | L3 | Low | An announcement link `/\evil.com` passed the admin check (starts with `/`) and would leave the site. Admins only. | `app/admin/announcements/actions.ts`, `announcement-sheet.tsx` | Fixed: `safeNextPath()` |
 | L4 | Low | A long name without spaces ran off the screen on the public profile at 375px. | `app/u/[username]/page.tsx` | Fixed |
-| L5 | Low | Home showed React hydration error #418 a few times during the sweeps; it only happened while production was redeploying (a page from the old build with the new build's code). Not reproducible on a stable build (60+ loads). | Vercel | Not a code bug. Optional: turn on Skew Protection (Vercel → Project → Settings → Advanced) |
-| L6 | Low | Sign-up says "This email already has an account", so someone could check whether an email is registered. Forgot password and Can't log in give the same answer either way. | `app/auth/actions.ts` | Left as is (helpful message); your decision |
+| L5 | Low | Home showed React hydration error #418 a few times during the sweeps; it only happened while production was redeploying (a page from the old build with the new build's code). Not reproducible on a stable build (60+ loads). | Vercel | Not a code bug. Skew Protection would stop it, but Vercel allows it only on Pro and Enterprise (refused on Hobby, 15 Dec); `recoverFromStaleBuild()` and the quiet update notice cover the rest |
+| L6 | Low | Sign-up says "This email already has an account", so someone could check whether an email is registered. Forgot password and Can't log in give the same answer either way. | `app/auth/actions.ts` | Fixed: sign-up gives the same answer for a new and a registered email; the success screen tells people who already have an account to log in or use Forgot password |
 | L7 | Low | The Supabase login cookie had no `Secure` flag (the app's own cookies did). Vercel serves only https, so the risk was small. | `lib/supabase/*.ts` | Fixed: `cookieOptions.secure` on https |
 | L8 | Low | Names could hold Unicode direction overrides (U+202E…), which show a name reversed or disguise it in friends, league and challenge lists. | sign-up, Edit profile, team names | Fixed: `cleanName()` (`lib/clean-name.ts`), database check (migration `20270108000000_no_direction_overrides_in_names.sql`, applied) |
+
+## Settings and notes after the test (15 Dec)
+
+- Leaked password protection (Supabase → Authentication → password security) is a dashboard setting, not code (Supabase offers it on the Pro plan and up). When on, Supabase refuses passwords known from data leaks (`weak_password` with reason `pwned`); `friendlyAuthError` says so in plain words on sign-up, reset and change password.
+- `VAPID_SUBJECT` is set in Vercel (production and preview) to the app's contact email; push worked before with the same fallback.
+- Licences: Next.js pulls in `sharp` for image optimisation, which brings `@img/sharp-libvips-*` (LGPL-3.0, prebuilt, dynamically linked and unmodified). Expected for Next.js and accepted; it is listed on the Open-source licences page.
 
 ## Final re-run on production (after every fix was merged, with #69)
 
