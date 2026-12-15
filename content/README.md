@@ -179,3 +179,30 @@ revisions). It holds titles only, never standard text. The Learn tab shows every
 entry: standards with a published folder in `content/` open normally; the rest
 show as "Coming soon". Titles marked `title_source: our_translation` should be
 replaced with AAOIFI's official English titles when available.
+
+## Writing rules (from student reports)
+
+Students learn alone, with no teacher to ask. If a sentence confuses them, they are stuck. Each rule below comes from a real report, and a report about one lesson applies to **every** lesson.
+
+1. **Keep the real terms, and explain them where they are used.** Don't replace professional words with simpler ones; teach them. The first time a finance or Shari'ah term appears, explain it in plain words **in the same sentence or the next one**, for example: "An amount a business owes and must pay later is called an **account payable**." Never put a term's explanation in a separate box *after* an example or table that already used it.
+2. **Introduce before you use.** A term, contract or idea must be explained before any example, table, checkpoint or question uses it. Read each card and ask: "Has the reader met every word here?"
+3. **No idioms or figures of speech.** Write the literal meaning. Examples of what to avoid, with what to write instead:
+   - "nothing changes hands" → "neither side pays anything"
+   - "on the spot" → "immediately"
+   - "falls due" → "is due" (the date for paying it has come)
+   - "walk away" → "withdraw"
+   - "cash in hand" → "physical cash"
+   - "set off" (as a verb) → "cancel the debts against each other"
+   - "pay off" → "repay"
+   - "look-alikes", "dressed up", "ends up", "straight from" → say exactly what you mean
+4. **Examples need no later knowledge.** If an example uses a contract the reader studies later (Murabahah, Ijarah, Mudarabah…), first explain in one sentence how it works, and say where it is studied in full ("You will study Murabahah fully in SS 8"). Better still, use an ordinary sale or loan when that teaches the rule just as well.
+5. **Examples are concrete and step by step.** Name who does what, with which amount, on which date: "Today: … In six months: …". Don't leave a sentence the reader has to guess at. Every kind of contract you describe (a forward, futures, a remittance…) gets its own example.
+6. **Explain the jargon of practice.** In "In practice" cards, explain job titles and bank departments in brackets the first time: a **treasury officer** (the person who manages the bank's money and currencies), a **correspondent bank** (a bank abroad that it regularly works with).
+7. **Repeat the case before its answer.** By the end of a lesson, readers have forgotten the opening case. The last card starts with the case again, then the answer:
+   - `> [!case] <Case title>: the case again` (the case text, without "Keep this case in mind")
+   - `> [!case] The answer`
+8. **Summaries: one ruling per point, and never two points that seem to contradict each other.** Number the points and start each with a short bold label. When a rule has a limit, put the rule and its limit in the **same** point ("Hedging is allowed, but only with permitted methods"), then make the exception explicit ("A forward is never a permitted method, even when its only purpose is protection"). Never write "The ban applies even for hedging" next to "Hedging is permitted" as separate, unexplained lines.
+9. **Balanced sentences.** Short sentences, one idea each, active voice, plain words for everything that isn't a technical term. Avoid rare words where a common word is just as precise.
+10. **Term search words must be exact.** In `terms.yaml`, `search:` only lists the term's own names and phrases, never a common word that also has other meanings in the lessons (for example "risk", "interest", "draft", "debt", "guarantee", "forward", "due" on its own). Before you finish, search every published lesson for each `search:` word and make sure every match really means that term; a wrong underline teaches the wrong meaning.
+
+The full prompt for writing a new standard is in `docs/content/standards-prompt.md`.
