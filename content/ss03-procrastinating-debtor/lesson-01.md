@@ -183,7 +183,7 @@ When a debtor who is **able to pay** defaults, that default is **ḥarām** (pro
 > [!plain] Ḥarām (حرام)
 > Prohibited by the Shari'ah; a sin.
 
-**Why?** A debt must be paid when it falls due. Holding back money that belongs to someone else, when you are able to pay, is an injustice to them. Appendix B gives the evidence:
+**Why?** A debt must be paid on the date it is due. Holding back money that belongs to someone else, when you are able to pay, is an injustice to them. Appendix B gives the evidence:
 
 - The Prophet ﷺ said that delay in payment by a **solvent** person is **injustice** (reported by al-Bukhārī and Muslim).
 - He ﷺ also said that such delay makes it lawful to **dishonour and punish** the debtor (reported by Aḥmad and others).
@@ -284,7 +284,15 @@ explanation: "SS 3, clause 2/1/1: default by a debtor capable of paying is ḥar
 
 ## Case study resolved, and summary
 
-> [!case] Two late customers: the answer
+> [!case] Two late customers: the case again
+> An Islamic bank in Selangor sold machinery to two companies by **Murabahah**, each paying **RM 20,000** a month.
+>
+> - **Rahman Engineering** has plenty of cash. It has missed two instalments, ignored the bank's reminders and says, "The bank can wait."
+> - **Siti Batik** lost its stock and workshop in a flood. It has no money left to pay.
+>
+> **Question:** Which company is a procrastinating debtor under SS 3?
+
+> [!case] The answer
 > - **Rahman Engineering** is a **procrastinating debtor**: it is solvent, its instalments are due, the bank has asked for payment, and it has no legitimate reason (**Appendix C**). Its default is **ḥarām** (**clause 2/1/1**), and SS 3 applies to it.
 > - **Siti Batik** is **insolvent**. It falls **outside** SS 3 (**Section 1**), and Appendix B says an insolvent debtor should be **given time** to pay.
 

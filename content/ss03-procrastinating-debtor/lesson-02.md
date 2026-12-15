@@ -16,7 +16,7 @@ goals:
 <!-- card: overview -->
 
 > [!exam] Exam focus
-> Expect questions on: the ban on stipulating **compensation** for late payment, **in cash or in kind**, **fixed in advance or not** (clause 2/1/2); that the ban includes **opportunity loss** and **currency loss**; the ban on a **court claim** for such compensation (2/1/3); and that the procrastinating debtor **does** bear the creditor's **legal and other recovery expenses** (2/1/4).
+> Expect questions on: the ban on stipulating **compensation** for late payment, **in cash or in kind** (in goods, services or any other benefit), **fixed in advance or not** (clause 2/1/2); that the ban includes **opportunity loss** and **currency loss**; the ban on a **court claim** for such compensation (2/1/3); and that the procrastinating debtor **does** bear the creditor's **legal and other recovery expenses** (2/1/4).
 
 > [!link] Where this lesson fits
 > Lesson 1 showed that default by a debtor who can pay is ḥarām. This lesson explains what a creditor may **not** do about it: charge extra for the delay. Lesson 3 turns to what it **may** do.
@@ -131,7 +131,7 @@ explanation: "Clause 2/1/2 also rules out compensation for a loss caused by a ch
 Appendix B gives several reasons for the ban:
 
 - **The Prophet ﷺ said** that Muslims are bound by their conditions, **except** a condition that makes the prohibited allowed or the allowed prohibited. A condition to pay for delay makes riba allowed, so it does not bind; Appendix B calls such a stipulation **null and void**.
-- **Before Islam**, lenders would say to a debtor at maturity: "Will you **pay now**, or **pay more** for more time?" A charge for delay repeats that practice.
+- **Before Islam**, lenders would say to a debtor on the day the debt was due: "Will you **pay now**, or **pay more** for more time?" A charge for delay repeats that practice.
 - **Many Companions** reported that the Prophet ﷺ prohibited any loan that requires a payment above the amount lent.
 - The **International Islamic Fiqh Academy** (Resolution No. 51) decided that it is impermissible to stipulate compensation for delay in paying a debt.
 
@@ -141,7 +141,7 @@ Appendix B gives several reasons for the ban:
 > A contract to manufacture or build something to an agreed description, for an agreed price.
 
 > [!deeper] When the condition is made
-> Appendix B says the ban applies whether the arrangement is made **at the start** of the contract or **when the debt falls due**.
+> Appendix B says the ban applies whether the arrangement is made **at the start** of the contract or **when the debt becomes due** (when the date for paying it has come).
 
 <!-- card: content -->
 
@@ -234,7 +234,7 @@ explanation: "SS 3 separates the costs of recovering the debt, which the debtor 
 | "The customer bears the legal and other costs of recovering the debt" | Yes | Recovery expenses fall on the procrastinating debtor (2/1/4) |
 
 > [!link] Coming next
-> If an Institution cannot charge for delay, how does it protect itself? Lesson 3 covers selling a mortgaged asset, making all instalments due, taking back a sold asset, and an undertaking to give to charity.
+> If an Institution cannot charge for delay, how does it protect itself? Lesson 3 covers selling a mortgaged asset (property the debtor gave as security for the debt), making all instalments due, taking back a sold asset, and an undertaking to give to charity.
 
 <!-- card: content -->
 
@@ -254,7 +254,16 @@ explanation: "SS 3 separates the costs of recovering the debt, which the debtor 
 
 ## Case study resolved, and summary
 
-> [!case] The draft Murabahah contract: the answer
+> [!case] The draft Murabahah contract: the case again
+> An Islamic bank in Johor is writing a new Murabahah contract for car financing. A manager suggests three clauses:
+>
+> 1. "If an instalment is late, the customer pays **RM 50 a day** as compensation."
+> 2. "If an instalment is late, the customer pays the bank's **lost profit** for the period of delay, worked out later."
+> 3. "If the customer defaults, the customer pays the **lawyer's fees and court fees** the bank incurs to recover the debt."
+>
+> **Question:** Which of these clauses may the bank keep?
+
+> [!case] The answer
 > 1. **RM 50 a day** for late payment: **not allowed**. It is compensation for delay, fixed in advance (**clause 2/1/2**).
 > 2. The bank's **lost profit**, worked out later: **not allowed**. Opportunity loss may not be compensated, whether or not the amount is fixed in advance (**clause 2/1/2**).
 > 3. The **lawyer's and court fees** the bank incurs to recover the debt: **allowed**. The procrastinating debtor bears the recovery expenses (**clause 2/1/4**).

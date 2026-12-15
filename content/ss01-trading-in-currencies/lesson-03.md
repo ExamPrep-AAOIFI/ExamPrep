@@ -172,7 +172,7 @@ But there is a limit: during that time, the payee **may not use the money**. The
 
 **(b) Receiving a cheque** counts as constructive possession if **both** of these are true:
 
-- the money is **available** in the issuer's account, **in the cheque's currency**, and
+- the money is **available** in the issuer's account (the account of the person who wrote the cheque), **in the cheque's currency**, and
 - the Institution has **blocked** that amount to pay the cheque.
 
 > [!plain] Blocked balance
@@ -180,7 +180,7 @@ But there is a limit: during that time, the payee **may not use the money**. The
 
 **Why both?** Available funds can still be spent before the cheque is cashed. Blocking them guarantees the money is reserved for the receiver, which is what gives them real control.
 
-**(c) A card payment slip.** When a merchant receives a payment slip **signed by the cardholder**, the merchant has constructive possession of the amount on it, **as long as the card-issuing Institution pays the merchant without deferment**.
+**(c) A card payment slip.** When a merchant receives a payment slip **signed by the cardholder** (the customer paying with the card), the merchant has constructive possession of the amount on it, **as long as the card-issuing Institution (the bank that gave the customer the card) pays the merchant without deferment**.
 
 > [!valid]
 > A tourist pays a shop with a card. The slip is signed, and the issuing bank pays the merchant without deferment.
@@ -262,11 +262,16 @@ explanation: "The delay itself is accepted, but the payee may not use the money 
 
 ## Case study resolved, and summary
 
-> [!case] Khalid at the exchange counter: the answer
+> [!case] Khalid at the exchange counter: the case again
+> Khalid agrees with a money changer to exchange **RM 4,700 for USD 1,000** (USD 1 = RM 4.70). He hands over the full RM 4,700 in cash. The counter has only **USD 600** and gives him that. The clerk says: "Come back for the other USD 400 tomorrow."
+>
+> **Question:** What is the status of this exchange, and what should happen to the rest?
+
+> [!case] The answer
 > The exchange is **valid only for the USD 600** Khalid received, against RM 2,820 of his money (clause 2/6/2). It is **invalid for the remaining USD 400**. Khalid should get **RM 1,880** back now. Leaving USD 400 "to collect tomorrow" would be a deferred exchange. If he still wants the USD 400 tomorrow, he can make a new, complete exchange then.
 
 > [!mistake]
-> "Without cash in hand, nothing was received." Constructive possession counts when the receiver controls the money and can use it.
+> "Without physical cash, nothing was received." Constructive possession counts when the receiver controls the money and can use it.
 
 > [!mistake]
 > "Any cheque counts as received." Only if the funds are available in the cheque's currency and blocked.

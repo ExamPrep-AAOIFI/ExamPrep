@@ -214,7 +214,7 @@ explanation: "Clause 3/2/2 and Appendix B, item 9: a deposit not available to th
 
 *SS 2, clause 3/3*
 
-An Institution **may not issue credit cards** that give **interest-bearing revolving credit**, where the cardholder **pays interest** for being allowed to **pay off the debt in instalments**.
+An Institution **may not issue credit cards** that give **interest-bearing revolving credit**, where the cardholder **pays interest** for being allowed to **repay the debt in instalments**.
 
 **Why?** This is riba in its plainest form: extra money charged for more time on a debt. Appendix B explains that riba is prohibited **whether it is taken or given**, and that its prohibition rests on the **Qur'an**, on **clear and definite Hadith** and on the **consensus** of Muslim scholars, so that it is known to all Muslims (SS 2, Appendix B, item 3).
 
@@ -273,7 +273,7 @@ When a Shari'ah reviewer checks a card product, the rulings in Section 3 give a 
 
 | Card | Question to ask | If the answer is wrong | Clause |
 | --- | --- | --- | --- |
-| Debit | Can the holder go beyond the balance? Does any interest arise? | Remove the overdraft interest | 3/1 |
+| Debit | Can the holder go beyond the balance? Does any interest arise? | Remove the interest on spending beyond the balance (overdraft interest) | 3/1 |
 | Charge | Is there any interest on late payment? | Remove the interest clause | 3/2/1 |
 | Charge | Is a blocked deposit required? Is it invested for the cardholder? | Invest it by Mudarabah with an agreed profit share | 3/2/2 |
 | Charge | Do the terms ban prohibited use and allow the card to be withdrawn? | Add the condition | 3/2/3 |
@@ -312,7 +312,16 @@ When a Shari'ah reviewer checks a card product, the rulings in Section 3 give a 
 
 ## Case study resolved, and summary
 
-> [!case] Al-Amin Bank's card range: the answer
+> [!case] Al-Amin Bank's card range: the case again
+> Al-Amin Bank, an Islamic bank in Kuala Lumpur, plans three cards:
+>
+> 1. A **debit card** for current account holders.
+> 2. A **charge card** for new customers. Each customer must place **RM 5,000** in a blocked account as security. The bank pays **no return** on it. The card terms say nothing about what the card may be used for.
+> 3. A **"credit card"** that lets customers pay **5%** of the balance each month and charges **1.5% a month** on the rest.
+>
+> **Question:** Which cards may the bank issue as planned, and what must change?
+
+> [!case] The answer
 > 1. **Debit card:** may be issued, as long as customers cannot go beyond their balance and no interest arises (**clause 3/1**).
 > 2. **Charge card:** may be issued only after three changes. The RM 5,000 deposit must be **invested for the customer by Mudarabah**, with profit shared at an agreed percentage (**clause 3/2/2**). The terms must **ban prohibited use** and give the bank the **right to withdraw the card** (**clause 3/2/3**). And the bank must make sure there is **no interest on late payment** (**clause 3/2/1**).
 > 3. **"Credit card":** may **not** be issued as planned. Charging 1.5% a month on the balance carried forward is **interest-bearing revolving credit** (**clause 3/3**). A credit card free from riba would be permissible (**Appendix B, item 3**).
