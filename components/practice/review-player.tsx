@@ -104,6 +104,16 @@ export function ReviewPlayer({
         <Button asChild size="lg" className="mt-6">
           <Link href={practiceRoutes.home}>Back to Practice</Link>
         </Button>
+        {mode === "due" ? (
+          <div className="mt-4 flex flex-col items-center gap-1 text-sm">
+            <Link href={practiceRoutes.mistakes} className="inline-flex min-h-11 items-center px-2 font-medium text-primary underline-offset-4 hover:underline">
+              Practise my mistakes
+            </Link>
+            <Link href={practiceRoutes.flashcards("browse")} className="inline-flex min-h-11 items-center px-2 font-medium text-primary underline-offset-4 hover:underline">
+              Browse all flashcards
+            </Link>
+          </div>
+        ) : null}
       </div>
     );
   }
