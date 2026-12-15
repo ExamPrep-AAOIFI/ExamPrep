@@ -93,7 +93,9 @@ export default function PrivacyPage() {
         </li>
         <li>
           <strong>If you ask for help logging in</strong>: the email, name and message you send, and whether an account
-          uses that email. Only admins see it, to help you.
+          uses that email. Only admins see it, to help you. When an admin helps you (makes a reset or login link for
+          you, confirms your email, or disables or enables your account), we keep a note of which admin did what and when,
+          with your email. The link itself is never stored.
         </li>
         <li>
           <strong>Your study partner</strong>, if you choose one: your minutes on each of the last 7 days and your current

@@ -3,6 +3,7 @@
 import { refresh, revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 
+import { adminLabel, logAccountHelp, userIdsByEmail } from "@/lib/admin/account-help";
 import { getAdmin } from "@/lib/admin/auth";
 import { logActivity } from "@/lib/admin/log";
 import { findAuthUser } from "@/lib/login-help/data";
@@ -79,6 +80,15 @@ export async function markLoginHelpDone(id: string, note: string): Promise<Resul
     .update({ status: "done", handled_by: ctx.admin.id, handled_at: new Date().toISOString(), note: text || null })
     .eq("id", ctx.request.id);
   if (error) return { ok: false, message: "Could not save. Please try again." };
+  const ids = await userIdsByEmail(ctx.db, [ctx.request.email]);
+  await logAccountHelp(ctx.db, {
+    adminId: ctx.admin.id,
+    adminLabel: adminLabel(ctx.admin),
+    userId: ids.get(ctx.request.email.trim().toLowerCase()) ?? null,
+    userEmail: ctx.request.email,
+    action: "request_done",
+  });
+  revalidatePath("/admin/users", "layout");
   await done(ctx.db, ctx.admin.id, ctx.request.id, ctx.request.email, "Marked done");
   return { ok: true, message: "Done." };
 }
