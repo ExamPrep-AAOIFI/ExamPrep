@@ -17,8 +17,10 @@ in the session, say so and review only what can be checked without it
 (structure, consistency, references), marking accuracy as "not checked".
 
 Pair it with `claim-extractor` (list every claim), `cross-reference-claim`
-(check each against its clause), `aaoifi-standards-map` (numbers and titles)
-and `islamic-finance-terminology` (terms).
+(check each against its clause), `aaoifi-standards-map` (numbers and titles),
+`islamic-finance-terminology` (terms) and `glossary-alignment-check` (terms
+used the same way everywhere). The `shariah-reviewer` agent in
+`.claude/agents/` runs all of them as the review gate before a standard goes live.
 
 ## Checklist
 

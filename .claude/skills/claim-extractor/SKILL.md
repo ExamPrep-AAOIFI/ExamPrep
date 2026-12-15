@@ -1,49 +1,56 @@
 ---
 name: claim-extractor
-description: Extracts atomic technical claims from a substacker essay draft, converting flowing intuition-first prose into a numbered list where each item is a statement that could in principle be verified or falsified. Skips non-technical sections (personal anecdote, motivation, call-to-action). Use when the Technical Reviewer starts a per-draft review. Trigger keywords — extract claims, atomic claims, technical claim list, fact-check prep.
+description: Lists every checkable claim in StudyHub study content - rulings, conditions, exceptions, strength words, numbers, dates, example verdicts and question answers - each with its location and the AAOIFI clause it cites. Use as the first step of a Shari'ah review (with cross-reference-claim and shariah-content-reviewer), after writing or editing a lesson, key points, term cards or questions, or when a student reports a possible error.
 ---
 
-# Claim Extractor
+# Claim extractor (StudyHub)
 
-## Workflow
+A review is only as good as its list. If a claim isn't on the list, nobody
+checks it, and a wrong "may" reaches every learner. This skill turns a
+lesson, key points, term cards or a question bank into a numbered list of
+claims that can each be checked against the standard.
 
-```
-Per draft:
-- [ ] Step 1: Segment draft by heading / section
-- [ ] Step 2: Within each section, split by sentence
-- [ ] Step 3: Flag sentences containing technical claims:
-    - Math symbols / formulas
-    - Named systems, components, algorithms
-    - Quantitative assertions
-    - Universal quantifiers ("always", "never", "all models")
-    - Named papers / results
-- [ ] Step 4: Coalesce adjacent claim sentences that argue the same thing into one claim
-- [ ] Step 5: Output numbered list: {id, excerpt (verbatim, ≤200 chars), location, annotations, needs_context}
-```
+*Rewritten for StudyHub from lyndonkl/claude (MIT); the original was for essay drafts.*
 
-## Non-claim content (skip)
+## What counts as a claim
 
-- Personal anecdotes without technical assertion
-- Motivation / framing
-- Calls to action
-- Closing maxims (unless they assert a technical fact)
+Anything a learner could learn as a fact about the standard:
 
-## Worked example
+1. **Ruling**: permitted, prohibited, valid, void, voidable, disliked, binding, not binding.
+2. **Condition or limit**: "only if…", "provided that…", "as long as…".
+3. **Exception**: "except…", "unless…", "even when…".
+4. **Strength word**: must, should, may, may not, never, always, only.
+5. **Scope**: what the standard covers or leaves out; who it applies to.
+6. **Number, date or period**: amounts, percentages, time limits, issue dates.
+7. **Reason or basis**: a "Why?" or "Shari'ah basis" statement, and what source it names.
+8. **Example verdict**: a `[!valid]`, `[!invalid]` or worked example's conclusion.
+9. **Question answer**: the correct option, true/false answer, each option's `why`, the explanation.
+10. **Term meaning**: a term card's `meaning`, `example` and `non_example`.
+11. **Cross-reference**: anything said about another standard ("covered by SS 7").
 
-Draft paragraph (displayed as a quotation here only for illustration):
-> Attention is O(n²). This is why context windows are expensive. Each token looks at every other token, and the matrix is n-by-n.
+Skip: navigation ("Lesson 3 explains…"), exam focus lists, encouragement, and
+practice notes clearly labelled as not AAOIFI (check those only for the label).
 
-Extraction:
-1. "Attention is O(n²)." [§2 ¶1 sentence 1]
-2. "This is why context windows are expensive." [§2 ¶1 sentence 2; `needs_context: true` — "This" refers to sentence 1]
-3. "Each token looks at every other token, and the matrix is n-by-n." [§2 ¶1 sentence 3]
+## How to extract
 
-All excerpts are exact substrings of the draft. No annotations are present in this example; `annotations: []`. The first and third excerpts have `needs_context: false`. An explanation or correction belongs in the later review, never inside the quoted excerpt.
+1. Go card by card (lessons), section by section (`key-points.md`), card by card (`terms.yaml`) and question by question (`questions/*.yaml`).
+2. Split compound sentences: "Possession may be actual or constructive, but it must happen before parting" is two claims.
+3. Keep each claim's own wording short; never paste AAOIFI text into the list.
+4. Record the clause the content cites. If it cites none, write **"no clause"**: that is already a finding.
+5. Note any strength word in the claim, so the reviewer can compare it word for word.
 
-## Guardrails
+## Output
 
-1. Never paraphrase, repair, or add qualifications inside an excerpt. Preserve the writer's hedges and attribution.
-2. Excerpts are contiguous verbatim spans of at most 200 characters. If the limit or a reference such as "this" prevents a self-contained claim, set `needs_context: true` and give the precise source location; the classifier must read that passage before deciding. Do not silently drop a material qualifier.
-3. Coalesce adjacent claims only if they argue the same thing and the combined excerpt remains verbatim within the limit.
-4. Preserve `[contrarian]` in `annotations` as author intent. It grants no exemption from evidence checks and cannot downgrade a factual error.
-5. Don't extract claims from code blocks or quoted text.
+A table, numbered in reading order:
+
+| # | Location (file · card heading or question id) | Claim (short) | Kind (1–11) | Strength word | Clause cited |
+|---|---|---|---|---|---|
+
+End with counts: claims by kind, and how many have no clause. Hand the table to
+`cross-reference-claim`.
+
+## Rules
+
+- The source is the content under review. Don't judge claims here; just list them completely.
+- Never add claims the content doesn't make.
+- Never use outside sources.
