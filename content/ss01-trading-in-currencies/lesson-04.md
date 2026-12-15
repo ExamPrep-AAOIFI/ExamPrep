@@ -36,13 +36,7 @@ goals:
 
 *SS 1, clause 2/7*
 
-> [!plain] Agency (wakālah, وكالة)
-> Giving another person the authority to act for you.
-
-> [!plain] Agent (wakīl, وكيل) and principal (muwakkil, موكّل)
-> The agent acts; the principal is the person the agent acts for.
-
-People rarely exchange large amounts in person. A company's treasurer acts for the company, a bank acts for its customer, a son changes money for his father. SS 1 allows this. The only question is **who must receive the money, and by when**.
+People rarely exchange large amounts in person. A company's treasurer acts for the company, a bank acts for its customer, a son changes money for his father. This is **agency** (wakālah, وكالة): giving another person the authority to act for you. The **agent** (wakīl, وكيل) acts; the **principal** (muwakkil, موكّل) is the person the agent acts for. SS 1 allows this. The only question is **who must receive the money, and by when**.
 
 **Why agency is allowed.** Anything you may do yourself, you may authorise someone else to do for you. Since you may exchange currency personally, you may appoint an agent to do it. What the agent may **not** do is bend the possession rule: the deal is still the principal's deal.
 
@@ -142,11 +136,7 @@ explanation: "Her son both makes the exchange and receives the money, so he is a
 
 When two parties in **different places** make a deal by **modern means of communication** (phone, email, messaging, online platforms), the deal has the **same legal effect** as one made face to face.
 
-> [!plain] Contract session (majlis al-'aqd, مجلس العقد)
-> The "meeting" in which a contract is made. On a phone call or a live online chat, the session is the call or the chat itself.
-
-> [!plain] Offer (ījāb, إيجاب) and acceptance (qabūl, قبول)
-> The two statements that create a contract: one party offers, the other accepts.
+A contract is made by an **offer** (ījāb, إيجاب) from one party and an **acceptance** (qabūl, قبول) from the other, within a **contract session** (majlis al-'aqd, مجلس العقد). On a phone call or a live online chat, the session is the call or the chat itself.
 
 **Why allow it?** Islamic law cares about clear consent, not about being in one room. Jurists accepted contracts by letter and messenger long ago. A phone call or a platform gives an even clearer, faster record of the offer and the acceptance.
 

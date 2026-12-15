@@ -295,7 +295,9 @@ export function LessonAnnotations({
   useEffect(() => {
     const css = cssHighlights();
     const longest = (x: AnnotationTerm) => Math.max(0, ...x.surfaces.map((s) => s.length));
-    const open = terms.filter((t) => !understood.has(`${t.home}:${t.id}`));
+    // Terms of the standards are always underlined; only expressions
+    // (everyday and industry wording) can be switched off with "Understood".
+    const open = terms.filter((t) => t.kind === "term" || !understood.has(`${t.home}:${t.id}`));
     // The standard's terms first, then expressions, each longest name first.
     const byLongest = [
       ...open.filter((t) => t.kind === "term").sort((a, b) => longest(b) - longest(a)),
@@ -303,6 +305,7 @@ export function LessonAnnotations({
     ];
     const byColor: Record<Color, Range[]> = { gold: [], green: [], blue: [] };
     const termRanges: Range[] = [];
+    const wordRanges: Range[] = [];
     const hl: { h: Highlight; range: Range }[] = [];
     const tr: { t: AnnotationTerm; range: Range }[] = [];
     const rr: { ref: ClauseRef; range: Range; cardKey: string }[] = [];
@@ -337,7 +340,7 @@ export function LessonAnnotations({
         if (at && range) {
           taken.push(at);
           tr.push({ t, range });
-          termRanges.push(range);
+          (t.kind === "term" ? termRanges : wordRanges).push(range);
         }
       }
     }
@@ -347,9 +350,11 @@ export function LessonAnnotations({
     css.registry.set("sh-ref", css.make(refList));
     for (const c of Object.keys(byColor) as Color[]) css.registry.set(`sh-${c}`, css.make(byColor[c]));
     css.registry.set("sh-term", css.make(termRanges));
+    css.registry.set("sh-word", css.make(wordRanges));
     return () => {
       for (const c of Object.keys(byColor)) css.registry.delete(`sh-${c}`);
       css.registry.delete("sh-term");
+      css.registry.delete("sh-word");
       css.registry.delete("sh-ref");
     };
   }, [highlights, terms, understood, sections, refs]);
@@ -697,7 +702,7 @@ export function LessonAnnotations({
             {openTerm.clauses.length ? (
               <p className="mt-2 text-xs text-muted-foreground">Clause {openTerm.clauses.join(", ")}</p>
             ) : null}
-            {userId ? (
+            {openTerm.kind === "term" ? null : userId ? (
               <div className="mt-3">
                 <Button type="button" size="sm" onClick={() => markUnderstood(openTerm)} disabled={saving}>
                   <Check aria-hidden />

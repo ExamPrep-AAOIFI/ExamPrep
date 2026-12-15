@@ -42,10 +42,7 @@ goals:
 
 *SS 3, clause 2/2 (a)*
 
-A creditor may ask **either** the **debtor** **or** the debtor's **guarantor** to settle the debt. The exception: if the guarantor **stipulated** that payment must **first** be sought from the debtor, the creditor must ask the debtor first.
-
-> [!plain] Guarantee (kafālah, كفالة)
-> Adding the guarantor's responsibility to the debtor's responsibility for the same debt.
+Under a **guarantee** (kafālah, كفالة), the guarantor's responsibility is added to the debtor's for the same debt. So a creditor may ask **either** the **debtor** **or** the debtor's **guarantor** to settle the debt. The exception: if the guarantor **stipulated** that payment must **first** be sought from the debtor, the creditor must ask the debtor first.
 
 **Why?** Appendix B explains that a guarantee **adds one person's liability to another's**, so the guarantor is liable for whatever the debtor is liable for. Being able to ask either of them is the **essence** of a guarantee. If the guarantor stipulated an order (the debtor first, then the guarantor if the debtor refuses), that stipulation is valid, because **believers are bound by their stipulations**.
 
@@ -118,16 +115,10 @@ explanation: "Clause 2/2 (b): all rulings on debtors in default apply equally to
 **Penalty clauses** are allowed in:
 
 - **construction** contracts,
-- **Istiṣnā'** contracts, and
-- **supply** contracts.
+- **manufacturing contracts** (istiṣnā', استصناع), to make or build something to an agreed description for an agreed price, and
+- **supply contracts**, to deliver goods, often in batches, on agreed dates.
 
 Recall from Lesson 1: a penalty clause sets in advance the **compensation** due if a party is **late** in carrying out its obligation (Appendix C).
-
-> [!plain] Supply contract
-> A contract to deliver goods, often in batches, on agreed dates.
-
-> [!plain] Istiṣnā' (استصناع)
-> A contract to manufacture or build something to an agreed description, for an agreed price.
 
 **Why is this allowed, when a penalty for late payment is not?** Appendix B explains that a penalty clause is allowed **only for non-financial obligations**, such as finishing a building or delivering goods. A delay in paying a **debt** is different: any increase in a debt is **riba** (Lesson 2).
 
@@ -194,15 +185,12 @@ explanation: "Clause 2/3 allows penalty clauses for construction, Istisna' and s
 
 *SS 3, clause 2/4*
 
-An Institution may use two **non-material** penalties against a debtor in default:
+An Institution may use two **non-material penalties** (penalties that take no money from the debtor, but affect his reputation or dealings) against a debtor in default:
 
 1. Put the debtor's name on a **list of undesirable customers** (a **black list**).
 2. Send other companies a **warning** about the defaulting debtor, either:
    - when another company **asks** about the debtor, or
    - when companies **exchange** such black lists directly.
-
-> [!plain] Non-material penalty
-> A penalty that does not take money from the debtor, but affects his reputation or dealings.
 
 **Why?** Appendix B relies on the hadith that delay by a solvent debtor makes it lawful to **publicly criticise and punish** him. Making his default known is **not** forbidden slander. In fact, there is a **duty** to warn other companies about him, as part of the **advice** that it is a duty to give.
 

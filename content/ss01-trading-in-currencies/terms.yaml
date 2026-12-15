@@ -2,7 +2,7 @@
 status: published
 terms:
   - id: sarf
-    term: Ṣarf
+    term: "Currency exchange (ṣarf)"
     search: [sarf]
     arabic: صرف
     category: arabic
@@ -14,7 +14,7 @@ terms:
     related: [qabd, iwadan]
 
   - id: iwadan
-    term: "'Iwaḍān (countervalues)"
+    term: "Countervalues ('iwaḍān)"
     search: [iwadan, countervalues]
     arabic: عوضان
     category: arabic
@@ -25,7 +25,7 @@ terms:
     related: [sarf, qabd]
 
   - id: qabd
-    term: Qabḍ (possession)
+    term: "Possession (qabḍ)"
     search: [qabd, possession]
     arabic: قبض
     category: arabic
@@ -37,7 +37,7 @@ terms:
     related: [qabd-haqiqi, qabd-hukmi, tafarruq]
 
   - id: qabd-haqiqi
-    term: Qabḍ Ḥaqīqī (actual possession)
+    term: "Actual possession (qabḍ ḥaqīqī)"
     search: [qabd haqiqi, actual possession, physical possession]
     arabic: قبض حقيقي
     category: arabic
@@ -49,7 +49,7 @@ terms:
     related: [qabd, qabd-hukmi]
 
   - id: qabd-hukmi
-    term: Qabḍ Ḥukmī (constructive possession)
+    term: "Constructive possession (qabḍ ḥukmī)"
     search: [qabd hukmi, constructive possession]
     arabic: قبض حكمي
     category: arabic
@@ -61,7 +61,7 @@ terms:
     related: [qabd, qabd-haqiqi, tasarruf]
 
   - id: tafarruq
-    term: Tafarruq (parting)
+    term: "Parting (tafarruq)"
     search: [tafarruq, parting, dispersing]
     arabic: تفرّق
     category: arabic
@@ -73,7 +73,7 @@ terms:
     related: [majlis-al-aqd, qabd]
 
   - id: majlis-al-aqd
-    term: Majlis al-'Aqd (contract session)
+    term: "Contract session (majlis al-'aqd)"
     search: [majlis al-aqd, majlis al aqd, contract session]
     arabic: مجلس العقد
     category: arabic
@@ -85,7 +85,7 @@ terms:
     related: [tafarruq, ijab, qabul]
 
   - id: khiyar-al-shart
-    term: Khiyār al-Sharṭ (conditional option)
+    term: "Conditional option (khiyār al-sharṭ)"
     search: [khiyar al-shart, khiyar al shart, conditional option]
     arabic: خيار الشرط
     category: arabic
@@ -96,8 +96,8 @@ terms:
     related: [tajil]
 
   - id: tajil
-    term: Ta'jīl (deferment)
-    search: [tajil, deferment, delay]
+    term: "Deferment (ta'jīl)"
+    search: [tajil, deferment]
     arabic: تأجيل
     category: arabic
     meaning: Delaying delivery or payment to a later date.
@@ -107,7 +107,7 @@ terms:
     related: [khiyar-al-shart, forward]
 
   - id: ihtikar
-    term: Iḥtikār (monopoly)
+    term: "Monopoly (iḥtikār)"
     search: [ihtikar, monopoly]
     arabic: احتكار
     category: arabic
@@ -118,7 +118,7 @@ terms:
     related: []
 
   - id: riba-al-fadl
-    term: Ribā al-Faḍl
+    term: "Riba of excess (ribā al-faḍl)"
     search: [riba al-fadl, riba al fadl, excess riba]
     arabic: ربا الفضل
     category: arabic
@@ -131,7 +131,7 @@ terms:
     related: [riba-al-nasiah]
 
   - id: riba-al-nasiah
-    term: Ribā al-Nasī'ah
+    term: "Riba of delay (ribā al-nasī'ah)"
     search: [riba al-nasiah, riba al nasiah, riba of delay]
     arabic: ربا النسيئة
     category: arabic
@@ -177,8 +177,8 @@ terms:
     related: [forward, qard, murabahah]
 
   - id: qard
-    term: Qarḍ (interest-free loan)
-    search: [qard, loan]
+    term: "Interest-free loan (qarḍ)"
+    search: [qard, loan, interest-free loan]
     arabic: قرض
     category: arabic
     meaning: An interest-free loan; the lender gets back exactly what was lent, nothing more.
@@ -188,8 +188,8 @@ terms:
     related: [qard-jarra-nafan, hedging]
 
   - id: qard-jarra-nafan
-    term: Qarḍ jarra naf'an (a loan that brings a benefit)
-    search: [qard jarra nafan, loan with benefit]
+    term: "A loan that brings a benefit (qarḍ jarra naf'an)"
+    search: [qard jarra nafan, loan with benefit, loan that brings a benefit, loan that brings an extra benefit]
     arabic: قرض جرّ نفعًا
     category: arabic
     general_fiqh_term: true
@@ -200,8 +200,8 @@ terms:
     related: [qard]
 
   - id: murabahah
-    term: Murābaḥah
-    search: [murabahah, murabaha]
+    term: "Cost-plus sale (murābaḥah)"
+    search: [murabahah, murabaha, cost-plus sale]
     arabic: مرابحة
     category: arabic
     meaning: A credit sale in which the seller tells the buyer the original cost and adds an agreed profit.
@@ -211,7 +211,7 @@ terms:
     related: [hedging]
 
   - id: urf
-    term: "'Urf (custom)"
+    term: "Custom ('urf)"
     search: [urf, custom]
     arabic: عرف
     category: arabic
@@ -222,7 +222,7 @@ terms:
     related: [qabd-hukmi]
 
   - id: tasarruf
-    term: Taṣarruf (disposal)
+    term: "Disposal (taṣarruf)"
     search: [tasarruf, disposal]
     arabic: تصرّف
     category: arabic
@@ -233,7 +233,7 @@ terms:
     related: [qabd-hukmi]
 
   - id: daman
-    term: Ḍamān (risk; guarantee)
+    term: "Liability for loss (ḍamān)"
     search: [daman]
     arabic: ضمان
     category: arabic
@@ -244,8 +244,8 @@ terms:
     related: [qabd]
 
   - id: wakalah
-    term: Wakālah (agency)
-    search: [wakalah, agency]
+    term: "Agency (wakālah)"
+    search: [wakalah, agency, mandate]
     arabic: وكالة
     category: arabic
     meaning: Authorising someone to act on your behalf.
@@ -255,7 +255,7 @@ terms:
     related: [wakil, muwakkil]
 
   - id: wakil
-    term: Wakīl (agent)
+    term: "Agent (wakīl)"
     search: [wakil, agent]
     arabic: وكيل
     category: arabic
@@ -267,7 +267,7 @@ terms:
     related: [wakalah, muwakkil]
 
   - id: muwakkil
-    term: Muwakkil (principal)
+    term: "Principal (muwakkil)"
     search: [muwakkil, principal]
     arabic: موكّل
     category: arabic
@@ -279,7 +279,7 @@ terms:
     related: [wakalah, wakil]
 
   - id: ijab
-    term: Ījāb (offer)
+    term: "Offer (ījāb)"
     search: [ijab, offer]
     arabic: إيجاب
     category: arabic
@@ -291,7 +291,7 @@ terms:
     related: [qabul, majlis-al-aqd]
 
   - id: qabul
-    term: Qabūl (acceptance)
+    term: "Acceptance (qabūl)"
     search: [qabul, acceptance]
     arabic: قبول
     category: arabic
@@ -303,7 +303,7 @@ terms:
     related: [ijab, majlis-al-aqd]
 
   - id: wad
-    term: Wa'd (unilateral promise)
+    term: "Unilateral promise (wa'd)"
     search: [wad, waad, promise, unilateral promise]
     arabic: وعد
     category: arabic
@@ -314,7 +314,7 @@ terms:
     related: [muwaadah, mulzim]
 
   - id: muwaadah
-    term: Muwā'adah (bilateral promise)
+    term: "Bilateral promise (muwā'adah)"
     search: [muwaadah, muwaada, bilateral promise]
     arabic: مواعدة
     category: arabic
@@ -325,7 +325,7 @@ terms:
     related: [wad, mulzim]
 
   - id: mulzim
-    term: Mulzim (binding)
+    term: "Binding (mulzim)"
     search: [mulzim, binding]
     arabic: ملزم
     category: arabic
@@ -336,7 +336,7 @@ terms:
     related: [wad, muwaadah]
 
   - id: musharakah
-    term: Mushārakah
+    term: "Partnership (mushārakah)"
     search: [musharakah, musharaka, partnership]
     arabic: مشاركة
     category: arabic
@@ -347,7 +347,7 @@ terms:
     related: [mudarabah, daman]
 
   - id: mudarabah
-    term: Muḍārabah
+    term: "Investment partnership (muḍārabah)"
     search: [mudarabah, mudaraba]
     arabic: مضاربة
     category: arabic
@@ -358,7 +358,7 @@ terms:
     related: [musharakah, daman]
 
   - id: dayn
-    term: Dayn (debt)
+    term: "Debt (dayn)"
     search: [dayn, debt]
     arabic: دين
     category: arabic
@@ -369,7 +369,7 @@ terms:
     related: [muqassah]
 
   - id: muqassah
-    term: Muqāṣṣah (set-off)
+    term: "Set-off (muqāṣṣah)"
     search: [muqassah, set-off, setoff]
     arabic: مقاصّة
     category: arabic
@@ -403,7 +403,7 @@ terms:
 
   - id: margin-trading
     term: Margin (leveraged) trading
-    search: [margin, leverage, leveraged trading]
+    search: [margin, leverage, leveraged trading, margin trading, leveraged]
     arabic: null
     category: finance
     meaning: Trading with borrowed money from the platform or bank, beyond your own funds.
@@ -411,3 +411,58 @@ terms:
     non_example: Exchanging only money you own.
     appears_in: [{standard: SS01, clause: "2/12/1"}]
     related: [qard-jarra-nafan]
+
+  - id: institution
+    term: "Institution"
+    search: [institution, institutions]
+    arabic: null
+    category: finance
+    meaning: "In AAOIFI standards, short for an Islamic financial institution, such as an Islamic bank or an Islamic window of a bank."
+    example: "An Islamic bank in Kuala Lumpur that exchanges currencies for its customers."
+    non_example: "A conventional bank that charges interest."
+    appears_in: [{standard: SS01, clause: "Preface, Section 1"}, {standard: SS02, clause: "Section 1"}, {standard: SS03, clause: "Section 1"}]
+    related: []
+
+  - id: credit-sale
+    term: "Credit sale"
+    search: [credit sale, credit sales, sale on credit, sell goods on credit]
+    arabic: null
+    category: finance
+    meaning: "A sale in which the buyer receives the goods now and pays the price later."
+    example: "A bank sells equipment today for USD 50,000, payable in six months."
+    non_example: "A sale in which goods and price are handed over at the same time."
+    appears_in: [{standard: SS01, clause: "2/4/2"}, {standard: SS03, clause: "2/1/7"}]
+    related: [murabahah]
+
+  - id: spot-rate
+    term: "Spot rate"
+    search: [spot rate]
+    arabic: null
+    category: finance
+    meaning: "The exchange rate on the day itself, for an exchange done immediately."
+    example: "On 1 June the bank's rate is RM 4.70 for USD 1, and the customer exchanges at that rate that day."
+    non_example: "A rate fixed in March for an exchange in June."
+    appears_in: [{standard: SS01, clause: "2/5, 2/9/1"}]
+    related: [forward]
+
+  - id: blocked-balance
+    term: "Blocked balance"
+    search: [blocked balance, blocked]
+    arabic: null
+    category: finance
+    meaning: "An amount set aside in an account so that it cannot be used for anything else."
+    example: "The bank blocks RM 10,000 in the account to pay a certified cheque."
+    non_example: "Money in the account that the holder can still spend."
+    appears_in: [{standard: SS01, clause: "2/6/5"}, {standard: SS02, clause: "Appendix B"}]
+    related: [qabd-hukmi]
+
+  - id: parallel-purchase-and-sale
+    term: "Parallel purchase and sale"
+    search: [parallel purchase and sale]
+    arabic: null
+    category: finance
+    meaning: "Two currency deals arranged together as one package, such as buying USD from a customer today and, as part of the same arrangement, selling USD back to that customer later. SS 1 does not permit it."
+    example: "A bank buys USD 10,000 from a company today and, in the same deal, agrees to sell it USD 10,000 in three months."
+    non_example: "Two separate spot exchanges on different days, neither tied to the other."
+    appears_in: [{standard: SS01, clause: "2/9/2"}]
+    related: [forward, wad]

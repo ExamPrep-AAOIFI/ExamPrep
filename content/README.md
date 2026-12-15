@@ -52,7 +52,6 @@ Special blocks use GitHub alert syntax. The app should render each as its own st
 
 | Block | Meaning | Suggested look |
 | --- | --- | --- |
-| `> [!plain] Term` | Plain meaning of a term (first line after the tag is the term) | Light info box with a 💡 icon |
 | `> [!example]` | Worked example | Neutral box |
 | `> [!valid]` | Valid case | Green box with ✓ |
 | `> [!invalid]` | Invalid case | Red box with ✗ |
@@ -157,7 +156,7 @@ Fixed papers: add `paper: N` (1 to 10) to put a question in Mock N. Each paper a
 
 ## Terms (`terms.yaml`)
 
-One card per term: `term`, `search` (plain spellings for search), `arabic`, `category`, `meaning`, `example`, `non_example`, `opposite`, `appears_in`, `related`. Every term is also a flashcard (front: term and Arabic; back: meaning, example, clause).
+One card per term: `term` ("English (transliteration)" for Islamic finance terms, e.g. "Custom ('urf)"), `search` (the only words underlined in lessons: the English names and the transliteration), `arabic`, `category`, `meaning`, `example`, `non_example`, `opposite`, `appears_in`, `related`. Every term is also a flashcard (front: term and Arabic; back: meaning, example, clause).
 
 ## Status
 
@@ -184,8 +183,11 @@ replaced with AAOIFI's official English titles when available.
 
 Students learn alone, with no teacher to ask. If a sentence confuses them, they are stuck. Each rule below comes from a real report, and a report about one lesson applies to **every** lesson.
 
-1. **Keep the real, professional wording, and make it learnable.** Lessons use the language of real contracts, banks and the exam, including expressions such as "on the spot", "falls due", "changes hands" and "at the outset". Never simplify them away. Instead, every term goes in `terms.yaml` and every real-world expression or hard word goes in `content/expressions.yaml`, so the app underlines it lightly. Tapping it shows its meaning, and the student taps **Understood** once they know it: it is then no longer underlined for them, and it joins their word bank and flashcards. Never tell students that the wording is there to raise their level; just write well and make every word tappable.
-2. **Introduce before you use.** A term, contract or idea must be explained before any example, table, checkpoint or question uses it. Ideally the term appears inside the explanation itself, where it can be tapped, rather than in a separate box after an example that already used it.
+1. **Keep the real, professional wording, and make it learnable.** Lessons use the language of real contracts, banks and the exam. Never simplify it away. Every hard word is tappable instead, in one of two ways:
+   - **Terms** (`terms.yaml`): the Islamic finance and conventional finance terms of the standards (possession, set-off, forward contract, Institution, debtor…). They are **always** underlined, for every student, and tapping one shows its meaning. Name each card English first, then the transliteration: `term: "Custom ('urf)"`, with the Arabic in `arabic:`. List the English names and the transliteration in `search:` (only these words are underlined).
+   - **Expressions** (`content/expressions.yaml`): academic words, idioms and industry jargon ("on the spot", "falls due", "at the outset", "treasury desk", "concessionaire"). They are underlined more lightly, and a student taps **Understood** once they know one: it is then no longer underlined for them, and it joins their word bank and flashcards.
+   Never tell students that the wording is there to raise their level; just write well and make every word tappable.
+2. **Introduce before you use, inside the text.** A term, contract or idea must be explained before any example, table, checkpoint or question uses it. Write it inline, never in a separate box (there is no `[!plain]` box any more): the first time a lesson uses an Islamic finance term, write the English first, then the transliteration and the Arabic in brackets, as in **Custom** ('urf, عرف) or **Constructive possession** (qabḍ ḥukmī, قبض حكمي), followed by a short meaning in the sentence when the reader needs it. Conventional terms are English only (**Spot rate**). The tap box gives the full meaning.
 3. **Every new expression gets an entry.** After writing a lesson, list every expression or word a non-native reader might not know (idioms, banking jargon, job titles such as "treasury officer", departments such as "trade finance") and add any that are missing to `content/expressions.yaml`: `id`, `phrase`, `search` (the exact forms used), `meaning` in plain words, and an optional `example`. Don't add words that are already a term.
 4. **Examples need no later knowledge.** If an example uses a contract the reader studies later (Murabahah, Ijarah, Mudarabah…), first explain in one sentence how it works, and say where it is studied in full ("You will study it fully in SS 8"). Better still, use an ordinary sale or loan when that teaches the rule just as well.
 5. **Examples are concrete and step by step.** Name who does what, with which amount, on which date: "Today: … In six months: …". Every kind of contract you describe (a forward, futures, a remittance…) gets its own example.

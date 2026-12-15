@@ -687,6 +687,13 @@ html.dark[data-accent="eid"] {
     text-decoration-thickness: 2px;
     text-underline-offset: 4px;
   }
+  /* Expressions (everyday and industry wording): lighter, and each student
+     can switch one off with "Understood". */
+  ::highlight(sh-word) {
+    text-decoration: underline dotted color-mix(in oklch, var(--muted-foreground) 60%, transparent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+  }
   /* Clause references: quieter than terms, a thin grey dashed line. */
   ::highlight(sh-ref) {
     text-decoration: underline dashed color-mix(in oklch, var(--muted-foreground) 70%, transparent);
@@ -700,13 +707,75 @@ html.dark[data-accent="eid"] {
 }
 
 /*
+ * Book reading mode (components/study/card-deck.tsx, BookPages): the lesson
+ * flows into columns one page wide; each card starts a new page, and boxes
+ * are kept whole on a page when they fit.
+ */
+.book-flow {
+  column-fill: auto;
+}
+/* Less room above the first page, so more fits on it. */
+article:has(.book-viewport) {
+  padding-top: 0.75rem;
+  min-height: 0;
+}
+/* The "On this page" list beside the pages (laptops) must not make the
+   page taller than the screen. */
+main:has(.book-viewport) aside > div {
+  max-height: calc(100dvh - 10.5rem);
+}
+.book-flow section[data-card][data-index]:not([data-index="0"]) {
+  break-before: column;
+}
+.book-flow :is(h2, h3, h4) {
+  break-after: avoid;
+}
+.book-flow :is(aside, figure, blockquote, table, tr, li, [role="radiogroup"], button, pre) {
+  break-inside: avoid;
+}
+.book-flow section[data-card] > :first-child,
+.book-flow section[data-card] > [data-no-annotate]:first-child + * {
+  margin-top: 0;
+}
+
+/*
  * Text size (Profile → Appearance, or "Aa" on lessons). lib/text-size.ts
  * sets data-text-size on <html> before first paint. All sizes are in rem,
  * so this one rule scales every piece of text, lesson text included
  * (Default: 17px on phones, 18px from md).
  */
+html[data-text-size="xs"],
 html[data-text-size="sm"] {
   font-size: 93.75%;
+}
+/* Phones: the two smaller sizes go further (laptops and tablets keep the
+   sizes above). */
+@media (max-width: 767.98px) {
+  html[data-text-size="xs"] {
+    font-size: 81.25%;
+  }
+  html[data-text-size="sm"] {
+    font-size: 87.5%;
+  }
+}
+/* Lesson text size (lib/text-size.ts): scales the lesson reading text only,
+   on phones and tablets; laptops keep the default lesson size. */
+:root {
+  --lesson-scale: 1;
+}
+@media (max-width: 1023.98px) {
+  html[data-lesson-size="xs"] {
+    --lesson-scale: 0.82;
+  }
+  html[data-lesson-size="sm"] {
+    --lesson-scale: 0.9;
+  }
+  html[data-lesson-size="lg"] {
+    --lesson-scale: 1.12;
+  }
+  html[data-lesson-size="xl"] {
+    --lesson-scale: 1.25;
+  }
 }
 html[data-text-size="lg"] {
   font-size: 112.5%;

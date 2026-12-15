@@ -4,7 +4,7 @@
 status: published
 terms:
   - id: procrastinating-debtor
-    term: "Mumāṭil (procrastinating debtor)"
+    term: "Procrastinating debtor (mumāṭil)"
     search: [procrastinating debtor, procrastinating, mumatil]
     arabic: مماطل
     category: arabic
@@ -15,7 +15,7 @@ terms:
     related: [default-in-payment, solvent-debtor, insolvent-debtor]
 
   - id: default-in-payment
-    term: "Mumāṭalah (default in payment)"
+    term: "Default in payment (mumāṭalah)"
     search: [default in payment, default, mumatalah]
     arabic: مماطلة
     category: arabic
@@ -26,7 +26,7 @@ terms:
     related: [procrastinating-debtor, force-majeure]
 
   - id: penalty-clause
-    term: "Al-sharṭ al-jazā'ī (penalty clause)"
+    term: "Penalty clause (al-sharṭ al-jazā'ī)"
     search: [penalty clause, penalty clauses, penalty]
     arabic: الشرط الجزائي
     category: arabic
@@ -37,7 +37,7 @@ terms:
     related: [istisna]
 
   - id: solvent-debtor
-    term: "Malī' (solvent debtor)"
+    term: "Solvent debtor (malī')"
     search: [solvent debtor, solvent, mali]
     arabic: مليء
     category: arabic
@@ -48,7 +48,7 @@ terms:
     related: [insolvent-debtor, procrastinating-debtor]
 
   - id: insolvent-debtor
-    term: "Mu'sir (insolvent debtor)"
+    term: "Insolvent debtor (mu'sir)"
     search: [insolvent debtor, insolvent, mu'sir]
     arabic: معسر
     category: arabic
@@ -59,7 +59,7 @@ terms:
     related: [solvent-debtor]
 
   - id: kafalah
-    term: "Kafālah (guarantee, suretyship)"
+    term: "Guarantee (kafālah)"
     search: [guarantor, guarantors, guarantee, suretyship, kafalah]
     arabic: كفالة
     category: arabic
@@ -70,7 +70,7 @@ terms:
     related: [penalty-clause]
 
   - id: rahn
-    term: "Rahn (mortgage, pledge)"
+    term: "Mortgage or pledge (rahn)"
     search: [mortgaged asset, mortgaged, mortgage, rahn]
     arabic: رهن
     category: arabic
@@ -81,8 +81,8 @@ terms:
     related: [procrastinating-debtor]
 
   - id: istisna
-    term: "Istiṣnā' (manufacturing contract)"
-    search: [istisna'a, istisna', istisna]
+    term: "Manufacturing contract (istiṣnā')"
+    search: [istisna'a, istisna', istisna, manufacturing contract]
     arabic: استصناع
     category: arabic
     meaning: "A contract to manufacture or build something to an agreed description, for an agreed price."
@@ -125,7 +125,7 @@ terms:
     related: [procrastinating-debtor]
 
   - id: undertaking-to-donate
-    term: "Iltizām bi-l-tabarru' (undertaking to donate)"
+    term: "Undertaking to donate (iltizām bi-l-tabarru')"
     search: [undertaking to donate, donate]
     arabic: التزام بالتبرع
     category: arabic
@@ -134,3 +134,135 @@ terms:
     non_example: "A customer paying the bank 2% of an overdue amount as compensation for the delay."
     appears_in: [{standard: SS03, clause: "2/1/8"}]
     related: [penalty-clause]
+
+  - id: debtor
+    term: "Debtor"
+    search: [debtor, debtors]
+    arabic: null
+    category: finance
+    meaning: "The person who owes money."
+    example: "A customer who bought a car by Murabahah and pays in instalments is the bank's debtor."
+    non_example: "The bank that is owed the money."
+    appears_in: [{standard: SS03, clause: "whole standard"}]
+    related: [creditor]
+
+  - id: creditor
+    term: "Creditor"
+    search: [creditor, creditors]
+    arabic: null
+    category: finance
+    meaning: "The person or institution that is owed money."
+    example: "The Islamic bank that sold a car by Murabahah on credit is the creditor."
+    non_example: "The customer who owes the price."
+    appears_in: [{standard: SS03, clause: "whole standard"}]
+    related: [debtor]
+
+  - id: haram
+    term: "Prohibited (ḥarām)"
+    search: [haram]
+    arabic: حرام
+    category: arabic
+    meaning: "Prohibited by the Shari'ah; doing it is a sin."
+    example: "A solvent debtor who refuses to pay a debt that is due commits something ḥarām."
+    non_example: "Something permitted, such as paying a debt early."
+    appears_in: [{standard: SS03, clause: "2/1/1"}]
+    related: [procrastinating-debtor]
+
+  - id: tawid
+    term: "Compensation (ta'wīḍ)"
+    search: [compensation, tawid]
+    arabic: تعويض
+    category: arabic
+    meaning: "An amount paid to make up for a loss or harm someone has suffered."
+    example: "A contractor pays the agreed amount for each week a building is late."
+    non_example: "An extra amount charged on a debt for late payment, which is riba."
+    appears_in: [{standard: SS03, clause: "2/1/2, 2/3"}]
+    related: [penalty-clause]
+
+  - id: recovery-expenses
+    term: "Recovery expenses"
+    search: [recovery expenses, legal and other expenses]
+    arabic: null
+    category: finance
+    meaning: "Costs the creditor actually pays to get its money back, such as court fees and lawyer's fees."
+    example: "The bank pays RM 3,000 in court fees to recover an unpaid debt."
+    non_example: "Profit the bank says it lost while waiting for the money."
+    appears_in: [{standard: SS03, clause: "2/1/4"}]
+    related: [procrastinating-debtor]
+
+  - id: qist
+    term: "Instalment (qisṭ)"
+    search: [instalment, instalments, qist]
+    arabic: قسط
+    category: arabic
+    meaning: "One of several parts in which a debt is paid over time."
+    example: "A RM 60,000 Murabahah price paid in 60 monthly instalments of RM 1,000."
+    non_example: "Paying the whole price at once."
+    appears_in: [{standard: SS03, clause: "2/1/6"}, {standard: SS01, clause: "2/5"}]
+    related: [murabahah]
+
+  - id: bankrupt
+    term: "Bankrupt"
+    search: [bankrupt, bankruptcy]
+    arabic: null
+    category: finance
+    meaning: "Declared unable to pay one's debts, so that one's property is divided among one's creditors."
+    example: "A court declares a trader bankrupt and his assets are shared among the banks he owes."
+    non_example: "A debtor who has the money but refuses to pay."
+    appears_in: [{standard: SS03, clause: "2/1/7"}]
+    related: [insolvent-debtor]
+
+  - id: iltizam
+    term: "Undertaking (iltizām)"
+    search: [undertaking, undertakings, iltizam]
+    arabic: التزام
+    category: arabic
+    meaning: "A promise that binds the person who makes it."
+    example: "A customer signs an undertaking to donate if he pays late."
+    non_example: "A hope or plan with no commitment."
+    appears_in: [{standard: SS03, clause: "2/1/8"}]
+    related: [undertaking-to-donate]
+
+  - id: supply-contract
+    term: "Supply contract"
+    search: [supply contract, supply contracts]
+    arabic: null
+    category: finance
+    meaning: "A contract to deliver goods, often in batches, on agreed dates."
+    example: "A factory agrees to deliver 1,000 tonnes of steel to a builder each month for a year."
+    non_example: "A one-off purchase in a shop."
+    appears_in: [{standard: SS03, clause: "2/3"}]
+    related: [penalty-clause]
+
+  - id: non-material-penalty
+    term: "Non-material penalty"
+    search: [non-material penalty, non-material penalties]
+    arabic: null
+    category: finance
+    meaning: "A penalty that does not take money from the debtor, but affects his reputation or dealings."
+    example: "Putting a defaulting company on a black list."
+    non_example: "A charge added to the debt for each month of delay."
+    appears_in: [{standard: SS03, clause: "2/4"}]
+    related: [black-list]
+
+  - id: current-account
+    term: "Current account"
+    search: [current account, current accounts]
+    arabic: null
+    category: finance
+    meaning: "An account holding money the customer can withdraw at any time."
+    example: "Ahmad keeps RM 5,000 in his current account for daily spending."
+    non_example: "An investment account, whose money the bank invests."
+    appears_in: [{standard: SS03, clause: "2/5/3"}]
+    related: [investment-account]
+
+  - id: investment-account
+    term: "Investment account"
+    search: [investment account, investment accounts]
+    arabic: null
+    category: finance
+    meaning: "An account holding money the Institution invests for the customer, usually on a profit-sharing basis."
+    example: "Ahmad places RM 20,000 in an investment account and shares in the profit."
+    non_example: "A current account, which the customer can withdraw from at any time."
+    appears_in: [{standard: SS03, clause: "2/5/3"}]
+    related: [current-account]

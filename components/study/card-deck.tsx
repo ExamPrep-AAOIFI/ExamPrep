@@ -26,7 +26,9 @@ import { cn } from "@/lib/utils";
  * this file decides which card is shown. Three reading modes, chosen in the
  * "Aa" menu and remembered per device:
  *   cards (Slides) — one card at a time, swipe or Back / Next
- *   book           — one page at a time with contents and page numbers
+ *   book           — real pages: the lesson flows into fixed pages that fit
+ *                    the screen (CSS columns), turned with Back / Next or a
+ *                    swipe; no scrolling up and down
  *   page (Scroll)  — the whole lesson on one page
  * In every mode the place is saved as the student reads; reopening the
  * lesson asks "Continue where you left off" or "Start over".
@@ -117,9 +119,26 @@ function cardAtTop(): number {
 
 // ---- Context ------------------------------------------------------------
 
+/** Book mode's pages, measured by <BookPages> after layout. */
+export type BookLayout = {
+  pages: number;
+  /** The first page of each card. */
+  starts: number[];
+  /** The page an element of the lesson is on. */
+  pageOf: (el: Element) => number;
+};
+
 type Deck = {
   cards: CardMeta[];
   index: number;
+  /** Book mode: the page shown (0-based) and how many there are. */
+  page: number;
+  pages: number;
+  /** Book mode: turn one page forward (1) or back (-1). */
+  turn: (delta: number) => void;
+  /** Book mode: open the page holding this element. */
+  showInBook: (el: Element) => void;
+  setBookLayout: (layout: BookLayout) => void;
   mode: ViewMode;
   overview: React.ReactNode;
   quiz: React.ReactNode;
@@ -164,6 +183,21 @@ export function CardDeck({
   // The server and first paint use card mode; a saved "page" choice is
   // applied right after hydration.
   const mode = useSyncExternalStore<ViewMode>(subscribeView, readView, () => "cards");
+  const modeRef = useRef(mode);
+  useEffect(() => {
+    modeRef.current = mode;
+  }, [mode]);
+  // Book mode.
+  const [page, setPage] = useState(0);
+  const [pages, setPages] = useState(1);
+  const book = useRef<BookLayout>({ pages: 1, starts: [], pageOf: () => 0 });
+  const cardOfPage = useCallback((p: number) => {
+    let i = 0;
+    book.current.starts.forEach((start, n) => {
+      if (start <= p) i = n;
+    });
+    return i;
+  }, []);
   const moved = useRef(false);
   const anchor = useRef<string | null>(null);
   const last = cards.length - 1;
@@ -189,8 +223,45 @@ export function CardDeck({
       tracking.current = true;
       setOffer(null);
       setIndex(target);
+      if (modeRef.current === "book") setPage(book.current.starts[target] ?? 0);
     },
     [last],
+  );
+
+  const turn = useCallback(
+    (delta: number) => {
+      setPage((p) => {
+        const next = Math.max(0, Math.min(book.current.pages - 1, p + delta));
+        setIndex(cardOfPage(next));
+        return next;
+      });
+      tracking.current = true;
+      setOffer(null);
+    },
+    [cardOfPage],
+  );
+
+  const showInBook = useCallback(
+    (el: Element) => {
+      const p = Math.max(0, Math.min(book.current.pages - 1, book.current.pageOf(el)));
+      setPage(p);
+      setIndex(cardOfPage(p));
+    },
+    [cardOfPage],
+  );
+
+  const setBookLayout = useCallback(
+    (layout: BookLayout) => {
+      const first = book.current.starts.length === 0;
+      book.current = layout;
+      setPages(layout.pages);
+      setPage((p) => {
+        // First layout: open the current card's first page.
+        if (first) return layout.starts[index] ?? 0;
+        return Math.min(p, layout.pages - 1);
+      });
+    },
+    [index],
   );
 
   const setMode = useCallback((m: ViewMode) => {
@@ -206,6 +277,8 @@ export function CardDeck({
       });
       setIndex(Math.max(0, Math.min(last, current)));
     }
+    // Book pages are measured afresh each time Book mode opens.
+    if (m === "book") book.current = { pages: 1, starts: [], pageOf: () => 0 };
     moved.current = true;
     saveView(m);
   }, [last]);
@@ -249,13 +322,19 @@ export function CardDeck({
       if (i < 0) return;
       e.preventDefault();
       history.replaceState(null, "", `#${id}`);
+      if (mode === "book") {
+        const el = document.getElementById(id);
+        if (el) showInBook(el);
+        else go(i);
+        return;
+      }
       anchor.current = id;
       moved.current = true;
       setIndex(i);
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
-  }, [mode, cards.length]);
+  }, [mode, cards.length, showInBook, go]);
 
   // Arrow keys move between cards, except in fields and sideways tables.
   useEffect(() => {
@@ -266,11 +345,13 @@ export function CardDeck({
       const t = e.target as HTMLElement | null;
       if (t?.closest("input, textarea, select, [contenteditable], [role='region']")) return;
       e.preventDefault();
-      go(index + (e.key === "ArrowRight" ? 1 : -1));
+      const delta = e.key === "ArrowRight" ? 1 : -1;
+      if (mode === "book") turn(delta);
+      else go(index + delta);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [mode, index, go]);
+  }, [mode, index, go, turn]);
 
   // A link to a heading on first load (e.g. /lessons/1#scope) opens its card.
   useEffect(() => {
@@ -299,8 +380,8 @@ export function CardDeck({
   }, [last]);
   useEffect(() => {
     if (!tracking.current || !isPaged(mode)) return;
-    savePlace({ i: index, y: 0, mode });
-  }, [mode, index]);
+    savePlace({ i: index, y: mode === "book" ? page : 0, mode });
+  }, [mode, index, page]);
   useEffect(() => {
     if (mode !== "page") return;
     let timer = 0;
@@ -320,14 +401,19 @@ export function CardDeck({
     if (!offer) return;
     tracking.current = true;
     setOffer(null);
-    if (isPaged(mode)) {
+    if (mode === "book" && offer.mode === "book") {
+      // Back to the very page (or the last one, if the text size changed).
+      const p = Math.min(book.current.pages - 1, offer.y);
+      setPage(p);
+      setIndex(cardOfPage(p));
+    } else if (isPaged(mode)) {
       go(offer.i);
     } else if (offer.mode === "page" && offer.y > 0) {
       window.scrollTo({ top: offer.y, behavior: "instant" });
     } else {
       document.querySelector<HTMLElement>(`section[data-index="${offer.i}"]`)?.scrollIntoView({ block: "start", behavior: "instant" });
     }
-  }, [offer, mode, go]);
+  }, [offer, mode, go, cardOfPage]);
 
   const startOver = useCallback(() => {
     clearPlace();
@@ -348,8 +434,8 @@ export function CardDeck({
   // Never point past the cards, whatever set the index.
   const safeIndex = Math.max(0, Math.min(last, index));
   const value = useMemo<Deck>(
-    () => ({ cards, index: safeIndex, mode, overview, quiz, endOfLesson, next, go, setMode }),
-    [cards, safeIndex, mode, overview, quiz, endOfLesson, next, go, setMode],
+    () => ({ cards, index: safeIndex, page, pages, turn, showInBook, setBookLayout, mode, overview, quiz, endOfLesson, next, go, setMode }),
+    [cards, safeIndex, page, pages, turn, showInBook, setBookLayout, mode, overview, quiz, endOfLesson, next, go, setMode],
   );
 
   return (
@@ -439,12 +525,12 @@ export function LessonCard({
       // An open checkpoint is a moment of focus: the "new version" notice
       // waits until the student moves on.
       data-hold-updates={cardsMode && active && type === "checkpoint" ? "" : undefined}
-      hidden={cardsMode && !active}
+      hidden={mode === "cards" && !active}
       tabIndex={-1}
       aria-label={`Card ${index + 1} of ${cards.length}: ${title}`}
       className={cn(
         "scroll-mt-32 outline-none",
-        cardsMode ? "animate-fade-in" : "[&+section]:mt-14",
+        mode === "cards" ? "animate-fade-in" : mode === "page" ? "[&+section]:mt-14" : "",
       )}
     >
       {type === "overview" ? <div data-no-annotate="">{overview}</div> : null}
@@ -491,7 +577,7 @@ const SWIPE_MIN = 60;
 
 /** Wraps the cards; a sideways swipe on a touch screen changes card. */
 export function CardStage({ children }: { children: React.ReactNode }) {
-  const { mode, index, go } = useCardDeck();
+  const { mode, index, go, turn } = useCardDeck();
   const start = useRef<{ x: number; y: number } | null>(null);
   const cardsMode = isPaged(mode);
 
@@ -514,61 +600,164 @@ export function CardStage({ children }: { children: React.ReactNode }) {
         const dx = e.clientX - s.x;
         const dy = e.clientY - s.y;
         if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-        go(index + (dx < 0 ? 1 : -1));
+        if (mode === "book") turn(dx < 0 ? 1 : -1);
+        else go(index + (dx < 0 ? 1 : -1));
       }}
     >
-      {mode === "book" ? <BookContents /> : null}
-      {children}
+      {mode === "book" ? (
+        <BookPages>{children}</BookPages>
+      ) : (
+        children
+      )}
     </div>
   );
 }
 
 /**
- * Book mode's header: the page number and a "Contents" list of every page.
+ * Book mode: the page number in the Back / Next bar opens a "Contents" list
+ * of every part of the lesson, above the bar.
  */
 function BookContents() {
-  const { cards, index, go } = useCardDeck();
+  const { cards, index, page, pages, go } = useCardDeck();
   const [open, setOpen] = useState(false);
-  const list = (onPick?: () => void) => (
-    <ol className="space-y-0.5">
-      {cards.map((c, i) => (
-        <li key={c.key}>
-          <button
-            type="button"
-            aria-current={i === index ? "page" : undefined}
-            onClick={() => {
-              go(i);
-              onPick?.();
-            }}
-            className={cn(
-              "flex min-h-11 w-full items-baseline gap-2 rounded-md px-2 py-1.5 text-left text-sm leading-snug transition-colors",
-              i === index ? "bg-primary/10 font-semibold text-primary" : "text-muted-foreground hover:text-foreground",
-            )}
-          >
-            <span className="w-5 shrink-0 text-right tabular-nums">{i + 1}</span>
-            <span className="min-w-0 flex-1">{c.title}</span>
-          </button>
-        </li>
-      ))}
-    </ol>
-  );
   return (
     <>
-      <div className="mb-6 flex items-center justify-between gap-3 border-b border-border/70 pb-3">
-        <span className="text-sm text-muted-foreground">
-          Page {index + 1} of {cards.length}
-        </span>
-        <Button type="button" variant="outline" size="sm" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-          <ListOrdered aria-hidden />
-          Contents
-        </Button>
-      </div>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-haspopup="true"
+        onClick={() => setOpen((o) => !o)}
+        className="mx-auto flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+      >
+        <ListOrdered aria-hidden className="size-4" />
+        <span className="sr-only">Contents, page </span>
+        {page + 1} of {pages}
+      </button>
       {open ? (
-        <nav aria-label="Book contents" className="surface mb-6 p-2">
-          {list(() => setOpen(false))}
+        <nav
+          aria-label="Book contents"
+          className="surface absolute inset-x-0 bottom-full z-30 mb-2 max-h-[60dvh] overflow-y-auto p-2 shadow-lift"
+        >
+          <ol className="space-y-0.5">
+            {cards.map((c, i) => (
+              <li key={c.key}>
+                <button
+                  type="button"
+                  aria-current={i === index ? "page" : undefined}
+                  onClick={() => {
+                    go(i);
+                    setOpen(false);
+                  }}
+                  className={cn(
+                    "flex min-h-11 w-full items-baseline gap-2 rounded-md px-2 py-1.5 text-left text-sm leading-snug transition-colors",
+                    i === index ? "bg-primary/10 font-semibold text-primary" : "text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  <span className="w-5 shrink-0 text-right tabular-nums">{i + 1}</span>
+                  <span className="min-w-0 flex-1">{c.title}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
         </nav>
       ) : null}
     </>
+  );
+}
+
+const BOOK_GAP = 48;
+
+/**
+ * Book mode's pages: the lesson flows into CSS columns exactly one page wide
+ * and as tall as the screen allows (above the Back / Next bar), and Back /
+ * Next slide the row of pages sideways. Nothing scrolls up and down. The
+ * layout is measured again when the window, the text size or the content
+ * (an answered checkpoint) changes.
+ */
+function BookPages({ children }: { children: React.ReactNode }) {
+  const { page, setBookLayout } = useCardDeck();
+  const viewport = useRef<HTMLDivElement>(null);
+  const flow = useRef<HTMLDivElement>(null);
+  const [step, setStep] = useState(0);
+
+  useEffect(() => {
+    const vp = viewport.current;
+    const fl = flow.current;
+    if (!vp || !fl) return;
+    let frame = 0;
+    const layout = () => {
+      const nav = document.querySelector<HTMLElement>("nav[data-card-nav]");
+      const navSpace = nav ? nav.offsetHeight + parseFloat(getComputedStyle(nav).marginTop || "0") : 96;
+      const top = vp.getBoundingClientRect().top + window.scrollY;
+      let height = Math.max(220, Math.floor(window.innerHeight - top - navSpace - 8));
+      const width = vp.clientWidth;
+      const setHeight = (h: number) => {
+        vp.style.height = `${h}px`;
+        fl.style.height = `${h}px`;
+      };
+      setHeight(height);
+      // Then fit exactly: take back any overflow below the Back / Next bar,
+      // and use any space left above it (the spacer before the bar).
+      const spacer = nav?.previousElementSibling as HTMLElement | null;
+      const slack = spacer && !spacer.childElementCount ? spacer.offsetHeight : 0;
+      const overflow = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      if (overflow || slack > 1) {
+        height = Math.max(220, height - overflow + slack);
+        setHeight(height);
+      }
+      fl.style.columnWidth = `${width}px`;
+      fl.style.columnGap = `${BOOK_GAP}px`;
+      const unit = width + BOOK_GAP;
+      const origin = fl.getBoundingClientRect().left;
+      const pageAt = (left: number) => Math.max(0, Math.floor((left - origin + 1) / unit));
+      const pageOf = (el: Element) => {
+        const box = el.getClientRects()[0] ?? el.getBoundingClientRect();
+        return pageAt(box.left);
+      };
+      const sections = [...fl.querySelectorAll<HTMLElement>("section[data-card][data-index]")];
+      let right = origin + width;
+      for (const sec of sections) {
+        for (const box of sec.getClientRects()) right = Math.max(right, box.right);
+      }
+      const pages = Math.max(1, Math.round((right - origin + BOOK_GAP) / unit));
+      setStep(unit);
+      setBookLayout({ pages, starts: sections.map((sec) => pageOf(sec)), pageOf });
+    };
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(layout);
+    };
+    schedule();
+    window.addEventListener("resize", schedule);
+    window.visualViewport?.addEventListener("resize", schedule);
+    // Text size changes, answered checkpoints, the quiz panel streaming in.
+    const mutations = new MutationObserver(schedule);
+    mutations.observe(fl, { childList: true, subtree: true, characterData: true });
+    mutations.observe(document.documentElement, { attributes: true, attributeFilter: ["data-text-size", "data-lesson-size"] });
+    const resize = new ResizeObserver(schedule);
+    resize.observe(vp);
+    // Anything above the pages changing size (the reading tip closing).
+    const article = vp.closest("article");
+    if (article) resize.observe(article);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", schedule);
+      window.visualViewport?.removeEventListener("resize", schedule);
+      mutations.disconnect();
+      resize.disconnect();
+    };
+  }, [setBookLayout]);
+
+  return (
+    <div ref={viewport} className="book-viewport relative overflow-clip">
+      <div
+        ref={flow}
+        className="book-flow transition-transform duration-300 ease-out"
+        style={{ transform: `translateX(${-page * step}px)` }}
+      >
+        {children}
+      </div>
+    </div>
   );
 }
 
@@ -585,8 +774,8 @@ export function PageModeOnly({ children }: { children: React.ReactNode }) {
  * the two never stack.)
  */
 export function CardProgress({ className }: { className?: string }) {
-  const { cards, index } = useCardDeck();
-  const done = cards.length ? (index + 1) / cards.length : 0;
+  const { cards, index, mode, page, pages } = useCardDeck();
+  const done = mode === "book" ? (page + 1) / Math.max(1, pages) : cards.length ? (index + 1) / cards.length : 0;
   return (
     <div
       role="progressbar"
@@ -607,7 +796,7 @@ export function CardProgress({ className }: { className?: string }) {
 
 const MODES: { mode: ViewMode; label: string; detail: string; icon: React.ReactNode }[] = [
   { mode: "cards", label: "Slides", detail: "One idea per card", icon: <GalleryHorizontal aria-hidden className="size-4" /> },
-  { mode: "book", label: "Book", detail: "Pages with contents; reopens where you left off", icon: <BookOpen aria-hidden className="size-4" /> },
+  { mode: "book", label: "Book", detail: "Real pages that fit the screen; turn with Next or a swipe", icon: <BookOpen aria-hidden className="size-4" /> },
   { mode: "page", label: "Scroll", detail: "The whole lesson on one page", icon: <ScrollText aria-hidden className="size-4" /> },
 ];
 
@@ -680,20 +869,25 @@ function useQuizToTake(active: boolean): boolean {
  * quiz while it is still to be passed, and otherwise opens the next lesson.
  */
 export function CardNav() {
-  const { cards, index, mode, next, go } = useCardDeck();
-  const last = index === cards.length - 1;
+  const { cards, index, mode, next, go, page, pages, turn, showInBook } = useCardDeck();
+  const inBook = mode === "book";
+  const last = inBook ? page >= pages - 1 : index === cards.length - 1;
   const paged = isPaged(mode);
   const quizToTake = useQuizToTake(paged && last);
   const nextLocked = useQuizPanelAttr("data-next-locked", paged && last) === "true" && next.label === "Next lesson";
   if (!paged) return null;
-  const first = index === 0;
+  const first = inBook ? page === 0 : index === 0;
 
   return (
     <nav
       aria-label="Cards"
       // Keeps notices (e.g. "new version available") above this bar.
       data-bottom-bar=""
-      className="sticky bottom-0 z-20 -mx-4 mt-10 border-t border-border/70 bg-background px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:-mx-6 sm:px-6 lg:mx-0 lg:rounded-t-xl lg:border-x lg:px-4"
+      data-card-nav=""
+      className={cn(
+        "sticky bottom-0 z-20 -mx-4 border-t border-border/70 bg-background px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:-mx-6 sm:px-6 lg:mx-0 lg:rounded-t-xl lg:border-x lg:px-4",
+        inBook ? "mt-3" : "mt-10",
+      )}
     >
       <CardProgress />
       <div className="flex items-center gap-3">
@@ -701,24 +895,30 @@ export function CardNav() {
           variant="outline"
           size="lg"
           disabled={first}
-          onClick={() => go(index - 1)}
+          onClick={() => (inBook ? turn(-1) : go(index - 1))}
           className="min-w-28"
         >
           <ArrowLeft aria-hidden />
           Back
         </Button>
-        <span className="min-w-0 flex-1 truncate text-center text-sm text-muted-foreground">
-          <span className="sr-only">{mode === "book" ? "Page " : "Card "}</span>
-          {mode === "book" ? "Page " : ""}
-          {index + 1} of {cards.length}
-        </span>
+        {inBook ? (
+          <span className="min-w-0 flex-1 text-center">
+            <BookContents />
+          </span>
+        ) : (
+          <span className="min-w-0 flex-1 truncate text-center text-sm text-muted-foreground">
+            <span className="sr-only">Card </span>
+            {index + 1} of {cards.length}
+          </span>
+        )}
         {last && (quizToTake || nextLocked) ? (
           <Button
             size="lg"
             className="min-w-28"
             onClick={() => {
               const panel = document.getElementById("lesson-quiz");
-              panel?.scrollIntoView({ behavior: "smooth", block: "start" });
+              if (panel && inBook) showInBook(panel);
+              else panel?.scrollIntoView({ behavior: "smooth", block: "start" });
               panel?.querySelector<HTMLElement>("a, button")?.focus({ preventScroll: true });
             }}
           >
@@ -733,7 +933,7 @@ export function CardNav() {
             </Link>
           </Button>
         ) : (
-          <Button size="lg" onClick={() => go(index + 1)} className="min-w-28">
+          <Button size="lg" onClick={() => (inBook ? turn(1) : go(index + 1))} className="min-w-28">
             Next
             <ArrowRight aria-hidden />
           </Button>

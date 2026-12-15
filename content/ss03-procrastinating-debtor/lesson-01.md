@@ -41,18 +41,14 @@ goals:
 
 *SS 3, Preface*
 
-SS 3 explains the Shari'ah rulings for Islamic financial institutions when:
+SS 3 explains the Shari'ah rulings for an **Institution** (an Islamic financial institution, such as an Islamic bank) when:
 
 - **solvent debtors** or **guarantors** put off paying what they owe, and
 - **contractors** are late in completing their work, which triggers a **penalty** agreed in the contract.
 
 **Why a standard on late payers?** Islamic banks sell and lease on credit, so they are often owed money. A conventional bank answers late payment with **late-payment interest**. An Islamic bank may not. SS 3 shows what an Institution **may** and **may not** do to protect itself, without falling into riba.
 
-> [!plain] Institution
-> In SS 3, "Institution" is short for an Islamic financial institution, such as an Islamic bank.
-
-> [!plain] Debtor and creditor
-> The **debtor** owes money; the **creditor** is owed it. When an Islamic bank sells by Murabahah on credit, the customer is the debtor and the bank is the creditor.
+Throughout, the **debtor** owes money and the **creditor** is owed it. When an Islamic bank sells by Murabahah on credit, the customer is the debtor and the bank is the creditor.
 
 <!-- card: content -->
 
@@ -62,18 +58,9 @@ SS 3 explains the Shari'ah rulings for Islamic financial institutions when:
 
 SS 3 covers three cases:
 
-1. **Default by a solvent debtor**: someone who owes money, is able to pay, and does not.
-2. **Default by a solvent guarantor**: someone who has guaranteed another person's debt, is able to pay, and does not.
+1. **Default by a solvent debtor** (malī', مليء): someone who owes money, is able to pay, and does not.
+2. **Default by a solvent guarantor** (kafīl, كفيل): someone who has taken on responsibility for paying another person's debt, is able to pay, and does not.
 3. **A contractor or concessionaire who is late in completing work**, and so becomes a **debtor** under a **penalty clause** in the contract.
-
-> [!plain] Solvent (malī', مليء)
-> Able to pay one's debts.
-
-> [!plain] Guarantor (kafīl, كفيل)
-> A person who takes on responsibility for paying someone else's debt if that person does not pay.
-
-> [!plain] Concessionaire
-> A party given the right to build or run a project under an agreement, such as a company that builds and operates a highway.
 
 **Why include the contractor?** A contractor who is late may become liable to pay an agreed penalty. Once that amount is due, the contractor owes money like any other debtor (Lesson 4).
 
@@ -85,11 +72,8 @@ SS 3 covers three cases:
 
 SS 3 does **not** cover:
 
-- debtors who are **insolvent** or **bankrupt**, and
+- debtors who are **insolvent** (mu'sir, معسر), unable to pay their debts, or **bankrupt**, and
 - debtors who delay payment for a **reason the Shari'ah accepts**.
-
-> [!plain] Insolvent (mu'sir, معسر)
-> Unable to pay one's debts.
 
 ```diagram
 type: compare
@@ -143,16 +127,11 @@ explanation: "Section 1 names the contractor or concessionaire who is late in co
 
 *SS 3, Appendix C*
 
-Appendix C defines three terms used throughout SS 3.
+Appendix C defines three terms used throughout SS 3:
 
-> [!plain] Default in payment (mumāṭalah, مماطلة)
-> Delaying the settlement of an obligation, or the payment of an amount due, **without a legitimate reason**.
-
-> [!plain] Procrastinating debtor (mumāṭil, مماطل)
-> A debtor who is **solvent** but **refuses to pay** a debt that is **due**, **without a legitimate reason**, **after** receiving the **normal demand** for payment.
-
-> [!plain] Penalty clause (al-sharṭ al-jazā'ī, الشرط الجزائي)
-> An agreement between the parties to a contract that a **set amount of compensation** will be due to the party owed the obligation if the other party is **late** in carrying it out.
+1. **Default in payment** (mumāṭalah, مماطلة): delaying the settlement of an obligation, or the payment of an amount due, **without a legitimate reason**.
+2. **Procrastinating debtor** (mumāṭil, مماطل): a debtor who is **solvent** but **refuses to pay** a debt that is **due**, **without a legitimate reason**, **after** receiving the **normal demand** for payment.
+3. **Penalty clause** (al-sharṭ al-jazā'ī, الشرط الجزائي): an agreement between the parties to a contract that a **set amount of compensation** will be due to the party owed the obligation if the other party is **late** in carrying it out.
 
 ```diagram
 type: flow
@@ -178,10 +157,7 @@ caption: "All four elements come from the definition in SS 3, Appendix C."
 
 *SS 3, clause 2/1/1*
 
-When a debtor who is **able to pay** defaults, that default is **ḥarām** (prohibited).
-
-> [!plain] Ḥarām (حرام)
-> Prohibited by the Shari'ah; a sin.
+When a debtor who is **able to pay** defaults, that default is **prohibited** (ḥarām, حرام): a sin.
 
 **Why?** A debt must be paid when it falls due. Holding back money that belongs to someone else, when you are able to pay, is an injustice to them. Appendix B gives the evidence:
 

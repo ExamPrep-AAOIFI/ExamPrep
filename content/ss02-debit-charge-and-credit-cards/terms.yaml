@@ -113,7 +113,7 @@ terms:
     related: [card-issuer]
 
   - id: riba
-    term: Ribā (usury, interest)
+    term: "Usury or interest (ribā)"
     search: [riba, interest]
     arabic: ربا
     category: arabic
@@ -125,7 +125,7 @@ terms:
 
   - id: cardholder-privilege
     term: Cardholder privilege
-    search: [cardholder privilege, privileges]
+    search: [cardholder privilege, privileges, privilege]
     arabic: null
     category: finance
     meaning: An extra benefit an issuer gives cardholders. Permitted if the Shari'ah does not prohibit it, such as priority service or booking discounts; not permitted if it does, such as conventional life insurance.
@@ -133,3 +133,47 @@ terms:
     non_example: Free conventional life insurance, which SS 2 prohibits as a privilege.
     appears_in: [{standard: SS02, clause: "4/6/1, 4/6/2"}]
     related: [card-issuer]
+
+  - id: credit-balance
+    term: "Credit balance"
+    search: [credit balance, available funds]
+    arabic: null
+    category: finance
+    meaning: "Money in your account that belongs to you and is available to spend."
+    example: "Aisha has RM 1,500 in her current account; that is her credit balance."
+    non_example: "Money the bank lets you spend beyond what you have."
+    appears_in: [{standard: SS02, clause: "2/1/1, 4/5/1"}]
+    related: [debit-card]
+
+  - id: credit-facility
+    term: "Credit facility"
+    search: [credit facility, credit facilities]
+    arabic: null
+    category: finance
+    meaning: "Permission to buy now and pay later, up to an agreed limit."
+    example: "A charge card that lets Hafiz spend up to RM 10,000 and pay at the end of the month."
+    non_example: "A debit card, which only spends money already in the account."
+    appears_in: [{standard: SS02, clause: "2/2, 2/3"}]
+    related: [credit-limit]
+
+  - id: credit-limit
+    term: "Credit limit (ceiling)"
+    search: [ceiling]
+    arabic: null
+    category: finance
+    meaning: "The highest amount a cardholder may owe on the card at one time."
+    example: "Hafiz's charge card has a ceiling of RM 10,000."
+    non_example: "The amount Hafiz actually spent this month."
+    appears_in: [{standard: SS02, clause: "2/2/1, 2/3/1"}]
+    related: [credit-facility]
+
+  - id: card-statement
+    term: "Statement"
+    search: [statement, statements]
+    arabic: null
+    category: finance
+    meaning: "The issuer's list of what was spent with the card during the period, and the amount due."
+    example: "Hafiz's March statement lists RM 2,400 of purchases, due by 25 April."
+    non_example: "A receipt from the shop for one purchase."
+    appears_in: [{standard: SS02, clause: "2/2/3"}]
+    related: [free-credit-period]

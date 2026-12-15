@@ -1,6 +1,6 @@
-# StudyHub: prompt for writing standards (v4)
+# StudyHub: prompt for writing standards (v4.1)
 
-*v4 (15 December 2026) matches the app as it is now: lessons keep real wording and every hard word is tappable (terms and `content/expressions.yaml`, with Understood and a word bank), clause references are tappable and must use one fixed format, each lesson ends with an automatic "New terms in this lesson" list, every card must make sense on its own (the AI study helper reads one card at a time), and the app is in a feature freeze: content only.*
+*v4.1 (15 December 2026): terms are always underlined and written inline (English, then transliteration and Arabic), no `[!plain]` boxes, and every question gives the numbers it needs. v4 matched the app as it was then: lessons keep real wording and every hard word is tappable (terms and `content/expressions.yaml`, with Understood and a word bank), clause references are tappable and must use one fixed format, each lesson ends with an automatic "New terms in this lesson" list, every card must make sense on its own (the AI study helper reads one card at a time), and the app is in a feature freeze: content only.*
 
 *v3 added the writing rules from the first student reports (December 2026): real professional wording kept and made tappable (terms and expressions with an Understood button), terms introduced before they are used, examples that need no later knowledge, the case repeated before its answer, one ruling per summary point, and a fourth checking pass for readability.*
 
@@ -46,8 +46,11 @@ You are writing study content for **StudyHub** ("Shari'ah Standards, made clear"
 
 Students learn alone, with no teacher to ask. If a sentence confuses them, they are stuck. Each rule below comes from a real report, and a report about one lesson applies to **every** lesson.
 
-1. **Keep the real, professional wording, and make it learnable.** Lessons use the language of real contracts, banks and the exam, including expressions such as "on the spot", "falls due", "changes hands" and "at the outset". Never simplify them away. Instead, every term goes in `terms.yaml` and every real-world expression or hard word goes in `content/expressions.yaml`, so the app underlines it lightly. Tapping it shows its meaning, and the student taps **Understood** once they know it: it is then no longer underlined for them, and it joins their word bank and flashcards. Never tell students that the wording is there to raise their level; just write well and make every word tappable.
-2. **Introduce before you use.** A term, contract or idea must be explained before any example, table, checkpoint or question uses it. Ideally the term appears inside the explanation itself, where it can be tapped, rather than in a separate box after an example that already used it.
+1. **Keep the real, professional wording, and make it learnable.** Lessons use the language of real contracts, banks and the exam. Never simplify it away. Every hard word is tappable instead, in one of two ways:
+   - **Terms** (`terms.yaml`): the Islamic finance and conventional finance terms of the standards (possession, set-off, forward contract, Institution, debtor…). They are **always** underlined, for every student, and tapping one shows its meaning. Name each card English first, then the transliteration: `term: "Custom ('urf)"`, with the Arabic in `arabic:`. List the English names and the transliteration in `search:` (only these words are underlined).
+   - **Expressions** (`content/expressions.yaml`): academic words, idioms and industry jargon ("on the spot", "falls due", "at the outset", "treasury desk", "concessionaire"). They are underlined more lightly, and a student taps **Understood** once they know one: it is then no longer underlined for them, and it joins their word bank and flashcards.
+   Never tell students that the wording is there to raise their level; just write well and make every word tappable.
+2. **Introduce before you use, inside the text.** A term, contract or idea must be explained before any example, table, checkpoint or question uses it. Write it inline, never in a separate box (there is no `[!plain]` box any more): the first time a lesson uses an Islamic finance term, write the English first, then the transliteration and the Arabic in brackets, as in **Custom** ('urf, عرف) or **Constructive possession** (qabḍ ḥukmī, قبض حكمي), followed by a short meaning in the sentence when the reader needs it. Conventional terms are English only (**Spot rate**). The tap box gives the full meaning.
 3. **Every new expression gets an entry.** After writing a lesson, list every expression or word a non-native reader might not know (idioms, banking jargon, job titles such as "treasury officer", departments such as "trade finance") and add any that are missing to `content/expressions.yaml`: `id`, `phrase`, `search` (the exact forms used), `meaning` in plain words, and an optional `example`. Don't add words that are already a term.
 4. **Examples need no later knowledge.** If an example uses a contract the reader studies later (Murabahah, Ijarah, Mudarabah…), first explain in one sentence how it works, and say where it is studied in full ("You will study it fully in SS 8"). Better still, use an ordinary sale or loan when that teaches the rule just as well.
 5. **Examples are concrete and step by step.** Name who does what, with which amount, on which date: "Today: … In six months: …". Every kind of contract you describe (a forward, futures, a remittance…) gets its own example.
@@ -66,6 +69,7 @@ Students learn alone, with no teacher to ask. If a sentence confuses them, they 
     - `SS 8` for a whole standard.
     Write numbers with slashes only (`3/1/2`, not `3.1.2` or `3-1-2`). Only refer to clauses that exist in the standard, and make sure every clause you cite appears in `standard.yaml` `contents:` or in a lesson's `covers:`, so the link has somewhere to go. A resolution or fatwa number in brackets, like "Resolution No. 21 (9/3)", is fine: the app knows it is not a clause.
 13. **Don't write a "new terms" list.** The app adds "New terms in this lesson" at the end of each lesson by itself, from the terms and expressions first used there.
+14. **Give every number the answer needs.** A checkpoint or quiz question states every figure needed to answer it (the exchange rate, amounts, dates), even when it could be worked out. Example: "RM 9,400 for USD 2,000, a rate of RM 4.70 for each USD 1".
 
 ## 3. Workflow for each standard (finish one fully before starting the next)
 
@@ -135,7 +139,7 @@ Write `key-points.md`, `terms.yaml` and `standard.yaml`, including the full `con
 2. **`lesson-NN.md`** front matter: `id`, `standard`, `title`, `status`, `covers` (clauses), `goals` (3–4 objectives), `estimated_minutes`. Cards, in this order:
    - `overview`: exam focus and how the lesson connects to the others
    - `case`: `## Case study`, a short real-life problem
-   - `content` cards: one idea each. Each has a `## heading`, then the clause in italics, the plain explanation, **Why?**, `> [!valid]` / `> [!invalid]` examples, `> [!plain] Term` definitions, and `> [!mistake]` / `> [!deeper]` where useful.
+   - `content` cards: one idea each. Each has a `## heading`, then the clause in italics, the plain explanation, **Why?**, `> [!valid]` / `> [!invalid]` examples, terms explained inline (2A rule 2), and `> [!mistake]` / `> [!deeper]` where useful.
    - a `checkpoint` card after every 2–3 content cards
    - "In practice", then "Summary table and Shari'ah basis"
    - `summary`: `## Case study resolved, and summary`: the case again, the answer (see 2A rule 8), common mistakes, then the numbered **Summary** (2A rule 9)
@@ -162,7 +166,7 @@ Write `key-points.md`, `terms.yaml` and `standard.yaml`, including the full `con
    - **Spread the questions across the 10 papers** with `paper: 1`–`10`, about 2–3 per paper per standard, so each paper covers every lesson over time.
    - Mock questions must not repeat lesson-quiz questions word for word.
 7. **`key-points.md`**: short revision sections, each with its clauses.
-8. **`terms.yaml`**: one card per term (`id`, `term` as "Arabic (English)", `search`, `arabic`, `category`, `meaning`, `example`, `non_example`, `appears_in`, `related`).
+8. **`terms.yaml`**: one card per term (`id`, `term` as "English (transliteration)" for Islamic finance terms, e.g. "Custom ('urf)", or English only for conventional terms, `search`, `arabic`, `category`, `meaning`, `example`, `non_example`, `appears_in`, `related`).
    - Search the other standards first. If the term already exists, add this standard to its `appears_in` instead of creating a duplicate.
    - Use the term's exact name in the lessons: the app underlines its first mention in each card, and tapping it shows the meaning.
 9. **Review sheet**: `content/ssNN-…/REVIEW.md` (never shown to students), for the lecturers. It lists:

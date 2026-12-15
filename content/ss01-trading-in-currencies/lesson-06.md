@@ -39,10 +39,7 @@ goals:
 
 *SS 1, clause 2/10*
 
-> [!plain] Debt (dayn, دين)
-> An amount that a person owes and must pay.
-
-Sometimes the currencies being "exchanged" are not cash in hand but **debts that already exist**. SS 1 allows exchanging such debts **when doing so settles both of them**, instead of a fresh exchange of money, so that the obligations are cleared. Clause 2/10 covers two cases.
+Sometimes the currencies being "exchanged" are not cash in hand but **debts** (dayn, دين) **that already exist**: amounts that one party owes the other and must pay. SS 1 allows exchanging such debts **when doing so settles both of them**, instead of a fresh exchange of money, so that the obligations are cleared. Clause 2/10 covers two cases.
 
 **Why is this allowed when a forward is not?** In a forward, two new debts are **created** for the future. Here, existing debts are **ended** today. Nothing is left owed afterwards, so there is no deferment to worry about.
 
@@ -52,10 +49,7 @@ Sometimes the currencies being "exchanged" are not cash in hand but **debts that
 
 *SS 1, clause 2/10/1*
 
-When one party owes the other in one currency (for example dinars) and the other owes back in another currency (for example dirhams), they may **agree an exchange rate** and cancel the debts against each other, **fully or partly**.
-
-> [!plain] Set-off (muqāṣṣah, مقاصّة)
-> Cancelling two debts that parties owe each other against one another.
+When one party owes the other in one currency (for example dinars) and the other owes back in another currency (for example dirhams), they may **agree an exchange rate** and cancel the debts against each other, **fully or partly**. This is a **set-off** (muqāṣṣah, مقاصّة).
 
 > [!example] Full set-off
 > Company A owes Company B **USD 10,000**. Company B owes Company A **RM 47,000**. They agree USD 1 = RM 4.70. Both debts disappear; no money moves.
@@ -122,18 +116,12 @@ explanation: "RM 23,500 ÷ 4.70 = USD 5,000, so USD 5,000 of A's debt is cleared
 
 *SS 1, clause 2/11*
 
-A transfer of money (**remittance**) may be sent in a **different currency** from the one the customer pays in. The deal has two parts:
+A **remittance**, sending money to someone in another place (often another country), may be sent in a **different currency** from the one the customer pays in. The deal has two parts:
 
-1. **A currency exchange,** completed by actual or constructive possession, through a currency amount recorded in a **bank draft**.
+1. **A currency exchange,** completed by actual or constructive possession, through a currency amount recorded in a **bank draft** (a payment document issued by a bank, showing the amount it undertakes to pay).
 2. **The transfer** of that amount, in the currency the customer bought.
 
 The Institution **may charge a fee** for the transfer.
-
-> [!plain] Remittance
-> Sending money to someone in another place, often another country.
-
-> [!plain] Bank draft
-> A payment document issued by a bank, showing the amount it undertakes to pay.
 
 **Why is this not a deferred exchange?** The exchange happens first, at the counter or in the app, and is recorded on the draft or receipt: that is constructive possession. Only then does the transfer start. The time the money takes to travel belongs to the transfer, not to the exchange.
 
@@ -148,10 +136,7 @@ The Institution **may charge a fee** for the transfer.
 
 *SS 1, clauses 2/12 and 2/12/1*
 
-Among the forms of currency dealing through Institutions that are **not permitted**: a customer trading currencies for **more than the money they own**, using **credit given by the Institution** that runs the trading, so that the customer can deal in amounts they could not otherwise pay for.
-
-> [!plain] Margin or leveraged trading
-> Trading with credit from the platform or bank, so that a person can buy or sell far more than their own money.
+Among the forms of currency dealing through Institutions that are **not permitted**: a customer trading currencies for **more than the money they own**, using **credit given by the Institution** that runs the trading, so that the customer can deal in amounts they could not otherwise pay for. This is known as **margin trading** or leveraged trading.
 
 **Why not?** The customer is exchanging currency they do not have, funded by the same Institution that handles the trades. The exchange cannot be a true hand-to-hand deal in money the customer owns, and the credit and the trading are bound together in one arrangement.
 
@@ -167,10 +152,7 @@ Among the forms of currency dealing through Institutions that are **not permitte
 
 *SS 1, clause 2/12/2*
 
-An Institution may **not lend** a customer money **on condition** that the customer's currency dealing is done **with that Institution** and no other. **Without such a condition**, there is no Shari'ah objection.
-
-> [!plain] A loan that brings a benefit (qarḍ jarra naf'an, قرض جرّ نفعًا)
-> A loan in which the lender gains something extra because of the loan. This is a form of riba.
+An Institution may **not lend** a customer money **on condition** that the customer's currency dealing is done **with that Institution** and no other. **Without such a condition**, there is no Shari'ah objection. The condition would make it **a loan that brings a benefit** (qarḍ jarra naf'an, قرض جرّ نفعًا) to the lender, which is a form of riba.
 
 **Why does the condition matter so much?** Without it, the loan is a plain qarḍ: the customer owns the money and may trade anywhere. With it, the bank gains business, and fees or spreads on every trade, **because of the loan**. The loan has become a tool for profit, which is a loan that brings a benefit.
 
