@@ -19,6 +19,8 @@ export async function createClient() {
   const cookieStore = await cookies();
 
   return createServerClient(env.url, env.publishableKey, {
+    // Secure on Vercel (always https); left off for http://localhost.
+    cookieOptions: { secure: process.env.VERCEL === "1" },
     cookies: {
       getAll() {
         return cookieStore.getAll();

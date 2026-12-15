@@ -1105,6 +1105,12 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   notification or announcement link) are shown as links only through
   `safeNextPath()`; the database also refuses a `page_path` that is not an
   in-app path (migration `20270107000000_in_app_page_paths.sql`).
+- Names people type (display names, team names) go through `cleanName()`
+  (`lib/clean-name.ts`: no control characters or Unicode direction
+  overrides); the database refuses overrides too (migration
+  `20270108000000_no_direction_overrides_in_names.sql`).
+- The Supabase auth cookies are `Secure` on https (`cookieOptions` in
+  `lib/supabase/client.ts`, `server.ts`, `proxy.ts`).
 - Push subscriptions must point at a browser push service
   (`isPushServiceEndpoint()`, `PUSH_SERVICE_HOSTS` in `lib/push/settings.ts`).
 - Every response carries the security headers in `next.config.ts`

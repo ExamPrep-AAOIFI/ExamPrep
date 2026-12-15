@@ -14,5 +14,7 @@ export function createClient() {
     throw new Error(MISSING_ENV_MESSAGE);
   }
 
-  return createBrowserClient(env.url, env.publishableKey);
+  // Secure on https pages, so the login cookie never travels over plain http.
+  const secure = typeof window !== "undefined" && window.location.protocol === "https:";
+  return createBrowserClient(env.url, env.publishableKey, { cookieOptions: { secure } });
 }

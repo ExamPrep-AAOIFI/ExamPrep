@@ -29,6 +29,8 @@ export async function updateSession(request: NextRequest) {
   }
 
   const supabase = createServerClient(env.url, env.publishableKey, {
+    // Secure on https (always on Vercel); left off for http://localhost.
+    cookieOptions: { secure: request.nextUrl.protocol === "https:" || process.env.VERCEL === "1" },
     cookies: {
       getAll() {
         return request.cookies.getAll();

@@ -9,6 +9,8 @@ import { allQuestions, choice, findShown, leaksIn, secretsOf } from "./answers.m
 const STANDARD = process.env.STANDARD || "ss01";
 const [from, to] = (process.env.LESSONS || "1-1").split("-").map(Number);
 const FAIL_FIRST = process.env.FAIL_FIRST === "1";
+// MODE=test takes the standard test instead (/standards/<s>/test).
+const TEST = process.env.MODE === "test";
 const questions = allQuestions().filter((q) => q.standard === STANDARD);
 const secrets = secretsOf(questions);
 const results = [];
@@ -35,7 +37,7 @@ export async function answerAll(page, bodies, { wrong = 0 } = {}) {
     const prompt = await page.locator("fieldset legend > span").nth(1).innerText();
     const optionTexts = await page.locator('[role=radiogroup] [role=radio] span.min-w-0').allInnerTexts();
     const q = findShown(questions, prompt);
-    if (!q) throw new Error(`question not in the bank: ${prompt.slice(0, 60)}`);
+    if (!q) throw new Error(`question not in the bank: ${JSON.stringify(prompt)}`);
     const pick = choice(q, optionTexts, n < wrong);
     await page.locator("[role=radiogroup] [role=radio]").nth(pick).click();
     n++;
@@ -54,18 +56,19 @@ const browser = await chromium.launch(launchOptions());
 const context = await newContext(browser, { width: 375 });
 await logIn(context, process.env.QA_EMAIL, process.env.QA_PASSWORD);
 
-for (let lesson = from; lesson <= to; lesson++) {
+for (let lesson = from; lesson <= (TEST ? from : to); lesson++) {
   const page = await context.newPage();
   const bodies = record(page);
-  const quizUrl = `${BASE}/standards/${STANDARD}/lessons/${lesson}/quiz`;
+  const quizUrl = TEST ? `${BASE}/standards/${STANDARD}/test` : `${BASE}/standards/${STANDARD}/lessons/${lesson}/quiz`;
   await page.goto(quizUrl, { waitUntil: "networkidle" });
-  const start = page.getByRole("button", { name: /Start the quiz|Continue the quiz|Try again/ });
-  if (!(await start.count())) {
+  const start = page.getByRole("button", { name: /Start the quiz|Continue the quiz|Try again|Start the standard test|Continue the test|Try the test again/ });
+  const alreadyOpen = !(await start.count()) && (await page.locator("fieldset legend").count()) > 0;
+  if (!alreadyOpen && !(await start.count())) {
     ok(`${STANDARD} L${lesson}: quiz start button`, false, `landed on ${page.url().replace(BASE, "")}`);
     await page.close();
     continue;
   }
-  await Promise.all([page.waitForURL(/attempt=/, { timeout: 45000 }), start.first().click()]);
+  if (!alreadyOpen) await Promise.all([page.waitForURL(/attempt=/, { timeout: 45000 }), start.first().click()]);
   const attemptUrl = page.url();
   const leaks = await answerAll(page, bodies, { wrong: FAIL_FIRST && lesson === from ? 5 : 0 });
   ok(`${STANDARD} L${lesson}: no answers before submitting`, leaks.length === 0, leaks.slice(0, 3).join("; "));
@@ -88,9 +91,11 @@ for (let lesson = from; lesson <= to; lesson++) {
 }
 
 // A locked lesson: two beyond the last one attempted.
-const locked = await context.newPage();
-await locked.goto(`${BASE}/standards/${STANDARD}/lessons/${to + 2}/quiz`, { waitUntil: "networkidle" });
-const lockedText = await locked.locator("body").innerText().catch(() => "");
-ok(`${STANDARD} L${to + 2}: locked lesson has no quiz`, !(await locked.getByRole("button", { name: /Start the quiz/ }).count()), lockedText.slice(0, 80).replace(/\s+/g, " "));
+const locked = TEST ? null : await context.newPage();
+if (locked) {
+  await locked.goto(`${BASE}/standards/${STANDARD}/lessons/${to + 2}/quiz`, { waitUntil: "networkidle" });
+  const lockedText = await locked.locator("body").innerText().catch(() => "");
+  ok(`${STANDARD} L${to + 2}: locked lesson has no quiz`, !(await locked.getByRole("button", { name: /Start the quiz/ }).count()), lockedText.slice(0, 80).replace(/\s+/g, " "));
+}
 await browser.close();
 console.log(results.join("\n"));

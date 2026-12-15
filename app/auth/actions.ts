@@ -3,6 +3,7 @@
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 
+import { cleanName } from "@/lib/clean-name";
 import { friendlyAuthError, NOT_CONFIGURED_ERROR } from "@/lib/auth/errors";
 import { usernameProblem } from "@/lib/auth/username";
 import { USERNAME_COOKIE } from "@/lib/auth/username-gate";
@@ -33,7 +34,7 @@ export async function signUp(
   _prev: AuthFormState,
   formData: FormData,
 ): Promise<AuthFormState> {
-  const name = text(formData, "name");
+  const name = cleanName(text(formData, "name"));
   const username = text(formData, "username");
   const email = text(formData, "email").toLowerCase();
   const password = formData.get("password");

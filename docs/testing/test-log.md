@@ -73,7 +73,15 @@ points, certificate ids, content, redirects and avatar URLs.
 - Every Server Function checks the user (directly or through a wrapper: `signedIn`, `teamAction`, `matchAction`, `requireUser`, `run`), and every admin one checks the role. Pass.
 - Answer leaks: real lesson quizzes for SS 1 lessons 1 to 6 (`tests/e2e/quiz-journey.mjs`): nothing in the HTML, RSC payloads or Server Function responses before submitting; a submitted attempt can't be answered again; a locked lesson has no quiz. Pass.
 - Harmful input: HTML tags, right-to-left overrides and long words in names, reports and messages showed as plain text everywhere (no script ran); CSV export prefixes formula cells. Found M4, L4.
+- Answer leaks (live, more flows): standard test (failed once, then passed: SS 1 Completed), mock papers (also: a finished paper can't be answered again; past the deadline the exam is submitted with the saved answers and a late answer is refused), My mistakes, practice quiz, daily challenge, speed round (past the deadline the round closes and late answers don't count), live duel A vs B (no answer before each player answers, even after the other has). Scripts: `tests/e2e/quiz-journey.mjs` (`MODE=test`), `mock-journey.mjs`, `session-journey.mjs`, `duel-journey.mjs`. Pass.
+- Friends and blocks (live): after A blocks B, neither can send a friend request or a duel, and B's profile shows "You blocked this person". Pass.
+- Cookies: `sh-un` HttpOnly; all Secure except the Supabase login cookie (L7, fixed). The login cookie can't be HttpOnly (the browser client reads it).
 - Login flows (code): forgot password and Can't log in answer the same whether or not the email exists (L6 for sign-up).
+
+## 5. Frontend (production)
+
+- Every page as a visitor, student, learn-mode student and admin at 375, 768 and 1280 px and in every theme: clean, apart from L5 (redeploy only) and my own test data.
+- Accessibility (`tests/e2e/a11y.mjs`): no sideways scroll at Extra large text, tap targets at least 44px, visible focus, Escape closes sheets: 24/24 signed out, 32/32 signed in. `node scripts/check-contrast.mjs`: 1000 pairs pass AA.
 
 ## 6. Live app
 
@@ -101,3 +109,5 @@ points, certificate ids, content, redirects and avatar URLs.
 | L4 | Low | A long name without spaces ran off the screen on the public profile at 375px. | `app/u/[username]/page.tsx` | Fixed |
 | L5 | Low | Home showed React hydration error #418 a few times during the sweeps; it only happened while production was redeploying (a page from the old build with the new build's code). Not reproducible on a stable build (60+ loads). | Vercel | Not a code bug. Optional: turn on Skew Protection (Vercel → Project → Settings → Advanced) |
 | L6 | Low | Sign-up says "This email already has an account", so someone could check whether an email is registered. Forgot password and Can't log in give the same answer either way. | `app/auth/actions.ts` | Left as is (helpful message); your decision |
+| L7 | Low | The Supabase login cookie had no `Secure` flag (the app's own cookies did). Vercel serves only https, so the risk was small. | `lib/supabase/*.ts` | Fixed: `cookieOptions.secure` on https |
+| L8 | Low | Names could hold Unicode direction overrides (U+202E…), which show a name reversed or disguise it in friends, league and challenge lists. | sign-up, Edit profile, team names | Fixed: `cleanName()` (`lib/clean-name.ts`), database check (migration `20270108000000_no_direction_overrides_in_names.sql`, applied) |
