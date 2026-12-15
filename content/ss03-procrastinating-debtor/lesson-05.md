@@ -5,21 +5,53 @@ order: 5
 title: General rulings and when default is established
 covers: ["2/5", "2/5/1", "2/5/2", "2/5/3", "2/6"]
 status: published
-estimated_minutes: 16
+estimated_minutes: 20
 goals:
   - Explain the Institution's right to monitor and investigate a defaulting debtor
   - State when an Institution may accept a payment above the debt
   - Explain how an Institution may recover a debt from the customer's own accounts
   - Explain when default in payment is established
+  - Decide, for a late customer, whether default is established and what the Institution may then do
 ---
 
 <!-- card: overview -->
 
 > [!exam] Exam focus
-> Expect questions on: **monitoring and investigating** a defaulting debtor by **permissible means** (clause 2/5/1); accepting an **extra payment** only when there is **no condition, custom or agreement** about it (2/5/2); recovering from the customer's **current or investment accounts** without further consent, and the **exchange rate** for another currency (2/5/3); and when default is **established**: after a **normal demand**, a debtor who has **not proved insolvency** fails to pay on the **due date** (2/6).
+> Expect questions on: **monitoring and investigating** a defaulting debtor by **permissible means** (clause 2/5/1); accepting an **extra payment** only when there is **no condition, custom or agreement** about it (2/5/2); recovering from the customer's **current or investment accounts** without further consent, and the **exchange rate** for another currency (2/5/3); and when default is **established**: after a **normal demand**, a debtor who has **not proved insolvency** does not pay by the **due date** (2/6).
 
 > [!link] Where this lesson fits
 > This is the last lesson of SS 3. It covers the general rulings in clause 2/5, then clause 2/6, which says when a debtor is in default. That decides when the rulings in Lessons 1 to 4 begin to apply.
+
+<!-- card: checkpoint -->
+
+## Before you start
+
+```checkpoint
+type: true_false
+question: "A guarantor who is solvent and refuses to pay is outside SS 3, because only the debtor himself can be in default."
+answer: false
+explanation: "Lesson 4: clause 2/2 (b) applies every ruling on defaulting debtors to defaulting guarantors too."
+```
+
+```checkpoint
+type: fill_blank
+question: "When a contractor will not pay a valid penalty for late work, the Institution may ___ it from the amounts it still owes him."
+options:
+  - text: "add interest to"
+    correct: false
+  - text: "donate"
+    correct: false
+  - text: "deduct"
+    correct: true
+explanation: "Lesson 4: clause 2/3 allows the penalty to be deducted from what the Institution owes the contractor."
+```
+
+```checkpoint
+type: short_answer
+question: "Name the two ways clause 2/4 lets an Institution warn other companies about a defaulter."
+model_answer: "When another company makes an inquiry about the debtor, and when companies exchange black lists directly."
+explanation: "Lesson 4. This lesson ends SS 3 with its general rulings and the rule on when default is established."
+```
 
 <!-- card: case -->
 
@@ -54,7 +86,7 @@ An Institution may **monitor** and **investigate** the **financial position** an
 > Checking public land and company records for assets that a defaulting company has not declared.
 
 > [!invalid]
-> Obtaining a defaulter's information by unlawful means, such as accessing his private accounts at another bank without permission. Clause 2/5/1 allows only **permissible and lawful** means.
+> Obtaining a defaulter's information by unlawful means, such as entering his private accounts at another bank without permission. Clause 2/5/1 allows only **permissible and lawful** means.
 
 <!-- card: content -->
 
@@ -62,11 +94,11 @@ An Institution may **monitor** and **investigate** the **financial position** an
 
 *SS 3, clause 2/5/2*
 
-An Institution may **accept** a payment from a debtor in default that is **more** than the debt, **provided** there is **no**:
+When a debtor in default pays **more** than he owes, the Institution may **accept** the extra, **provided** nothing of the following lies behind it:
 
-- **contractual condition**, written **or** verbal,
-- **custom**, or
-- **mutual agreement**
+- a **contractual condition**, written **or** verbal,
+- a **custom**, or
+- a **mutual agreement**
 
 about this extra amount.
 
@@ -76,7 +108,7 @@ about this extra amount.
 - The Prophet ﷺ said that the best of people are those who are best in settling their debts (reported by al-Nasā'ī).
 - The Prophet ﷺ himself sometimes paid more when settling a debt.
 
-But the extra must be **truly voluntary**. So the Institution may **not** accept it if there was a **condition** (written or spoken), a **custom** or an **agreement** to pay it. A custom of paying extra does not fit with an extra that is meant to be voluntary and never stipulated (2/5/2, Appendix B).
+But the extra must be **truly voluntary**. So the Institution may **not** accept it if there was a **condition** (written or spoken), a **custom** or an **agreement** to pay it. Appendix B adds that a custom of paying extra does not fit with an extra that is meant to be voluntary and never stipulated. Our explanation: an extra required in any of these ways is no longer a free gift but an increase on a debt, which Lesson 2 showed is ruled out (clause 2/1/2).
 
 ```diagram
 type: compare
@@ -102,22 +134,22 @@ caption: "SS 3, clause 2/5/2; Appendix B."
 ```checkpoint
 question: "A bank's staff always tell late payers that 'customers usually add something extra when they settle'. Most do. May the bank accept these extra payments under SS 3?"
 options:
-  - text: "No. There is a custom about the extra amount, so it is not truly voluntary"
-    correct: true
   - text: "Yes, because nothing is written in the contract"
     correct: false
+  - text: "No, because a custom now lies behind the extra"
+    correct: true
   - text: "Yes, because the debtors pay it themselves"
     correct: false
-  - text: "Yes, if the extra is small"
+  - text: "Yes, if each extra amount is small"
     correct: false
-explanation: "Clause 2/5/2: the extra payment may be accepted only if there is no contractual condition, written or verbal, and no custom or mutual agreement about it."
+explanation: "Clause 2/5/2: the extra may be accepted only if there is no condition (written or verbal), custom or mutual agreement about it. Here the staff have made paying extra a custom."
 ```
 
 ```checkpoint
 type: true_false
 question: "A verbal promise to pay extra counts as a condition, just like a written one."
 answer: true
-explanation: "Clause 2/5/2 refers to a contractual condition 'whether written or verbal'."
+explanation: "Clause 2/5/2 names a contractual condition 'whether written or verbal'."
 ```
 
 <!-- card: content -->
@@ -131,10 +163,10 @@ In a contract that creates a debt, the Institution may stipulate that, if the de
 - If the account is in the **same currency** as the debt, this may be done **without any further consent** from the debtor.
 - If it is in a **different currency**, the exchange must be at the **rate prevailing at that time**.
 
-**Why?** Appendix B explains that this stipulation is **valid**, because **believers are bound by their stipulations**. It rests on the right to take what one is owed **fairly**, shown in the hadith in which the Prophet ﷺ told the **wife of Abū Sufyān**: "Take from his wealth what is enough for you and your child, in a fair way" (reported by al-Bukhārī and Muslim).
+**Why?** Appendix B explains that this stipulation is **valid**, because **believers are bound by their stipulations**. It rests on the right to take what one is owed **fairly**, shown in the hadith in which the Prophet ﷺ told the **wife of Abū Sufyān** to take from his wealth what was enough for her and her child, in a fair way (reported by al-Bukhārī and Muslim).
 
 > [!deeper] Consent and the contract
-> Appendix B says this right of set-off does **not** need the debtor's consent, but it is **better documented in the contract** that creates the debt, so that procedures are shorter if there is a dispute.
+> Appendix B says this right of set-off does **not** need the debtor's consent. Even so, it advises writing it into the contract that creates the debt, so that any dispute can be settled with fewer steps.
 
 > [!example]
 > A debtor owes **USD 1,000**, now overdue. His only account with the Institution is in ringgit. If the prevailing rate today is **USD 1 = RM 4.50**, the Institution may take **RM 4,500** from that account.
@@ -143,15 +175,15 @@ In a contract that creates a debt, the Institution may stipulate that, if the de
 
 ```checkpoint
 type: fill_blank
-question: "If the account is in a different currency from the debt, the Institution must use the ___ rate of exchange when it recovers the amount."
+question: "If the account is in a different currency from the debt, the Institution must convert at the ___ rate of exchange when it recovers the amount."
 options:
-  - text: "then prevailing"
-    correct: true
   - text: "original contract"
     correct: false
-  - text: "most favourable to the Institution"
+  - text: "most favourable"
     correct: false
-explanation: "Clause 2/5/3: if the currency is different, the rate of exchange must be the then prevailing rate."
+  - text: "then prevailing"
+    correct: true
+explanation: "Clause 2/5/3: when the currencies differ, the rate used is the one prevailing at the time of recovery."
 ```
 
 <!-- card: content -->
@@ -160,11 +192,11 @@ explanation: "Clause 2/5/3: if the currency is different, the rate of exchange m
 
 *SS 3, clause 2/6*
 
-Default in payment is **established** when:
+Under clause 2/6, a debtor is **in default** when all three of these are true:
 
-1. the creditor has made a **normal demand** for payment, and
-2. a debtor who has **not proved** that he is **insolvent**
-3. **fails** to settle the debt on its **due date**.
+1. the creditor has made a **normal demand** for payment;
+2. the debt has reached its **due date** and he has **not paid** it; and
+3. he has **not proved** that he is **insolvent**.
 
 ```diagram
 type: flow
@@ -210,6 +242,60 @@ explanation: "These are the general rulings in clause 2/5 and the rule on establ
 
 <!-- card: content -->
 
+## Worked example: is default established?
+
+*SS 3, clause 2/6*
+
+**The customers.** Bank R, an Islamic bank in Kota Bharu, has three customers whose instalments fell due on **1 March**:
+
+- (a) **Encik Azman** has not paid. The bank has **not yet** asked him for payment.
+- (b) **Puan Siti** received the bank's usual demand and has not paid. She says business is slow, but shows **nothing** to prove she cannot pay.
+- (c) **Encik Faris** received the usual demand and has not paid. He has **proved** to the bank that he is **insolvent**.
+
+**The check, condition by condition:**
+
+1. **A normal demand (clause 2/6):** (a) **not met**. (b) and (c) **met**.
+2. **The due date has passed without payment:** **met** for all three.
+3. **Insolvency not proved:** (b) **met**: saying business is slow is not proof. (c) **not met**: he has proved it.
+
+**Ruling:** only **Puan Siti** is in default, so the rulings of SS 3 apply to her. For Encik Azman, step 1 decided it: the bank must first make its demand. For Encik Faris, step 3 decided it: he is outside SS 3, and Appendix B says he should be given time to pay (Lesson 1).
+
+<!-- card: checkpoint -->
+
+```checkpoint
+type: scenario
+scenario: "Puan Lim settles her overdue Murabahah debt and adds RM 300. Step 1, a written condition in the contract: none, so this does not stop it. Step 2, a custom of paying extra at the bank: none, so this does not stop it either. But last week the branch manager told her on the phone that she would 'add something' when she paid, and she agreed."
+question: "What is step 3, a mutual agreement (clause 2/5/2), and the result?"
+options:
+  - text: "No agreement, as nothing was signed: the bank may accept the RM 300"
+    correct: false
+  - text: "No agreement, as she chose the amount: the bank may accept the RM 300"
+    correct: false
+  - text: "There was an agreement: the bank may accept it only if it gives it to charity"
+    correct: false
+  - text: "There was an agreement, made verbally: the bank may not accept the RM 300"
+    correct: true
+explanation: "Clause 2/5/2: the extra may be accepted only if there is no condition, written or verbal, and no custom or mutual agreement about it. A spoken agreement with the manager is enough to rule it out."
+```
+
+```checkpoint
+type: scenario
+scenario: "A trainee writes: 'Encik Tan owes USD 3,000, now overdue, and his contract has a set-off clause. His only account with us is in ringgit. When he signed, USD 1 = RM 4.10; today USD 1 = RM 4.40. So we take RM 12,300 from his account.'"
+question: "What is the error in the note?"
+options:
+  - text: "The bank may not take from his account without his fresh consent"
+    correct: false
+  - text: "Set-off is allowed only from current accounts in the same currency"
+    correct: false
+  - text: "The trainee used the old rate: today's rate gives RM 13,200"
+    correct: true
+  - text: "The bank should also add a charge for the delay"
+    correct: false
+explanation: "Clause 2/5/3: when the currencies differ, the then prevailing rate is used. USD 3,000 at RM 4.40 is RM 13,200, not RM 12,300 at the contract-day rate."
+```
+
+<!-- card: content -->
+
 ## In practice: the defaulting customer file
 
 *SS 3, clauses 2/5 and 2/6*
@@ -232,10 +318,28 @@ explanation: "These are the general rulings in clause 2/5 and the rule on establ
 | Accept an extra payment only with no condition (written or verbal), custom or agreement | SS 3, clause 2/5/2 |
 | Stipulate recovery from current or investment accounts; same currency needs no further consent | SS 3, clause 2/5/3 |
 | A different currency is converted at the then prevailing rate | SS 3, clause 2/5/3 |
-| Default is established when, after a normal demand, a debtor not proved insolvent fails to pay on the due date | SS 3, clause 2/6 |
+| Default is established when, after a normal demand, a debtor who has not proved insolvency does not pay by the due date | SS 3, clause 2/6 |
 
 > [!basis]
 > The jurists recognised pursuing a defaulter to find hidden assets. A voluntary extra payment is good settlement (al-Tawbah 9:91; "the best of you are the best in settling debts", al-Nasā'ī), but it may not be accepted where a condition, custom or agreement lies behind it, since the extra must be voluntary and unstipulated. A set-off stipulation is valid as believers are bound by their stipulations, and rests on the hadith to the wife of Abū Sufyān (al-Bukhārī and Muslim) (SS 3, Appendix B).
+
+<!-- card: checkpoint -->
+
+```checkpoint
+type: scenario
+scenario: "Bank S sent Encik Hakim its usual demand for an overdue RM 9,000 instalment. He has not paid and has shown no proof that he cannot pay. His contract has a set-off clause, and his only account with the bank is a US dollar investment account. Bank S plans to convert at the rate on the day he signed the contract."
+question: "Which statement is correct?"
+options:
+  - text: "He is not in default until a court rules that he can pay"
+    correct: false
+  - text: "He is in default, and the bank may convert at the contract-day rate"
+    correct: false
+  - text: "He is in default, but the bank needs his fresh consent to touch an investment account"
+    correct: false
+  - text: "He is in default, and the bank must convert at today's rate"
+    correct: true
+explanation: "Clause 2/6: after a normal demand, he has not paid and has not proved insolvency, so default is established. Clause 2/5/3: an investment account may be used under the set-off clause, but a different currency is converted at the then prevailing rate."
+```
 
 <!-- card: summary -->
 
@@ -261,9 +365,8 @@ explanation: "These are the general rulings in clause 2/5 and the rule on establ
 
 **Summary**
 
-- An Institution may monitor and investigate a defaulting debtor by permissible and lawful means (2/5/1).
-- It may accept an extra payment if there is no condition (written or verbal), custom or agreement about it (2/5/2).
-- It may stipulate recovery of an overdue amount from the customer's current or investment accounts (2/5/3):
-  - from an account in the **same currency**, without further consent;
-  - from an account in **another currency**, at the then prevailing rate.
-- Default is established when, after a normal demand, a debtor who has not proved he is insolvent fails to pay on the due date (2/6).
+1. **Monitoring.** An Institution may monitor and investigate a defaulting debtor by permissible and lawful means (2/5/1).
+2. **An extra payment.** It may accept more than the debt only if no condition (written or verbal), custom or agreement lies behind it (2/5/2).
+3. **Set-off from accounts.** It may stipulate recovery from the customer's current or investment accounts: in the **same currency** without further consent, in **another currency** at the then prevailing rate (2/5/3).
+4. **When default is established.** After a normal demand, a debtor who has not proved he is insolvent does not pay by the due date (2/6).
+5. **Who must prove what.** It is for the debtor to prove insolvency; until he does, the rulings of SS 3 apply to him (2/6).
