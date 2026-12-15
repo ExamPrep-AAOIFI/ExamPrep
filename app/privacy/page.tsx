@@ -63,7 +63,7 @@ export default function PrivacyPage() {
       <ul>
         <li>Your theme and text size.</li>
         <li>
-          Lessons you open or download for offline reading. They never go to our servers, they are removed when you
+          Lessons and app screens you open, and lessons you download, for offline use. They never go to our servers, they are removed when you
           sign out, and you can remove them any time from the standard&apos;s page.
         </li>
         <li>Study minutes counted while offline, until you are back online and they are added to your progress.</li>

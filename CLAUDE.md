@@ -574,11 +574,15 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
 - `public/sw.js` (registered as `/sw.js?v=<build id>` by `registerServiceWorker()`
   in `lib/offline/sw-client.ts`, from `OfflineSupport` in the root layout):
   push, plus offline reading. Study pages (`/`, `/learn`, a standard's pages,
-  lessons and their tabs; `STUDY_PAGE`) are network first with a 4 s timeout,
-  then the saved copy; `/_next/static` files are device first. Everything
-  else (quizzes, exams, challenges, admin, APIs, RSC requests) is network
-  only; other navigations offline get `public/offline.html` (lists saved
-  lessons). A new build refreshes saved pages and prunes unused files.
+  lessons and their tabs; `STUDY_PAGE`) and the main screens (`APP_PAGE`:
+  Practice, Challenge, Profile and its groups, Progress, Plan) are network
+  first with a 4 s timeout, then the saved copy; `/_next/static` files are
+  device first. Everything else (quizzes, exams, challenges, admin, APIs,
+  RSC requests) is network only; other navigations offline get
+  `public/offline.html` (lists saved lessons). Offline, `OfflineSupport`
+  keeps the student in the app: a tap on a link to a saved page opens it
+  (`isPageSaved`), any other link or a form shows the small "This needs an
+  internet connection" note and stays on the page. A new build refreshes saved pages and prunes unused files.
 - "Download for offline" (`OfflineDownload` on the standard page) asks the
   worker to save every page of the standard; status and remove the same way.
   Saved pages are cleared on sign-out (`SignOutForm`) and on /login, /signup.
