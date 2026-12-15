@@ -1,7 +1,7 @@
 # Skills for Claude Code
 
 Claude Code loads these automatically in this repo. They are instructions only
-(Markdown, plus small helper scripts in webapp-testing and systematic-debugging, which run only when Claude Code chooses to and were read before adding). Copied as they were from their GitHub sources, with
+(Markdown, plus small helper scripts in webapp-testing, systematic-debugging and ui-ux-pro-max, which run only when Claude Code chooses to and were read before adding). Copied as they were from their GitHub sources, with
 their licences kept.
 
 | Skill | Use it for | Source (commit) | Licence |
@@ -21,6 +21,7 @@ their licences kept.
 | sales-enablement | Decks and one-pagers for universities and centres | coreyhaines31/marketingskills (913b902) | MIT |
 | cold-email | Outreach to partners | coreyhaines31/marketingskills (913b902) | MIT |
 | frontend-design | Thoughtful, polished UI work | anthropics/skills (c82f95b) | Apache-2.0 |
+| ui-ux-pro-max | Design system ideas: palettes, font pairs, styles, UX rules (local search scripts, test files removed) | nextlevelbuilder/ui-ux-pro-max-skill (2fb3173) | MIT |
 | web-design-guidelines | Reviewing UI for accessibility and UX rules | vercel-labs/agent-skills (18e8440) | MIT |
 | react-best-practices | React and Next.js performance | vercel-labs/agent-skills (18e8440) | MIT |
 | supabase | Working with Supabase (auth, RLS, storage) | supabase/agent-skills (c9be0e9) | MIT |
@@ -32,9 +33,13 @@ their licences kept.
 
 Our own rules in CLAUDE.md always come first (content in our own words, no
 AAOIFI text, licences, security). Skill advice never overrides them. In
-particular: the design system in CLAUDE.md (tokens, fonts, cards, pills) is
-fixed, so design skills refine screens inside it and never restyle the app;
-tests use our `node:test` setup, with no new test packages unless agreed.
+particular: design skills may propose real improvements to the look (colours,
+type, spacing, layouts, components), including changes to the design system.
+Show the proposal (before/after for the key screens) and wait for the owner's
+approval before building. Once approved, change it through the tokens in
+`app/globals.css` and update CLAUDE.md and `public/brand/BRAND.md` in the same
+PR, keeping WCAG AA in every theme. Tests use our `node:test` setup, with no
+new test packages unless agreed.
 
 Credit: the two GarethManning skills are by Gareth Manning, licensed
 CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). If we change
