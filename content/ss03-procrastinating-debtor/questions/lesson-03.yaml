@@ -18,7 +18,7 @@ questions:
     section: mortgage
     prompt: "A creditor may apply for the sale of an asset mortgaged as security, so that the debt can be paid."
     answer: true
-    explanation: "Clause 2/1/5: the creditor may apply for the sale of any asset mortgaged as collateral, to settle the debt."
+    explanation: "Clause 2/1/5: if an asset was given as security, the creditor may ask for it to be sold and the debt paid from the proceeds."
 
   - id: SS03-L3-Q02
     type: true_false
@@ -45,14 +45,14 @@ questions:
     section: instalments
     prompt: "A clause making all instalments due may be applied even when the debtor missed a payment because of force majeure."
     answer: false
-    explanation: "Clause 2/1/6 permits the clause unless the failure to pay was caused by force majeure."
+    explanation: "Clause 2/1/6 allows the clause, except where force majeure is why the instalment was missed."
 
   - id: SS03-L3-Q05
     type: true_false
     difficulty: medium
     clause: "2/1/7"
     section: repossess
-    prompt: "Under clause 2/1/7, a Murabahah seller may take back the sold asset from a buyer who has defaulted and later become bankrupt, if the asset is still available in the condition in which it was sold."
+    prompt: "Clause 2/1/7 gives the seller back the asset only in the case of a buyer who has gone bankrupt after defaulting; a buyer who is merely late does not trigger it."
     answer: true
     explanation: "Clause 2/1/7 sets out exactly these conditions; the seller may repossess instead of seeking a bankruptcy order."
 
@@ -61,9 +61,9 @@ questions:
     difficulty: hard
     clause: "Appendix B"
     section: instalments
-    prompt: "The IIFA resolution cited in SS 3 allows instalments to fall due early only if the debtor agreed to this condition when the contract was made."
-    answer: true
-    explanation: "Appendix B quotes IIFA Resolution No. 51: the condition is permissible so long as the debtor consented to it when the contract was agreed."
+    prompt: "The IIFA resolution cited in SS 3 allows instalments to fall due early even if the debtor never agreed to such a condition in the contract."
+    answer: false
+    explanation: "Appendix B cites IIFA Resolution No. 51: early maturity of instalments is allowed when the debtor delays, provided the debtor accepted this term at the time of contracting."
 
   - id: SS03-L3-Q07
     type: mcq
@@ -72,16 +72,16 @@ questions:
     section: instalments
     prompt: "What does SS 3 say is preferable before applying a clause that makes all instalments due?"
     options:
-      - text: "Notifying the debtor and allowing a reasonable period of time"
-        correct: true
-        why: "Clause 2/1/6 says this is preferable."
-      - text: "Obtaining a court order"
+      - text: "Getting a court order to apply the clause"
         correct: false
         why: "Clause 2/1/6 does not require a court order."
-      - text: "Charging a fee for the missed instalment"
+      - text: "Giving notice and then a reasonable time"
+        correct: true
+        why: "Clause 2/1/6 says this is preferable."
+      - text: "Charging a fee for the instalment that was missed"
         correct: false
         why: "A charge for delay is not allowed (2/1/2)."
-      - text: "Asking the guarantor for permission"
+      - text: "Asking the guarantor to give permission first"
         correct: false
         why: "Clause 2/1/6 says nothing about a guarantor's permission."
     explanation: "Clause 2/1/6: it is preferable to implement the clause only after notifying the debtor and after a reasonable period."
@@ -93,34 +93,34 @@ questions:
     section: charity
     prompt: "Under clause 2/1/8, what is the amount a delaying debtor undertakes to donate spent on?"
     options:
+      - text: "The Institution's own running costs for the year"
+        correct: false
+        why: "Clause 2/1/8 says the amount is spent on charitable causes."
+      - text: "Paying the profit owed to the bank's depositors"
+        correct: false
+        why: "Clause 2/1/8 says the amount is spent on charitable causes."
       - text: "Charitable causes, through the Institution"
         correct: true
         why: "This is what clause 2/1/8 says."
-      - text: "The Institution's own operating costs"
-        correct: false
-        why: "Clause 2/1/8 says the amount is spent on charitable causes."
-      - text: "Paying the depositors' profit"
-        correct: false
-        why: "Clause 2/1/8 says the amount is spent on charitable causes."
-      - text: "Reducing the debtor's outstanding debt"
+      - text: "Reducing the debtor's own outstanding debt"
         correct: false
         why: "Appendix B describes the donation as in addition to the debt."
-    explanation: "Clause 2/1/8: the debtor undertakes to donate an amount or a percentage of the debt, to be spent on charitable causes through the Institution."
+    explanation: "Clause 2/1/8: the delaying debtor commits to give a sum, or a share of the debt, which the Institution spends on charitable causes."
 
   - id: SS03-L3-Q09
     type: mcq
-    difficulty: easy
+    difficulty: medium
     clause: "2/1/5"
     section: mortgage
     prompt: "What may a creditor stipulate about a mortgaged asset under clause 2/1/5?"
     options:
-      - text: "That the debtor gives it a mandate to sell the asset without going to court"
-        correct: true
-        why: "Clause 2/1/5 allows this stipulation."
       - text: "That it keeps the asset as its own if one instalment is late"
         correct: false
         why: "Clause 2/1/5 is about selling the asset to settle the debt."
-      - text: "That it charges rent on the asset during the delay"
+      - text: "A mandate to sell it without going to court"
+        correct: true
+        why: "Clause 2/1/5 allows this stipulation."
+      - text: "That it charges rent on the asset for the period of delay"
         correct: false
         why: "This is not in clause 2/1/5."
       - text: "That the debtor pays interest until the asset is sold"
@@ -135,16 +135,16 @@ questions:
     section: repossess
     prompt: "What evidence does SS 3 give for a seller's right to take back a sold asset from a bankrupt buyer?"
     options:
-      - text: "A hadith reported by Abu Hurayrah that the seller has more right to his item than the other creditors"
-        correct: true
-        why: "Appendix B cites this hadith."
       - text: "A resolution of the International Islamic Fiqh Academy"
         correct: false
         why: "Appendix B cites the hadith, not an IIFA resolution, for this ruling."
-      - text: "The opinion of two Maliki jurists"
+      - text: "The opinion of two Mālikī jurists on commitments"
         correct: false
         why: "That is the basis for the charity undertaking (2/1/8)."
-      - text: "The hadith to the wife of Abu Sufyan"
+      - text: "A hadith of Abū Hurayrah giving the seller first right to the item"
+        correct: true
+        why: "Appendix B cites this hadith."
+      - text: "The hadith said to the wife of Abū Sufyān about her rights"
         correct: false
         why: "That is the basis for the right of set-off (Lesson 5)."
     explanation: "Appendix B: Abu Hurayrah reported that if the buyer becomes bankrupt and the seller finds his item, the seller is more entitled to it than other creditors."
@@ -156,40 +156,40 @@ questions:
     section: charity
     prompt: "On what basis does SS 3 allow the debtor's undertaking to donate to charity if he delays?"
     options:
-      - text: "It is a commitment to make a donation, well established in the Maliki school"
-        correct: true
-        why: "Appendix B gives this basis."
       - text: "It is compensation for the creditor's lost profit"
         correct: false
         why: "Compensation for delay is not allowed (2/1/2)."
-      - text: "It is a recovery expense"
+      - text: "It is a recovery expense that the debtor caused"
         correct: false
         why: "Recovery expenses are a separate ruling (2/1/4)."
-      - text: "It is a penalty clause like those in construction contracts"
+      - text: "A commitment to donate, accepted in the Mālikī school"
+        correct: true
+        why: "Appendix B gives this basis."
+      - text: "It is a penalty clause like those in building contracts"
         correct: false
         why: "Appendix B bases it on the commitment to donate, not on penalty clauses."
-    explanation: "Appendix B: the undertaking is an instance of the commitment to make a donation, established in the Maliki school (Ibn Nafi' and Ibn Dinar)."
+    explanation: "Appendix B: the undertaking is the debtor binding himself to a donation, a commitment the Mālikī school accepts (Ibn Nāfiʿ and Ibn Dīnār)."
 
   - id: SS03-L3-Q12
     type: mcq
-    difficulty: easy
+    difficulty: medium
     clause: "2/1/7"
     section: repossess
     prompt: "Which of these is NOT a condition for a Murabahah seller to take back a sold asset under clause 2/1/7?"
     options:
+      - text: "The seller can still find the asset"
+        correct: false
+        why: "This is a condition."
+      - text: "The asset is unchanged since the sale"
+        correct: false
+        why: "This is a condition."
       - text: "A court has first issued a bankruptcy order"
         correct: true
         why: "The seller repossesses instead of starting proceedings for a bankruptcy order."
-      - text: "The asset is still available"
+      - text: "The buyer failed to pay, then became bankrupt"
         correct: false
         why: "This is a condition."
-      - text: "The asset is in the condition in which it was sold"
-        correct: false
-        why: "This is a condition."
-      - text: "The buyer defaulted and later became bankrupt"
-        correct: false
-        why: "This is a condition."
-    explanation: "Clause 2/1/7: the seller may repossess the asset instead of initiating procedures to obtain a bankruptcy order."
+    explanation: "Clause 2/1/7: the seller may take the asset back rather than start proceedings for a bankruptcy order."
 
   - id: SS03-L3-Q13
     type: mcq
@@ -198,19 +198,19 @@ questions:
     section: instalments
     prompt: "Which reason does Appendix B give for allowing all instalments to fall due when one is missed?"
     options:
-      - text: "There is no Shari'ah text against it and it serves a lawful interest of the creditor"
-        correct: true
-        why: "Appendix B gives these reasons, with IIFA Resolution No. 51."
-      - text: "It compensates the creditor for the delay"
+      - text: "It makes up to the creditor for the time of delay"
         correct: false
         why: "The debt does not increase; compensation for delay is not allowed."
-      - text: "It is a commitment to make a donation"
+      - text: "No Shari'ah text opposes it, and it serves a lawful interest"
+        correct: true
+        why: "Appendix B gives these reasons, with IIFA Resolution No. 51."
+      - text: "It is the debtor's commitment to make a donation"
         correct: false
         why: "That is the basis for the charity undertaking."
-      - text: "The debtor is the cause of the expenses"
+      - text: "The debtor is the cause of the creditor's expenses"
         correct: false
         why: "That is the basis for recovery expenses."
-    explanation: "Appendix B: the condition is valid because there is no Shari'ah text against it and it serves a lawful interest of the creditor; IIFA Resolution No. 51 allows it with the debtor's consent at the time of contract."
+    explanation: "Appendix B: the term is valid since no Shari'ah text opposes it and it serves a lawful aim of the creditor; IIFA Resolution No. 51 allows it if the debtor accepted it at the time of contracting."
 
   - id: SS03-L3-Q14
     type: mcq
@@ -219,19 +219,19 @@ questions:
     section: charity
     prompt: "What may the debtor undertake to donate under clause 2/1/8?"
     options:
-      - text: "An amount, or a percentage of the debt"
-        correct: true
-        why: "Clause 2/1/8 allows either."
       - text: "Only a fixed amount, never a percentage"
         correct: false
         why: "A percentage of the debt is also allowed."
       - text: "Only the profit the bank lost"
         correct: false
         why: "This is not how clause 2/1/8 describes it."
+      - text: "A sum, or a percentage of the debt"
+        correct: true
+        why: "Clause 2/1/8 allows either."
       - text: "Only the value of the mortgaged asset"
         correct: false
         why: "This is not in clause 2/1/8."
-    explanation: "Clause 2/1/8: the debtor undertakes to donate an amount or a percentage of the debt to be spent on charitable causes through the Institution."
+    explanation: "Clause 2/1/8: the delaying debtor commits to give a sum, or a percentage of the debt, which the Institution spends on charitable causes."
 
   - id: SS03-L3-Q15
     type: mcq
@@ -240,18 +240,18 @@ questions:
     section: instalments
     prompt: "How does making all outstanding instalments due affect the amount the debtor owes?"
     options:
-      - text: "The amount stays the same; only the time of payment is brought forward"
-        correct: true
-        why: "The outstanding instalments become due; nothing is added to them."
-      - text: "The amount rises by the profit for the remaining period"
+      - text: "It rises by the profit for the remaining period"
         correct: false
         why: "Clause 2/1/6 makes the outstanding instalments due; it adds nothing."
-      - text: "The amount rises by a late-payment charge"
+      - text: "It rises by a charge for the instalment that was late"
         correct: false
         why: "Compensation for delay is not allowed (2/1/2)."
-      - text: "The amount falls by half"
+      - text: "It falls, as a reward for paying everything early"
         correct: false
         why: "Clause 2/1/6 says nothing of the kind."
+      - text: "It stays the same; only the timing changes"
+        correct: true
+        why: "The outstanding instalments become due; nothing is added to them."
     explanation: "Clause 2/1/6 makes all outstanding instalments due; the debt is the same, but it is payable at once."
 
   - id: SS03-L3-Q16
@@ -259,21 +259,21 @@ questions:
     difficulty: hard
     clause: "Appendix B"
     section: mortgage
-    prompt: "According to Appendix B, why may a creditor take a mandate from the debtor to sell the mortgaged asset?"
+    prompt: "According to Appendix B, why may a creditor ask the debtor for a mandate to sell the mortgaged asset?"
     options:
-      - text: "Because selling it is already permissible for the creditor, and a mandate speeds up the process"
-        correct: true
-        why: "Appendix B gives both reasons."
-      - text: "Because the creditor owns the asset once a mortgage is given"
+      - text: "The creditor owns the asset as soon as a mortgage is given"
         correct: false
         why: "A mortgage is security; the creditor does not own the asset."
-      - text: "Because courts may not hear cases about mortgaged assets"
+      - text: "Selling is already allowed to it; a mandate speeds this up"
+        correct: true
+        why: "Appendix B gives both reasons."
+      - text: "Courts may not hear any cases about mortgaged assets"
         correct: false
         why: "Appendix B does not say this."
-      - text: "Because it replaces compensation for the delay"
+      - text: "The mandate takes the place of compensation for delay"
         correct: false
         why: "Compensation for delay is not allowed at all."
-    explanation: "Appendix B: such disposal is permissible for the creditor, and the mandate speeds up the procedure."
+    explanation: "Appendix B: the creditor is already allowed to sell the asset, and the mandate makes the process quicker."
 
   - id: SS03-L3-Q17
     type: which_clause
@@ -282,12 +282,12 @@ questions:
     section: instalments
     prompt: "Which clause allows a contract to make all outstanding instalments due when the procrastinating debtor fails to pay one?"
     options:
-      - text: "Clause 2/1/6"
-        correct: true
-        why: "This is the clause on instalments falling due."
       - text: "Clause 2/1/5"
         correct: false
         why: "Clause 2/1/5 is about selling the mortgaged asset."
+      - text: "Clause 2/1/6"
+        correct: true
+        why: "This is the clause on instalments falling due."
       - text: "Clause 2/1/7"
         correct: false
         why: "Clause 2/1/7 is about taking back a sold asset."
@@ -303,44 +303,44 @@ questions:
     section: charity
     prompt: "Which clause permits the debtor's undertaking to donate to charitable causes if he delays payment?"
     options:
-      - text: "Clause 2/1/8"
-        correct: true
-        why: "This is the charity undertaking clause."
-      - text: "Clause 2/1/2"
-        correct: false
-        why: "Clause 2/1/2 forbids compensation for delay."
       - text: "Clause 2/1/4"
         correct: false
         why: "Clause 2/1/4 is about recovery expenses."
       - text: "Clause 2/5/2"
         correct: false
         why: "Clause 2/5/2 is about accepting a voluntary extra payment."
+      - text: "Clause 2/1/8"
+        correct: true
+        why: "This is the charity undertaking clause."
+      - text: "Clause 2/1/2"
+        correct: false
+        why: "Clause 2/1/2 forbids compensation for delay."
     explanation: "Clause 2/1/8 permits the undertaking in contracts involving indebtedness such as Murabahah."
 
   - id: SS03-L3-Q19
-    type: which_clause
+    type: mcq
     difficulty: medium
     clause: "2/1/7"
     section: repossess
-    prompt: "Which clause lets a Murabahah seller take back the sold asset instead of seeking a bankruptcy order?"
+    prompt: "A Murabahah buyer failed to pay and was then declared bankrupt. The asset is unchanged. Instead of what may the seller take it back, under clause 2/1/7?"
     options:
-      - text: "Clause 2/1/7"
+      - text: "Selling a mortgaged asset"
+        correct: false
+        why: "That is a separate right under clause 2/1/5."
+      - text: "Seeking a bankruptcy order"
         correct: true
-        why: "This clause gives the right to repossess."
-      - text: "Clause 2/1/5"
+        why: "Clause 2/1/7 lets the seller repossess instead of starting proceedings for a bankruptcy order."
+      - text: "Asking the guarantor to pay"
         correct: false
-        why: "Clause 2/1/5 is about selling a mortgaged asset."
-      - text: "Section 1 (Scope)"
+        why: "A guarantor may be asked to pay (Lesson 4), but that is not what clause 2/1/7 replaces."
+      - text: "Making all instalments due"
         correct: false
-        why: "Section 1 says bankrupt debtors are outside the standard's scope; it gives no right to repossess."
-      - text: "Clause 2/6"
-        correct: false
-        why: "Clause 2/6 says when default is established."
-    explanation: "Clause 2/1/7: the seller may repossess the asset if it is still available as sold and the buyer defaulted and later became bankrupt."
+        why: "That is clause 2/1/6."
+    explanation: "Clause 2/1/7: the seller may take back the asset instead of starting proceedings to obtain a bankruptcy order."
 
   - id: SS03-L3-Q20
-    type: which_clause
-    difficulty: medium
+    type: mcq
+    difficulty: hard
     clause: "2/1/6"
     section: instalments
     prompt: "Clause 2/1/6 of SS 3 refers the reader to another standard on making instalments due early. Which one?"
@@ -357,7 +357,7 @@ questions:
       - text: "SS 2 (Cards)"
         correct: false
         why: "Clause 2/1/6 does not refer to SS 2."
-    explanation: "Clause 2/1/6 says: see Shari'ah Standard No. (5) on Guarantees, item 5/1."
+    explanation: "Clause 2/1/6 points the reader to SS 5 (Guarantees), item 5/1."
 
   - id: SS03-L3-Q21
     type: scenario
@@ -366,39 +366,39 @@ questions:
     section: mortgage
     prompt: "Encik Hafiz mortgaged his shop lot to an Islamic bank as security for a Murabahah debt. His contract gives the bank a mandate to sell the shop lot if he defaults. He is solvent but refuses to pay. What may the bank do?"
     options:
-      - text: "Sell the shop lot under the mandate, without going to court, to pay the debt"
-        correct: true
-        why: "Clause 2/1/5 allows a stipulated mandate to sell without recourse to the courts."
-      - text: "Nothing, until a court orders the sale"
+      - text: "Nothing at all, until a court orders the sale"
         correct: false
         why: "With a mandate, the bank need not go to court."
-      - text: "Keep the shop lot as its own property in place of the debt"
+      - text: "Keep the shop lot as its own in place of the debt"
         correct: false
         why: "Clause 2/1/5 is about selling the asset to settle the debt."
+      - text: "Sell the shop lot under the mandate, with no court"
+        correct: true
+        why: "Clause 2/1/5 allows a stipulated mandate to sell without recourse to the courts."
       - text: "Charge rent for the shop lot during the delay"
         correct: false
         why: "This would be an extra amount for the delay."
-    explanation: "Clause 2/1/5: the creditor may stipulate a mandate to sell the mortgaged asset without recourse to the courts."
+    explanation: "Clause 2/1/5: the creditor may stipulate a mandate to sell the mortgaged asset itself, with no need to go to court."
 
   - id: SS03-L3-Q22
     type: scenario
-    difficulty: medium
+    difficulty: hard
     clause: "2/1/7"
     section: repossess
     prompt: "An Islamic bank sold a packing machine by Murabahah. The buyer stopped paying and was later declared bankrupt. The machine is still in his factory, unused and as it was sold. What may the bank do?"
     options:
-      - text: "Take back the machine, instead of seeking a bankruptcy order"
-        correct: true
-        why: "All the conditions of clause 2/1/7 are met."
       - text: "Only join the other creditors in the bankruptcy"
         correct: false
         why: "Clause 2/1/7 gives the seller a right to take back the asset."
-      - text: "Take back the machine and charge a late fee"
+      - text: "Take back the machine and also charge a late fee"
         correct: false
         why: "A late fee is compensation for delay (2/1/2)."
       - text: "Nothing, because bankrupt debtors are outside SS 3"
         correct: false
         why: "Clause 2/1/7 deals with this case expressly: a buyer who defaulted and later became bankrupt."
+      - text: "Take back the machine, with no bankruptcy order"
+        correct: true
+        why: "All the conditions of clause 2/1/7 are met."
     explanation: "Clause 2/1/7: if the asset is still available as sold, and the buyer defaulted and later became bankrupt, the seller may repossess it."
 
   - id: SS03-L3-Q23
@@ -408,12 +408,12 @@ questions:
     section: instalments
     prompt: "Puan Aini owes RM 60,000 in 12 instalments of RM 5,000. She has paid 3 and, being solvent and with no force majeure, skips the 4th. Her contract has an 'all instalments due' clause. After notice and a reasonable time, how much becomes due at once?"
     options:
-      - text: "RM 45,000"
-        correct: true
-        why: "The 9 unpaid instalments of RM 5,000 become due."
       - text: "RM 60,000"
         correct: false
         why: "She has already paid RM 15,000."
+      - text: "RM 45,000"
+        correct: true
+        why: "The 9 unpaid instalments of RM 5,000 become due."
       - text: "RM 45,000 plus a charge for the delay"
         correct: false
         why: "No charge for delay is allowed (2/1/2)."
@@ -429,38 +429,38 @@ questions:
     section: repossess
     prompt: "A bank sold a car by Murabahah. The buyer defaulted and later became bankrupt, but he had already sold the car to someone else. Can the bank rely on clause 2/1/7 to take back the car?"
     options:
-      - text: "No. Clause 2/1/7 requires the asset to be still available in the condition in which it was sold"
-        correct: true
-        why: "The car is no longer available, so the condition is not met."
-      - text: "Yes, because the buyer became bankrupt"
+      - text: "Yes, because the buyer has become bankrupt"
         correct: false
         why: "Bankruptcy alone is not enough; the asset must still be available as sold."
-      - text: "Yes, because the bank was the seller"
+      - text: "No, the seller must still be able to find the asset"
+        correct: true
+        why: "The car is no longer available, so the condition is not met."
+      - text: "Yes, because the bank was the original seller"
         correct: false
         why: "Being the seller is not enough; the asset must still be available as sold."
-      - text: "Yes, if it pays the new owner a fee"
+      - text: "Yes, if it pays the new owner a fee for the car"
         correct: false
         why: "SS 3 does not provide this."
-    explanation: "Clause 2/1/7 applies only if the sold asset is still available in the condition in which it was sold."
+    explanation: "Clause 2/1/7 needs the seller to be able to find the asset, unchanged since the sale; a car already resold to someone else does not qualify."
 
   - id: SS03-L3-Q25
     type: scenario
     difficulty: hard
     clause: "2/1/8"
     section: charity
-    prompt: "Two draft clauses: (A) 'If the customer delays, he will donate 3% of the overdue amount, spent on charitable causes through the bank.' (B) 'If the customer delays, he pays the bank 3% of the overdue amount for its loss.' What does SS 3 say?"
     shuffle_options: false
+    prompt: "Two draft clauses: (A) 'If the customer delays, he will donate 3% of the overdue amount, spent on charitable causes through the bank.' (B) 'If the customer delays, he pays the bank 3% of the overdue amount for its loss.' What does SS 3 say?"
     options:
+      - text: "Both are allowed, as both are agreed"
+        correct: false
+        why: "B is compensation for the creditor, which is not allowed."
+      - text: "Neither is allowed, as both cost money"
+        correct: false
+        why: "A is permitted by clause 2/1/8."
       - text: "A is allowed (2/1/8); B is not (2/1/2)"
         correct: true
         why: "A is a commitment to donate to charity; B is compensation for delay."
-      - text: "Both are allowed"
-        correct: false
-        why: "B is compensation for the creditor, which is not allowed."
-      - text: "Neither is allowed"
-        correct: false
-        why: "A is permitted by clause 2/1/8."
-      - text: "B is allowed; A is not"
+      - text: "B is allowed; A is not, as A is a gift"
         correct: false
         why: "This reverses the rulings."
     explanation: "Clause 2/1/8 allows the debtor's undertaking to donate to charitable causes through the Institution; clause 2/1/2 forbids compensation to the creditor for delay."
