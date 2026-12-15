@@ -8,7 +8,7 @@ terms:
     search: [procrastinating debtor, procrastinating, mumatil]
     arabic: مماطل
     category: arabic
-    meaning: "A debtor who is able to pay but refuses to pay a debt that is due, without a legitimate reason, after the normal demand for payment."
+    meaning: "A debtor who has the means to pay but, with no legitimate reason, does not settle a due debt after the creditor's normal demand."
     example: "A profitable company that ignores its bank's payment notices for an overdue Murabahah instalment."
     non_example: "A customer who lost everything in a flood and cannot pay."
     appears_in: [{standard: SS03, clause: "Appendix C, 2/1/4, 2/1/6"}]
@@ -129,7 +129,7 @@ terms:
     search: [undertaking to donate, donate]
     arabic: التزام بالتبرع
     category: arabic
-    meaning: "A binding promise to give something away. In SS 3, the debtor may undertake that, if he delays, he will donate an amount or a percentage of the debt to charitable causes through the Institution."
+    meaning: "A binding promise to give something away. In SS 3, the debtor may undertake that, if he delays, he will give a sum, or a share of the debt, to charitable causes through the Institution."
     example: "A Murabahah customer undertakes to donate 2% of any overdue amount, spent on charitable causes through the bank."
     non_example: "A customer paying the bank 2% of an overdue amount as compensation for the delay."
     appears_in: [{standard: SS03, clause: "2/1/8"}]
@@ -163,7 +163,7 @@ terms:
     arabic: حرام
     category: arabic
     meaning: "Prohibited by the Shari'ah; doing it is a sin."
-    example: "A solvent debtor who refuses to pay a debt that is due commits something ḥarām."
+    example: "A solvent debtor who will not settle a due debt commits something ḥarām."
     non_example: "Something permitted, such as paying a debt early."
     appears_in: [{standard: SS03, clause: "2/1/1"}]
     related: [procrastinating-debtor]

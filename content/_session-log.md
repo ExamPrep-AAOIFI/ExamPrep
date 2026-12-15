@@ -122,3 +122,29 @@ bookmark, note or highlight on any `card-N` key of SS 1.
 - Lesson 6: pass 1 ✓, pass 2 ✓ (fixed: margin-trading reason kept to App. B; remittance Q26 rewritten so the exchange is clearly deferred), pass 3 ✓ (fixed: standard title in Related standards), pass 4 ✓, script ✓.
 - Mock: 16 questions on papers 1–10 (Q16 new, on 2/8/2); Q15 given a new situation. Key points, terms (ʿ forms added to `search:`), REVIEW.md, six new expressions. Final script run with `--pdf-text`: all checks passed, 0 overlaps.
 - Shari'ah review (`shariah-reviewer`, with the PDF): pass 1 found 0 blockers, 6 majors, 1 doubt, 18 minors and 2 notes; all fixed and the doubt logged in REVIEW.md. Pass 2: **ready to publish** (0 blockers, 0 majors); its 8 minor points fixed too. Note 27 (standard status vs question files `in_review`) is left for the owner.
+
+## SS 2 and SS 3: v5 rewrite (December 2026)
+
+Task: rewrite SS 2, then SS 3, to method v5 (the one-time rewrite under hard rule 6),
+each in its own pull request, never merged by the session. SS 2 is on branch
+`ccr-20b13a36-qhcglc` (PR #90, reviewed: ready to publish); its log is on that branch.
+SS 3 is on this branch, `ccr-20b13a36-qhcglc-ss03`, made from main. PDF text for the
+overlap check is kept outside the repository (session scratchpad). A read-only database
+check (15 Dec 2026) found no bookmark, note or highlight on any SS 3 card.
+
+### SS 3 (branch `ccr-20b13a36-qhcglc-ss03`)
+
+Core tests: L1 "Does SS 3 apply to this late payer?"; L2 "May the creditor take this
+amount from the debtor?"; L3 "May the creditor use this remedy (2/1/5–2/1/8)?";
+L4 "Whom may the creditor claim from, and is this penalty allowed?"; L5 "Is default
+established, and what may the Institution then do?".
+
+- Lesson 1: Before you start not needed (first lesson); scope T/F, hinge, numbered summary; bank 8/10/7, which_clause 2; script ✓.
+- Lesson 2: Before you start, worked example (recovery costs), complete-the-last-step, spot-the-error, hinge; bank 8/10/7; script ✓.
+- Lesson 3: Before you start, worked example (2/1/6 checks), complete-the-last-step, spot-the-error, hinge; 14 explanations reworded off the PDF; script ✓.
+- Lesson 4: Before you start, worked example (two penalty clauses), complete-the-last-step, spot-the-error, hinge; script ✓.
+- Lesson 5: Before you start, worked example (is default established?), complete-the-last-step (verbal agreement on an extra), spot-the-error (exchange rate), hinge; bank 8/10/7, which_clause 4→2; script ✓.
+- Mock: 20 questions, 2 per paper 1–10; 4 T/F (one reviewer's view), 3 combined (combined right in 2), 6/8/6; Q06, Q13, Q19 new situations.
+- Key points and terms: overlaps reworded. REVIEW.md: v5 section added.
+- Final script run with `--pdf-text`: all checks passed; overlap at 8 words only the IIFA resolution name.
+- Next: lint, test, build, PR "SS 3: v5 rewrite", then the Shari'ah review.

@@ -7,7 +7,7 @@ status: published
 
 ## Scope
 
-- Covers default by a solvent debtor or a solvent guarantor, and a contractor or concessionaire who is late and becomes a debtor under a penalty clause (Section 1).
+- Covers a solvent debtor or guarantor who defaults, and a contractor or concessionaire who is late and becomes a debtor under a penalty clause (Section 1).
 - Does not cover insolvent or bankrupt debtors, or those who delay for an established Shari'ah reason (Section 1); an insolvent debtor should be given time (Appendix B).
 - Definitions (Appendix C): default in payment is delay without a legitimate reason; a procrastinating debtor is solvent and refuses to pay a due debt without a legitimate reason after the normal demand; a penalty clause sets in advance the compensation due for late performance.
 - Issued 27 Ṣafar 1421 AH (31 May 2000); the amended version was adopted in June 2014 (Section 3, Appendix A).
@@ -24,7 +24,7 @@ status: published
 - The creditor may apply for the sale of a mortgaged asset, and may stipulate a mandate to sell it without going to court (2/1/5).
 - All instalments may be made due when one is missed, except in force majeure; preferably after notice and a reasonable time (2/1/6).
 - In Murabahah, the seller may take back the asset, instead of seeking a bankruptcy order, if the buyer defaulted and later became bankrupt and the asset is still available as sold (2/1/7).
-- The debtor may undertake to donate an amount or a percentage of the debt to charitable causes, through the Institution, if he delays (2/1/8).
+- The debtor may undertake to give a sum, or a share of the debt, to charitable causes, through the Institution, if he delays (2/1/8).
 
 ## Guarantors and contractors (clauses 2/2 and 2/3)
 

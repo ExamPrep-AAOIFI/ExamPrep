@@ -15,7 +15,7 @@ papers 1–10). About 20 minutes to check.
 | 5 | 2/1/6 (p. 89), App. B (p. 96) | All instalments may fall due when one is missed, except in force majeure; giving notice and a reasonable time first is preferable. The debtor's consent at the time of contract (IIFA Resolution 51) is from App. B. | The consent condition is from App. B, not from the clause. It is shown as a diagram step in L3. |
 | 6 | 2/1/7 (p. 89), App. B (p. 97) | In Murabahah, the seller may take the asset back instead of seeking a bankruptcy order, if the asset is still as it was sold. | The clause says Murabahah; App. B says "Murabahah or another sales contract". The lesson teaches the clause and mentions App. B's wider wording; no question depends on the wider wording. |
 | 7 | 2/1/8 (p. 89), App. B (p. 97) | The debtor may undertake to give an amount or percentage of the debt to charitable causes, through the Institution, if he pays late. The amount is in addition to the debt. | We add no rule on whether the Institution may benefit from it. App. B says it is spent on charitable causes but does not say "the Institution may not benefit". Open question 1 below. |
-| 8 | 2/3 and App. B (pp. 89, 98) | Penalty clauses are allowed in construction, Istiṣnā' and supply contracts; only for non-financial obligations. L4 adds: once due, the penalty is a debt, so it cannot grow for late payment. | The last sentence is our reasoning from 2/3 with 2/1/2, not words of the standard. Please confirm (L4 Q22). |
+| 8 | 2/3 and App. B (pp. 89, 98) | Penalty clauses are allowed in construction, Istiṣnā' and supply contracts; only for non-financial obligations. L4 adds: once due, the penalty is a debt, so it cannot grow for late payment. | The last sentence is our reasoning from 2/3 with 2/1/2, not words of the standard. Please confirm (L4, spot-the-error checkpoint and quiz). |
 | 9 | 2/5/2 (p. 90), App. B (p. 99) | The Institution may accept an extra paid at settlement only if there was no condition (written or spoken), custom or agreement about it. | We give the standard's reason (the extra must be voluntary and unstipulated) and do not call a customary extra "riba" ourselves. Please confirm the wording in L5. |
 | 10 | 2/5/3 and App. B (d) (pp. 90, 100) | The Institution may stipulate set-off from the customer's current or investment accounts: same currency without further consent; another currency at the then prevailing rate. App. B: the right needs no consent but is better written into the contract. | Both statements are taught side by side; we do not try to reconcile them further. |
 
@@ -34,9 +34,9 @@ papers 1–10). About 20 minutes to check.
 
 ## Open questions for the lecturers
 
-1. **2/1/8**: may the Institution benefit in any way from the donation the debtor undertakes to pay (for example by using it before passing it on)? We teach only that it goes to charitable causes through the Institution.
+1. **2/1/8**: may the Institution benefit in any way from the donation the debtor undertakes to pay (for example by using it before passing it on)? We teach that it goes to charitable causes through the Institution, and (L3 hinge, mock Q19) that the Institution may not keep it as its own income, since that would make it compensation for delay. Please confirm this reading.
 2. **2/1/4**: may the Institution charge a **fixed** recovery fee set in advance, or only the actual expenses incurred? We teach only "the expenses the creditor incurs".
-3. **2/1/5, App. B**: whose possession is meant in "other properties belonging to a debtor which are in his possession"?
+3. **2/1/5, App. B**: in the phrase about the debtor's other property "in his possession", whose possession is meant?
 
 ## Other notes
 
@@ -44,3 +44,14 @@ papers 1–10). About 20 minutes to check.
 - **Terms**: Kafālah, Rahn and Istiṣnā' have their own cards here. Shared terms from SS 1 and SS 2 (for example Riba) now also show in SS 3's Terms tab through `appears_in`.
 - **Code**: "Appendix (c): Definitions" was added to the Contents parts (`lib/content/contents.ts`).
 - **Part 2 re-check (December 2026)**: all five lessons and 145 questions re-checked against the PDF (coverage, accuracy, questions). Two wordings were changed: L3 (point 4) and L5 (point 9). No answer key changed.
+
+## v5 rewrite (December 2026)
+
+All five lessons were rewritten to method v5 (docs/content/standards-prompt.md, content/README.md rules 1–18), keeping every card heading and key, term id and question id.
+
+- **Each lesson** now has a "Before you start" recall card (from L2), checkpoints of 5–6 kinds, a hinge scenario before the summary and a numbered summary. L2–L5 have a worked example (L2 recovery costs, L3 the 2/1/6 checks, L4 two penalty clauses, L5 whether default is established), a complete-the-last-step scenario and a spot-the-error scenario. All cases are our own (Malaysian banks and customers).
+- **Our own reasons** are labelled "Our explanation:", apart from what SS 3 and Appendix B say.
+- **Question banks**: 25 per lesson, easy/medium/hard 8/10/7, two clause-number questions each, true/false mixed, the correct option the longest in at most 35%. Explanations rewritten in our own words where they followed the PDF.
+- **Mock bank**: 20 questions, two per paper 1–10; 4 true/false (one from the Shari'ah reviewer's view), no clause-number questions, three combined-option questions (Q07, Q10, Q20; the combined option right in Q07 and Q20, wrong in Q10), difficulty 6/8/6. Q06, Q13 and Q19 got new situations so they are not repeats of quiz questions.
+- **Word overlap** with the PDF: none of 8+ words left in lessons, questions, key points or terms, except the name "International Islamic Fiqh Academy Resolution No. 56 (3/7)" in L4.
+- **Checks**: `node scripts/check-content-quality.mjs content/ss03-procrastinating-debtor --pdf-text …` passes.
