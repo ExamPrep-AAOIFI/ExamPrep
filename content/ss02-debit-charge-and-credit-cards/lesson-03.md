@@ -251,7 +251,7 @@ options:
     correct: true
   - text: "Does not apply, because a deposit is the bank's own security: may be issued"
     correct: false
-explanation: "Clause 3/2/2 does not ban deposits; it requires a deposit the holder cannot use to be invested for the holder by Mudarabah, with profit shared at an agreed percentage. Bank C does that, so all three conditions are met. A fixed return on the deposit would be interest, and the condition clearly applies because a deposit is required."
+explanation: "Clause 3/2/2 does not ban deposits; it requires a deposit the holder cannot use to be invested for the holder by Mudarabah, with profit shared at an agreed percentage. Bank C does that, so all three conditions are met. The condition clearly applies because a deposit is required, and a fixed return instead of an agreed share of profit would not meet it."
 ```
 
 ```checkpoint
