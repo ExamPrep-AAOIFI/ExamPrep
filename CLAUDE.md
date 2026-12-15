@@ -1109,4 +1109,18 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
 
 - Make small changes.
 - After each change, explain what was built and how to test it.
-- `npm run build` and `npm run lint` must pass before committing.
+- `npm run build`, `npm run lint` and `npm run test` must pass before
+  committing.
+
+## Tests
+
+- `npm run test` runs the unit tests in `tests/unit/` with `node:test`:
+  Node strips the TypeScript itself, `scripts/test-loader.mjs` resolves the
+  `@/` alias and extensionless imports, and `--conditions=react-server`
+  lets `server-only` modules load. No test packages to install.
+- Test pure logic (plan, streaks, boxes, draws, CSV, league, points, ids)
+  and the real content (`tests/unit/content.test.ts`: one correct answer,
+  4 distinct options, re-read links to real headings, mock lessons). Add a
+  test with every fix when one is possible.
+- `docs/testing/test-log.md` is the log of the full test (what was tested,
+  what was found and fixed).
