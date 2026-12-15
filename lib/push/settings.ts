@@ -65,3 +65,31 @@ export const REMINDER_TIME_LABEL = "8 pm Malaysia time";
  */
 export const STUDY_TIME_HOURS = { fajr: 6, morning: 8, lunch: 13, evening: 18, night: 21 } as const;
 export const DEFAULT_REMINDER_HOUR = 20;
+
+/**
+ * The browser push services we send to. A subscription's endpoint must be on
+ * one of them, so a made-up endpoint can't make our server call another site.
+ * Exact hosts, or a suffix starting with ".".
+ */
+export const PUSH_SERVICE_HOSTS = [
+  "fcm.googleapis.com", // Chrome, Edge on Android, Samsung Internet, Opera
+  "android.googleapis.com",
+  "updates.push.services.mozilla.com", // Firefox
+  ".push.services.mozilla.com",
+  "web.push.apple.com", // Safari, iPhone and iPad home screen apps
+  ".push.apple.com",
+  ".notify.windows.com", // Edge on Windows
+] as const;
+
+/** True for an https endpoint on one of PUSH_SERVICE_HOSTS (default port, no user info). */
+export function isPushServiceEndpoint(endpoint: string): boolean {
+  let url: URL;
+  try {
+    url = new URL(endpoint);
+  } catch {
+    return false;
+  }
+  if (url.protocol !== "https:" || url.port !== "" || url.username || url.password) return false;
+  const host = url.hostname.toLowerCase();
+  return PUSH_SERVICE_HOSTS.some((h) => (h.startsWith(".") ? host.endsWith(h) && host.length > h.length : host === h));
+}

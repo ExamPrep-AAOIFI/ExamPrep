@@ -7,6 +7,7 @@ import { getAdmin } from "@/lib/admin/auth";
 import { AUDIENCES, type Audience } from "@/lib/admin/announcements";
 import { UUID } from "@/lib/admin/data";
 import { adminRoutes } from "@/lib/admin/routes";
+import { safeNextPath } from "@/lib/safe-path";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 
@@ -42,7 +43,7 @@ function check(input: AnnouncementInput): string | null {
   const link = input.link?.trim() ?? "";
   if (title.length < 1 || title.length > 120) return "Please write a title (up to 120 characters).";
   if (message.length < 1 || message.length > 1000) return "Please write a message (up to 1000 characters).";
-  if (link && (link.length > 300 || !/^(\/(?!\/)|https:\/\/)/.test(link))) {
+  if (link && (link.length > 300 || !(link.startsWith("https://") || safeNextPath(link, "") === link))) {
     return "The link must be an app path (like /learn) or start with https://.";
   }
   if (!AUDIENCES.some((a) => a.value === input.audience)) return "Please choose who should see it.";

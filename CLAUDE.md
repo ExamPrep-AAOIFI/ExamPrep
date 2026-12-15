@@ -1101,6 +1101,12 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
 - Redirects to a path taken from the request (`?next=`, a form field, a
   notification link) go through `safeNextPath()` (`lib/safe-path.ts`):
   checking only "starts with `/`, not `//`" lets `/\evil.com` through.
+- Paths written by users (a report's or message's `page_path`, a
+  notification or announcement link) are shown as links only through
+  `safeNextPath()`; the database also refuses a `page_path` that is not an
+  in-app path (migration `20270107000000_in_app_page_paths.sql`).
+- Push subscriptions must point at a browser push service
+  (`isPushServiceEndpoint()`, `PUSH_SERVICE_HOSTS` in `lib/push/settings.ts`).
 - Every response carries the security headers in `next.config.ts`
   (`nosniff`, `Referrer-Policy`, no framing, `Permissions-Policy`); there is
   no full CSP because the theme scripts are inline.

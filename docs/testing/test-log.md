@@ -67,6 +67,14 @@ points, certificate ids, content, redirects and avatar URLs.
 | Advisors (security) | No real holes. Trigger functions were callable through `/rpc` (M3). Leaked password protection is off (dashboard setting, for you). The other "definer function executable" notes are intended (each checks the caller). |
 | Advisors (performance) | 18 foreign keys without an index (L1); a double SELECT policy on `exam_windows` (L1). |
 
+## 4. Security checks (production, test accounts)
+
+- Cross-account: student B, a reviewer and a visitor opened A's quiz results and attempt, inbox and report details, admin pages and exports. Only the owner sees their result; reviewers see staff pages only; visitors go to log in; `/api/my-data` returns only the caller's data. Pass.
+- Every Server Function checks the user (directly or through a wrapper: `signedIn`, `teamAction`, `matchAction`, `requireUser`, `run`), and every admin one checks the role. Pass.
+- Answer leaks: real lesson quizzes for SS 1 lessons 1 to 6 (`tests/e2e/quiz-journey.mjs`): nothing in the HTML, RSC payloads or Server Function responses before submitting; a submitted attempt can't be answered again; a locked lesson has no quiz. Pass.
+- Harmful input: HTML tags, right-to-left overrides and long words in names, reports and messages showed as plain text everywhere (no script ran); CSV export prefixes formula cells. Found M4, L4.
+- Login flows (code): forgot password and Can't log in answer the same whether or not the email exists (L6 for sign-up).
+
 ## 6. Live app
 
 | Check | Result |
@@ -87,3 +95,9 @@ points, certificate ids, content, redirects and avatar URLs.
 | M2 | Medium | A student could set `profiles.avatar_url` to any web address through the API; it showed on their public profile and in the league, so anyone viewing it would load an outside image (tracking their IP). | `profiles` column grant | Fixed: database check (own bucket and folder only) and `Avatar` shows only our bucket |
 | M3 | Medium | Trigger functions (definer) were executable by anon and signed-in users through `/rest/v1/rpc`; anon and signed-in users held `TRUNCATE`, `REFERENCES` and `TRIGGER` on some tables, and new tables got them by default. Not reachable through the API today, but `TRUNCATE` skips RLS. | database grants | Fixed: migration `20270106000000_security_hardening.sql` (applied) |
 | L1 | Low | 18 foreign keys without an index (slower joins and account deletes); `exam_windows` had two SELECT policies and an uncached `is_admin()`. | database | Fixed: same migration |
+| M4 | Medium | A student could insert a report (or Contact us message) through the API with `page_path` set to another site; "Open the exact place" on the admin report page (and My reports) then linked staff there. React blocks `javascript:` links, so no script ran. | `lib/admin/reports.ts`, `lib/profile/data.ts`, `reports`/`feedback_messages` | Fixed: `safeNextPath()` on the link, database check (migration `20270107000000_in_app_page_paths.sql`, applied) |
+| L2 | Low | `savePushSubscription` accepted any `https:` endpoint, and the server later POSTs to it (a request to a site of the student's choosing). | `app/profile/actions.ts`, `lib/push/deliver.ts` | Fixed: only browser push services (`isPushServiceEndpoint`) |
+| L3 | Low | An announcement link `/\evil.com` passed the admin check (starts with `/`) and would leave the site. Admins only. | `app/admin/announcements/actions.ts`, `announcement-sheet.tsx` | Fixed: `safeNextPath()` |
+| L4 | Low | A long name without spaces ran off the screen on the public profile at 375px. | `app/u/[username]/page.tsx` | Fixed |
+| L5 | Low | Home showed React hydration error #418 a few times during the sweeps; it only happened while production was redeploying (a page from the old build with the new build's code). Not reproducible on a stable build (60+ loads). | Vercel | Not a code bug. Optional: turn on Skew Protection (Vercel → Project → Settings → Advanced) |
+| L6 | Low | Sign-up says "This email already has an account", so someone could check whether an email is registered. Forgot password and Can't log in give the same answer either way. | `app/auth/actions.ts` | Left as is (helpful message); your decision |

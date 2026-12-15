@@ -3,6 +3,7 @@ import "server-only";
 import { getAnyKeyPoints, getAnyStandard } from "@/lib/content/load";
 import { routes } from "@/lib/content/routes";
 import { REPORT_STATUSES, REPORT_TYPES, type ReportStatus, type ReportType } from "@/lib/reports";
+import { safeNextPath } from "@/lib/safe-path";
 
 import { adminRoutes } from "./routes";
 
@@ -86,7 +87,8 @@ export function reportTarget(r: AdminReport): { what: string; href: string } {
       href: `${routes.lesson(r.standard, r.lesson)}#${encodeURIComponent(r.cardKey)}`,
     };
   }
-  return { what: r.locationLabel, href: r.pagePath };
+  // page_path is written by the student: only ever an in-app path.
+  return { what: r.locationLabel, href: safeNextPath(r.pagePath, r.standard ? routes.standard(r.standard) : "/") };
 }
 
 /** Standards that reports can point to, for the filter. */

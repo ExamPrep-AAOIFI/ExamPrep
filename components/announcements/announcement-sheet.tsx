@@ -12,6 +12,7 @@ import {
 } from "@/app/announcements/actions";
 import { Button } from "@/components/ui/button";
 import { isHeld } from "@/lib/focus-routes";
+import { safeNextPath } from "@/lib/safe-path";
 import { createClient } from "@/lib/supabase/client";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 
@@ -104,7 +105,9 @@ export function AnnouncementCard({
   preview?: boolean;
 }) {
   const titleId = useId();
-  const external = announcement.link?.startsWith("https://");
+  const external = announcement.link?.startsWith("https://") ?? false;
+  // In-app links go through safeNextPath: a path like "/\evil.com" would leave the site.
+  const link = external ? announcement.link : announcement.link ? safeNextPath(announcement.link, "") || null : null;
 
   return (
     <section
@@ -138,15 +141,15 @@ export function AnnouncementCard({
           </div>
         </div>
         <div className="mt-4 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-          {announcement.link ? (
+          {link ? (
             <Button asChild variant="outline">
               {external ? (
-                <a href={announcement.link} target="_blank" rel="noopener noreferrer" onClick={onDismiss}>
+                <a href={link} target="_blank" rel="noopener noreferrer" onClick={onDismiss}>
                   Learn more
                   <ExternalLink aria-hidden />
                 </a>
               ) : (
-                <Link href={announcement.link} onClick={onDismiss}>
+                <Link href={link} onClick={onDismiss}>
                   Learn more
                   <ArrowRight aria-hidden />
                 </Link>
