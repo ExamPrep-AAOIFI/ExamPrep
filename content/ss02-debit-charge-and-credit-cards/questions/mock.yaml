@@ -10,368 +10,416 @@ status: in_review
 
 questions:
   - id: SS02-MOCK-Q01
-    paper: 1
-    lesson: 1
     type: mcq
     difficulty: medium
+    lesson: 1
+    paper: 1
     clause: "Section 1 (Scope)"
     section: scope
-    prompt: "Which of the following is NOT one of the purposes for which the cards covered by SS 2 are issued?"
+    prompt: Which of the following is NOT one of the purposes for which the cards covered by SS 2 are issued?
     options:
-      - text: "Investing the cardholder's savings on their behalf"
+      - text: Investing the cardholder's savings on their behalf
         correct: true
-        why: "The scope names withdrawing cash, obtaining credit and paying for goods or services; investing savings is not one of them."
-      - text: "Withdrawing cash from the cardholder's account"
+        why: Section 1 names cash, credit and payment; investment is not a card purpose.
+      - text: Withdrawing cash from the cardholder's own account
         correct: false
-        why: "This is named in Section 1."
-      - text: "Obtaining credit"
+        why: Cash withdrawal is named in Section 1.
+      - text: Obtaining credit from the issuing Institution
         correct: false
-        why: "This is named in Section 1."
-      - text: "Paying for goods or services purchased"
+        why: Obtaining credit is named in Section 1.
+      - text: Paying for goods or services that are purchased
         correct: false
-        why: "This is named in Section 1."
-    explanation: "SS 2, Section 1 covers cards issued to customers to withdraw cash from their accounts, to obtain credit, or to pay for goods or services."
+        why: Paying for purchases is named in Section 1.
+    explanation: The cards in SS 2 let customers withdraw cash, obtain credit or pay for goods and services (Section 1).
 
   - id: SS02-MOCK-Q02
-    paper: 2
-    lesson: 1
     type: mcq
     difficulty: easy
+    lesson: 1
+    paper: 2
     clause: "2/1/2"
     section: own-funds
-    prompt: "Which of the following is a feature of the debit card under SS 2?"
+    prompt: "Under SS 2, a debit card:"
     options:
-      - text: "The customer's account is debited immediately, and the card provides no credit."
+      - text: gives the holder a free credit period on purchases
+        correct: false
+        why: A free credit period belongs to the credit-giving cards (clauses 2/2/4 and 2/3/3).
+      - text: is debited at once and provides the holder no credit
         correct: true
-        why: "This is clause 2/1/2."
-      - text: "The cardholder pays the amount due after receiving a monthly statement."
+        why: Clause 2/1/2 says the debit is immediate and no credit is given.
+      - text: lets the holder carry part of the amount due forward
         correct: false
-        why: "This describes the charge card (clause 2/2/3)."
-      - text: "The cardholder may pay part of the amount due and carry the rest forward."
+        why: Carrying a balance is revolving credit, a credit card feature (clause 2/3/1).
+      - text: is settled by the holder after a monthly statement
         correct: false
-        why: "This describes the revolving credit of the credit card (clause 2/3/1)."
-      - text: "The cardholder enjoys a free credit period on purchases."
-        correct: false
-        why: "A free credit period belongs to cards that give credit, not the debit card."
-    explanation: "SS 2, clause 2/1/2: the debit card works up to the available balance; the debit is immediate and no credit is given."
+        why: Paying after the statement is how a charge card works (clause 2/2/3).
+    explanation: The debit card works up to the available balance, is debited immediately and provides no credit (clause 2/1/2).
 
   - id: SS02-MOCK-Q03
-    paper: 3
-    lesson: 1
     type: true_false
     difficulty: medium
+    lesson: 1
+    paper: 3
     clause: "2/1/5"
     section: fees
-    prompt: "SS 2 states that every Institution issuing debit cards charges the merchant a percentage commission on card payments."
+    prompt: SS 2 states that every Institution issuing debit cards charges the merchant a percentage commission on card payments.
     answer: false
-    explanation: "Clause 2/1/5 says that some Institutions charge the party accepting the card such a commission; it does not say all do."
+    explanation: Clause 2/1/5 says some Institutions charge it, not all.
 
   - id: SS02-MOCK-Q04
-    paper: 4
+    type: mcq
+    difficulty: easy
     lesson: 1
-    type: true_false
-    difficulty: hard
-    clause: "2/1/3"
-    section: charges
-    prompt: "Clause 2/1/3 mentions the purchase of another currency through an Institution other than the card issuer as a case in which a debit cardholder may pay a charge."
-    answer: true
-    explanation: "The debit cardholder does not normally pay charges for using the card, except in the cases named in clause 2/1/3: withdrawing cash, or buying another currency, through an Institution other than the issuer."
+    paper: 4
+    clause: "2/1/5"
+    section: fees
+    prompt: "……… is the party that accepts payment by card, which SS 2 calls \"the party accepting the card\"."
+    options:
+      - text: The cardholder
+        correct: false
+        why: The cardholder pays with the card; it does not accept card payments.
+      - text: The card issuer
+        correct: false
+        why: The issuer pays the party accepting the card (clause 2/2/6).
+      - text: The merchant
+        correct: true
+        why: The shop, hotel or airline that accepts the card is the merchant.
+      - text: The card organisation
+        correct: false
+        why: The organisation licenses issuers and sets off transactions (Appendix B, item 4).
+    explanation: The merchant, such as a shop or hotel, is the party accepting the card; some issuers charge it a commission (clause 2/1/5).
 
   - id: SS02-MOCK-Q05
-    paper: 5
-    lesson: 1
     type: mcq
     difficulty: easy
+    lesson: 1
+    paper: 5
     clause: "Adoption; Appendix A"
     section: issuance
-    prompt: "Which body adopted SS 2?"
+    prompt: Which body adopted SS 2?
     options:
-      - text: "The Shari'ah Board, at its meeting No. (4)"
+      - text: The Shari'ah Board, at its meeting No. (4)
         correct: true
-        why: "The Adoption page and Appendix A say so."
-      - text: "The participants of the public hearing in Bahrain"
+        why: The Adoption page and Appendix A record this.
+      - text: The participants of the public hearing in Bahrain
         correct: false
-        why: "The hearing collected comments; it did not adopt the standard."
-      - text: "The Shari'ah consultant who prepared the exposure draft"
+        why: The hearing gathered comments; it did not adopt the standard.
+      - text: The Shari'ah consultant who prepared the exposure draft
         correct: false
-        why: "The consultant prepared the study and draft only."
-      - text: "The central banks that attended the public hearing"
+        why: The consultant prepared the study and draft only.
+      - text: The central banks that attended the public hearing
         correct: false
-        why: "Central banks took part in the hearing; they did not adopt the standard."
-    explanation: "SS 2 was adopted by the Shari'ah Board at its meeting No. (4), held 25–27 Ṣafar 1421 AH (29–31 May 2000)."
+        why: Central banks took part in the hearing; adoption is the Board's.
+    explanation: The Shari'ah Board adopted SS 2 at its meeting No. (4) in May 2000 (Adoption; Appendix A).
 
   - id: SS02-MOCK-Q06
-    paper: 6
-    lesson: 2
     type: mcq
     difficulty: medium
+    lesson: 2
+    paper: 6
     clause: "2/2/3"
     section: charge-pay-in-full
-    prompt: "Which of the following correctly describes the repayment of a charge card under SS 2?"
+    prompt: "Under SS 2, the holder of a charge card must:"
     options:
-      - text: "The cardholder must pay for the purchases by the end of a prescribed credit period after receiving the issuer's statement."
+      - text: pay a minimum each month and carry the rest forward
+        correct: false
+        why: Carrying a balance is revolving credit, which the charge card does not give (clause 2/2/3).
+      - text: be debited from their own account at the time of purchase
+        correct: false
+        why: Immediate debit describes the debit card (clause 2/1/2).
+      - text: pay the amount due by the end of a set period after the statement
         correct: true
-        why: "This is clause 2/2/3."
-      - text: "The cardholder may pay a minimum amount and carry the balance forward."
+        why: Clause 2/2/3 requires payment by the end of the prescribed credit period after the statement.
+      - text: repay every purchase in fixed monthly instalments over a year
         correct: false
-        why: "The charge card does not provide revolving credit."
-      - text: "The amount is debited from the cardholder's account at the time of purchase."
-        correct: false
-        why: "This describes the debit card."
-      - text: "The cardholder repays in fixed monthly instalments over a year."
-        correct: false
-        why: "SS 2 describes no instalments for the charge card."
-    explanation: "SS 2, clause 2/2/3: the charge card does not provide revolving credit; the cardholder must pay by the end of the prescribed credit period following the statement."
+        why: SS 2 describes no instalment plan for the charge card.
+    explanation: The charge card gives no revolving credit; the holder pays by the end of the prescribed credit period after the statement (clause 2/2/3).
 
   - id: SS02-MOCK-Q07
-    paper: 7
-    lesson: 2
     type: true_false
     difficulty: easy
+    lesson: 2
+    paper: 7
     clause: "2/2/4"
     section: charge-late
-    prompt: "According to SS 2, Institutions do not impose an interest charge on a charge cardholder who pays after the period of free credit."
+    prompt: According to SS 2, Institutions do not impose an interest charge on a charge cardholder who pays after the period of free credit.
     answer: true
-    explanation: "Clause 2/2/4: in conventional practice an interest charge is imposed for late payment, but none is imposed by the Institutions."
+    explanation: Clause 2/2/4 describes interest on late payment in conventional practice, and says none is imposed by the Institutions.
 
   - id: SS02-MOCK-Q08
-    paper: 8
-    lesson: 2
     type: mcq
     difficulty: hard
+    lesson: 2
+    paper: 8
     clause: "2/2/6, 2/2/7"
     section: issuer-relationships
+    prompt: "Which of the following is true of a charge card under SS 2? (A) The issuer's obligation to pay the merchant is direct and independent of the merchant's dealings with the cardholder. (B) The issuer may hold back payment to the merchant until the cardholder has repaid the issuer."
     shuffle_options: false
-    prompt: "Which of the following statements about a charge card is correct under SS 2?"
     options:
-      - text: "The issuer's obligation to pay the merchant is direct and independent of the merchant's relationship with the cardholder."
-        correct: false
-        why: "This is correct (clause 2/2/6), but it is not the only correct statement."
-      - text: "The issuer's right to be reimbursed by the cardholder is absolute and independent of the cardholder's relationship with the merchant."
-        correct: false
-        why: "This is correct (clause 2/2/7), but it is not the only correct statement."
-      - text: "Both A and B."
+      - text: (A) only
         correct: true
-        why: "Clauses 2/2/6 and 2/2/7 describe both relationships as direct and independent."
-      - text: "Neither A nor B."
+        why: Clause 2/2/6 makes the duty to pay direct and independent, so (B) is wrong.
+      - text: (B) only
         correct: false
-        why: "Both statements are correct."
-    explanation: "SS 2, clause 2/2/6 makes the issuer's duty to pay the merchant direct and independent; clause 2/2/7 gives the issuer a personal, direct and absolute right against the cardholder, independent of the cardholder–merchant relationship."
+        why: Making payment wait for repayment ties the two relationships together, which clause 2/2/6 rules out.
+      - text: Both (A) and (B)
+        correct: false
+        why: (B) contradicts the direct, independent duty in clause 2/2/6.
+      - text: Neither (A) nor (B)
+        correct: false
+        why: (A) is what clause 2/2/6 describes.
+    explanation: The issuer's duty to pay the merchant is direct and independent (clause 2/2/6); its right against the cardholder is a separate, direct right (clause 2/2/7).
 
   - id: SS02-MOCK-Q09
-    paper: 9
-    lesson: 2
     type: mcq
     difficulty: medium
+    lesson: 2
+    paper: 9
     clause: "2/3/3"
     section: credit-free-period
-    prompt: "As SS 2 describes the credit card, which of the following has no free credit period?"
+    prompt: "……… is the time after the statement during which purchases on a credit card may be paid for with no interest charged."
     options:
-      - text: "A cash withdrawal"
+      - text: The free credit period
         correct: true
-        why: "Clause 2/3/3: there is no free credit period for cash withdrawals."
-      - text: "A purchase of goods"
+        why: Clause 2/3/3 describes a free credit period for purchases.
+      - text: The transaction credit limit
         correct: false
-        why: "Purchases have a free credit period."
-      - text: "A purchase of services"
+        why: The transaction credit limit is an amount, not a period (clause 2/2/6).
+      - text: The revolving credit facility
         correct: false
-        why: "Purchases of services also have a free credit period."
-      - text: "A hotel booking paid by card"
+        why: Revolving credit is the facility itself, not the interest-free time (clause 2/3/1).
+      - text: The ceiling on the card account
         correct: false
-        why: "This is a purchase of a service, which has a free credit period."
-    explanation: "SS 2, clause 2/3/3: purchases of goods or services have a free credit period, but cash withdrawals do not."
+        why: The ceiling is the most the holder may owe, not a period.
+    explanation: Purchases enjoy a free credit period; cash withdrawals do not (clause 2/3/3).
 
   - id: SS02-MOCK-Q10
-    paper: 10
-    lesson: 2
-    type: true_false
+    type: mcq
     difficulty: medium
+    lesson: 2
+    paper: 10
     clause: "2/3/1"
     section: credit-revolving
-    prompt: "Under SS 2, the credit card provides a revolving credit facility within the limit and period set by the issuer, and is also a means of payment."
-    answer: true
-    explanation: "This is the description of the credit card in SS 2, clause 2/3/1."
+    prompt: "A card that lets the holder roll credit over within a limit and period set by the issuer, and also serves as a means of payment, is a:"
+    options:
+      - text: debit card
+        correct: false
+        why: A debit card gives no credit at all (clause 2/1/2).
+      - text: charge card
+        correct: false
+        why: A charge card's credit does not revolve (clause 2/2/3).
+      - text: credit card
+        correct: true
+        why: Clause 2/3/1 describes the credit card's revolving credit and its use as a means of payment.
+      - text: membership card
+        correct: false
+        why: SS 2 does not describe such a card.
+    explanation: SS 2 describes the credit card as giving revolving credit within the issuer's limit and period, and as a means of payment (clause 2/3/1).
 
   - id: SS02-MOCK-Q11
-    paper: 1
-    lesson: 3
     type: mcq
     difficulty: medium
+    lesson: 3
+    paper: 1
     clause: "3/2/1, 3/2/2, 3/2/3"
     section: charge-ruling
+    prompt: "Under SS 2, an Institution may issue a charge card on which of the following conditions?"
     shuffle_options: false
-    prompt: "Under SS 2, on which of the following conditions may an Institution issue a charge card?"
     options:
-      - text: "The cardholder is not obliged to pay interest in case of delay in payment."
+      - text: The holder is not obliged to pay interest for paying late.
         correct: false
-        why: "This is a condition (3/2/1), but not the only one listed."
-      - text: "A deposit that the cardholder cannot use is invested for the cardholder on a Mudarabah basis."
+        why: This is one condition (3/2/1), but not the only one.
+      - text: A required deposit the holder cannot use is invested for the holder by Mudarabah.
         correct: false
-        why: "This is a condition (3/2/2), but not the only one listed."
-      - text: "The card may not be used for purposes prohibited by the Shari'ah, and the Institution may withdraw it if this is violated."
+        why: This is one condition (3/2/2), but not the only one.
+      - text: The terms ban prohibited use and let the Institution withdraw the card.
         correct: false
-        why: "This is a condition (3/2/3), but not the only one listed."
-      - text: "All of the above."
+        why: This is one condition (3/2/3), but not the only one.
+      - text: All of the above.
         correct: true
-        why: "Clause 3/2 sets all three conditions."
-    explanation: "SS 2, clause 3/2 permits charge cards on three conditions: no interest for delay (3/2/1), a blocked deposit invested by Mudarabah for the cardholder (3/2/2), and a stipulated ban on prohibited use with the right to withdraw the card (3/2/3)."
+        why: Clause 3/2 sets all three conditions together.
+    explanation: "Clause 3/2 permits charge cards on three conditions: no interest for delay (3/2/1), investment of a blocked deposit by Mudarabah (3/2/2), and a stipulated ban on prohibited use with the right to withdraw the card (3/2/3)."
 
   - id: SS02-MOCK-Q12
-    paper: 2
-    lesson: 3
-    type: true_false
+    type: mcq
     difficulty: easy
+    lesson: 3
+    paper: 2
     clause: "3/3"
     section: credit-ruling
-    prompt: "Under SS 2, it is not permissible for an Institution to issue credit cards that provide an interest-bearing revolving credit facility."
-    answer: true
-    explanation: "This is the ruling in SS 2, clause 3/3."
+    prompt: "Under SS 2, it is impermissible for an Institution to:"
+    options:
+      - text: issue debit cards to customers who have funds
+        correct: false
+        why: Debit cards are permissible (clause 3/1).
+      - text: charge merchants a commission on card sales
+        correct: false
+        why: The merchant commission is permissible (clause 4/2).
+      - text: issue credit cards with interest-bearing revolving credit
+        correct: true
+        why: Clause 3/3 prohibits exactly this.
+      - text: charge a flat fee for each cash withdrawal
+        correct: false
+        why: A flat cash fee is permissible (clause 4/5/2).
+    explanation: "SS 2, clause 3/3: it is not permissible to issue credit cards that provide an interest-bearing revolving credit facility."
 
   - id: SS02-MOCK-Q13
-    paper: 3
-    lesson: 3
-    type: mcq
+    type: scenario
     difficulty: hard
+    lesson: 3
+    paper: 3
     clause: "3/2/2; Appendix B, item 9"
     section: deposit
-    prompt: "An Institution requires a charge card applicant to deposit a sum of money that the applicant cannot use. Which treatment of that deposit does SS 2 regard as appropriate?"
+    prompt: "An Institution approves a charge card only after the applicant places RM 10,000 in an account the applicant may not touch. The ruling is:"
     options:
-      - text: "Investing it for the cardholder on a profit-and-loss sharing (Mudarabah) basis"
+      - text: permissible if the money is invested for the holder on a profit-sharing basis
         correct: true
-        why: "Clause 3/2/2 and Appendix B, item 9."
-      - text: "Keeping it idle in a blocked account until the card is cancelled"
+        why: Clause 3/2/2 and Appendix B, item 9, require investment for the holder by Mudarabah.
+      - text: permissible if the money is kept idle until the card is cancelled
         correct: false
-        why: "Preventing the cardholder from investing it would amount to a loan that draws an extra benefit."
-      - text: "Paying the cardholder a fixed rate of interest on it"
+        why: Blocking it with no return is like a loan that draws a benefit (Appendix B, item 9).
+      - text: permissible if the Institution pays the holder a fixed annual rate on it
         correct: false
-        why: "Fixed interest on a deposit is riba."
-      - text: "Using it as an interest-free loan to the Institution"
+        why: A fixed rate on money held by the Institution would be interest.
+      - text: impermissible in all cases, as no card may require any deposit
         correct: false
-        why: "Appendix B, item 9 rejects this."
-    explanation: "SS 2, clause 3/2/2: the Institution must make clear that it will invest the deposit for the cardholder on a Mudarabah basis, sharing profit at a specified percentage. Appendix B, item 9 explains the reason."
+        why: SS 2 does not ban deposits; it rules on how a blocked one is treated.
+    explanation: A deposit the holder cannot use must be invested for the holder by Mudarabah, with profit shared at an agreed percentage (clause 3/2/2; Appendix B, item 9).
 
   - id: SS02-MOCK-Q14
-    paper: 4
-    lesson: 3
     type: mcq
     difficulty: medium
+    lesson: 3
+    paper: 4
     clause: "3/1"
     section: debit-ruling
     prompt: "Under SS 2, issuing a debit card is permissible provided that:"
     options:
-      - text: "the cardholder does not exceed the available balance and no interest arises from the transaction."
+      - text: the holder stays within the balance and no interest arises
         correct: true
-        why: "These are the two conditions of clause 3/1."
-      - text: "the cardholder pays an annual membership fee."
+        why: These are the two conditions of clause 3/1.
+      - text: the holder pays a yearly membership fee to the issuer
         correct: false
-        why: "Clause 3/1 sets no such condition."
-      - text: "the card is used for purchases only and never for cash."
+        why: Fees are optional (clauses 2/1/4 and 4/3), not a condition of permission.
+      - text: the card is used for purchases only and never for cash
         correct: false
-        why: "Clause 3/1 sets no such condition; debit cards may be used to withdraw cash (2/1/2)."
-      - text: "the merchant is not charged any commission."
+        why: Cash withdrawal is a normal debit card use (clause 2/1/2).
+      - text: the merchant is not charged any commission at all
         correct: false
-        why: "Clause 3/1 sets no such condition."
-    explanation: "SS 2, clause 3/1: Institutions may issue debit cards as long as the cardholder does not exceed the balance available in the account and no interest arises from the transaction."
+        why: A merchant commission is permitted (clause 4/2).
+    explanation: "SS 2, clause 3/1: debit cards may be issued as long as the cardholder does not exceed the balance and no interest arises."
 
   - id: SS02-MOCK-Q15
-    paper: 5
-    lesson: 3
     type: true_false
     difficulty: medium
-    clause: "Appendix B, item 2"
-    section: charge-ruling
-    prompt: "According to Appendix B of SS 2, a charge card may become prohibited because of conditions incorporated in its contract or because of the cardholder's dealings that contravene the Shari'ah."
+    lesson: 3
+    paper: 5
+    clause: "3/2/3"
+    section: prohibited-use
+    prompt: When reviewing a new charge card, the Shari'ah reviewer should ensure that its terms forbid use for purposes the Shari'ah prohibits and give the Institution the right to withdraw the card if that term is broken.
     answer: true
-    explanation: "SS 2, Appendix B, item 2 names these two possible causes of prohibition."
+    explanation: Clause 3/2/3 requires the Institution to stipulate both points as a condition of issuing a charge card.
 
   - id: SS02-MOCK-Q16
-    paper: 6
-    lesson: 4
     type: mcq
     difficulty: medium
+    lesson: 4
+    paper: 6
     clause: "4/5/2"
     section: cash-fee
-    prompt: "Under SS 2, which cash withdrawal fee may the issuing Institution charge the cardholder?"
+    prompt: "For a cash withdrawal, the issuing Institution may charge the cardholder:"
     options:
-      - text: "A flat service fee, proportionate to the service, that does not vary with the amount withdrawn"
+      - text: a percentage of the amount taken out
+        correct: false
+        why: A fee that varies with the amount is ruled out by clause 4/5/2.
+      - text: a flat fee in proportion to the service
         correct: true
-        why: "This is clause 4/5/2."
-      - text: "A fee calculated as a percentage of the amount withdrawn"
+        why: Clause 4/5/2 permits a flat service fee that does not vary with the amount.
+      - text: a fee that grows with the time unpaid
         correct: false
-        why: "A fee that varies with the amount is not permitted."
-      - text: "A fee that increases with the time the amount remains unpaid"
+        why: A charge for time on a debt is interest, ruled out by clause 4/5/1.
+      - text: interest on any amount beyond the balance
         correct: false
-        why: "A charge for time on a debt is interest."
-      - text: "No fee of any kind"
-        correct: false
-        why: "Clause 4/5/2 permits a flat service fee."
-    explanation: "SS 2, clause 4/5/2: the issuer may charge a flat service fee for cash withdrawal, proportionate to the service offered, but not a fee that varies with the amount withdrawn."
+        why: Cash beyond the balance is permitted only with no interest (clause 4/5/1).
+    explanation: "SS 2, clause 4/5/2: a flat service fee for cash withdrawal, proportionate to the service, but not a fee that varies with the amount withdrawn."
 
   - id: SS02-MOCK-Q17
-    paper: 7
+    type: scenario
+    difficulty: hard
     lesson: 4
-    type: true_false
-    difficulty: medium
+    paper: 7
     clause: "4/4"
     section: gold-currency
-    prompt: "Under SS 2, a cardholder may purchase gold with a charge card where the issuing Institution is able to settle the amount due to the seller without any delay."
-    answer: true
-    explanation: "SS 2, clause 4/4 permits buying gold, silver or currency with a debit card or a charge card on this condition."
+    prompt: "A customer buys a gold coin with her charge card. The jeweller's agreement with the issuer provides for settlement without any delay, while the customer will repay the issuer after her statement. The ruling is:"
+    options:
+      - text: impermissible, as gold may be bought only with cash
+        correct: false
+        why: Clause 4/4 permits gold by debit or charge card.
+      - text: impermissible, as the customer repays the issuer later
+        correct: false
+        why: The holder's later repayment is a tempting fact that doesn't matter; clause 4/4 looks at the issuer paying the jeweller.
+      - text: permissible, as the issuer pays the jeweller without delay
+        correct: true
+        why: Clause 4/4 permits gold by charge card where the issuer can settle without delay.
+      - text: permissible only if a credit card were used instead
+        correct: false
+        why: Clause 4/4 names the debit and charge cards, not the credit card.
+    explanation: SS 2, clause 4/4 permits buying gold with a debit or charge card where the issuer can settle with the seller without delay; the holder's own repayment date does not change that.
 
   - id: SS02-MOCK-Q18
-    paper: 8
-    lesson: 4
     type: mcq
     difficulty: hard
+    lesson: 4
+    paper: 8
     clause: "4/6/1, 4/6/2"
     section: privileges-no
-    prompt: "Which of the following privileges is it NOT permissible for an Institution to grant its cardholders under SS 2?"
+    prompt: Which of the following privileges is it NOT permissible for an Institution to grant its cardholders under SS 2?
     options:
-      - text: "Conventional life insurance"
+      - text: Conventional life insurance
         correct: true
-        why: "Clause 4/6/1 names it as a prohibited privilege."
-      - text: "A priority right to services"
+        why: Clause 4/6/1 names it as a prohibited privilege.
+      - text: A priority right to services
         correct: false
-        why: "Clause 4/6/2 permits this."
-      - text: "Discounts on airline reservations"
+        why: Priority for services is permitted (clause 4/6/2).
+      - text: Discounts on airline reservations
         correct: false
-        why: "Clause 4/6/2 permits this."
-      - text: "Discounts on hotel reservations"
+        why: Booking discounts are permitted (clause 4/6/2).
+      - text: Discounts on hotel reservations
         correct: false
-        why: "Clause 4/6/2 permits this."
-    explanation: "SS 2, clause 4/6/1 prohibits privileges such as conventional life insurance, entrance to prohibited places and prohibited gifts; clause 4/6/2 permits priority rights and discounts."
+        why: Booking discounts are permitted (clause 4/6/2).
+    explanation: SS 2, clause 4/6/1 rules out privileges the Shari'ah prohibits, such as conventional life insurance; clause 4/6/2 permits the others.
 
   - id: SS02-MOCK-Q19
-    paper: 9
-    lesson: 4
     type: true_false
     difficulty: medium
+    lesson: 4
+    paper: 9
     clause: "4/1/2"
     section: org-fees
-    prompt: "Under SS 2, an Institution may pay an international card organisation a service charge that has been increased to cater for credit granted."
+    prompt: Under SS 2, the fees an Institution pays to an international card organisation may include interest, as long as the interest is built indirectly into the service charge.
     answer: false
-    explanation: "SS 2, clause 4/1/2: fees to card organisations are permitted only if they include no interest, even indirectly; increasing the service charge to cater for granted credit is the standard's example of indirect interest."
+    explanation: Clause 4/1/2 permits the fees only if they include no interest, even in an indirect way, such as a service charge increased to cater for granted credit.
 
   - id: SS02-MOCK-Q20
-    paper: 10
-    lesson: 4
     type: mcq
     difficulty: easy
+    lesson: 4
+    paper: 10
     clause: "4/3"
     section: cardholder-fees
+    prompt: Which of the following fees may the issuing Institution charge the cardholder under SS 2?
     shuffle_options: false
-    prompt: "Which of the following fees may the issuing Institution charge the cardholder under SS 2?"
     options:
-      - text: "Membership fees"
+      - text: Membership fees
         correct: false
-        why: "Permitted, but not the only correct answer."
-      - text: "Renewal fees"
+        why: Permitted, but not the only one (clause 4/3).
+      - text: Renewal fees
         correct: false
-        why: "Permitted, but not the only correct answer."
-      - text: "Replacement fees"
+        why: Permitted, but not the only one (clause 4/3).
+      - text: Replacement fees
         correct: false
-        why: "Permitted, but not the only correct answer."
-      - text: "All of the above"
+        why: Permitted, but not the only one (clause 4/3).
+      - text: All of the above
         correct: true
-        why: "Clause 4/3 permits all three."
-    explanation: "SS 2, clause 4/3: the issuer may charge the cardholder membership fees, renewal fees and replacement fees. Appendix B, item 6: they are paid for the right to carry the card and benefit from its services."
+        why: Clause 4/3 permits all three.
+    explanation: SS 2, clause 4/3 permits membership, renewal and replacement fees; Appendix B, item 6, says they pay for the right to carry the card and use its services.

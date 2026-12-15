@@ -1,7 +1,9 @@
 # SS 2 review sheet (for lecturers; never shown to students)
 
 Source: AAOIFI Shari'ah Standards, English, 2015 edition, SS 2 (book pp. 71–82).
-Four lessons, 100 quiz questions, 20 mock questions. About 20 minutes to check.
+Four lessons, 100 quiz questions (25 per lesson), 20 mock questions (two in each of
+papers 1–10). Rewritten to the v5 method in December 2026; every card heading, card
+key, term id and question id from the earlier version is kept. About 25 minutes to check.
 
 ## The 10 points most worth an expert's check
 
@@ -15,8 +17,8 @@ Four lessons, 100 quiz questions, 20 mock questions. About 20 minutes to check.
 | 6 | 4/1/2 (p. 75) | Fees to card organisations are permitted if no interest is included, even indirectly, e.g. a service charge raised "to cater for the granted credit". | It is not clear who grants the credit. We kept the standard's own words and did not say. |
 | 7 | 4/4 (p. 76) | Gold, silver and currency may be bought with a **debit or charge** card if the issuer pays the merchant without delay. | The clause does not mention the credit card. We teach only what it says and never state a ruling for credit cards here. |
 | 8 | 4/5/2 (p. 76) | Flat cash withdrawal fee, in proportion to the service, not varying with the amount. Our "Why?": a fee tied to the amount is tied to the money, and where the cash is borrowed it would work like interest. | The "Why?" is our explanation; the standard gives no reason. |
-| 9 | 3/3 and App. B item 3 (pp. 75, 80) | Interest-bearing revolving credit is prohibited; a credit card free from riba is permissible. L3 Q25 treats a riba-free revolving card as permissible. | Please confirm the question's framing ("riba is the interest, not the revolving credit itself"). |
-| 10 | 3/2/3 (p. 75) | Examples of prohibited use: alcohol, gambling; L4 Q20 uses a free bottle of wine as a "prohibited gift". | The examples are ours, not the standard's. |
+| 9 | 3/3 and App. B item 3 (pp. 75, 80) | Interest-bearing revolving credit is prohibited; a credit card free from riba is permissible. L3 Q25, the L3 spot-the-error checkpoint and the L4 recall card treat a riba-free revolving card as permissible. | Please confirm the framing ("the interest is the problem, not the revolving credit itself"). |
+| 10 | 3/2/2 (pp. 74–75), L3 worked example and hinge | 3/2/2 applies only **if** the Institution requires a deposit the holder cannot use; a charge card with no deposit is not in breach (L3 Q05, worked example, hinge). | We read the clause's "If…" as conditional. Please confirm. Examples of prohibited use (alcohol, gambling, a casino lounge in L4 Q20) are ours, not the standard's. |
 
 ## Left out because the text was unclear
 
@@ -27,6 +29,21 @@ Four lessons, 100 quiz questions, 20 mock questions. About 20 minutes to check.
 
 - **Appendix A dates** (p. 78): meeting No. (1) is dated 11 Dhul-Qa'dah 1419 AH = "27 February 1998", and the consultant was commissioned on the same Hijri date = "27 February 1999". The public hearing is dated "29–30 Dhul-Hijjah 1421 AH" = "4–5 April 2000" (1421 AH would be 2001). We did not teach these dates.
 - **2/1/3** and **2/3/4**: see points 1 and 2 above.
+
+## v5 rewrite (December 2026)
+
+- **New cards**: Lessons 2–4 open with a "Before you start" recall card; every lesson ends with a hinge checkpoint before the summary. Lessons 3 and 4 have a worked example (L3: a charge card checked against 3/2/1–3/2/3, decided by the missing right to withdraw the card; L4: a cash withdrawal checked against 4/5/1–4/5/2, decided by interest on the amount beyond the funds), a complete-the-last-step checkpoint and a spot-the-error checkpoint. Lessons 1 and 2 describe the cards (definition lessons), so they have no worked example.
+- **Card keys**: new cards shift the position-based `card-N` keys of later unheaded checkpoint cards. A read-only check of the database (15 December 2026) found no bookmark, note or highlight on any SS 2 or SS 3 card.
+- **Word budget**: to fit L4's worked example, the valid/invalid example pairs on network fees, cardholder fees, gold and cash were cut to one line or one box each.
+- **Questions**: every bank rebalanced to the question rules (at most 2 `which_clause` per lesson, about 30/40/30 easy/medium/hard, the correct option rarely the longest). The mock bank now follows "Exam style": 4 true/false (one from the reviewer's view), 2 short cases, 3 combined-option questions (the combined option right in 2), no clause numbers.
+- **Overlap check**: no lesson or key-point sentence shares 8 or more words in a row with the PDF text.
+- **Terms**: `riba` no longer lists "interest" in `search:` (writing rule 11: a common word with other meanings). SS02 added to SS 1's `qard-jarra-nafan` card, which L3 now uses inline. SS 1's `qard` card underlines "loan" in SS 2 lessons too; every such use is a plain loan, so the meaning fits.
+- **Expressions added**: high-on-its-list, atm, small-business-owner.
+
+## Arabic to check
+
+- Arabic title in standard.yaml: بطاقة الحسم وبطاقة الائتمان (not in the English PDF).
+- Used inline in lessons, from existing cards: ربا (ribā), مضاربة (muḍārabah), قرض (qarḍ), قرض جرّ نفعًا (qarḍ jarra nafʿan), قبض حكمي (qabḍ ḥukmī). No new Arabic form was introduced by this rewrite.
 
 ## Other notes
 

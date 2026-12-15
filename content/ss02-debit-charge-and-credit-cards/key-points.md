@@ -52,4 +52,4 @@ status: published
 - Gold, silver or currency may be bought with a debit or charge card where the issuer can pay the merchant without delay (4/4).
 - Cash within available funds, or beyond them by the issuer's agreement, with no interest (4/5/1).
 - Cash withdrawal fee: flat, in proportion to the service, not varying with the amount (4/5/2).
-- No prohibited privileges, such as conventional life insurance, entry to prohibited places or prohibited gifts (4/6/1); others, such as priority and discounts, are permitted (4/6/2).
+- Privileges the Shari'ah prohibits may not be given: the standard's examples are conventional life insurance, entry to prohibited places and prohibited gifts (4/6/1). Other privileges, such as priority and discounts, are permitted (4/6/2).

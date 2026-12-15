@@ -243,3 +243,21 @@ expressions:
     search: [receivable, receivables]
     meaning: "An amount others owe a business, which it expects to receive on a later date."
     example: "Bank A's dollar receivable is the USD 200,000 its customer will pay."
+
+  - id: high-on-its-list
+    phrase: put something high on its list
+    search: [high on its list]
+    meaning: "To treat something as one of the first things to deal with."
+    example: "The Board put the card standard high on its list, so work on it started early."
+
+  - id: atm
+    phrase: ATM (cash machine)
+    search: [cash machine, an ATM]
+    meaning: "A cash machine: a machine where a cardholder takes out cash with a card."
+    example: "Siti withdraws RM 800 at an ATM with her charge card."
+
+  - id: small-business-owner
+    phrase: small business owner
+    search: [small business owners, small business owner]
+    meaning: "A person who runs their own small company or shop."
+    example: "The card is designed for small business owners who travel for work."

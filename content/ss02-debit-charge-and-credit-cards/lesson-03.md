@@ -276,7 +276,7 @@ explanation: "Clause 3/3 prohibits credit cards whose revolving credit bears int
 
 *SS 2, clause 3/3*
 
-Institutions are **not permitted** to issue a credit card whose **revolving credit bears interest**: one where the holder **pays interest** in return for being allowed to **settle the debt in parts**.
+Institutions are **not permitted** to issue a credit card whose **revolving credit bears interest**: one where the holder **pays interest** in return for the right to **pay off the debt in parts**.
 
 **Why?** This is riba in its plainest form: extra money charged for more time on a debt. Appendix B explains that riba is prohibited **whether it is taken or given**, and that its prohibition rests on the **Qur'an**, on **clear and definite Hadith** and on the **consensus** of Muslim scholars, so that it is known to all Muslims (SS 2, Appendix B, item 3).
 
