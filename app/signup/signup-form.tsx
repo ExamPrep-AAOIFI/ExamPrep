@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { LoginHelpLink } from "@/components/auth/login-help-link";
 import { useActionState } from "react";
 
 import { signUp, type AuthFormState } from "@/app/auth/actions";
@@ -28,6 +29,7 @@ export function SignupForm() {
         <Button asChild variant="outline" size="lg" className="h-12 w-full text-base">
           <Link href="/login">Go to log in</Link>
         </Button>
+        <LoginHelpLink text="No email after a few minutes? Ask an admin" />
       </div>
     );
   }

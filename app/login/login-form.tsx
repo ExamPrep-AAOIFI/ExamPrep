@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { LoginHelpLink } from "@/components/auth/login-help-link";
 import { useSearchParams } from "next/navigation";
 import { useActionState, useState, useTransition } from "react";
 
@@ -41,6 +42,7 @@ export function LoginForm() {
             {resending ? "Sending…" : "Send the confirmation link again"}
           </Button>
           {resent ? <FormMessage type={resent.ok ? "success" : "error"}>{resent.message}</FormMessage> : null}
+          <LoginHelpLink text="Still no email? Ask an admin to confirm it" />
         </div>
       ) : null}
       <Field
@@ -72,12 +74,7 @@ export function LoginForm() {
       >
         Forgot your password?
       </Link>
-      <Link
-        href="/login-help"
-        className="-mt-4 inline-flex min-h-11 items-center justify-center text-sm text-muted-foreground underline-offset-4 hover:underline"
-      >
-        Can&apos;t log in at all? Ask an admin for help
-      </Link>
+      <LoginHelpLink className="-mt-1" />
     </form>
   );
 }
