@@ -122,3 +122,34 @@ bookmark, note or highlight on any `card-N` key of SS 1.
 - Lesson 6: pass 1 ✓, pass 2 ✓ (fixed: margin-trading reason kept to App. B; remittance Q26 rewritten so the exchange is clearly deferred), pass 3 ✓ (fixed: standard title in Related standards), pass 4 ✓, script ✓.
 - Mock: 16 questions on papers 1–10 (Q16 new, on 2/8/2); Q15 given a new situation. Key points, terms (ʿ forms added to `search:`), REVIEW.md, six new expressions. Final script run with `--pdf-text`: all checks passed, 0 overlaps.
 - Shari'ah review (`shariah-reviewer`, with the PDF): pass 1 found 0 blockers, 6 majors, 1 doubt, 18 minors and 2 notes; all fixed and the doubt logged in REVIEW.md. Pass 2: **ready to publish** (0 blockers, 0 majors); its 8 minor points fixed too. Note 27 (standard status vs question files `in_review`) is left for the owner.
+
+## SS 2 and SS 3: v5 rewrite (December 2026)
+
+Task: rewrite SS 2, then SS 3, to method v5 (the one-time rewrite under hard rule 6),
+each in its own pull request, never merged by the session. Sources: the attached PDFs
+only (SS 2: 2015 edition, book pp. 71–82; SS 3: revised 2014, book pp. 85–101).
+Every card heading, card key, term id and question id is kept; new cards and
+questions get new ids. A read-only database check (15 Dec 2026) found no bookmark,
+note or highlight on any SS 2 or SS 3 card, so shifted `card-N` keys affect no one.
+PDF text for the overlap check is kept outside the repository (session scratchpad).
+
+### SS 2 (branch `ccr-20b13a36-qhcglc`, PR #90 "SS 2: v5 rewrite")
+
+Clause map unchanged (see the SS 2 table above). Core tests:
+L1 "Does this card have the debit card's features (2/1)?"; L2 "Is this a charge card
+or a credit card?"; L3 "May the Institution issue this card as designed (3/1–3/3)?";
+L4 "May the Institution offer this fee, use or privilege (Section 4)?".
+New v5 cards: L1 scope checkpoint + hinge; L2 Before you start + hinge; L3 Before you
+start, worked example (charge card vs 3/2/1–3/2/3), complete-the-last-step,
+spot-the-error, hinge; L4 Before you start, worked example (cash withdrawal vs
+4/5/1–4/5/2), complete-the-last-step (currency by card, 4/4), spot-the-error, hinge.
+L1 and L2 are description lessons: no worked example.
+
+- Lesson 1: pass 1 ✓, pass 2 ✓ (fixed 4 overlaps with the PDF), pass 3 ✓ (bank rewritten: which_clause 4→2, longest-correct 9/15→4/17, near-duplicate Q18 replaced), pass 4 ✓, script ✓.
+- Lesson 2: pass 1 ✓, pass 2 ✓ (fixed 2 overlaps), pass 3 ✓ (which_clause 4→2, Q16 and Q17 given new situations), pass 4 ✓, script ✓.
+- Lesson 3: pass 1 ✓, pass 2 ✓ (fixed 4 overlaps; "pay off" kept for the expression test), pass 3 ✓ (Q23, Q25 new situations; T/F balance 3/6), pass 4 ✓, script ✓.
+- Lesson 4: pass 1 ✓, pass 2 ✓ (fixed 5 overlaps), pass 3 ✓ (which_clause 4→2, Q04 new situation, Q20 casino instead of wine), pass 4 ✓ (cut four example pairs to 2176 words), script ✓.
+- Mock: 20 questions kept (ids), 2 per paper 1–10; exam style (4 T/F 2 true/2 false, 2 scenarios, 3 combined with the combined option right in 2).
+- Terms: `riba` search no longer has "interest"; SS02 added to SS 1's qard-jarra-nafan. Expressions: high-on-its-list, atm, small-business-owner.
+- Final script run with `--pdf-text`: all checks passed. lint ✓, test 55/55 ✓, build ✓, Vercel preview ✓.
+- Shari'ah review: in progress.
