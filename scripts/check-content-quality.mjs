@@ -31,7 +31,10 @@ const LIMITS = {
   firstPositionShare: 0.5,
   perPaper: 2,
   overlapWords: 8, // shared run of words with the PDF
+  mockTrueFalse: [0.1, 0.35], // exam style: about 20%
 };
+// Options that point at other options ("All of the above", "(a) and (b)").
+const COMBINED = /\b(all|none) of the (above|mentioned)\b|\(\s*[a-d]\s*\)\s*(and|\+|or|with)\s*\(\s*[a-d]\s*\)|\b(both|options?) [a-d] (and|or) [a-d]\b|^\s*[a-d]\.? (and|\+) [a-d]\.?\s*$/i;
 
 const fails = [];
 const notes = [];
@@ -157,6 +160,18 @@ for (const f of banks) {
     for (const [p, n] of Object.entries(per)) if (n > LIMITS.perPaper) fail(where, `paper ${p} has ${n} questions from this standard (max ${LIMITS.perPaper})`);
     const papers = Object.keys(per).length;
     if (qs.length >= 10 && papers < 10) fail(where, `questions sit on only ${papers} of the 10 papers`);
+    // Exam style: about 80% mcq / 20% true_false, no clause numbers, some combined options.
+    if (qs.length >= 10) {
+      const tfShare = qs.filter((q) => q.type === "true_false").length / qs.length;
+      if (tfShare < LIMITS.mockTrueFalse[0] || tfShare > LIMITS.mockTrueFalse[1])
+        fail(where, `true/false is ${pct(tfShare)} of the mock bank (exam style: about 20%)`);
+      const combined = qs.filter((q) => q.options?.some((o) => COMBINED.test(String(o.text))));
+      if (combined.length === 0) fail(where, "no combined-option questions (exam style: 2–3, such as \"All of the above\")");
+      const combinedRight = combined.filter((q) => q.options.some((o) => o.correct && COMBINED.test(String(o.text)))).length;
+      if (combined.length >= 2 && combinedRight === combined.length)
+        fail(where, `the combined option is correct in all ${combined.length} combined-option questions; make it wrong in some`);
+    }
+    if (wc) fail(where, `${wc} which_clause question(s); the exam never asks clause numbers`);
     const noPaper = qs.filter((q) => !q.paper).length;
     if (noPaper) note(where, `${noPaper} question(s) without a paper (mixed mock only)`);
   }
