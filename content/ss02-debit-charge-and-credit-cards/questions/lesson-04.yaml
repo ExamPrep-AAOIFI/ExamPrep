@@ -21,451 +21,451 @@ questions:
     difficulty: easy
     clause: "4/1/1"
     section: join
-    prompt: "An Institution may join international card organisations, provided it avoids any Shari'ah violations those organisations may require."
+    prompt: An Institution may join international card organisations, provided it avoids any Shari'ah violations those organisations may require.
     answer: true
-    explanation: "This is SS 2, clause 4/1/1."
+    explanation: Clause 4/1/1 permits membership with exactly this proviso.
 
   - id: SS02-L4-Q02
     type: true_false
     difficulty: easy
     clause: "4/3"
     section: cardholder-fees
-    prompt: "An issuing Institution may charge the cardholder membership, renewal and replacement fees."
+    prompt: An issuing Institution may charge the cardholder membership, renewal and replacement fees.
     answer: true
-    explanation: "SS 2, clause 4/3 permits these three fees."
+    explanation: Clause 4/3 permits all three fees; Appendix B, item 6, says they pay for the right to carry the card and use its services.
 
   - id: SS02-L4-Q03
     type: true_false
     difficulty: medium
     clause: "4/5/2"
     section: cash-fee
-    prompt: "An issuing Institution may charge a cash withdrawal fee set as a percentage of the amount withdrawn."
+    prompt: A bank that charges 1% of every cash withdrawal, with a minimum of RM 5, meets the rule of SS 2 on cash withdrawal fees.
     answer: false
-    explanation: "Clause 4/5/2 permits a flat service fee in proportion to the service, but not a fee that varies with the amount withdrawn."
+    explanation: Clause 4/5/2 permits only a flat fee that does not vary with the amount; 1% of the amount varies, minimum or not.
 
   - id: SS02-L4-Q04
     type: true_false
-    difficulty: easy
+    difficulty: medium
     clause: "4/5/1"
     section: cash
-    prompt: "A cardholder may withdraw more cash than their available funds, with the issuer's agreement, provided no interest is charged."
-    answer: true
-    explanation: "SS 2, clause 4/5/1. Appendix B, item 8 describes this as a permissible loan."
+    prompt: Under SS 2, a cardholder whose account is empty may never take cash with the card, even if the issuer agrees to lend it free of interest.
+    answer: false
+    explanation: Clause 4/5/1 allows cash beyond the available funds with the issuer's agreement, provided no interest is charged; Appendix B, item 8, calls it a permissible loan.
 
   - id: SS02-L4-Q05
     type: true_false
     difficulty: medium
     clause: "4/6/1"
     section: privileges-no
-    prompt: "An Institution may give its cardholders conventional life insurance as a free privilege."
+    prompt: An Institution may give its cardholders conventional life insurance as a free privilege, since the cardholder pays nothing for it.
     answer: false
-    explanation: "Clause 4/6/1 names conventional life insurance as a privilege prohibited by the Shari'ah that Institutions may not grant."
+    explanation: Clause 4/6/1 names conventional life insurance as a prohibited privilege; being free does not change that.
 
   - id: SS02-L4-Q06
     type: true_false
-    difficulty: medium
+    difficulty: hard
     clause: "4/1/2"
     section: org-fees
-    prompt: "A fee paid to an international card organisation is acceptable whatever it includes, as long as the word \"interest\" does not appear in the contract."
-    answer: false
-    explanation: "Clause 4/1/2: fees may be paid so long as they include no interest, even indirectly, such as a service charge increased to cater for credit granted."
+    prompt: An Institution may pay an international card organisation a membership fee and a charge for each transaction processed, as long as no part of the fees is in return for credit.
+    answer: true
+    explanation: Clause 4/1/2 permits membership fees and service charges that include no interest, even indirectly; Appendix B, item 4, says they pay for real services.
 
   - id: SS02-L4-Q07
     type: mcq
     difficulty: easy
     clause: "4/2"
     section: merchant-commission
-    prompt: "What does clause 4/2 permit the issuing Institution to charge the merchant?"
+    prompt: What does clause 4/2 permit the issuing Institution to charge the merchant?
     options:
-      - text: "A commission as a percentage of the purchase price of what is bought with the card"
+      - text: A commission set as a percentage of the purchase price
         correct: true
-        why: "This is clause 4/2."
-      - text: "Interest on the time it takes to pay the merchant"
+        why: Clause 4/2 permits a percentage commission on purchases made with the card.
+      - text: Interest on the money the issuer pays the merchant early
         correct: false
-        why: "Interest is not permitted."
-      - text: "A share of the merchant's yearly profit"
+        why: Interest is never permitted; the clause allows a commission.
+      - text: A share of the merchant's yearly profit from card sales
         correct: false
-        why: "Clause 4/2 is based on the purchase price, not profit."
-      - text: "Nothing at all"
+        why: The commission is tied to the purchase price, not to profit.
+      - text: Nothing, as only cardholders may be charged by issuers
         correct: false
-        why: "Clause 4/2 permits a percentage commission."
-    explanation: "SS 2, clause 4/2: the issuer may charge the party accepting the card a commission at a percentage of the purchase price of goods and services bought with the card."
+        why: Clause 4/2 expressly permits a charge to the merchant.
+    explanation: Clause 4/2 permits a commission to the party accepting the card, at a percentage of the purchase price.
 
   - id: SS02-L4-Q08
     type: mcq
     difficulty: medium
     clause: "Appendix B, item 5"
     section: merchant-commission
-    prompt: "How does Appendix B justify the commission charged to merchants?"
+    prompt: How does Appendix B justify the commission charged to merchants?
     options:
-      - text: "It is partly a brokerage and marketing fee, and partly a service charge for collecting the debt"
+      - text: As interest on the credit the issuer gives the merchant
+        correct: false
+        why: No credit is given to the merchant, and interest is never the basis.
+      - text: As brokerage and marketing, and a fee for collecting the debt
         correct: true
-        why: "Appendix B, item 5 gives both explanations."
-      - text: "It is interest for the time before the merchant is paid"
+        why: Appendix B, item 5, explains the commission in these two parts.
+      - text: As a penalty on merchants who accept cards late in the day
         correct: false
-        why: "Appendix B does not treat it as interest; interest would not be permitted."
-      - text: "It is a penalty for accepting cards"
+        why: Appendix B gives no penalty reasoning for the commission.
+      - text: As a charity the merchant gives to the card issuer
         correct: false
-        why: "Appendix B does not describe it as a penalty."
-      - text: "It is a donation to the bank"
-        correct: false
-        why: "Appendix B does not describe it as a donation."
-    explanation: "SS 2, Appendix B, item 5: the commission can be considered partly a brokerage and marketing fee and partly a service charge for collecting the debt."
+        why: The commission is a fee for services, not charity.
+    explanation: "Appendix B, item 5: partly a brokerage and marketing fee, and partly a service charge for collecting the debt."
 
   - id: SS02-L4-Q09
     type: mcq
     difficulty: easy
     clause: "4/3; Appendix B, item 6"
     section: cardholder-fees
-    prompt: "According to Appendix B, what do membership, renewal and replacement fees pay for?"
+    prompt: According to Appendix B, what do membership, renewal and replacement fees pay for?
     options:
-      - text: "The right to carry the card and benefit from its services"
+      - text: The time the cardholder takes to pay the statement
+        correct: false
+        why: A charge for time on a debt is interest; Appendix B gives a different reason.
+      - text: The right to hold the card and benefit from its services
         correct: true
-        why: "Appendix B, item 6."
-      - text: "The time the cardholder takes to repay"
+        why: Appendix B, item 6, gives exactly this reason.
+      - text: The cost of the interest the bank pays to its own lenders
         correct: false
-        why: "A charge for time on a debt would be interest."
-      - text: "The merchant's marketing costs"
+        why: SS 2 does not tie cardholder fees to the bank's funding.
+      - text: The merchant's commission, passed on to the holder
         correct: false
-        why: "These fees are charged to the cardholder for the card."
-      - text: "A security deposit"
-        correct: false
-        why: "A deposit is a different matter (clause 3/2/2)."
-    explanation: "SS 2, Appendix B, item 6: these fees are in exchange for the right given to the customer to carry the card and benefit from its services."
+        why: The merchant commission is borne by the merchant (clause 4/2).
+    explanation: "Appendix B, item 6: these fees are in exchange for the right given to the customer to carry the card and benefit from its services."
 
   - id: SS02-L4-Q10
     type: mcq
     difficulty: medium
     clause: "4/4"
     section: gold-currency
-    prompt: "Under clause 4/4, with which cards may gold, silver or currency be bought?"
+    prompt: Under clause 4/4, with which cards may gold, silver or currency be bought?
     options:
-      - text: "A debit card or a charge card, where the issuer can pay the merchant without delay"
+      - text: Any card, debit, charge or credit, on any terms
+        correct: false
+        why: Clause 4/4 names two cards and adds a condition on settlement.
+      - text: A debit card only, never a charge card
+        correct: false
+        why: Clause 4/4 also names the charge card.
+      - text: A debit or charge card, if the issuer can pay without delay
         correct: true
-        why: "Clause 4/4 names these two cards and this condition."
-      - text: "Any card, on any terms"
+        why: Clause 4/4 names these two cards and the no-delay condition.
+      - text: A credit card only, as it gives a free credit period
         correct: false
-        why: "Clause 4/4 names two cards and sets a condition."
-      - text: "Only with cash, never with a card"
-        correct: false
-        why: "Clause 4/4 permits it with the cards it names."
-      - text: "A debit card only, and only for currency"
-        correct: false
-        why: "Clause 4/4 names the charge card too, and covers gold and silver."
-    explanation: "SS 2, clause 4/4: gold, silver or currency may be purchased with a debit or charge card where the issuer can settle the amount due to the merchant without any delay."
+        why: Clause 4/4 does not name the credit card, and deferral is what it avoids.
+    explanation: Clause 4/4 permits buying gold, silver or currency with a debit or charge card where the issuer can settle with the merchant without delay.
 
   - id: SS02-L4-Q11
     type: mcq
     difficulty: hard
     clause: "4/4; Appendix B, item 7"
     section: gold-currency
-    prompt: "According to Appendix B, why does buying gold with a debit card satisfy the possession requirement?"
+    prompt: According to Appendix B, why does buying gold with a debit card satisfy the possession requirement?
     options:
-      - text: "Paying by card is constructive possession: an accounting entry counts as receipt"
+      - text: Because gold bought by card is exempt from possession rules
+        correct: false
+        why: Appendix B says the possession condition is satisfied, not that it is lifted.
+      - text: Because the card payment is constructive possession
         correct: true
-        why: "Appendix B, item 7, relying on an International Islamic Fiqh Academy resolution."
-      - text: "Gold is not subject to any possession requirement"
+        why: Appendix B, item 7, following IIFA Resolution No. 53 (4/6), treats an accounting entry as constructive possession.
+      - text: Because the jeweller trusts the cardholder to pay later
         correct: false
-        why: "Appendix B explains how the possession requirement is met, so it applies."
-      - text: "The merchant agrees to wait for payment"
+        why: Trust and later payment are what clause 4/4 rules out; the price must not be deferred.
+      - text: Because the merchant commission completes the exchange
         correct: false
-        why: "Waiting for payment would defer the price; the issuer must pay without delay."
-      - text: "The cardholder pays a membership fee"
-        correct: false
-        why: "Fees have nothing to do with possession."
-    explanation: "SS 2, Appendix B, item 7: purchasing with a debit card is constructive possession; when the buyer receives the gold, uses the card and signs the slip, possession takes place. The International Islamic Fiqh Academy (Resolution No. 53 (4/6)) treats an accounting entry as constructive possession."
+        why: The commission (clause 4/2) has nothing to do with possession.
+    explanation: "Appendix B, item 7: using the card and signing the slip is constructive possession, since an accounting entry counts as possession; so the condition of possession is met."
 
   - id: SS02-L4-Q12
     type: mcq
     difficulty: medium
     clause: "4/1/2"
     section: org-fees
-    prompt: "Which example of indirect interest does clause 4/1/2 give?"
+    prompt: A card network's contract raises its service charge to an Islamic bank "to reflect the credit we extend". What does clause 4/1/2 say about paying it?
     options:
-      - text: "Increasing the service charge to cater for the credit granted"
+      - text: It may be paid, as long as the word interest is not used
+        correct: false
+        why: Clause 4/1/2 bans interest even when it comes indirectly, whatever it is called.
+      - text: It may not be paid, as it is indirect interest
         correct: true
-        why: "This is the standard's own example."
-      - text: "Charging a fixed annual membership fee"
+        why: Raising a service charge to cater for granted credit is the standard's own example of indirect interest.
+      - text: It may be paid, as service charges are always allowed
         correct: false
-        why: "Membership fees are permitted (4/1/2)."
-      - text: "Charging a fee for licensing"
+        why: Service charges are allowed only if they include no interest (clause 4/1/2).
+      - text: It may not be paid, as banks may not join networks
         correct: false
-        why: "Appendix B names licensing as a service the fees pay for."
-      - text: "Charging a fee for settling transactions between members"
-        correct: false
-        why: "Appendix B names set-off of transactions as a service."
-    explanation: "SS 2, clause 4/1/2: fees may be paid if they include no interest, even indirectly, such as increasing the service charge to cater for the granted credit."
+        why: Joining is permitted (clause 4/1/1); only the interest element is the problem.
+    explanation: Clause 4/1/2 permits fees to card organisations only if they include no interest, even indirectly, such as a service charge raised to cater for granted credit.
 
   - id: SS02-L4-Q13
     type: mcq
     difficulty: easy
     clause: "4/6/2"
     section: privileges-yes
-    prompt: "Which of these privileges does clause 4/6/2 give as an example of what is permitted?"
+    prompt: Which of these privileges does clause 4/6/2 give as an example of what is permitted?
     options:
-      - text: "Discounts on hotel, airline or restaurant bookings"
+      - text: Free conventional life insurance for the cardholder
+        correct: false
+        why: This is the standard's example of a prohibited privilege (clause 4/6/1).
+      - text: Discounts on hotel, airline or restaurant bookings
         correct: true
-        why: "These are among the examples in clause 4/6/2."
-      - text: "Conventional life insurance"
+        why: Clause 4/6/2 names these discounts, and priority for services.
+      - text: Free entry for the cardholder to prohibited places
         correct: false
-        why: "Clause 4/6/1 prohibits this."
-      - text: "Free entry to a casino"
+        why: Entry to prohibited places is named in clause 4/6/1 as not allowed.
+      - text: A gift the Shari'ah prohibits, sent on the holder's birthday
         correct: false
-        why: "Entry to prohibited places is prohibited (4/6/1)."
-      - text: "A gift of alcohol"
-        correct: false
-        why: "Prohibited gifts are prohibited (4/6/1)."
-    explanation: "SS 2, clause 4/6/2 permits privileges not prohibited by the Shari'ah, such as priority for services or discounts on hotel, airline and restaurant reservations."
+        why: Prohibited gifts are named in clause 4/6/1.
+    explanation: Clause 4/6/2 permits privileges the Shari'ah does not prohibit, such as priority for services and discounts on hotel, airline or restaurant bookings.
 
   - id: SS02-L4-Q14
     type: mcq
     difficulty: medium
     clause: "4/5/1; Appendix B, item 8"
     section: cash
-    prompt: "How does Appendix B describe a cash withdrawal beyond the cardholder's available funds, agreed by the issuer with no interest?"
+    prompt: How does Appendix B describe a cash withdrawal beyond the cardholder's available funds, agreed by the issuer with no interest?
     options:
-      - text: "A permissible loan"
+      - text: A permissible loan
         correct: true
-        why: "Appendix B, item 8."
-      - text: "A prohibited sale of debt"
+        why: Appendix B, item 8, calls it exactly this.
+      - text: A prohibited sale of money
         correct: false
-        why: "Appendix B does not describe it this way."
-      - text: "A Mudarabah investment"
+        why: It is not described as a sale, and it is permitted.
+      - text: A gift from the bank
         correct: false
-        why: "No investment is involved."
-      - text: "A gift from the issuer"
+        why: The holder repays it; it is a loan, not a gift.
+      - text: A deferred exchange
         correct: false
-        why: "The cardholder must repay the amount; it is a loan."
-    explanation: "SS 2, Appendix B, item 8: withdrawing more than one's available funds, where the issuer agrees and has not stipulated interest, is a permissible loan."
+        why: No currency exchange is involved; it is a loan of the same money.
+    explanation: "Appendix B, item 8: withdrawing beyond one's funds, where the Institution agrees and no interest is stipulated, is a permissible loan."
 
   - id: SS02-L4-Q15
     type: mcq
     difficulty: hard
     clause: "4/1/1; Appendix B, item 4"
     section: join
-    prompt: "According to Appendix B, why is an Institution's membership of international card organisations permissible?"
+    prompt: According to Appendix B, why is an Institution's membership of international card organisations permissible?
     options:
-      - text: "Its contracts with them are free from Shari'ah violations, and its dealings there involve interest-free debit and charge cards"
+      - text: Its contracts with them are free from violations, its cards from interest
         correct: true
-        why: "Appendix B, item 4 gives these reasons."
-      - text: "The organisations are regulated by central banks"
+        why: "Appendix B, item 4, gives both points: contracts free of violations, dealings limited to interest-free debit and charge cards."
+      - text: The organisations are the only way for its cards to work abroad
         correct: false
-        why: "This is not the reason given."
-      - text: "Membership is needed for the Institution to make a profit"
+        why: Need is not the reason Appendix B gives.
+      - text: The organisations are regulated by central banks in each country
         correct: false
-        why: "Need for profit is not a reason given in Appendix B."
-      - text: "The organisations promise never to charge fees"
+        why: SS 2 says nothing about who regulates the organisations.
+      - text: Membership is cheap, so the interest in it can be overlooked
         correct: false
-        why: "Fees are charged; they are permitted as payment for services."
-    explanation: "SS 2, Appendix B, item 4: membership is permissible because the Institutions' contracts with the organisations are free from Shari'ah infringements; their dealings are confined to interest-free debit and charge cards."
+        why: No interest is overlooked; the fees must include none (clause 4/1/2).
+    explanation: "Appendix B, item 4: the Institutions' contracts with these organisations are free from Shari'ah violations, and their dealings involve debit and charge cards free of interest."
 
   - id: SS02-L4-Q16
     type: mcq
     difficulty: easy
     clause: "4/6/1"
     section: privileges-no
-    prompt: "Which of the following does clause 4/6/1 give as an example of a prohibited privilege?"
+    prompt: Which of the following does clause 4/6/1 give as an example of a prohibited privilege?
     options:
-      - text: "Entry to prohibited places"
+      - text: Priority for services at a partner airline
+        correct: false
+        why: Priority for services is permitted (clause 4/6/2).
+      - text: Discounts on restaurant bookings
+        correct: false
+        why: Booking discounts are permitted (clause 4/6/2).
+      - text: Entry to prohibited places
         correct: true
-        why: "This is one of the three examples."
-      - text: "Priority for services"
+        why: Clause 4/6/1 names this, with conventional life insurance and prohibited gifts.
+      - text: Discounts on hotel reservations
         correct: false
-        why: "This is a permitted privilege (4/6/2)."
-      - text: "Discounts on airline bookings"
-        correct: false
-        why: "This is a permitted privilege (4/6/2)."
-      - text: "Discounts on restaurant bookings"
-        correct: false
-        why: "This is a permitted privilege (4/6/2)."
-    explanation: "SS 2, clause 4/6/1 gives conventional life insurance, entry to prohibited places and prohibited gifts as examples of privileges Institutions may not grant."
+        why: Hotel discounts are permitted (clause 4/6/2).
+    explanation: "Clause 4/6/1: conventional life insurance, entrance to prohibited places and prohibited gifts are not permitted privileges."
 
   - id: SS02-L4-Q17
-    type: which_clause
-    difficulty: easy
+    type: mcq
+    difficulty: medium
     clause: "4/5/2"
     section: cash-fee
-    prompt: "Which clause allows a flat fee for cash withdrawal, but not a fee that varies with the amount?"
+    prompt: Bank A charges RM 6 per cash withdrawal; Bank B charges RM 2 per RM 100 withdrawn. Which rule of SS 2 decides which fee is allowed?
     options:
-      - text: "Clause 4/5/2"
+      - text: The rule on merchant commission as a percentage
+        correct: false
+        why: That rule (clause 4/2) is about merchants, not cash fees to the holder.
+      - text: The rule that a cash fee must not vary with the amount
         correct: true
-        why: "It deals with cash withdrawal fees."
-      - text: "Clause 4/5/1"
+        why: Clause 4/5/2 allows Bank A's flat fee and rules out Bank B's, which grows with the amount.
+      - text: The rule on membership and renewal fees
         correct: false
-        why: "Clause 4/5/1 is about how much cash may be withdrawn."
-      - text: "Clause 4/3"
+        why: Clause 4/3 covers those fees, not cash withdrawals.
+      - text: The rule against interest-bearing credit cards
         correct: false
-        why: "Clause 4/3 is about membership, renewal and replacement fees."
-      - text: "Clause 4/2"
-        correct: false
-        why: "Clause 4/2 is about merchant commission."
-    explanation: "SS 2, clause 4/5/2 permits a flat service fee for cash withdrawal, in proportion to the service, but not one that varies with the amount."
+        why: Clause 3/3 is about revolving credit, not withdrawal fees.
+    explanation: SS 2, clause 4/5/2 permits a flat fee proportionate to the service, but not a fee that varies with the amount withdrawn.
 
   - id: SS02-L4-Q18
     type: which_clause
     difficulty: medium
     clause: "4/4"
     section: gold-currency
-    prompt: "A customer buys USD cash at a money changer with her debit card, and the issuer pays the money changer without delay. Which clause permits this?"
+    prompt: A customer buys USD cash at a money changer with her debit card, and the issuer pays the money changer without delay. Which clause permits this?
     options:
-      - text: "Clause 4/4"
+      - text: Clause 4/5/1
+        correct: false
+        why: Clause 4/5/1 is about withdrawing cash from one's account, not buying currency.
+      - text: Clause 4/2
+        correct: false
+        why: Clause 4/2 is about the merchant commission.
+      - text: Clause 4/4
         correct: true
-        why: "It covers buying gold, silver and currency with a card."
-      - text: "Clause 4/2"
+        why: Clause 4/4 permits buying gold, silver or currency by debit or charge card where the issuer pays without delay.
+      - text: Clause 4/6/2
         correct: false
-        why: "Clause 4/2 is about merchant commission."
-      - text: "Clause 4/6/2"
-        correct: false
-        why: "Clause 4/6/2 is about privileges."
-      - text: "Clause 3/3"
-        correct: false
-        why: "Clause 3/3 is about credit cards with interest."
-    explanation: "SS 2, clause 4/4 permits buying gold, silver or currency with a debit or charge card where the issuer can settle with the merchant without delay."
+        why: Clause 4/6/2 is about permitted privileges.
+    explanation: SS 2, clause 4/4 permits it; Appendix B, item 7, explains that the card payment counts as constructive possession.
 
   - id: SS02-L4-Q19
-    type: which_clause
-    difficulty: easy
-    clause: "4/1/2"
+    type: mcq
+    difficulty: hard
+    clause: "4/1/2; Appendix B, item 4"
     section: org-fees
-    prompt: "An Islamic bank pays an international card network a yearly membership fee and a charge for each transaction processed. Which clause sets the condition these fees must meet?"
+    prompt: An Islamic bank pays a card network a yearly fee and a charge per transaction. A trainee says any payment to a network is suspect, because conventional banks use it too. What should decide whether the fees may be paid?
     options:
-      - text: "Clause 4/1/2"
+      - text: Whether conventional banks also belong to the same network
+        correct: false
+        why: Other members are a tempting fact that doesn't matter; SS 2 looks at the fees themselves.
+      - text: Whether the fees include any interest, even indirectly
         correct: true
-        why: "It permits such fees provided no interest is included, even indirectly."
-      - text: "Clause 4/1/1"
+        why: Clause 4/1/2 permits the fees if they include no interest, even indirectly.
+      - text: Whether the network is based in a Muslim country
         correct: false
-        why: "Clause 4/1/1 is about joining the organisations."
-      - text: "Clause 4/3"
+        why: SS 2 sets no rule on where the network is based.
+      - text: Whether the fees are lower than the bank's merchant commission
         correct: false
-        why: "Clause 4/3 is about fees charged to cardholders."
-      - text: "Clause 4/5/2"
-        correct: false
-        why: "Clause 4/5/2 is about cash withdrawal fees."
-    explanation: "SS 2, clause 4/1/2: Institutions may pay membership fees, service charges and other fees to international card organisations, so long as no interest is included, even indirectly."
+        why: The relative size of the fees plays no part in clause 4/1/2.
+    explanation: "Clause 4/1/2: membership fees, service charges and other fees may be paid if they include no interest, even indirectly; Appendix B, item 4, says they pay for services such as licensing and set-off."
 
   - id: SS02-L4-Q20
     type: which_clause
     difficulty: hard
     clause: "4/6/1"
     section: privileges-no
-    prompt: "A card's welcome pack includes a free bottle of wine. Which clause does this breach?"
+    prompt: A card's welcome pack gives free entry to a casino lounge. Which clause does this breach?
     options:
-      - text: "Clause 4/6/1"
+      - text: Clause 4/6/2
+        correct: false
+        why: Clause 4/6/2 lists permitted privileges; this one is not permitted.
+      - text: Clause 4/3
+        correct: false
+        why: Clause 4/3 is about fees charged to the cardholder.
+      - text: Clause 4/6/1
         correct: true
-        why: "Prohibited gifts are a prohibited privilege."
-      - text: "Clause 4/6/2"
+        why: Clause 4/6/1 rules out privileges the Shari'ah prohibits, naming entry to prohibited places.
+      - text: Clause 3/2/1
         correct: false
-        why: "Clause 4/6/2 permits privileges that are not prohibited."
-      - text: "Clause 4/3"
-        correct: false
-        why: "Clause 4/3 is about fees."
-      - text: "Clause 4/2"
-        correct: false
-        why: "Clause 4/2 is about merchant commission."
-    explanation: "SS 2, clause 4/6/1: Institutions may not grant privileges prohibited by the Shari'ah, including prohibited gifts."
+        why: Clause 3/2/1 is about interest on late payment.
+    explanation: "SS 2, clause 4/6/1: privileges prohibited by the Shari'ah, such as entrance to prohibited places, may not be granted."
 
   - id: SS02-L4-Q21
     type: scenario
     difficulty: easy
     clause: "4/5/2"
     section: cash-fee
-    prompt: "A bank charges RM 10 for every cash withdrawal with its card, whether the customer takes out RM 100 or RM 1,000. Is this fee permitted under SS 2?"
+    prompt: A bank charges RM 10 for every cash withdrawal with its card, whether the customer takes out RM 100 or RM 1,000. Is this fee permitted under SS 2?
     options:
-      - text: "Yes; it is a flat fee that does not vary with the amount"
+      - text: No, because any fee for cash is interest
+        correct: false
+        why: Clause 4/5/2 expressly allows a flat service fee.
+      - text: Yes, because it is flat and does not vary
         correct: true
-        why: "Clause 4/5/2 permits a flat service fee."
-      - text: "No; no fee may ever be charged for cash withdrawal"
+        why: Clause 4/5/2 permits a flat fee that does not vary with the amount withdrawn.
+      - text: No, because it should be a percentage instead
         correct: false
-        why: "Clause 4/5/2 permits a flat fee."
-      - text: "No; the fee must be a percentage of the amount"
+        why: A percentage fee is what clause 4/5/2 rules out.
+      - text: Yes, but only for withdrawals within the balance
         correct: false
-        why: "A fee that varies with the amount is not permitted."
-      - text: "Only if the cardholder also pays interest"
-        correct: false
-        why: "Interest is not permitted."
-    explanation: "SS 2, clause 4/5/2 permits a flat service fee for cash withdrawal, proportionate to the service, but not a fee that varies with the amount withdrawn."
+        why: Clause 4/5/2 sets no such limit on a flat fee.
+    explanation: "SS 2, clause 4/5/2: a flat service fee proportionate to the service is permitted; a fee that varies with the amount is not."
 
   - id: SS02-L4-Q22
     type: scenario
     difficulty: medium
     clause: "4/2, 4/3"
     section: cardholder-fees
-    prompt: "A bank's charge card has an RM 120 annual fee and an RM 20 replacement fee for cardholders, and the bank takes a 1.5% commission from merchants on card sales. Under SS 2, which of these charges are permitted?"
+    prompt: A bank's charge card has an RM 120 annual fee and an RM 20 replacement fee for cardholders, and the bank takes a 1.5% commission from merchants on card sales. Under SS 2, which of these charges are permitted?
     options:
-      - text: "All of them"
+      - text: Only the two cardholder fees
+        correct: false
+        why: The learner thought a percentage commission is interest; clause 4/2 permits it.
+      - text: Only the merchant commission
+        correct: false
+        why: The learner forgot clause 4/3, which permits cardholder fees.
+      - text: All three of the charges
         correct: true
-        why: "Clause 4/3 permits the cardholder fees; clause 4/2 permits the merchant commission."
-      - text: "Only the annual fee"
+        why: Clause 4/3 permits the cardholder fees and clause 4/2 the merchant commission.
+      - text: None of the three charges
         correct: false
-        why: "Replacement fees and merchant commission are also permitted."
-      - text: "Only the merchant commission"
-        correct: false
-        why: "Annual and replacement fees are also permitted."
-      - text: "None of them"
-        correct: false
-        why: "All three are permitted."
-    explanation: "SS 2, clause 4/3 permits membership, renewal and replacement fees, and clause 4/2 permits a percentage commission from the merchant."
+        why: Each charge is expressly permitted in Section 4.
+    explanation: SS 2, clause 4/2 permits a percentage commission from merchants; clause 4/3 permits membership, renewal and replacement fees from cardholders.
 
   - id: SS02-L4-Q23
     type: scenario
-    difficulty: medium
+    difficulty: hard
     clause: "4/4"
     section: gold-currency
-    prompt: "A jeweller agrees to sell gold by card, but under its arrangement the card issuer pays the jeweller only after 30 days. Is buying gold with the card permitted under clause 4/4?"
+    prompt: A jeweller agrees to sell gold bars by charge card, but under its arrangement the card issuer pays the jeweller only after 30 days. The customer receives the bar and signs the slip at the counter. Is the purchase permitted under clause 4/4?
     options:
-      - text: "No; the issuer must be able to pay the jeweller without delay"
+      - text: Yes, because the customer took the bar in hand
+        correct: false
+        why: The customer's side is complete, but the price is deferred; both sides matter.
+      - text: Yes, because charge cards are named in clause 4/4
+        correct: false
+        why: The card type is only half the rule; the no-delay condition also applies.
+      - text: No, because the issuer cannot pay without delay
         correct: true
-        why: "Clause 4/4 requires settlement without delay."
-      - text: "Yes; any card payment is constructive possession"
+        why: Clause 4/4 requires that the issuer can settle with the merchant without any delay.
+      - text: No, because gold may never be bought by any card
         correct: false
-        why: "Possession needs the issuer to pay without delay."
-      - text: "Yes, if the cardholder pays a membership fee"
-        correct: false
-        why: "Fees do not affect the condition in clause 4/4."
-      - text: "Yes, if the price is paid in instalments"
-        correct: false
-        why: "Paying in instalments would defer the price even further."
-    explanation: "SS 2, clause 4/4: gold, silver or currency may be bought with a debit or charge card only where the issuer can settle the amount due to the merchant without any delay."
+        why: Clause 4/4 permits it with a debit or charge card, under the condition.
+    explanation: The signed slip and the bar in hand are tempting facts; clause 4/4 still fails because the issuer pays the jeweller only after 30 days.
 
   - id: SS02-L4-Q24
     type: scenario
     difficulty: hard
     clause: "4/5/1"
     section: cash
-    prompt: "Imran has RM 300 in his account. His bank agrees he may withdraw RM 500 by card and repay the extra RM 200 later. Which arrangement is permitted under SS 2?"
+    prompt: Imran has RM 300 in his account. His bank agrees he may withdraw RM 500 by card and repay the extra RM 200 later. Which arrangement for the RM 200 is permitted under SS 2?
     options:
-      - text: "He repays exactly RM 200, with no interest"
+      - text: He repays RM 200 plus 1% for each month it is owed
+        correct: false
+        why: Any increase for time is interest, which clause 4/5/1 rules out.
+      - text: He repays RM 210, as agreed at the time of withdrawal
+        correct: false
+        why: A fixed extra agreed in advance is still interest on the loan.
+      - text: He repays exactly RM 200, with no interest
         correct: true
-        why: "Clause 4/5/1: withdrawing beyond the funds by agreement is permitted if no interest is charged."
-      - text: "He repays RM 210, the extra being interest for one month"
+        why: Clause 4/5/1 permits cash beyond the funds only with no interest; Appendix B, item 8, calls it a permissible loan.
+      - text: He may not withdraw beyond his funds on any terms
         correct: false
-        why: "Interest breaks the condition in clause 4/5/1."
-      - text: "He may not withdraw more than RM 300 in any case"
-        correct: false
-        why: "He may, with the issuer's agreement and no interest."
-      - text: "He repays RM 200 plus 2% of the RM 500 withdrawn"
-        correct: false
-        why: "This adds a charge that varies with the amount, which clause 4/5/2 does not allow."
-    explanation: "SS 2, clause 4/5/1 permits withdrawing more than the available funds with the issuer's agreement, provided no interest is charged. Appendix B, item 8 calls this a permissible loan."
+        why: Clause 4/5/1 allows it with the issuer's agreement.
+    explanation: "SS 2, clause 4/5/1: cash beyond the available funds is permitted with the issuer's agreement, provided no interest is charged."
 
   - id: SS02-L4-Q25
     type: scenario
     difficulty: hard
     clause: "4/6/1, 4/6/2"
     section: privileges-yes
-    prompt: "A premium card offers: (1) priority check-in with an airline, (2) free conventional life insurance, and (3) 10% off restaurant bookings. Which may an Institution offer under SS 2?"
+    prompt: A premium card offers (1) priority check-in with an airline, (2) free conventional life insurance, and (3) 10% off restaurant bookings. Which may an Institution offer under SS 2?
     shuffle_options: false
     options:
-      - text: "(1) and (3) only"
+      - text: (1) and (2) only
+        correct: false
+        why: Conventional life insurance is a prohibited privilege (clause 4/6/1).
+      - text: (1) and (3) only
         correct: true
-        why: "Priority services and discounts are permitted (4/6/2); conventional life insurance is not (4/6/1)."
-      - text: "(2) only"
+        why: Priority and booking discounts are permitted (clause 4/6/2); the insurance is not (clause 4/6/1).
+      - text: (2) and (3) only
         correct: false
-        why: "Conventional life insurance is a prohibited privilege."
-      - text: "(1), (2) and (3)"
+        why: The insurance is prohibited, and priority check-in is permitted.
+      - text: All of the above
         correct: false
-        why: "Conventional life insurance is prohibited (4/6/1)."
-      - text: "None of them"
-        correct: false
-        why: "Priority and discounts are permitted (4/6/2)."
-    explanation: "SS 2, clause 4/6/1 prohibits privileges such as conventional life insurance; clause 4/6/2 permits privileges such as priority for services and discounts on bookings."
+        why: Clause 4/6/1 rules out the conventional life insurance.
+    explanation: "SS 2, clauses 4/6/1 and 4/6/2: privileges the Shari'ah prohibits, such as conventional life insurance, may not be granted; others may."
