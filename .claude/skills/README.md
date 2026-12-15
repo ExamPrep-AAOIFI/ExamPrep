@@ -9,6 +9,44 @@ their licences kept.
 | memory-retrieval-learning | Checking review, quizzes and mocks against learning science | lyndonkl/claude (c30b331) | MIT |
 | spaced-practice-scheduler | Review spacing across a study plan | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
 | individual-spacing-algorithm-explainer | Personal review timing from each student's results | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
+| **Teaching and lesson writing** | | | |
+| explicit-instruction-sequence-builder | Lesson order: explain, model, guided practice, check | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
+| lesson-opening-designer | Strong lesson openings that link to prior lessons | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
+| cognitive-load-analyser | Cards that don't overload the learner | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
+| dual-coding-designer | Diagrams that carry the idea alongside the words | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
+| worked-example-fading-designer | Worked examples that hand over to the learner step by step | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
+| erroneous-example-designer | "Spot the Shari'ah error" examples | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
+| abstraction-concrete-examples | Concrete examples for abstract rulings | lyndonkl/claude (c30b331) | MIT |
+| language-demand-analyser | Lessons readable by non-native English speakers | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
+| vocabulary-tiering-tool | Which words get terms, expressions or Understood | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
+| **Questions and assessment** | | | |
+| retrieval-practice-generator | Recall questions and checkpoints | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
+| hinge-question-designer | One question that shows whether a lesson landed | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
+| assessment-validity-checker | Questions test what they claim to test | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
+| mastery-assessment | Deciding when a learner has mastered a topic | lyndonkl/claude (c30b331) | MIT |
+| confidence-calibration-check | Learners rate confidence before answering | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
+| formative-assessment-loop-designer | Quiz, feedback, re-read, retry loops | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
+| feedback-quality-analyser | Better wrong-answer explanations | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
+| criterion-referenced-rubric-generator | Rubrics for case studies and short answers | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
+| interleaving-unit-planner | Mixed practice across standards | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
+| **Curriculum and case studies** | | | |
+| coverage-audit | Every clause of a standard covered by a lesson and questions | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
+| discipline-specific-critical-thinking-task-designer | Case studies that need real judgement | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
+| socratic-questioning-sequence-generator | Guiding questions for the Ask helper and group judges | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
+| **Learner habits** | | | |
+| metacognitive-prompt-library | "How sure are you? Why?" prompts | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
+| error-analysis-protocol | Learning from My mistakes | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
+| implementation-intention-designer | Study plans people actually keep | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
+| ai-feedback-design-principles | How the Ask helper gives feedback | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
+| progressive-hint-ladder | Hints before answers | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
+| **Accuracy and research** | | | |
+| ai-hallucination-fact-check-protocol | Checking AI-written content against the standard | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
+| claim-extractor | Listing every claim a lesson makes | lyndonkl/claude (c30b331) | MIT |
+| cross-reference-claim | Checking each claim against its source clause | lyndonkl/claude (c30b331) | MIT |
+| glossary-alignment-check | Terms used the same way across all standards | lyndonkl/claude (c30b331) | MIT |
+| learning-analytics-interpretation-guide | Reading Admin stats and question quality | GarethManning/education-agent-skills (17b648e) | CC BY-SA 4.0 |
+| discovery-interviews-surveys | Interviewing learners and the study group | lyndonkl/claude (c30b331) | MIT |
+| **Product and growth** | | | |
 | onboarding | First-session experience and activation | coreyhaines31/marketingskills (913b902) | MIT |
 | product-marketing | Shared product context the other marketing skills read | coreyhaines31/marketingskills (913b902) | MIT |
 | pricing | What to charge, free vs paid split | coreyhaines31/marketingskills (913b902) | MIT |
@@ -30,6 +68,13 @@ their licences kept.
 | test-driven-development | Writing the test before the fix | obra/superpowers (522986d) | MIT |
 | systematic-debugging | Finding the real cause of a bug | obra/superpowers (522986d) | MIT |
 | verification-before-completion | Proving work is done before saying so | obra/superpowers (522986d) | MIT |
+
+Teaching skills were written for school classrooms. Apply them to adult
+professionals preparing for the CPSS: keep the content level high and the
+exam-style wording, as content/README.md says. The source of truth for every
+ruling is always the AAOIFI standard itself, never a skill.
+
+`individual-spacing-algorithm-explainer` runs only when asked for by name.
 
 Our own rules in CLAUDE.md always come first (content in our own words, no
 AAOIFI text, licences, security). Skill advice never overrides them. In
