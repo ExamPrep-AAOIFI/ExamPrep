@@ -196,7 +196,7 @@ terms:
     meaning: A loan in which the lender gets an extra benefit because of the loan; this is not permitted, and in general fiqh it is treated as riba.
     example: A bank lends on condition the borrower trades currencies only with that bank.
     non_example: A loan with no conditions or extra benefit.
-    appears_in: [{standard: SS01, clause: "2/12/2"}, {standard: SS02, clause: "3/2/2"}]
+    appears_in: [{standard: SS01, clause: "2/12/2"}, {standard: SS02, clause: "3/2/2, Appendix B, item 9"}]
     related: [qard]
 
   - id: murabahah
@@ -420,7 +420,7 @@ terms:
     meaning: "In AAOIFI standards, short for Islamic financial institutions, including Islamic banks."
     example: "An Islamic bank in Kuala Lumpur that exchanges currencies for its customers."
     non_example: "A conventional bank that charges interest."
-    appears_in: [{standard: SS01, clause: "Preface, Section 1"}, {standard: SS02, clause: "Section 1"}, {standard: SS03, clause: "Section 1"}]
+    appears_in: [{standard: SS01, clause: "Preface, Section 1"}, {standard: SS02, clause: "Preface, Section 1"}, {standard: SS03, clause: "Section 1"}]
     related: []
 
   - id: credit-sale

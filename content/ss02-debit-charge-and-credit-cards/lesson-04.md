@@ -48,8 +48,8 @@ explanation: "Lesson 2: clause 2/2/5 says the issuer takes no percentage commiss
 
 ```checkpoint
 type: short_answer
-question: "In one sentence: what is the difference between the ruling on a credit card with interest-bearing revolving credit and one with no interest at all?"
-model_answer: "The first may not be issued (clause 3/3); the second is permissible, as Appendix B, item 3, says, because the problem is the interest, not the credit."
+question: "In one sentence: what is the difference between the ruling on a credit card with interest-bearing revolving credit and one free from interest and from any other prohibition?"
+model_answer: "The first may not be issued (clause 3/3); the second is permissible, as Appendix B, item 3, says."
 explanation: "Lesson 3, clause 3/3 and Appendix B, item 3. This lesson turns to fees and extras that apply across the cards."
 ```
 
@@ -102,7 +102,7 @@ The standard gives an example of indirect interest: **raising the service charge
 
 ```checkpoint
 type: true_false
-question: "An Institution may pay an international card organisation a service charge that has been increased to cover credit granted to it, because the charge is not called interest."
+question: "An Institution may pay an international card organisation a service charge that has been raised to cover credit granted, because the charge is not called interest."
 answer: false
 explanation: "Clause 4/1/2: fees may be paid only if they include no interest, even indirectly. Raising the service charge to cover credit given is the standard's own example of indirect interest."
 ```
@@ -149,7 +149,7 @@ The issuing Institution **may charge the cardholder**:
 - **renewal fees**, and
 - **replacement fees**.
 
-**Why?** Appendix B explains that these fees buy the customer **the right to hold the card and use what it offers** (SS 2, Appendix B, item 6). They are a price for a service, not a charge for time on a debt. Our note: a so-called "membership fee" that grows with the amount owed and the time taken to pay would no longer be a price for the card; it would be a charge for time on a debt.
+**Why?** Appendix B explains that these fees buy the customer **the right to hold the card and use what it offers** (SS 2, Appendix B, item 6). Our note: they are a price for a service, not a charge for time on a debt, and a so-called "membership fee" that grows with the amount owed and the time taken to pay would no longer be a price for the card; it would be a charge for time on a debt.
 
 <!-- card: checkpoint -->
 
@@ -174,7 +174,13 @@ explanation: "SS 2, Appendix B, items 4, 5 and 6."
 
 A cardholder may use a **debit card** or a **charge card** to **buy gold, silver or currency**, as long as the issuer **is able to pay the merchant at once, with no delay**.
 
-**Why is the card payment accepted?** Appendix B explains that paying with a debit card counts as **constructive possession** (qabḍ ḥukmī, قبض حكمي), possession without physical handover: when the buyer receives the gold, silver or currency, uses the card and signs the payment slip in the merchant's favour, the price is treated as received. This follows a resolution of the **International Islamic Fiqh Academy** that an accounting entry counts as constructive possession (SS 2, Appendix B, item 7). The full rules for exchanging currencies are not in SS 2: **SS 1** deals with them.
+**Why is the card payment accepted?** Appendix B treats a debit card payment as **constructive possession** (qabḍ ḥukmī, قبض حكمي): possession without a physical handover. In our words, the steps are:
+
+1. The buyer takes the gold, silver or currency.
+2. The buyer pays by card and signs the slip for the merchant.
+3. At that point the price counts as received.
+
+Appendix B rests this on a resolution of the **International Islamic Fiqh Academy** treating an accounting entry as constructive possession (SS 2, Appendix B, item 7). The full rules for exchanging currencies are not in SS 2: **SS 1** deals with them.
 
 > [!invalid]
 > A jeweller sells gold by card under an arrangement where the issuer pays the jeweller only **next month**. The issuer cannot pay the jeweller without delay, so the condition of clause 4/4 is not met.
@@ -209,7 +215,7 @@ For a cash withdrawal, the issuer may take a fee that passes three tests. It mus
 - **in proportion to the service** given, and
 - **the same whatever amount is withdrawn**.
 
-**Why?** SS 2 gives no reason for this rule. Our explanation: a flat fee, in proportion to the service, pays for the service of providing cash. A fee that grows with the amount withdrawn is tied to the money rather than the service; where the cash is borrowed, it would work like interest on the loan.
+**Why?** SS 2 gives no reason for this rule. Our explanation: a flat fee, in proportion to the service, pays for the service of providing cash. A fee that grows with the amount withdrawn is tied to the money rather than the service; where the cash is borrowed, it would work like interest on what was borrowed.
 
 ```diagram
 type: compare
@@ -270,12 +276,12 @@ explanation: "Clause 4/5/1. Appendix B, item 8 calls this a permissible loan. A 
 
 *SS 2, clauses 4/5/1 and 4/5/2*
 
-**The arrangement.** Siti holds a debit card from Bank A. Her account has **RM 500**, and Bank A has agreed in her card terms that she may withdraw up to **RM 1,000** in cash. She withdraws **RM 800** at an ATM. Bank A charges a flat **RM 8** for any withdrawal, large or small. The terms add: "Any amount withdrawn beyond your funds is repaid within 30 days, plus **1% a month** on what is still owed."
+**The arrangement.** Siti holds a card from Bank A. Her account has **RM 500**, and Bank A has agreed in her card terms that she may withdraw up to **RM 1,000** in cash. She withdraws **RM 800** at an ATM. Bank A charges a flat **RM 8** for any withdrawal, large or small. The terms add: "Any amount withdrawn beyond your funds is repaid within 30 days, plus **1% a month** on what is still owed."
 
 **The check, one rule at a time:**
 
 1. **Within the funds, or beyond them by agreement (clause 4/5/1):** RM 300 of the RM 800 is beyond her funds, but Bank A agreed to it in advance: **met**.
-2. **No interest (clause 4/5/1):** the extra RM 300 carries 1% a month for as long as it is owed. That is interest on a loan: **not met**.
+2. **No interest (clause 4/5/1):** the extra RM 300 carries 1% a month for as long as it is owed. That is interest on borrowed money: **not met**.
 3. **A flat fee that does not vary with the amount (clause 4/5/2):** RM 8 for any amount, for the service of providing cash: **met**.
 
 **Ruling:** the arrangement is **not permitted** as written. Step 2 decided it. Appendix B, item 8, accepts the extra RM 300 only as an interest-free loan. If Bank A removes the 1% a month and keeps the flat RM 8, the arrangement meets both clauses.
@@ -364,7 +370,7 @@ explanation: "SS 2, clauses 4/6/1 and 4/6/2."
 | --- | --- | --- |
 | International network membership | No Shari'ah violation is accepted | 4/1/1 |
 | Network fees | No interest is included, even indirectly | 4/1/2 |
-| Merchant commission | It is a percentage of the purchase price | 4/2 |
+| Merchant commission | Permitted as a percentage of the purchase price | 4/2 |
 | Membership, renewal and replacement fees | Charged for holding the card and its services | 4/3 |
 | Buying gold, silver or currency | Debit or charge card, and the issuer pays the merchant without delay | 4/4 |
 | Cash withdrawal | Within the balance, or beyond it by agreement, with no interest | 4/5/1 |
@@ -392,7 +398,7 @@ explanation: "SS 2, clauses 4/6/1 and 4/6/2."
 | Other privileges (priority, discounts) | Permitted | SS 2, clause 4/6/2 |
 
 > [!basis]
-> **Card organisations:** membership is permitted because the Institution's contracts with them are free from Shari'ah violations; the fees pay for services such as licensing and set-off, and do not relate to interest-bearing loans (SS 2, Appendix B, item 4).
+> **Card organisations:** membership is permitted because the Institution's contracts with them are free from Shari'ah violations; the fees pay for services such as licensing and set-off, and do not relate to interest-bearing credit (SS 2, Appendix B, item 4).
 
 > [!basis]
 > **Merchant commission:** partly a brokerage and marketing fee, and partly a service charge for collecting the debt (SS 2, Appendix B, item 5).

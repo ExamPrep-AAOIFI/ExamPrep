@@ -247,12 +247,12 @@ questions:
       - text: 27 Ṣafar 1421 AH (31 May 2000)
         correct: true
         why: Section 5 gives this date, the same day as SS 1.
-      - text: 4–5 April 2000, at the public hearing
+      - text: April 2000, at the public hearing
         correct: false
         why: The public hearing collected comments; it did not issue the standard.
-      - text: 18–22 December 1999, in Makkah
+      - text: 1 Muḥarram 1421 AH, at the start of the year
         correct: false
-        why: This was a Board meeting on the revised draft, before the hearing (Appendix A).
+        why: Section 5 gives a date in Ṣafar, not the first day of the Hijri year.
       - text: In 2015, with the printed English edition
         correct: false
         why: 2015 is the edition used by this course, not the date of issuance.
@@ -298,7 +298,7 @@ questions:
       - text: Because debit cards are used mainly inside one country
         correct: false
         why: Where the card is used plays no part in the reasoning of SS 2.
-    explanation: "Appendix B, item 1, says issuing debit cards is permitted because it involves nothing the Shari'ah prohibits. Clause 2/1/2 adds the feature behind this: the card gives no credit."
+    explanation: "Appendix B, item 1, says issuing debit cards is permitted because it involves nothing the Shari'ah prohibits. Our note: clause 2/1/2 says the card gives no credit."
 
   - id: SS02-L1-Q18
     type: mcq

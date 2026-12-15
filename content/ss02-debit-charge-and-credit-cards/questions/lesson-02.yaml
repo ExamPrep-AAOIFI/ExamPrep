@@ -127,11 +127,11 @@ questions:
         why: Limiting interest to the days late is still interest, which Institutions do not impose (clause 2/2/4).
       - text: A charge that grows with each day late
         correct: false
-        why: A charge that grows with the delay works as interest for time, which Institutions do not impose (clause 2/2/4).
+        why: Clause 2/2/4 names no such charge; it says Institutions impose no interest.
       - text: No interest charge at all
         correct: true
         why: Clause 2/2/4 says no interest charge is imposed by the Institutions.
-    explanation: Clause 2/2/4 notes that an interest charge is imposed on late payment, and says none is imposed by the Institutions.
+    explanation: Under clause 2/2/4, the Institutions impose no interest charge on a late cardholder, although the clause notes that such a charge is imposed.
 
   - id: SS02-L2-Q10
     type: mcq
@@ -166,7 +166,7 @@ questions:
         why: The learner linked the two relationships; clause 2/2/6 makes the duty direct and independent.
       - text: It is direct, within the transaction credit limit
         correct: true
-        why: Clause 2/2/6 says the issuer must pay within the agreed limit, directly and independently.
+        why: Clause 2/2/6 says the issuer must pay within a set limit (or an agreed increase), directly and independently.
       - text: It lapses if the holder disputes the quality of goods
         correct: false
         why: A dispute is between holder and merchant; the issuer's duty does not depend on it (clause 2/2/6).
@@ -191,9 +191,9 @@ questions:
       - text: It gives revolving credit within a limit and period
         correct: true
         why: Clause 2/3/1 gives the credit card revolving credit; the charge card does not revolve (clause 2/2/3).
-      - text: It is a means of paying for purchases
+      - text: It pays for goods and services you buy
         correct: false
-        why: Both cards are a means of payment (clauses 2/2/1 and 2/3/1).
+        why: Both cards pay for purchases (clauses 2/2/2 and 2/3/2).
     explanation: Revolving credit (clause 2/3/1) is what separates the credit card from the charge card; the other three features are shared.
 
   - id: SS02-L2-Q13
@@ -233,7 +233,7 @@ questions:
       - text: The RM 4,000 must be repaid in instalments
         correct: false
         why: Deferring is the holder's choice (clause 2/3/3), not a requirement.
-      - text: A commission of the price is added to his bill
+      - text: A percentage commission is added to his bill
         correct: false
         why: Nothing in clause 2/3/3 adds a commission; it says only that no interest is chargeable in the free period.
     explanation: Clause 2/3/3 says purchases paid within the free credit period carry no interest; interest is charged only when the holder defers payment.
@@ -264,7 +264,7 @@ questions:
     difficulty: hard
     clause: "2/2/1, 2/2/3, 2/3/1"
     section: compare
-    prompt: Two cards each have an RM 15,000 limit, can be used for cash, and are a means of payment. Which feature tells you which one is the charge card?
+    prompt: Two cards each have an RM 15,000 limit, can be used for cash, and are used to pay for purchases. Which feature tells you which one is the charge card?
     options:
       - text: The one that can also be used abroad for hotel bookings
         correct: false
@@ -278,7 +278,7 @@ questions:
       - text: The one whose issuer gives credit for a set period
         correct: false
         why: Both cards give credit for a period (clauses 2/2/1 and 2/3/1), so this cannot decide it.
-    explanation: The limit, cash use, means of payment and credit period are shared; only repayment in full with no revolving credit (clause 2/2/3) marks the charge card.
+    explanation: The limit, cash use, paying for purchases and the credit period are shared; only repayment in full with no revolving credit (clause 2/2/3) marks the charge card.
 
   - id: SS02-L2-Q17
     type: mcq
@@ -334,7 +334,7 @@ questions:
         why: The free period only spares interest on purchases paid in time (clause 2/3/3); it does not wipe a balance.
       - text: The issuer's duty to pay merchants, whatever the holder owes it
         correct: false
-        why: The issuer pays only within the credit limit (clause 2/2/6); it is not the reason she can keep buying.
+        why: This is not what lets her keep buying; revolving credit is (clause 2/3/1).
       - text: "Revolving credit: she uses the card while she stays in the limit"
         correct: true
         why: Clause 2/3/1 describes revolving credit within the limit; RM 2,000 owed leaves room under RM 8,000.

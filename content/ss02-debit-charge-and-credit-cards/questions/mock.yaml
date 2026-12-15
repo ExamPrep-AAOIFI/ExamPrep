@@ -144,7 +144,7 @@ questions:
     section: charge-late
     prompt: According to SS 2, Institutions do not impose an interest charge on a charge cardholder who pays after the period of free credit.
     answer: true
-    explanation: Clause 2/2/4 notes that an interest charge is imposed on late payment, and says none is imposed by the Institutions.
+    explanation: Under clause 2/2/4, the Institutions impose no interest charge on a late cardholder, although the clause notes that such a charge is imposed.
 
   - id: SS02-MOCK-Q08
     type: mcq

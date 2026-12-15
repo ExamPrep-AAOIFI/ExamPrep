@@ -122,13 +122,13 @@ steps:
 caption: "A debit card spends only the money in the account and gives no credit (SS 2, clause 2/1/2)."
 ```
 
-**Why does this matter?** Because the cardholder spends **their own money**, no loan is created, and so no interest can arise. This is what makes the debit card the simplest card from a Shari'ah point of view (Lesson 3).
+**Why does this matter?** Our explanation: because the cardholder spends **their own money**, no loan is created, and so no interest can arise. This is what makes the debit card the simplest card from a Shari'ah point of view (Lesson 3).
 
 > [!valid]
 > Aisyah has **RM 800** in her account and pays **RM 250** for groceries with her debit card. RM 250 is debited at once; RM 550 remains.
 
 > [!example] Not a debit card feature
-> A card that lets the holder spend **RM 2,000** when the account holds only **RM 800**, and bills the difference later, is giving **credit**. That is not how SS 2 describes a debit card. (Lesson 4 explains when a cardholder may withdraw cash beyond the balance by agreement with the issuer, clause 4/5/1.)
+> A card that lets the holder spend **RM 2,000** when the account holds only **RM 800**, and bills the difference later, is giving **credit**. That is not how SS 2 describes a debit card.
 
 <!-- card: checkpoint -->
 
@@ -166,7 +166,7 @@ The standard names the exceptions where a charge may apply: using the card to **
 > [!example]
 > Aina pays for books and groceries with her debit card in Malaysia. She pays no charge for these purchases. If she later uses the card through another bank to withdraw cash or to buy another currency, a charge may apply.
 
-**Why might a charge apply then?** These uses involve a service beyond a simple payment from the cardholder's own balance: handing over cash, or exchanging currency through another Institution. Lesson 4 gives the rulings on such fees.
+**Why might a charge apply then?** SS 2 does not say. Our explanation: these uses involve a service beyond a simple payment from the cardholder's own balance: handing over cash, or exchanging currency through another Institution. Lesson 4 gives the rulings on such fees.
 
 > [!deeper] How to read the exception
 > The English text lists "withdraw cash" and "purchase another currency", followed by "through another Institution". It is clear for buying currency. It can also be read as applying to cash withdrawals. Lesson 4 gives the separate ruling on **fees for cash withdrawal** (clause 4/5/2).

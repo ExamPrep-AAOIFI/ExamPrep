@@ -180,7 +180,7 @@ questions:
     difficulty: medium
     clause: "4/1/2"
     section: org-fees
-    prompt: A card network's contract raises its service charge to an Islamic bank "to reflect the credit we extend". What does clause 4/1/2 say about paying it?
+    prompt: A card network's contract raises its service charge to an Islamic bank "to reflect the credit granted". What does clause 4/1/2 say about paying it?
     options:
       - text: It may be paid, as long as the word interest is not used
         correct: false

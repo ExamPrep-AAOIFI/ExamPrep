@@ -142,7 +142,7 @@ terms:
     meaning: "Money in your account that belongs to you and is available to spend."
     example: "Aisha has RM 1,500 in her current account; that is her credit balance."
     non_example: "Money the bank lets you spend beyond what you have."
-    appears_in: [{standard: SS02, clause: "2/1/1, 4/5/1"}]
+    appears_in: [{standard: SS02, clause: "2/1/1, 2/1/2, 4/5/1"}]
     related: [debit-card]
 
   - id: credit-facility

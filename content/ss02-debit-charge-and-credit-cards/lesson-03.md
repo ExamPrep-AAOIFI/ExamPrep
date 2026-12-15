@@ -16,7 +16,7 @@ goals:
 <!-- card: overview -->
 
 > [!exam] Exam focus
-> Expect questions on: the **two conditions** for the debit card (stay **within the balance**, **no interest**); the **three conditions** for the charge card (**no interest on late payment**, a required **deposit invested for the cardholder** with the profit shared, a ban on **prohibited use** with the right to **withdraw the card**); the prohibition of credit cards with **interest-bearing revolving credit**; and the point in Appendix B that a credit card **free from interest** is permissible.
+> Expect questions on: the **two conditions** for the debit card (stay **within the balance**, **no interest**); the **three conditions** for the charge card (**no interest on late payment**, a required **deposit invested for the cardholder** with the profit shared, a ban on **prohibited use** with the right to **withdraw the card**); the prohibition of credit cards with **interest-bearing revolving credit**; and the point in Appendix B that a credit card **free from interest and from any other prohibition** is permissible.
 
 > [!link] Where this lesson fits
 > Lessons 1 and 2 **described** the three cards. This lesson gives the **rulings**: which cards an Institution may issue, and on what conditions. Lesson 4 then covers fees, cash, gold and currency, and privileges.
@@ -107,7 +107,7 @@ An Institution **may issue charge cards**, on **three conditions** (clauses 3/2/
 
 The cardholder must **not be obliged to pay interest** if they are late in paying the amount due.
 
-**Why?** The amount on the statement is a **debt** the cardholder owes the issuer. Charging extra because the debt is paid later is charging for time on a debt, which is riba, prohibited in Islam. This is the line between a charge card an Institution may issue and a conventional one (Lesson 2, clause 2/2/4). A term such as "unpaid amounts attract 1.5% a month" breaks this condition, whatever the rate.
+**Why?** Our explanation: the amount on the statement is a **debt** the cardholder owes the issuer. Charging extra because the debt is paid later is charging for time on a debt, which is riba, prohibited in Islam. This is the line between a charge card an Institution may issue and a conventional one (Lesson 2, clause 2/2/4). A term such as "unpaid amounts attract 1.5% a month" breaks this condition, whatever the rate.
 
 > [!link]
 > **SS 3** (Procrastinating Debtor) deals with what a creditor may do when a debtor who is able to pay delays payment.
@@ -181,7 +181,7 @@ The Institution must **state as a condition** that:
 - the card must **not be used for anything the Shari'ah prohibits**, and
 - the Institution may **withdraw the card** (take it back) if the holder breaks that term.
 
-**Why?** Appendix B notes that a charge card can become prohibited through the cardholder's **dealings that go against the Shari'ah**. The condition makes it clear that the Institution does not support such use, and gives it a way to act when it happens.
+**Why?** Appendix B notes that a charge card can become prohibited through the cardholder's **dealings that go against the Shari'ah**. Our note: the condition makes it clear that the Institution does not support such use, and gives it a way to act when it happens.
 
 > [!example]
 > The terms of an Islamic bank's charge card say: "The card may not be used for any purchase prohibited by the Shari'ah, such as alcohol or gambling. The bank may withdraw the card if this term is broken."
@@ -278,7 +278,7 @@ explanation: "Clause 3/3 prohibits credit cards whose revolving credit bears int
 
 Institutions are **not permitted** to issue a credit card whose **revolving credit bears interest**: one where the holder **pays interest** in return for the right to **pay off the debt in parts**.
 
-**Why?** This is riba in its plainest form: extra money charged for more time on a debt. Appendix B explains that riba is prohibited **whether it is taken or given**, and that its prohibition rests on the **Qur'an**, on **clear and definite Hadith** and on the **consensus** of Muslim scholars, so that it is known to all Muslims (SS 2, Appendix B, item 3).
+**Why?** Appendix B gives the reason: riba is prohibited **whether it is taken or given**. The **Qur'an**, **definite Hadith** and the **consensus** of Muslim scholars all establish this, so every Muslim knows it (SS 2, Appendix B, item 3). Our note: interest on a carried balance is extra money charged for more time on a debt.
 
 > [!basis]
 > Appendix B adds an important point: issuing credit cards that are **free from riba**, and from any other prohibition, **is permissible** (SS 2, Appendix B, item 3). The prohibition is aimed at **interest-bearing** revolving credit, not at the word "credit card".
@@ -308,7 +308,7 @@ caption: "SS 2, clause 3/3 and Appendix B, item 3."
 ```checkpoint
 type: short_answer
 question: "A bank's \"credit card\" lets customers pay 5% of the balance each month and charges 1.5% a month on the rest. In your own words, what is the ruling, and why?"
-model_answer: "It may not be issued. It gives interest-bearing revolving credit: the customer pays interest for being allowed to pay the debt off in parts. That is riba, which is prohibited whether taken or given (clause 3/3; Appendix B, item 3). A credit card free from riba would be permissible."
+model_answer: "It may not be issued. It gives interest-bearing revolving credit: for the right to pay off the debt in parts, the customer is charged interest. That is riba, which is prohibited whether taken or given (clause 3/3; Appendix B, item 3). A credit card free from riba would be permissible."
 explanation: "Clause 3/3 prohibits interest-bearing revolving credit; Appendix B, item 3, permits credit cards free from riba and other prohibitions."
 ```
 
@@ -365,7 +365,7 @@ When a Shari'ah reviewer checks a card product, the rulings in Section 3 give a 
 > **Charge card:** permissible, as its contract does not give credit in exchange for interest. Prohibition can come from conditions in the contract, or from the cardholder's dealings that go against the Shari'ah (SS 2, Appendix B, item 2).
 
 > [!basis]
-> **Credit card:** prohibited where based on revolving credit with interest, because riba is prohibited whether taken or given. The prohibition is established by the Qur'an, clear and definite Hadith and the consensus of Muslim scholars. A credit card free from riba and from any other prohibition is permissible (SS 2, Appendix B, item 3).
+> **Credit card:** prohibited where based on revolving credit with interest, because riba is prohibited whether taken or given. The Qur'an, definite Hadith and scholarly consensus all establish that prohibition. A credit card free from riba and from any other prohibition is permissible (SS 2, Appendix B, item 3).
 
 > [!basis]
 > **Security deposit:** stopping the cardholder from investing a required deposit would amount to a loan that brings an extra benefit; so the deposit is invested for the cardholder on a profit-and-loss sharing basis (SS 2, Appendix B, item 9).
@@ -385,7 +385,7 @@ options:
     correct: false
   - text: "No, because the terms should set a low interest rate for late payment"
     correct: false
-explanation: "Clause 3/2/1 and 3/2/3 are met, and 3/2/2 does not apply because no deposit is required, so the card may be issued. Choosing 'only with a deposit' reads 3/2/2 as a requirement when it is a rule for if a deposit is taken. Choosing 'unfair' rejects a right the standard requires (3/2/3). Choosing 'a low interest rate' assumes some interest for delay is allowed, which clause 3/2/1 rules out."
+explanation: "Clauses 3/2/1 and 3/2/3 are met, and 3/2/2 does not apply because no deposit is required, so the card may be issued. Choosing 'only with a deposit' reads 3/2/2 as a requirement when it is a rule for if a deposit is taken. Choosing 'unfair' rejects a right the standard requires (3/2/3). Choosing 'a low interest rate' assumes some interest for delay is allowed, which clause 3/2/1 rules out."
 ```
 
 <!-- card: summary -->
@@ -403,7 +403,7 @@ explanation: "Clause 3/2/1 and 3/2/3 are met, and 3/2/2 does not apply because n
 
 > [!case] The answer
 > 1. **Debit card:** may be issued, as long as customers cannot go beyond their balance and no interest arises (**clause 3/1**).
-> 2. **Charge card:** may be issued only after three changes. The RM 5,000 deposit must be **invested for the customer by Mudarabah**, with profit shared at an agreed percentage (**clause 3/2/2**). The terms must **ban prohibited use** and give the bank the **right to withdraw the card** (**clause 3/2/3**). And the bank must make sure there is **no interest on late payment** (**clause 3/2/1**).
+> 2. **Charge card:** may be issued only after two changes, and a check. The RM 5,000 deposit must be **invested for the customer by Mudarabah**, with profit shared at an agreed percentage (**clause 3/2/2**). The terms must **ban prohibited use** and give the bank the **right to withdraw the card** (**clause 3/2/3**). The bank must also confirm that there is **no interest on late payment** (**clause 3/2/1**).
 > 3. **"Credit card":** may **not** be issued as planned. Charging 1.5% a month on the balance carried forward is **interest-bearing revolving credit** (**clause 3/3**). A credit card free from riba would be permissible (**Appendix B, item 3**).
 
 > [!mistake]

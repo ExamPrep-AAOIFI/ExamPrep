@@ -104,7 +104,7 @@ steps:
 caption: "A charge card gives credit for a set period only; it does not revolve (SS 2, clauses 2/2/1 and 2/2/3)."
 ```
 
-**Why does it matter that the credit does not revolve?** The cardholder repays exactly what was spent, within a short, fixed period. The card works as short-term credit for purchases, not as a running loan. Appendix B permits the charge card because its contract does not give credit in exchange for interest (Lesson 3).
+**Why does it matter that the credit does not revolve?** Our explanation: the cardholder repays exactly what was spent, within a short, fixed period. The card works as short-term credit for purchases, not as a running line of credit. Appendix B permits the charge card because its contract does not give credit in exchange for interest (Lesson 3).
 
 <!-- card: content -->
 
@@ -141,7 +141,7 @@ options:
     correct: false
   - text: "A card for cash withdrawals only, never for purchases"
     correct: false
-explanation: "Clauses 2/2/1 to 2/2/3: a charge card gives credit up to a ceiling for a set period, is used for purchases and cash, and does not revolve. The second option is the debit card; the third is the credit card."
+explanation: "Clauses 2/2/1 to 2/2/3: a charge card gives credit up to a ceiling for a set period, is used for purchases and cash, and does not revolve. The first option is the debit card; the third is the credit card."
 ```
 
 ```checkpoint
@@ -176,9 +176,15 @@ The issuer of a charge card:
 
 A card payment involves **three parties**: the **issuer**, the **cardholder** and the **merchant**. SS 2 describes two separate relationships.
 
-**1. The issuer and the merchant** *(clause 2/2/6).* The issuer **must pay the merchant** for what the cardholder buys, within the agreed **transaction credit limit** (or any agreed increase). This duty is **direct**, and it is **independent** of the relationship between the merchant and the cardholder.
+**1. The issuer and the merchant** *(clause 2/2/6).*
+- **Duty:** the issuer **must pay the merchant** for the cardholder's purchases.
+- **Limit:** up to a set **transaction credit limit** (or any agreed increase).
+- **Direct and independent:** a dispute between the cardholder and the merchant does not affect it.
 
-**2. The issuer and the cardholder** *(clause 2/2/7).* The issuer has a **personal and direct right** to be **repaid** by the cardholder for every payment it made on the cardholder's behalf. This right is **absolute**, and it is **independent** of the relationship between the cardholder and the merchant under their own contract.
+**2. The issuer and the cardholder** *(clause 2/2/7).*
+- **Right:** the issuer can claim back from the cardholder whatever it paid for them.
+- **Personal, direct and absolute:** the claim is against the cardholder in person, with no conditions.
+- **Independent:** the cardholder's own contract with the merchant does not affect it.
 
 ```diagram
 type: compare
