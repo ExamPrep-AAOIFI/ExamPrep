@@ -901,8 +901,9 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   them; the match screen also polls (`LIVE_POLL_MS`), so it works without
   Realtime. Answers always go through Server Functions.
 - Pages (`lib/challenge/routes.ts`): `/challenge` (hub: invites waiting,
-  then Daily challenge, Challenge a friend and Weekly league; Speed round,
-  Team challenge and My challenges under a closed "More"),
+  then Daily challenge, Challenge a friend, Weekly league and a "More
+  challenges" row to `/challenge/more`: Speed round, Team challenge and My
+  challenges),
   `/challenge/daily`, `/challenge/speed`, `/challenge/duel` (`?username=`
   prefills), `/challenge/teams` (+ `/[team]`, `/join/[code]`),
   `/challenge/run/[run]` (+ `/results`), `/challenge/match/[match]` (lobby,

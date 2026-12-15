@@ -8,6 +8,7 @@ export const challengeRoutes = {
   team: (id: string) => `/challenge/teams/${id}`,
   teamJoin: (code: string) => `/challenge/teams/join/${code}`,
   mine: "/challenge/mine",
+  more: "/challenge/more",
   league: "/challenge/league",
   run: (id: string) => `/challenge/run/${id}`,
   runResults: (id: string) => `/challenge/run/${id}/results`,
