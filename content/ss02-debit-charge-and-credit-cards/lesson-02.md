@@ -11,6 +11,7 @@ goals:
   - Explain the issuer's two direct relationships, with the merchant and with the cardholder
   - Describe the credit card's revolving credit and its free credit period
   - Compare the debit, charge and credit cards
+  - Tell a charge card from a credit card by its features
 ---
 
 <!-- card: overview -->
@@ -20,6 +21,37 @@ goals:
 
 > [!link] Where this lesson fits
 > Lesson 1 covered the debit card, which gives no credit. This lesson describes the two cards that **do** give credit. Lesson 3 then gives the Shari'ah ruling on each card.
+
+<!-- card: checkpoint -->
+
+## Before you start
+
+```checkpoint
+type: true_false
+question: "A debit card lets the holder spend a little more than the balance and settle the difference after the monthly statement."
+answer: false
+explanation: "Lesson 1: a debit card works only up to the available balance, the account is debited at once, and it gives no credit (SS 2, clause 2/1/2)."
+```
+
+```checkpoint
+type: fill_blank
+question: "Some issuers take a percentage commission on debit card payments from the ___."
+options:
+  - text: "cardholder"
+    correct: false
+  - text: "card organisation"
+    correct: false
+  - text: "merchant"
+    correct: true
+explanation: "Lesson 1: the commission in clause 2/1/5 is charged to the party accepting the card, as a percentage of the card payments it receives."
+```
+
+```checkpoint
+type: short_answer
+question: "Aina pays RM 300 at a bookshop with her debit card. In one sentence: has her bank lent her anything?"
+model_answer: "No. The RM 300 comes out of her own balance at once, and a debit card gives no credit, so there is no loan (clauses 2/1/1 and 2/1/2)."
+explanation: "Keep this in mind: the two cards in this lesson do give credit, which is why their rulings in Lesson 3 have more conditions."
+```
 
 <!-- card: case -->
 
@@ -42,7 +74,7 @@ goals:
 
 A charge card is a **credit facility**: it gives the cardholder **credit up to a set ceiling** (the highest amount they may owe on the card at one time), **for a set period of time** *(clause 2/2/1)*.
 
-The card is used to **pay for goods and services** and to **obtain cash** *(clause 2/2/2)*.
+It can be used for two things: paying for **goods and services**, and getting **cash** *(clause 2/2/2)*.
 
 **How is this different from a debit card?** A debit card spends money already in the account. A charge card lets the cardholder spend first and pay the issuer **later**, so the issuer is giving credit.
 
@@ -99,13 +131,13 @@ What if the cardholder pays **after** the **free credit period** ends: the time 
 ```checkpoint
 question: "Which of these describes a charge card under SS 2?"
 options:
-  - text: "Credit up to a ceiling for a set period; the amount due is paid by the end of the credit period after the statement"
+  - text: "No credit; the account is debited at the moment of each purchase"
+    correct: false
+  - text: "Credit up to a ceiling for a set period, paid in full after the statement"
     correct: true
-  - text: "No credit; the account is debited immediately"
+  - text: "Revolving credit; the holder may pay part and carry the rest forward"
     correct: false
-  - text: "Revolving credit; the cardholder may pay part and carry the rest forward"
-    correct: false
-  - text: "A card for cash withdrawals only"
+  - text: "A card for cash withdrawals only, never for purchases"
     correct: false
 explanation: "Clauses 2/2/1 to 2/2/3: a charge card gives credit up to a ceiling for a set period, is used for purchases and cash, and does not revolve. The second option is the debit card; the third is the credit card."
 ```
@@ -265,14 +297,14 @@ Clause 2/3/4 says that **three features of the charge card also apply to the cre
 ```checkpoint
 question: "Mei Ling withdraws RM 1,000 in cash with her conventional credit card. According to the features described in SS 2, what applies?"
 options:
-  - text: "There is no free credit period for a cash withdrawal"
-    correct: true
   - text: "She gets the same free credit period as for purchases"
     correct: false
-  - text: "The amount is debited from her savings account immediately"
+  - text: "The amount is debited from her savings account at once"
     correct: false
   - text: "Cash withdrawals are not possible with a credit card"
     correct: false
+  - text: "There is no free credit period for a cash withdrawal"
+    correct: true
 explanation: "Clause 2/3/3: purchases get a free credit period; cash withdrawals do not. Clause 2/3/2 confirms that the credit card can be used to withdraw cash within the approved limit."
 ```
 
@@ -280,12 +312,12 @@ explanation: "Clause 2/3/3: purchases get a free credit period; cash withdrawals
 type: fill_blank
 question: "A credit card provides ___ credit within the limit and period set by the issuer."
 options:
-  - text: "revolving"
-    correct: true
   - text: "no"
     correct: false
   - text: "unlimited"
     correct: false
+  - text: "revolving"
+    correct: true
 explanation: "Clause 2/3/1: the credit card provides a revolving credit facility within the credit limit and credit period set by the issuer."
 ```
 
@@ -337,6 +369,24 @@ explanation: "Clause 2/3/1: the credit card provides a revolving credit facility
 > [!basis]
 > Section 2 **describes** the cards; it does not rule on them. The Shari'ah basis for each card's ruling is in Appendix B, items 2 and 3, covered in Lesson 3. The key point to carry forward: Appendix B permits the charge card because it **does not give credit in exchange for interest**, and prohibits the credit card **when** its revolving credit involves **interest** (SS 2, Appendix B, items 2 and 3).
 
+<!-- card: checkpoint -->
+
+```checkpoint
+type: scenario
+scenario: "A bank's card has a limit of RM 6,000. Each month the holder must pay the whole statement amount within 25 days and cannot carry any part forward. The bank takes 1.5% of each purchase from the shop, and must pay shops even when a customer disputes a purchase."
+question: "Which card is this, as SS 2 describes the cards?"
+options:
+  - text: "A credit card, because the bank takes a commission from shops and must pay them"
+    correct: false
+  - text: "A debit card, because the holder cannot carry any balance forward"
+    correct: false
+  - text: "A credit card, because any card with a credit limit is a credit card"
+    correct: false
+  - text: "A charge card: credit for a set period, paid in full, with no revolving"
+    correct: true
+explanation: "Credit up to a ceiling for a set period, paid in full after the statement, with no revolving credit, is a charge card (clauses 2/2/1 and 2/2/3). The commission and the duty to pay shops are shared by both credit-giving cards (2/2/5 to 2/2/7, applied to the credit card by 2/3/4), so they cannot decide it. A limit alone does not make a credit card; revolving credit does (2/3/1). A debit card gives no credit at all (2/1/2)."
+```
+
 <!-- card: summary -->
 
 ## Case study resolved, and summary
@@ -351,7 +401,7 @@ explanation: "Clause 2/3/1: the credit card provides a revolving credit facility
 > [!case] The answer
 > - **Hafiz's charge card** gives credit up to RM 10,000 for a set period (**clause 2/2/1**). It does not revolve: he must pay the full amount due by the end of the credit period after his statement (**clause 2/2/3**).
 > - If Hafiz pays late, **his Islamic bank does not charge interest** (**clause 2/2/4**).
-> - **Mei Ling's conventional credit card** gives revolving credit: she paid part and carried the rest forward (**clauses 2/3/1 and 2/3/3**). The interest she paid is the conventional practice that SS 2 describes. For her cash withdrawal there is **no free credit period** (**clause 2/3/3**). Lesson 3 explains why an Institution may not issue a card like hers.
+> - **Mei Ling's conventional credit card** gives revolving credit: she paid part and carried the rest forward (**clauses 2/3/1 and 2/3/3**). The interest she paid is the conventional practice that SS 2 describes. Her cash withdrawal had **no free credit period** at all (**clause 2/3/3**). Lesson 3 explains why an Institution may not issue a card like hers.
 
 > [!mistake]
 > "A charge card and a credit card are the same." The charge card must be paid in full after each statement; the credit card revolves (clauses 2/2/3 and 2/3/1).
@@ -361,9 +411,10 @@ explanation: "Clause 2/3/1: the credit card provides a revolving credit facility
 
 **Summary**
 
-- A charge card gives credit up to a ceiling for a set period (2/2/1), for purchases and cash (2/2/2), and must be paid by the end of the credit period after the statement (2/2/3).
-- Conventional issuers charge interest on late payment; Institutions do not (2/2/4).
-- The issuer takes a percentage commission from the merchant, not the cardholder (2/2/5).
-- The issuer's duty to pay the merchant (2/2/6) and its right to be repaid by the cardholder (2/2/7) are direct and independent.
-- A credit card gives revolving credit and is a means of payment (2/3/1), for purchases and cash within the limit (2/3/2); purchases have a free period, deferred amounts carry interest in conventional practice, and cash has no free period (2/3/3).
-- Clause 2/3/4 applies three charge card features (2/2/5 to 2/2/7) to the credit card.
+1. **Charge card: credit for a set period.** Credit up to a ceiling for a set period (2/2/1), for purchases and cash (2/2/2). It does not revolve: the amount due is paid by the end of the credit period after the statement (2/2/3).
+2. **Late payment.** Conventional issuers charge interest on late payment; Institutions impose none (2/2/4).
+3. **Commission from the merchant.** The issuer takes a percentage commission from the merchant, not from the cardholder (2/2/5).
+4. **Two direct relationships.** The issuer's duty to pay the merchant (2/2/6) and its right to be repaid by the cardholder (2/2/7) are direct, and each is independent of the dealings between cardholder and merchant.
+5. **Credit card: revolving credit.** It gives revolving credit within a limit and period, and is a means of payment (2/3/1), for purchases and cash within the limit (2/3/2).
+6. **Free period, interest and cash.** Purchases have a free credit period; in conventional practice, deferred amounts carry interest; cash withdrawals have no free period (2/3/3). This only describes the market: Lesson 3 gives the ruling.
+7. **Shared features.** Clause 2/3/4 applies three charge card features (2/2/5 to 2/2/7) to the credit card.

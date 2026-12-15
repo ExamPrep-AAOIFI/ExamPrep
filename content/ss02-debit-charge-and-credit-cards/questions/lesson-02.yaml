@@ -21,450 +21,450 @@ questions:
     difficulty: easy
     clause: "2/2/3"
     section: charge-pay-in-full
-    prompt: "A charge card gives the cardholder revolving credit."
+    prompt: A charge card lets the holder pay part of the statement and carry the rest into the next month.
     answer: false
-    explanation: "Clause 2/2/3 says the charge card does not provide revolving credit: the cardholder must pay by the end of the set credit period after the statement."
+    explanation: Clause 2/2/3 says the charge card gives no revolving credit; the amount due is paid by the end of the credit period after the statement.
 
   - id: SS02-L2-Q02
     type: true_false
     difficulty: easy
     clause: "2/2/2"
     section: charge-credit
-    prompt: "A charge card can be used both to pay for goods and services and to obtain cash."
+    prompt: A charge card can be used both to pay for goods and services and to obtain cash.
     answer: true
-    explanation: "Clause 2/2/2 names both uses of the charge card."
+    explanation: Clause 2/2/2 names both uses of the charge card, purchases and cash.
 
   - id: SS02-L2-Q03
     type: true_false
-    difficulty: easy
+    difficulty: medium
     clause: "2/2/5"
     section: charge-commission
-    prompt: "The issuer of a charge card charges the cardholder a percentage commission on each purchase."
+    prompt: Halim's charge card statement shows RM 1,000 for a sofa and a separate 1.5% commission added for the purchase. This matches how SS 2 describes the charge card.
     answer: false
-    explanation: "Clause 2/2/5: the issuer charges the cardholder no percentage commission on purchases; it receives a percentage commission from the merchant."
+    explanation: Under clause 2/2/5 the issuer takes no percentage commission from the cardholder; it receives one from the merchant.
 
   - id: SS02-L2-Q04
     type: true_false
     difficulty: medium
     clause: "2/3/3"
     section: credit-free-period
-    prompt: "According to SS 2's description of the credit card, a cash withdrawal enjoys the same free credit period as a purchase."
+    prompt: According to SS 2's description of the credit card, a cash withdrawal enjoys the same free credit period as a purchase.
     answer: false
-    explanation: "Clause 2/3/3: purchases get a free credit period, but there is no free credit period for a cash withdrawal."
+    explanation: Clause 2/3/3 gives purchases a free credit period, but says a cash withdrawal has none.
 
   - id: SS02-L2-Q05
     type: true_false
     difficulty: medium
     clause: "2/2/7"
     section: issuer-relationships
-    prompt: "The issuer's right to be repaid by the charge cardholder is direct and does not depend on the cardholder's dealings with the merchant."
+    prompt: The charge card issuer's right to be repaid by the cardholder is direct, and does not depend on the cardholder's dealings with the merchant.
     answer: true
-    explanation: "Clause 2/2/7 describes the issuer's right against the cardholder as personal, direct, absolute and independent of the relationship between the cardholder and the merchant."
+    explanation: Clause 2/2/7 calls the issuer's right personal, direct and absolute, and independent of the cardholder's contract with the merchant.
 
   - id: SS02-L2-Q06
     type: true_false
     difficulty: hard
     clause: "2/3/4"
     section: credit-shared
-    prompt: "Clause 2/3/4 applies some of the charge card's features to the credit card as well."
+    prompt: On a credit card, as on a charge card, the issuer must pay the merchant directly, and the holder pays no percentage commission on purchases.
     answer: true
-    explanation: "Clause 2/3/4 says certain items of clause 2/2 (the charge card) apply equally to the credit card."
+    explanation: Clause 2/3/4 applies the charge card features in 2/2/5, 2/2/6 and 2/2/7 to the credit card, so both points hold for it too.
 
   - id: SS02-L2-Q07
     type: mcq
     difficulty: easy
     clause: "2/2/1"
     section: charge-credit
-    prompt: "What kind of credit does a charge card provide?"
+    prompt: What kind of credit does a charge card provide?
     options:
-      - text: "Credit up to a ceiling for a set period of time"
+      - text: No credit; the holder spends their own balance
+        correct: false
+        why: This describes the debit card (clause 2/1/2), not the charge card.
+      - text: Credit up to a ceiling for a set period of time
         correct: true
-        why: "This is clause 2/2/1."
-      - text: "No credit at all"
+        why: Clause 2/2/1 describes credit up to a certain ceiling for a specified period.
+      - text: Revolving credit that the holder may roll over
         correct: false
-        why: "That describes the debit card (clause 2/1/2)."
-      - text: "Revolving credit with no fixed repayment date"
+        why: Revolving credit is the credit card's feature; the charge card does not revolve (clause 2/2/3).
+      - text: Unlimited credit, repaid whenever the holder wishes
         correct: false
-        why: "Revolving credit belongs to the credit card; the charge card does not revolve (clause 2/2/3)."
-      - text: "A long-term instalment loan"
-        correct: false
-        why: "The charge card's credit is for a set period, followed by payment of the amount due."
-    explanation: "SS 2, clause 2/2/1: the charge card provides a credit facility up to a ceiling for a specified period of time."
+        why: The charge card has a ceiling and a set period (clause 2/2/1), so neither part fits.
+    explanation: SS 2, clause 2/2/1, says the charge card gives credit up to a ceiling for a specified period.
 
   - id: SS02-L2-Q08
     type: mcq
     difficulty: easy
     clause: "2/2/3"
     section: charge-pay-in-full
-    prompt: "When must a charge cardholder pay for the goods and services bought with the card?"
+    prompt: When must a charge cardholder pay for the goods and services bought with the card?
     options:
-      - text: "By the end of a set credit period after receiving the issuer's statement"
+      - text: At the moment of purchase, from the linked savings account
+        correct: false
+        why: Immediate debit is the debit card's feature (clause 2/1/2).
+      - text: In any instalments the holder chooses over the year
+        correct: false
+        why: Paying in parts is revolving credit, which the charge card does not give (clause 2/2/3).
+      - text: By the end of a set credit period after the statement
         correct: true
-        why: "This is clause 2/2/3."
-      - text: "Immediately, at the time of each purchase"
+        why: Clause 2/2/3 says payment is due by the end of a prescribed credit period after the statement.
+      - text: Only when the merchant asks the holder for payment
         correct: false
-        why: "Immediate debit is a feature of the debit card."
-      - text: "Whenever the cardholder chooses, with no deadline"
-        correct: false
-        why: "The charge card has a set credit period."
-      - text: "Only after the merchant asks the cardholder for payment"
-        correct: false
-        why: "The cardholder pays the issuer after the issuer's statement, not the merchant."
-    explanation: "SS 2, clause 2/2/3: the cardholder must pay by the end of a prescribed credit period following the statement sent by the issuer."
+        why: The holder repays the issuer, not the merchant, on the issuer's statement (clauses 2/2/3 and 2/2/7).
+    explanation: Clause 2/2/3 requires payment by the end of a prescribed credit period after the issuer's statement; the credit does not revolve.
 
   - id: SS02-L2-Q09
     type: mcq
     difficulty: medium
     clause: "2/2/4"
     section: charge-late
-    prompt: "According to clause 2/2/4, what happens when a charge cardholder pays after the free credit period?"
+    prompt: Two charge cardholders pay their statements ten days late, one to a conventional bank and one to an Islamic bank. What does SS 2 describe?
     options:
-      - text: "Conventional issuers charge interest, but Institutions impose none"
+      - text: Both banks add interest, since the delay is the same
+        correct: false
+        why: "The learner missed the second half of clause 2/2/4: Institutions impose no interest."
+      - text: The conventional bank adds interest; the Islamic bank adds none
         correct: true
-        why: "Clause 2/2/4 contrasts the two practices."
-      - text: "All issuers, including Institutions, charge interest"
+        why: Clause 2/2/4 describes interest in conventional practice and none imposed by Institutions.
+      - text: Neither bank may add anything, as all card credit is free
         correct: false
-        why: "The clause says Institutions impose no interest."
-      - text: "The card's credit becomes revolving"
+        why: Clause 2/2/4 describes conventional issuers that do charge interest; it is not a rule for every bank.
+      - text: The Islamic bank adds a lower rate of interest than the conventional one
         correct: false
-        why: "A charge card does not revolve (clause 2/2/3)."
-      - text: "The merchant must refund the cardholder"
-        correct: false
-        why: "Late payment is between the cardholder and the issuer."
-    explanation: "SS 2, clause 2/2/4: if the cardholder delays beyond the free credit period, an interest charge is imposed in conventional practice, but none is imposed by the Institutions."
+        why: The rate is not the point; Institutions impose no interest at all (clause 2/2/4).
+    explanation: Clause 2/2/4 says an interest charge is imposed by conventional issuers on late payment, but none is imposed by the Institutions.
 
   - id: SS02-L2-Q10
     type: mcq
     difficulty: easy
     clause: "2/2/5"
     section: charge-commission
-    prompt: "From whom does the issuer of a charge card receive a percentage commission on purchases?"
+    prompt: From whom does the issuer of a charge card receive a percentage commission on purchases?
     options:
-      - text: "The merchant that accepts the card"
+      - text: The cardholder, added to each statement
+        correct: false
+        why: Clause 2/2/5 says the issuer does not charge the cardholder a percentage commission.
+      - text: The merchant that accepts the card
         correct: true
-        why: "Clause 2/2/5 says the commission comes from the party accepting the card."
-      - text: "The cardholder"
+        why: Clause 2/2/5 says the commission comes from the party accepting the card.
+      - text: The international card organisation
         correct: false
-        why: "The issuer charges the cardholder no percentage commission on purchases."
-      - text: "The central bank"
+        why: The issuer pays fees to card organisations (clause 4/1/2); it does not receive this commission from them.
+      - text: The central bank, as a yearly payment
         correct: false
-        why: "SS 2 says nothing of this."
-      - text: "The cardholder's employer"
-        correct: false
-        why: "SS 2 says nothing of this."
-    explanation: "SS 2, clause 2/2/5: the issuer receives a percentage commission from the party accepting the card, not from the cardholder."
+        why: SS 2 never mentions the central bank as a party to card payments.
+    explanation: The charge card issuer receives a percentage commission from the party accepting the card, not from the cardholder (clause 2/2/5).
 
   - id: SS02-L2-Q11
     type: mcq
     difficulty: medium
     clause: "2/2/6"
     section: issuer-relationships
-    prompt: "Which statement correctly describes the charge card issuer's obligation to pay the merchant?"
+    prompt: Which statement correctly describes the charge card issuer's duty to pay the merchant?
     options:
-      - text: "It is direct, within the transaction credit limit, and independent of the merchant's relationship with the cardholder"
+      - text: It applies only once the holder has repaid the issuer
+        correct: false
+        why: The learner linked the two relationships; clause 2/2/6 makes the duty direct and independent.
+      - text: It is direct, within the transaction credit limit
         correct: true
-        why: "This is clause 2/2/6."
-      - text: "It arises only after the cardholder has repaid the issuer"
+        why: Clause 2/2/6 says the issuer must pay within the agreed limit, directly and independently.
+      - text: It lapses if the holder disputes the quality of goods
         correct: false
-        why: "The obligation is direct and does not wait for the cardholder."
-      - text: "It depends on the merchant's dealings with the cardholder"
+        why: A dispute is between holder and merchant; the issuer's duty does not depend on it (clause 2/2/6).
+      - text: It is a favour the issuer may refuse at any time
         correct: false
-        why: "The clause says it is independent of that relationship."
-      - text: "It has no limit"
-        correct: false
-        why: "It applies within the transaction credit limit or its agreed increase."
-    explanation: "SS 2, clause 2/2/6: the issuer must pay the merchant for the cardholder's purchases within the transaction credit limit (or an agreed increase); this obligation is direct and independent of the merchant–cardholder relationship."
+        why: Clause 2/2/6 calls it an obligation, not a favour.
+    explanation: Clause 2/2/6 says the issuer is obliged to pay the merchant within the transaction credit limit, and the duty is direct and independent of the merchant's relationship with the cardholder.
 
   - id: SS02-L2-Q12
     type: mcq
     difficulty: medium
     clause: "2/3/1"
     section: credit-revolving
-    prompt: "Which feature sets the credit card apart from the charge card?"
+    prompt: Which feature sets the credit card apart from the charge card?
     options:
-      - text: "It provides revolving credit within the limit and period set by the issuer"
+      - text: It can be used to withdraw cash as well as to buy goods
+        correct: false
+        why: Both cards allow cash (clauses 2/2/2 and 2/3/2), so this does not set them apart.
+      - text: The issuer takes a commission from the merchant
+        correct: false
+        why: This is shared by both cards (clause 2/2/5, applied by clause 2/3/4).
+      - text: It gives revolving credit within a limit and period
         correct: true
-        why: "Clause 2/3/1; the charge card does not revolve (2/2/3)."
-      - text: "It can be used to pay for goods and services"
+        why: Clause 2/3/1 gives the credit card revolving credit; the charge card does not revolve (clause 2/2/3).
+      - text: The issuer must pay the merchant for purchases
         correct: false
-        why: "Both cards can do this."
-      - text: "It can be used to obtain cash"
-        correct: false
-        why: "Both cards can do this."
-      - text: "It is issued by an Institution"
-        correct: false
-        why: "All three cards in SS 2 are issued by Institutions."
-    explanation: "Revolving credit is the credit card's defining feature (SS 2, clause 2/3/1). The charge card must be paid at the end of the credit period (clause 2/2/3)."
+        why: This duty applies to both cards (clause 2/2/6, applied by clause 2/3/4).
+    explanation: Revolving credit (clause 2/3/1) is what separates the credit card from the charge card; the other three features are shared.
 
   - id: SS02-L2-Q13
     type: mcq
     difficulty: easy
     clause: "2/3/2"
     section: credit-revolving
-    prompt: "Within what limit may a credit cardholder make purchases and withdraw cash?"
+    prompt: Within what limit may a credit cardholder make purchases and withdraw cash?
     options:
-      - text: "The approved credit limit"
+      - text: The balance of the holder's savings account
+        correct: false
+        why: The account balance limits a debit card (clause 2/1/2), not a credit card.
+      - text: The approved credit limit set by the issuer
         correct: true
-        why: "Clause 2/3/2."
-      - text: "The balance of the cardholder's savings account"
+        why: Clause 2/3/2 says purchases and cash are allowed within the approved credit limit.
+      - text: No limit, as long as interest is paid on time
         correct: false
-        why: "That is the limit of a debit card (clause 2/1/2)."
-      - text: "No limit applies"
+        why: Clause 2/3/2 sets a limit, and paying interest does not remove it.
+      - text: Twice the holder's monthly salary, by custom
         correct: false
-        why: "The approved credit limit applies."
-      - text: "The amount the merchant agrees to"
-        correct: false
-        why: "The limit is set by the issuer."
-    explanation: "SS 2, clause 2/3/2: the credit cardholder may buy goods and services and withdraw cash within the approved credit limit."
+        why: SS 2 sets no salary-based limit; the limit is the one the issuer approves.
+    explanation: "SS 2, clause 2/3/2: the credit card is used for purchases and cash within the approved credit limit."
 
   - id: SS02-L2-Q14
     type: mcq
     difficulty: medium
     clause: "2/3/3"
     section: credit-free-period
-    prompt: "As SS 2 describes the credit card, what applies to a purchase paid within the free credit period?"
+    prompt: Lim buys a laptop for RM 4,000 on a conventional credit card and pays the full amount within the free credit period. As SS 2 describes the credit card, what follows?
     options:
-      - text: "No interest is charged"
+      - text: Interest runs from the day of purchase anyway
+        correct: false
+        why: This applies the cash rule to a purchase; purchases have a free credit period (clause 2/3/3).
+      - text: No interest is charged on the RM 4,000
         correct: true
-        why: "Clause 2/3/3: no interest during the free credit period."
-      - text: "Interest is charged from the day of purchase"
+        why: Clause 2/3/3 says no interest is chargeable on purchases paid within the free credit period.
+      - text: The RM 4,000 must be repaid in instalments
         correct: false
-        why: "That describes a cash withdrawal, which has no free period."
-      - text: "A percentage commission is charged to the cardholder"
+        why: Deferring is the holder's choice (clause 2/3/3), not a requirement.
+      - text: A commission of the price is added to his bill
         correct: false
-        why: "Clause 2/3/3 describes no such charge; within the free period no interest is charged."
-      - text: "The amount is automatically turned into instalments"
-        correct: false
-        why: "Deferring is the cardholder's choice, not automatic."
-    explanation: "SS 2, clause 2/3/3: for purchases there is a free credit period in which the amount should be paid and no interest is chargeable."
+        why: The holder pays no percentage commission on purchases (clauses 2/2/5 and 2/3/4).
+    explanation: Clause 2/3/3 says purchases paid within the free credit period carry no interest; interest arises in conventional practice only when payment is deferred.
 
   - id: SS02-L2-Q15
     type: mcq
     difficulty: hard
-    clause: "2/3/3"
+    clause: "2/3/3, 3/3"
     section: credit-free-period
-    prompt: "Which statement about clause 2/3/3 is correct?"
+    prompt: A trainee reads clause 2/3/3 and concludes that SS 2 allows Institutions to charge interest on deferred credit card balances. What is wrong with this reading?
     options:
-      - text: "It describes how credit cards work in the market; the ruling on interest-bearing credit cards is given later, in Section 3"
+      - text: Nothing; clause 2/3/3 permits interest on deferred amounts
+        correct: false
+        why: The trainee took a description for a ruling; Section 2 describes cards as found in the market.
+      - text: Clause 2/3/3 describes market practice; Section 3 rules on it
         correct: true
-        why: "Section 2 describes the cards; Section 3 gives the rulings."
-      - text: "It permits Institutions to charge interest on deferred credit card payments"
+        why: Section 2 only describes; clause 3/3 prohibits issuing cards with interest-bearing revolving credit.
+      - text: Clause 2/3/3 allows interest only on cash withdrawals
         correct: false
-        why: "Section 2 is a description, not a permission."
-      - text: "It says credit cards have no free credit period for purchases"
+        why: Clause 2/3/3 says cash has no free period; it permits no interest at all.
+      - text: Clause 2/3/3 is about debit cards, not about the credit card
         correct: false
-        why: "Purchases do have a free credit period; cash withdrawals do not."
-      - text: "It says credit card cash withdrawals are prohibited"
-        correct: false
-        why: "Clause 2/3/2 says the holder may withdraw cash within the limit."
-    explanation: "Section 2 of SS 2 describes the features of the cards, including interest on deferred credit card payments (clause 2/3/3). The rulings, including the prohibition of interest-bearing revolving credit, are in Section 3."
+        why: Clause 2/3 is the credit card section; the debit card is clause 2/1.
+    explanation: "Clause 2/3/3 describes how credit cards work in the market. The ruling comes in Section 3: an Institution may not issue credit cards with interest-bearing revolving credit (clause 3/3)."
 
   - id: SS02-L2-Q16
     type: mcq
     difficulty: hard
     clause: "2/2/1, 2/2/3, 2/3/1"
     section: compare
-    prompt: "A card gives credit up to RM 15,000. Each month the holder must pay the full statement amount by a set date and cannot carry any balance forward. Under SS 2, which card is this?"
+    prompt: Two cards each have an RM 15,000 limit, can be used for cash, and earn the issuer a commission from merchants. Which feature tells you which one is the charge card?
     options:
-      - text: "A charge card"
+      - text: The one that can also be used abroad for hotel bookings
+        correct: false
+        why: Where a card is used plays no part in SS 2's description of the cards.
+      - text: The one with the higher limit for cash
+        correct: false
+        why: Both cards allow cash within a limit (clauses 2/2/2 and 2/3/2), so this cannot decide it.
+      - text: The one that must be paid in full after each statement
         correct: true
-        why: "Credit up to a ceiling for a set period, with no revolving credit (2/2/1, 2/2/3)."
-      - text: "A debit card"
+        why: Full payment with no revolving credit is the charge card's feature (clause 2/2/3); the credit card revolves (clause 2/3/1).
+      - text: The one whose issuer takes a merchant commission
         correct: false
-        why: "A debit card gives no credit."
-      - text: "A credit card"
-        correct: false
-        why: "A credit card revolves: part of the balance may be carried forward."
-      - text: "None of the three"
-        correct: false
-        why: "This matches the charge card exactly."
-    explanation: "Credit up to a ceiling, repaid in full by the end of the credit period with no revolving credit, describes the charge card (SS 2, clauses 2/2/1 and 2/2/3)."
+        why: Both issuers take it (clause 2/2/5, applied by clause 2/3/4), so it is a tempting fact that doesn't decide anything.
+    explanation: The limit, cash use and merchant commission are shared; only repayment in full with no revolving credit (clause 2/2/3) marks the charge card.
 
   - id: SS02-L2-Q17
-    type: which_clause
-    difficulty: easy
+    type: mcq
+    difficulty: medium
     clause: "2/2/4"
     section: charge-late
-    prompt: "Which clause says that Institutions impose no interest when a charge cardholder pays after the free credit period?"
+    prompt: An Islamic bank is writing the late-payment section of its charge card terms. Which wording follows the feature SS 2 describes for Institutions?
     options:
-      - text: "Clause 2/2/4"
+      - text: Late amounts carry interest of 1% a month
+        correct: false
+        why: This copies conventional practice; clause 2/2/4 says Institutions impose no interest.
+      - text: Late amounts carry interest, waived on request
+        correct: false
+        why: Imposing interest and waiving it later still imposes interest, which clause 2/2/4 rules out for Institutions.
+      - text: Late amounts carry a lower rate after 30 days
+        correct: false
+        why: The size of the rate is not the issue; any interest departs from clause 2/2/4.
+      - text: No interest is imposed on late amounts
         correct: true
-        why: "It deals with late payment of the charge card."
-      - text: "Clause 2/2/5"
-        correct: false
-        why: "Clause 2/2/5 is about the percentage commission."
-      - text: "Clause 2/2/6"
-        correct: false
-        why: "Clause 2/2/6 is about the issuer's duty to pay the merchant."
-      - text: "Clause 2/3/2"
-        correct: false
-        why: "Clause 2/3/2 is about the credit card's uses within the limit."
-    explanation: "SS 2, clause 2/2/4 describes interest on late payment in conventional practice and states that Institutions impose none."
+        why: Clause 2/2/4 says that, unlike conventional issuers, Institutions impose no interest charge.
+    explanation: Clause 2/2/4 describes interest on late payment as conventional practice that Institutions do not follow; Lesson 3 makes it a condition (clause 3/2/1).
 
   - id: SS02-L2-Q18
     type: which_clause
     difficulty: medium
     clause: "2/2/7"
     section: issuer-relationships
-    prompt: "A charge cardholder refuses to repay the issuer until the merchant fixes a faulty product. Which clause shows that the issuer's right to be repaid does not depend on the cardholder's dealings with the merchant?"
+    prompt: A charge cardholder refuses to repay the issuer until the merchant fixes a faulty product. Which clause shows that the issuer's right to be repaid does not depend on the cardholder's dealings with the merchant?
     options:
-      - text: "Clause 2/2/7"
+      - text: Clause 2/2/6
+        correct: false
+        why: Clause 2/2/6 is the issuer's duty to pay the merchant, the other relationship.
+      - text: Clause 2/2/5
+        correct: false
+        why: Clause 2/2/5 is about the commission, not repayment.
+      - text: Clause 2/2/7
         correct: true
-        why: "It describes the issuer's personal, direct and independent right against the cardholder."
-      - text: "Clause 2/2/6"
+        why: Clause 2/2/7 gives the issuer a direct, absolute right to be repaid, independent of the cardholder–merchant contract.
+      - text: Clause 2/2/3
         correct: false
-        why: "Clause 2/2/6 is about the issuer's duty to pay the merchant."
-      - text: "Clause 2/2/3"
-        correct: false
-        why: "Clause 2/2/3 is about the credit period and no revolving credit."
-      - text: "Clause 2/1/2"
-        correct: false
-        why: "Clause 2/1/2 is about the debit card."
-    explanation: "SS 2, clause 2/2/7: the issuer's right to be reimbursed is absolute and independent of the relationship between the cardholder and the merchant."
+        why: Clause 2/2/3 sets when payment is due, not whether a dispute delays it.
+    explanation: SS 2, clause 2/2/7 makes the issuer's right against the cardholder personal, direct, absolute and independent.
 
   - id: SS02-L2-Q19
-    type: which_clause
-    difficulty: medium
-    clause: "2/3/1"
+    type: mcq
+    difficulty: hard
+    clause: "2/3/1, 2/3/3"
     section: credit-revolving
-    prompt: "Which clause describes the credit card as giving revolving credit and also being a means of payment?"
+    prompt: Kavitha's conventional credit card has an RM 8,000 limit. She owes RM 3,000, pays RM 1,000, and buys more the next week. Which feature of the credit card in SS 2 lets her keep buying?
     options:
-      - text: "Clause 2/3/1"
+      - text: The free credit period, which wipes the balance each month
+        correct: false
+        why: The free period only spares interest on purchases paid in time (clause 2/3/3); it does not wipe a balance.
+      - text: The issuer's duty to pay merchants, whatever the holder owes it
+        correct: false
+        why: The issuer pays only within the credit limit (clause 2/2/6); it is not the reason she can keep buying.
+      - text: "Revolving credit: she uses the card while she stays in the limit"
         correct: true
-        why: "This is the first feature of the credit card."
-      - text: "Clause 2/2/1"
+        why: Clause 2/3/1 describes revolving credit within the limit; RM 2,000 owed leaves room under RM 8,000.
+      - text: The rule that cash withdrawals have no free credit period
         correct: false
-        why: "Clause 2/2/1 describes the charge card's credit for a set period."
-      - text: "Clause 2/3/4"
-        correct: false
-        why: "Clause 2/3/4 applies charge card features to the credit card."
-      - text: "Clause 2/1/2"
-        correct: false
-        why: "Clause 2/1/2 describes the debit card."
-    explanation: "SS 2, clause 2/3/1: the credit card provides revolving credit within the limit and period set by the issuer, and is also a means of payment."
+        why: This is about cash (clause 2/3/3); she is making purchases, so it doesn't apply.
+    explanation: Revolving credit within the issuer's limit (clause 2/3/1) lets her carry RM 2,000 and keep using the card.
 
   - id: SS02-L2-Q20
     type: which_clause
     difficulty: hard
     clause: "2/2/6"
     section: issuer-relationships
-    prompt: "A hotel asks whether the card issuer will still pay it even though the guest has complained about the room. Which clause describes the issuer's direct duty to pay the merchant?"
+    prompt: A hotel asks whether the card issuer will still pay it even though the guest has complained about the room. Which clause describes the issuer's direct duty to pay the merchant?
     options:
-      - text: "Clause 2/2/6"
+      - text: Clause 2/2/7
+        correct: false
+        why: Clause 2/2/7 is the issuer's right against the cardholder, the other relationship.
+      - text: Clause 2/2/6
         correct: true
-        why: "It makes the issuer's duty to pay the merchant direct and independent of the merchant–cardholder relationship."
-      - text: "Clause 2/2/7"
+        why: Clause 2/2/6 makes the issuer's duty to pay the merchant direct and independent of the merchant–cardholder relationship.
+      - text: Clause 2/2/4
         correct: false
-        why: "Clause 2/2/7 is about the issuer's right against the cardholder."
-      - text: "Clause 2/2/5"
+        why: Clause 2/2/4 is about late payment by the cardholder.
+      - text: Clause 2/3/2
         correct: false
-        why: "Clause 2/2/5 is about the commission."
-      - text: "Clause 2/2/2"
-        correct: false
-        why: "Clause 2/2/2 is about the uses of the card."
-    explanation: "SS 2, clause 2/2/6: the issuer is obliged to pay the merchant within the transaction credit limit; the obligation is direct and independent of the relationship between the merchant and the cardholder."
+        why: Clause 2/3/2 is about credit card limits, not the duty to pay merchants.
+    explanation: "SS 2, clause 2/2/6: the issuer must pay the merchant within the transaction credit limit, independently of the merchant's relationship with the cardholder."
 
   - id: SS02-L2-Q21
     type: scenario
     difficulty: easy
     clause: "2/2/5"
     section: charge-commission
-    prompt: "Zul buys a sofa for RM 2,000 with his charge card. The issuer takes a 1.5% commission from the furniture shop. How much does Zul owe the issuer for this purchase?"
+    prompt: Zul buys a sofa for RM 2,000 with his charge card. The issuer takes a 1.5% commission (RM 30) from the furniture shop. How much does Zul owe the issuer for this purchase?
     options:
-      - text: "RM 2,000"
+      - text: RM 1,970
+        correct: false
+        why: The learner took the commission off Zul's bill; it comes off the shop's side.
+      - text: RM 2,030
+        correct: false
+        why: The learner added the commission to Zul's bill; the cardholder pays no percentage commission (clause 2/2/5).
+      - text: RM 2,000
         correct: true
-        why: "The percentage commission is taken from the merchant, not added to Zul's bill."
-      - text: "RM 2,030"
+        why: Zul owes the price; the RM 30 commission is charged to the merchant (clause 2/2/5).
+      - text: RM 30
         correct: false
-        why: "That would charge Zul the commission, which clause 2/2/5 says the issuer does not do."
-      - text: "RM 1,970"
-        correct: false
-        why: "The commission reduces what the shop receives, not what Zul owes."
-      - text: "Nothing, because the shop pays the issuer"
-        correct: false
-        why: "Zul must repay the issuer for his purchase (clause 2/2/7)."
-    explanation: "SS 2, clause 2/2/5: the issuer charges the cardholder no percentage commission on purchases; it receives a percentage commission from the merchant. Zul owes the price, RM 2,000."
+        why: RM 30 is the commission the shop pays, not Zul's debt.
+    explanation: Under clause 2/2/5 the issuer charges the cardholder no percentage commission; Zul owes RM 2,000 and the shop bears the RM 30.
 
   - id: SS02-L2-Q22
     type: scenario
     difficulty: medium
     clause: "2/2/3, 2/2/4"
     section: charge-late
-    prompt: "Aminah's Islamic bank sends her a charge card statement for RM 1,800, payable within 20 days. She pays on day 25. According to the features in SS 2, what does her bank do?"
+    prompt: Aminah's Islamic bank sends her a charge card statement for RM 1,800, payable within 20 days. She pays on day 25. According to the features in SS 2, what does her bank do?
     options:
-      - text: "It charges no interest on the late amount"
+      - text: It adds interest for the five late days
+        correct: false
+        why: This is conventional practice; clause 2/2/4 says Institutions impose none.
+      - text: It turns the RM 1,800 into revolving credit
+        correct: false
+        why: The charge card does not revolve (clause 2/2/3).
+      - text: It imposes no interest on the late amount
         correct: true
-        why: "Clause 2/2/4: Institutions impose no interest for late payment."
-      - text: "It adds interest for the five late days"
+        why: Clause 2/2/4 says no interest charge is imposed by the Institutions.
+      - text: It debits her savings account on day 21
         correct: false
-        why: "That is the conventional practice; Institutions do not do it."
-      - text: "It lets her pay only part and carry the rest forward with interest"
-        correct: false
-        why: "A charge card does not revolve (2/2/3), and Institutions charge no interest."
-      - text: "It takes a percentage commission from her for the delay"
-        correct: false
-        why: "SS 2 describes no such charge to the cardholder."
-    explanation: "A charge cardholder must pay by the end of the credit period (SS 2, clause 2/2/3). If payment is late, conventional issuers charge interest, but Institutions impose none (clause 2/2/4)."
+        why: Debiting the account at once is a debit card feature (clause 2/1/2), not what clause 2/2 describes.
+    explanation: "Clause 2/2/4: after the free credit period, conventional issuers charge interest, but Institutions impose none."
 
   - id: SS02-L2-Q23
     type: scenario
     difficulty: medium
     clause: "2/3/3"
     section: credit-free-period
-    prompt: "Daniel has a conventional credit card. He buys a TV for RM 2,500 and also withdraws RM 500 in cash. He pays the full RM 3,000 within the free period stated for purchases. According to the features described in SS 2, which part may have attracted interest?"
+    prompt: Daniel has a conventional credit card. He buys a TV for RM 2,500 and withdraws RM 500 in cash. He pays the full RM 3,000 within the free period stated for purchases. According to the features described in SS 2, which part may have attracted interest?
     options:
-      - text: "The cash withdrawal, because cash has no free credit period"
+      - text: The TV, as purchases carry interest from day one
+        correct: false
+        why: Purchases have a free credit period (clause 2/3/3).
+      - text: Both, as the whole statement carries interest
+        correct: false
+        why: Paying within the free period spares the purchase (clause 2/3/3).
+      - text: Neither, as he paid within the free period
+        correct: false
+        why: The free period applies to purchases only; cash has none (clause 2/3/3).
+      - text: The cash, as cash has no free credit period
         correct: true
-        why: "Clause 2/3/3: there is no free credit period for cash withdrawals."
-      - text: "The TV purchase, because purchases never have a free period"
-        correct: false
-        why: "Purchases do have a free credit period."
-      - text: "Neither, because both enjoy the same free period"
-        correct: false
-        why: "Cash withdrawals have no free period."
-      - text: "Both, because credit cards charge interest from the first day on everything"
-        correct: false
-        why: "Purchases paid within the free period carry no interest."
-    explanation: "SS 2, clause 2/3/3 describes a free credit period for purchases, but none for cash withdrawals. (The Shari'ah ruling on interest-bearing cards comes in Lesson 3.)"
+        why: Clause 2/3/3 says that for a cash withdrawal there is no free credit period.
+    explanation: "Clause 2/3/3: purchases enjoy a free credit period; cash withdrawals do not."
 
   - id: SS02-L2-Q24
     type: scenario
     difficulty: hard
     clause: "2/2/6, 2/2/7"
     section: issuer-relationships
-    prompt: "Ravi pays RM 900 for a hotel stay with his charge card. He later complains that the room was poor and tells the issuer he will not pay until the hotel refunds him. Based on clauses 2/2/6 and 2/2/7, which statement is correct?"
+    prompt: Ravi pays RM 900 for a hotel stay with his charge card. He later complains that the room was poor and tells the issuer he will not pay until the hotel refunds him. Based on clauses 2/2/6 and 2/2/7, which statement is correct?
     options:
-      - text: "The issuer must pay the hotel, and Ravi must repay the issuer; his complaint is a matter between him and the hotel"
+      - text: The issuer pays the hotel and Ravi repays; the complaint is with the hotel
         correct: true
-        why: "Both relationships are direct and independent of the cardholder–merchant relationship."
-      - text: "The issuer may refuse to pay the hotel until the complaint is settled"
+        why: Both relationships are direct and independent of Ravi's dealings with the hotel.
+      - text: The issuer need not pay the hotel until the complaint is settled
         correct: false
-        why: "The issuer's duty to pay is independent of the merchant–cardholder relationship (2/2/6)."
-      - text: "Ravi need not repay the issuer until the hotel refunds him"
+        why: The issuer's duty to pay is independent of the cardholder–merchant relationship (clause 2/2/6).
+      - text: Ravi may delay repaying the issuer until the hotel gives a refund
         correct: false
-        why: "The issuer's right against the cardholder is independent of his dealings with the hotel (2/2/7)."
-      - text: "The hotel must repay the issuer directly"
+        why: The issuer's right to be repaid is absolute and independent (clause 2/2/7).
+      - text: The complaint cancels both the issuer's duty to pay and its right to repayment
         correct: false
-        why: "SS 2 does not describe this; the issuer's right to be repaid is against the cardholder."
-    explanation: "SS 2, clause 2/2/6 makes the issuer's duty to pay the merchant direct and independent; clause 2/2/7 makes the issuer's right to be repaid by the cardholder absolute and independent of the cardholder–merchant relationship."
+        why: Neither relationship depends on the dealings between Ravi and the hotel.
+    explanation: Under clauses 2/2/6 and 2/2/7 the issuer must pay the hotel and Ravi must repay the issuer; his complaint is for him and the hotel to settle.
 
   - id: SS02-L2-Q25
     type: scenario
     difficulty: easy
     clause: "2/3/1, 2/3/3"
     section: credit-revolving
-    prompt: "Mei Ling spends RM 3,000 on her conventional credit card, pays RM 500 and carries RM 2,500 into the next month, on which she pays interest. Which feature of the credit card described in SS 2 does this show?"
+    prompt: Mei Ling spends RM 3,000 on her conventional credit card, pays RM 500 and carries RM 2,500 into the next month, on which she pays interest. Which feature of the credit card described in SS 2 does this show?
     options:
-      - text: "Revolving credit, with interest for deferring payment"
+      - text: The issuer's direct right to be repaid by her for each purchase
+        correct: false
+        why: That right exists (clause 2/2/7 via 2/3/4), but carrying a balance shows revolving credit.
+      - text: Revolving credit, with interest on the deferred amount
         correct: true
-        why: "Clauses 2/3/1 and 2/3/3."
-      - text: "Immediate debit with no credit"
+        why: Clauses 2/3/1 and 2/3/3 describe revolving credit and, in the market, interest for deferring.
+      - text: The free credit period on cash withdrawals
         correct: false
-        why: "That describes the debit card."
-      - text: "Credit for a set period, payable in full"
+        why: Cash has no free credit period (clause 2/3/3), and she made purchases.
+      - text: Immediate debit from her own account balance
         correct: false
-        why: "That describes the charge card."
-      - text: "A free credit period on cash withdrawals"
-        correct: false
-        why: "Cash withdrawals have no free period, and she made a purchase."
-    explanation: "The credit card gives revolving credit (SS 2, clause 2/3/1); in conventional practice a deferred amount carries interest for the period of credit (clause 2/3/3)."
+        why: That is the debit card (clause 2/1/2); she used credit.
+    explanation: Paying part and carrying the rest is revolving credit (clause 2/3/1); in conventional practice the deferred part carries interest (clause 2/3/3).
