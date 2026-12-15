@@ -45,13 +45,13 @@ questions:
     difficulty: medium
     clause: "2/1/2"
     section: no-comp
-    prompt: "Compensation for late payment is allowed as long as it is paid in goods rather than in cash."
-    answer: false
-    explanation: "Clause 2/1/2 rules out compensation in cash or in any other consideration."
+    prompt: "Compensation for late payment is ruled out even when it is to be paid in goods rather than in cash."
+    answer: true
+    explanation: "Clause 2/1/2 rules out compensation for delay in cash or in any other consideration."
 
   - id: SS03-L2-Q05
     type: true_false
-    difficulty: easy
+    difficulty: medium
     clause: "Appendix B"
     section: riba
     prompt: "According to Appendix B of SS 3, a penalty clause may be applied to a delay in finishing a construction contract, but not to a delay in paying a debt."
@@ -74,19 +74,19 @@ questions:
     section: losses
     prompt: "Which two kinds of loss does clause 2/1/2 name as losses that may NOT be compensated for a delay?"
     options:
-      - text: "Loss of income (opportunity loss) and a fall in the value of the currency"
-        correct: true
-        why: "Clause 2/1/2 names exactly these two."
-      - text: "Lawyer's fees and court fees"
+      - text: "Lawyer's fees and court fees for the recovery"
         correct: false
         why: "These are recovery expenses, which the debtor does bear (2/1/4)."
-      - text: "Damage to the sold asset and insurance costs"
+      - text: "Lost income and a fall in the currency's value"
+        correct: true
+        why: "Clause 2/1/2 names exactly these two."
+      - text: "Damage to the sold asset and its insurance costs"
         correct: false
         why: "Clause 2/1/2 does not deal with these."
       - text: "The cost of a black list and of investigating the debtor"
         correct: false
         why: "Clause 2/1/2 does not name these."
-    explanation: "Clause 2/1/2 covers compensation for loss of income (opportunity loss) and for loss due to a change in the value of the debt's currency."
+    explanation: "Clause 2/1/2 covers compensation for loss of income (opportunity loss) and for a loss when the debt's currency falls in value."
 
   - id: SS03-L2-Q08
     type: mcq
@@ -95,15 +95,15 @@ questions:
     section: expenses
     prompt: "Which of these may a creditor recover from a procrastinating debtor, in addition to the debt?"
     options:
-      - text: "The legal and other expenses it incurred to recover the debt"
-        correct: true
-        why: "Clause 2/1/4 makes the debtor liable for these."
       - text: "The profit it lost while the money was late"
         correct: false
         why: "Opportunity loss may not be compensated (2/1/2)."
       - text: "A percentage of the overdue amount for each month of delay"
         correct: false
         why: "That is compensation for delay, which is riba (2/1/2)."
+      - text: "The costs it paid to recover the debt"
+        correct: true
+        why: "Clause 2/1/4 makes the debtor liable for these."
       - text: "The fall in the value of the currency during the delay"
         correct: false
         why: "Currency loss may not be compensated (2/1/2)."
@@ -116,15 +116,15 @@ questions:
     section: riba
     prompt: "Why does SS 3 forbid compensation for late payment of a debt?"
     options:
-      - text: "Any increase in the amount of a debt is riba"
-        correct: true
-        why: "Appendix B gives this as the reason."
       - text: "Courts do not enforce such clauses"
         correct: false
         why: "The reason is Shari'ah, not whether courts enforce them."
       - text: "Banks do not suffer any loss from late payment"
         correct: false
         why: "SS 3 does not say this; it forbids the compensation even for real loss of income."
+      - text: "Any increase in the amount of a debt is riba"
+        correct: true
+        why: "Appendix B gives this as the reason."
       - text: "The amount is hard to calculate"
         correct: false
         why: "The ban applies whether or not the amount is fixed in advance."
@@ -137,16 +137,16 @@ questions:
     section: riba
     prompt: "Which pre-Islamic practice does Appendix B compare to compensation for delay?"
     options:
-      - text: "Lenders asking debtors at maturity whether they would pay now or pay more for extra time"
-        correct: true
-        why: "Appendix B mentions this practice."
-      - text: "Lenders refusing to lend to traders from other tribes"
+      - text: "Refusing to lend to traders from other tribes or towns"
         correct: false
         why: "This is not in Appendix B."
-      - text: "Merchants selling goods they did not own"
+      - text: "Asking a debtor at maturity: pay now, or pay more for time"
+        correct: true
+        why: "Appendix B mentions this practice."
+      - text: "Selling goods that the merchant did not yet own"
         correct: false
         why: "This is not the practice Appendix B mentions."
-      - text: "Lenders taking a pledge for every loan"
+      - text: "Taking a pledge for every loan, however small"
         correct: false
         why: "Taking a pledge is allowed; it is not the practice compared here."
     explanation: "Appendix B recalls that before Islam, lenders would ask: 'Will you settle now or pay an additional amount for more time?'"
@@ -158,15 +158,15 @@ questions:
     section: riba
     prompt: "Which resolution of the International Islamic Fiqh Academy does SS 3 cite against stipulating compensation for delay in paying a debt?"
     options:
+      - text: "Resolution No. 64"
+        correct: false
+        why: "Appendix B mentions No. 64 only in support of the instalments ruling."
       - text: "Resolution No. 51"
         correct: true
         why: "Appendix B cites Resolution No. (51)."
       - text: "Resolution No. 56"
         correct: false
         why: "Appendix B cites Resolution No. 56 for penalty clauses in Istisna'a."
-      - text: "Resolution No. 64"
-        correct: false
-        why: "Appendix B mentions No. 64 only in support of the instalments ruling."
       - text: "Resolution No. 38"
         correct: false
         why: "38 is the number of the Shari'ah Board meeting that adopted the amended standard."
@@ -174,23 +174,23 @@ questions:
 
   - id: SS03-L2-Q12
     type: mcq
-    difficulty: easy
+    difficulty: medium
     clause: "2/1/3"
     section: court
     prompt: "Why may a creditor not ask a court for compensation for late payment?"
     options:
-      - text: "Because a court's judgment is binding, so it would enforce what may not be stipulated in the contract"
-        correct: true
-        why: "Appendix B explains the ban this way."
-      - text: "Because courts are not allowed to hear debt cases"
+      - text: "Courts are not allowed to hear any case about debts"
         correct: false
         why: "A creditor may go to court to recover the debt itself."
-      - text: "Because the debtor has not yet been warned"
+      - text: "The debtor has not yet been given a written warning"
         correct: false
         why: "The ban applies whatever warnings were given."
-      - text: "Because the claim must be made by the guarantor"
+      - text: "Only the guarantor may bring such a claim to a court"
         correct: false
         why: "The ban has nothing to do with who brings the claim."
+      - text: "A court's ruling binds, so it would enforce a banned term"
+        correct: true
+        why: "Appendix B explains the ban this way."
     explanation: "Clause 2/1/3 and Appendix B: as a court's judgment binds, compensation for delay may not be stipulated in the contract or enforced later through the courts."
 
   - id: SS03-L2-Q13
@@ -200,12 +200,12 @@ questions:
     section: expenses
     prompt: "Why does a procrastinating debtor bear the creditor's recovery expenses?"
     options:
-      - text: "Because he is the cause of those expenses"
-        correct: true
-        why: "Appendix B gives this reason."
       - text: "Because the expenses replace the profit the creditor lost"
         correct: false
         why: "Lost profit may not be compensated (2/1/2)."
+      - text: "Because he is the cause of those expenses"
+        correct: true
+        why: "Appendix B gives this reason."
       - text: "Because the guarantor refused to pay"
         correct: false
         why: "The reason does not depend on a guarantor."
@@ -221,18 +221,18 @@ questions:
     section: no-comp
     prompt: "Which of these late-payment clauses is permitted under SS 3?"
     options:
-      - text: "The customer bears the court fees the bank incurs to recover the debt"
-        correct: true
-        why: "Recovery expenses fall on the procrastinating debtor (2/1/4)."
       - text: "The customer pays 2% a month on overdue amounts"
         correct: false
         why: "Compensation for delay is not allowed (2/1/2)."
       - text: "The customer pays the bank's estimated lost profit"
         correct: false
         why: "Opportunity loss may not be compensated (2/1/2)."
-      - text: "The customer gives the bank goods worth RM 200 for each late month"
+      - text: "The customer gives goods worth RM 200 for each late month"
         correct: false
         why: "Compensation in kind is also ruled out (2/1/2)."
+      - text: "The customer bears the bank's court fees for recovery"
+        correct: true
+        why: "Recovery expenses fall on the procrastinating debtor (2/1/4)."
     explanation: "Clause 2/1/2 rules out every form of compensation for delay; clause 2/1/4 allows recovery expenses."
 
   - id: SS03-L2-Q15
@@ -242,37 +242,37 @@ questions:
     section: riba
     prompt: "Appendix B cites the hadith that Muslims are bound by their conditions, 'except...'. Which exception explains why a compensation-for-delay condition is void?"
     options:
-      - text: "Except a condition that makes the prohibited allowed or the allowed prohibited"
-        correct: true
-        why: "A compensation condition would make riba allowed, so it falls in this exception."
-      - text: "Except a condition agreed verbally"
+      - text: "A condition that was agreed by word of mouth only"
         correct: false
         why: "The hadith's exception is about the content of the condition, not its form."
-      - text: "Except a condition added after the contract"
+      - text: "One that makes the prohibited allowed, or the allowed prohibited"
+        correct: true
+        why: "A compensation condition would make riba allowed, so it falls in this exception."
+      - text: "A condition that was added after the contract was signed"
         correct: false
         why: "The ban applies at the start or at maturity alike."
-      - text: "Except a condition that benefits a bank"
+      - text: "A condition that brings a benefit to a bank or a lender"
         correct: false
         why: "This is not the exception in the hadith."
     explanation: "Appendix B: Muslims are bound by their conditions except those that render the impermissible permissible or the permissible impermissible; a condition of compensation for delay is therefore null and void."
 
   - id: SS03-L2-Q16
     type: mcq
-    difficulty: medium
+    difficulty: hard
     clause: "2/1/2"
     section: no-comp
     prompt: "A bank argues: 'Our late-payment charge is not riba, because we will only decide the amount after the delay, based on our actual loss.' What does SS 3 say?"
     options:
-      - text: "It is still not allowed: compensation for delay is ruled out whether or not the amount is predetermined"
-        correct: true
-        why: "Clause 2/1/2 says 'whether or not' the amount is fixed in advance."
-      - text: "It is allowed, because the amount is not fixed in advance"
+      - text: "Allowed, because the amount is not fixed in advance"
         correct: false
         why: "Clause 2/1/2 rejects exactly this argument."
-      - text: "It is allowed if a court approves the amount"
+      - text: "Allowed, as long as a court approves the amount"
         correct: false
         why: "A judicial claim for such compensation is also forbidden (2/1/3)."
-      - text: "It is allowed if the loss is only a currency loss"
+      - text: "Still not allowed, fixed in advance or not"
+        correct: true
+        why: "Clause 2/1/2 says 'whether or not' the amount is fixed in advance."
+      - text: "Allowed, if the loss claimed is only a currency loss"
         correct: false
         why: "Currency loss is expressly included in the ban."
     explanation: "Clause 2/1/2: no compensation for delay may be stipulated, whether or not its amount is predetermined, for opportunity loss or currency loss."
@@ -296,7 +296,7 @@ questions:
       - text: "Clause 2/1/5"
         correct: false
         why: "Clause 2/1/5 is about selling a mortgaged asset."
-    explanation: "Clause 2/1/4: the procrastinating debtor is liable for legal and other expenses incurred by the creditor to recover the debt."
+    explanation: "Clause 2/1/4: the costs the creditor pays to recover the debt, legal or other, fall on the procrastinating debtor."
 
   - id: SS03-L2-Q18
     type: which_clause
@@ -320,46 +320,46 @@ questions:
     explanation: "Clause 2/1/3 forbids a judicial demand for financial compensation for delay."
 
   - id: SS03-L2-Q19
-    type: which_clause
+    type: mcq
     difficulty: medium
     clause: "2/1/2"
     section: losses
-    prompt: "Which clause rules out compensation for a fall in the value of the debt's currency during a delay?"
+    prompt: "A bank's customer pays USD 5,000 three months late, and the ringgit value of the dollar debt has moved against the bank. What may the bank's contract say about this loss?"
     options:
-      - text: "Clause 2/1/2"
+      - text: "The customer makes up the loss in ringgit"
+        correct: false
+        why: "That is compensation for currency loss, which clause 2/1/2 rules out."
+      - text: "Nothing may be charged for it"
         correct: true
-        why: "Clause 2/1/2 names currency loss expressly."
-      - text: "Clause 2/5/3"
+        why: "Clause 2/1/2 names currency loss among the losses that may not be compensated."
+      - text: "The customer pays the loss only if a court agrees"
         correct: false
-        why: "Clause 2/5/3 deals with exchange rates when recovering from an account in another currency."
-      - text: "Clause 2/1/4"
+        why: "A court claim for such compensation is ruled out too (clause 2/1/3)."
+      - text: "The customer pays half the loss as a fair share"
         correct: false
-        why: "Clause 2/1/4 is about recovery expenses."
-      - text: "Clause 2/1/6"
-        correct: false
-        why: "Clause 2/1/6 is about instalments falling due."
-    explanation: "Clause 2/1/2 covers compensation for opportunity loss and for loss due to a change in the currency's value."
+        why: "Sharing it does not change what it is: compensation for delay (clause 2/1/2)."
+    explanation: "Clause 2/1/2 rules out compensation for delay, including for a loss caused by a change in the value of the debt's currency."
 
   - id: SS03-L2-Q20
-    type: which_clause
+    type: mcq
     difficulty: hard
     clause: "Appendix B"
     section: riba
-    prompt: "Where does SS 3 explain that a penalty clause may apply to a late construction or Istisna'a contract but not to late payment of a debt?"
+    prompt: "Appendix B contrasts late payment of a debt with a late construction or istiṣnā' contract. What is the contrast?"
     options:
-      - text: "Appendix B, under compensation for late payment"
+      - text: "A penalty clause may apply to the late debt, but not to the late work"
+        correct: false
+        why: "It is the other way round."
+      - text: "Neither may carry a penalty clause of any kind"
+        correct: false
+        why: "Appendix B allows penalty clauses for delay in construction or istiṣnā'."
+      - text: "A penalty clause may apply to the late work, but not to the late debt"
         correct: true
-        why: "Appendix B draws this contrast when explaining the ban."
-      - text: "Appendix C, in the definition of default in payment"
+        why: "Appendix B: any increase in a debt is riba, while other delays may carry a penalty clause."
+      - text: "Both may carry one, if the amount is set in advance"
         correct: false
-        why: "Appendix C defines the penalty clause but does not draw this contrast."
-      - text: "Section 1 (Scope)"
-        correct: false
-        why: "Section 1 says who is covered."
-      - text: "Appendix A"
-        correct: false
-        why: "Appendix A is the history of the standard."
-    explanation: "Appendix B: no penalty clause may apply to delay in settling a debt, as any increase is riba, in contrast to delays in construction or Istisna'a contracts."
+        why: "Fixing the amount does not make an increase on a debt allowed (clause 2/1/2)."
+    explanation: "Appendix B explains that no penalty clause may apply to delay in paying a debt, since any increase in a debt is riba, unlike delay in construction or istiṣnā' contracts (Lesson 4)."
 
   - id: SS03-L2-Q21
     type: scenario
@@ -368,15 +368,15 @@ questions:
     section: no-comp
     prompt: "Encik Faizal's car financing is two months late. His bank wants to add RM 300 'late charge' to the debt, for the bank's own account, as written in the contract. Is this allowed under SS 3?"
     options:
-      - text: "No. It is stipulated compensation for delay, which is not allowed"
-        correct: true
-        why: "Clause 2/1/2 forbids it, as it is an increase on a debt."
-      - text: "Yes, because it is written in the contract"
+      - text: "Yes, because it is written into the contract"
         correct: false
         why: "A condition that makes riba allowed does not bind."
-      - text: "Yes, because RM 300 is a small amount"
+      - text: "Yes, because RM 300 is only a small amount"
         correct: false
         why: "The size of the amount does not change the ruling."
+      - text: "No, it is compensation for delay"
+        correct: true
+        why: "Clause 2/1/2 forbids it, as it is an increase on a debt."
       - text: "Yes, if Encik Faizal is a procrastinating debtor"
         correct: false
         why: "The ban applies to procrastinating debtors too."
@@ -389,12 +389,12 @@ questions:
     section: expenses
     prompt: "A solvent company ignored its Islamic bank's demands for months. The bank went to court and spent RM 6,000 on legal fees to recover the debt. What may the bank recover from the company?"
     options:
-      - text: "The debt, and the RM 6,000 it spent on legal fees"
-        correct: true
-        why: "Clause 2/1/4 makes the procrastinating debtor liable for recovery expenses."
       - text: "Only the debt; the bank must bear the legal fees"
         correct: false
         why: "Clause 2/1/4 places these expenses on the debtor."
+      - text: "The debt, and the RM 6,000 it spent on legal fees"
+        correct: true
+        why: "Clause 2/1/4 makes the procrastinating debtor liable for recovery expenses."
       - text: "The debt, the legal fees, and the profit lost during the delay"
         correct: false
         why: "Lost profit may not be compensated (2/1/2)."
@@ -405,20 +405,20 @@ questions:
 
   - id: SS03-L2-Q23
     type: scenario
-    difficulty: medium
+    difficulty: hard
     clause: "2/1/2"
     section: losses
     prompt: "A customer owes USD 20,000 under a Murabahah sale and pays six months late. The bank wants him to pay extra, because it could have invested the USD 20,000 at a profit during those months. May it stipulate this in the contract?"
     options:
-      - text: "No. Compensation for opportunity loss is not allowed"
-        correct: true
-        why: "Clause 2/1/2 names opportunity loss expressly."
       - text: "Yes, if the bank can prove the profit it would have made"
         correct: false
         why: "Even a proven loss of income may not be compensated for delay."
       - text: "Yes, if the amount is set after the delay ends"
         correct: false
         why: "The ban applies whether or not the amount is predetermined."
+      - text: "No, lost income may not be compensated"
+        correct: true
+        why: "Clause 2/1/2 names opportunity loss expressly."
       - text: "Yes, because the debt is in a foreign currency"
         correct: false
         why: "The currency of the debt does not change the ruling."
@@ -431,19 +431,19 @@ questions:
     section: court
     prompt: "A bank's contract has no compensation clause. After a customer's long delay, its lawyer suggests asking the court to award compensation for the bank's lost profit, as local law allows it. What does SS 3 say?"
     options:
-      - text: "The bank may not make that claim; a judicial demand for compensation for delay is not permitted"
-        correct: true
-        why: "Clause 2/1/3 forbids it whatever the local law allows."
-      - text: "The bank may claim it, because there was no clause in the contract"
+      - text: "It may, because the contract had no such clause"
         correct: false
         why: "The ban covers court claims as well as contract clauses."
-      - text: "The bank may claim it if it gives the amount to charity"
+      - text: "It may, if it gives the whole amount to charity"
         correct: false
         why: "SS 3 does not provide this; the charity route is a separate undertaking by the debtor (clause 2/1/8, Lesson 3)."
-      - text: "The bank may claim it if the customer is a procrastinating debtor"
+      - text: "It may, if the customer is a procrastinating debtor"
         correct: false
         why: "The ban applies precisely to debtors in default."
-    explanation: "Clause 2/1/3: it is not permitted to make a judicial demand on a debtor in default to pay financial compensation for the delay."
+      - text: "It may not; a court claim for it is ruled out"
+        correct: true
+        why: "Clause 2/1/3 forbids it whatever the local law allows."
+    explanation: "Clause 2/1/3: the creditor may not ask a court to make a defaulting debtor pay compensation for the delay."
 
   - id: SS03-L2-Q25
     type: scenario
@@ -452,16 +452,16 @@ questions:
     section: practice
     prompt: "Which statement about a procrastinating debtor's liability is correct?"
     options:
-      - text: "He bears the costs of recovering the debt, but not any amount for the time the payment was late"
-        correct: true
-        why: "Clause 2/1/4 allows recovery expenses; clause 2/1/2 rules out compensation for delay."
-      - text: "He bears nothing beyond the debt itself"
+      - text: "Nothing at all beyond the debt itself"
         correct: false
         why: "He also bears recovery expenses (2/1/4)."
-      - text: "He bears the recovery costs and the creditor's lost profit"
+      - text: "Recovery costs, but nothing for the delay"
+        correct: true
+        why: "Clause 2/1/4 allows recovery expenses; clause 2/1/2 rules out compensation for delay."
+      - text: "Recovery costs and the creditor's lost profit"
         correct: false
         why: "Lost profit may not be compensated (2/1/2)."
-      - text: "He bears whatever amount a court decides for the delay"
+      - text: "Whatever amount a court sets for the delay"
         correct: false
         why: "A judicial claim for compensation for delay is not allowed (2/1/3)."
     explanation: "SS 3 separates recovery expenses, which the procrastinating debtor bears (2/1/4), from compensation for delay, which is ruled out by contract or by court (2/1/2, 2/1/3)."
