@@ -14,8 +14,8 @@ terms:
     related: [qabd, iwadan]
 
   - id: iwadan
-    term: "Countervalues ('iwaḍān)"
-    search: [iwadan, countervalues]
+    term: "Countervalues (ʿiwaḍān)"
+    search: [iwadan, ʿiwadan, ʿiwad, countervalues]
     arabic: عوضان
     category: arabic
     meaning: The two amounts being exchanged, one from each party.
@@ -73,8 +73,8 @@ terms:
     related: [majlis-al-aqd, qabd]
 
   - id: majlis-al-aqd
-    term: "Contract session (majlis al-'aqd)"
-    search: [majlis al-aqd, majlis al aqd, contract session]
+    term: "Contract session (majlis al-ʿaqd)"
+    search: [majlis al-aqd, majlis al aqd, majlis al-ʿaqd, contract session]
     arabic: مجلس العقد
     category: arabic
     general_fiqh_term: true
@@ -96,7 +96,7 @@ terms:
     related: [tajil]
 
   - id: tajil
-    term: "Deferment (ta'jīl)"
+    term: "Deferment (taʿjīl)"
     search: [tajil, deferment]
     arabic: تأجيل
     category: arabic
@@ -188,8 +188,8 @@ terms:
     related: [qard-jarra-nafan, hedging]
 
   - id: qard-jarra-nafan
-    term: "A loan that brings a benefit (qarḍ jarra naf'an)"
-    search: [qard jarra nafan, loan with benefit, loan that brings a benefit, loan that brings an extra benefit]
+    term: "A loan that brings a benefit (qarḍ jarra nafʿan)"
+    search: [qard jarra nafan, qard jarra nafʿan, loan with benefit, loan that brings a benefit, loan that brings an extra benefit]
     arabic: قرض جرّ نفعًا
     category: arabic
     general_fiqh_term: true
@@ -211,8 +211,8 @@ terms:
     related: [hedging]
 
   - id: urf
-    term: "Custom ('urf)"
-    search: [urf, custom]
+    term: "Custom (ʿurf)"
+    search: [urf, ʿurf, custom]
     arabic: عرف
     category: arabic
     meaning: The accepted practice among people or in a market.
@@ -303,8 +303,8 @@ terms:
     related: [ijab, majlis-al-aqd]
 
   - id: wad
-    term: "Unilateral promise (wa'd)"
-    search: [wad, waad, promise, unilateral promise]
+    term: "Unilateral promise (waʿd)"
+    search: [wad, waad, waʿd, promise, unilateral promise]
     arabic: وعد
     category: arabic
     meaning: A promise made by one party only.
@@ -314,8 +314,8 @@ terms:
     related: [muwaadah, mulzim]
 
   - id: muwaadah
-    term: "Bilateral promise (muwā'adah)"
-    search: [muwaadah, muwaada, bilateral promise]
+    term: "Bilateral promise (muwāʿadah)"
+    search: [muwaadah, muwaada, muwaʿadah, bilateral promise]
     arabic: مواعدة
     category: arabic
     meaning: Promises made by both parties to each other.

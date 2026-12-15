@@ -258,7 +258,7 @@ explanation: "Clause 2/9/3 permits a third party to volunteer a guarantee agains
 | Currency cover volunteered by an unrelated party, outside the contract | Voluntary third-party guarantee | Permitted (2/9/3) |
 
 > [!example] What Shari'ah reviewers look for
-> In a "rate lock" product, reviewers check that only the bank is bound, that nothing in the documents binds the customer to buy, and that the exchange itself happens on the spot when the customer uses the promise.
+> In a "rate lock" product, reviewers check that only the bank is bound, that nothing in the documents binds the customer, the bank's counterparty, to buy, and that the exchange itself happens on the spot when the customer uses the promise.
 
 > [!link] Related standards
 > - **SS 49** (Unilateral and Bilateral Promise): the general rules on promises.

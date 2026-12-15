@@ -113,3 +113,11 @@ unheaded checkpoint cards; a read-only check of the database (15 Dec 2026) found
 bookmark, note or highlight on any `card-N` key of SS 1.
 
 ### Progress and check log
+
+- Lesson 1 (exemplar): pass 1 ✓ (coverage), pass 2 ✓ (fixed: Q21, Q22 from which_clause to mcq; four quiz questions given new situations), pass 3 ✓ (writing rules), pass 4 ✓ (hadith paraphrased, not quoted), script ✓.
+- Lesson 2: pass 1 ✓, pass 2 ✓ (fixed: case reframed so 2/4 applies to an Institution; 2/5 basis note), pass 3 ✓ (cut to 2177 words), pass 4 ✓, script ✓.
+- Lesson 3: pass 1 ✓, pass 2 ✓, pass 3 ✓ (fixed: one sentence too close to the PDF; distractors lengthened), pass 4 ✓, script ✓.
+- Lesson 4: pass 1 ✓, pass 2 ✓ (fixed: Q24 no longer relies on an inference about lapsed offers), pass 3 ✓, pass 4 ✓, script ✓.
+- Lesson 5: pass 1 ✓, pass 2 ✓ (fixed: partner-guarantee reason softened to App. B's basis; "parallel purchase and sale" described, not defined), pass 3 ✓ (fixed: three sentences too close to the PDF), pass 4 ✓, script ✓.
+- Lesson 6: pass 1 ✓, pass 2 ✓ (fixed: margin-trading reason kept to App. B; remittance Q26 rewritten so the exchange is clearly deferred), pass 3 ✓ (fixed: standard title in Related standards), pass 4 ✓, script ✓.
+- Mock: 16 questions on papers 1–10 (Q16 new, on 2/8/2); Q15 given a new situation. Key points, terms (ʿ forms added to `search:`), REVIEW.md, six new expressions. Final script run with `--pdf-text`: all checks passed, 0 overlaps.
