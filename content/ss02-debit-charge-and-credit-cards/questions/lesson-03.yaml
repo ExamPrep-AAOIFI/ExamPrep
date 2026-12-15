@@ -160,7 +160,7 @@ questions:
     options:
       - text: Issuing any card at all that gives the holder revolving credit
         correct: false
-        why: The prohibition is on interest-bearing revolving credit; a riba-free card is allowed (Appendix B, item 3).
+        why: The prohibition is on interest-bearing revolving credit; a card free from riba and from any other prohibition is allowed (Appendix B, item 3).
       - text: Issuing credit cards whose revolving credit bears interest
         correct: true
         why: Clause 3/3 targets cards where the holder pays interest for paying in instalments.
@@ -170,7 +170,7 @@ questions:
       - text: Charging merchants a commission on credit card sales
         correct: false
         why: The merchant commission is permitted (clause 4/2).
-    explanation: Clause 3/3 prohibits credit cards that provide interest-bearing revolving credit, where the cardholder pays interest for paying off the debt in instalments.
+    explanation: Clause 3/3 bars credit cards whose revolving credit makes the holder pay interest for repaying in parts.
 
   - id: SS02-L3-Q12
     type: mcq
@@ -261,7 +261,7 @@ questions:
     difficulty: hard
     clause: "3/1"
     section: debit-ruling
-    prompt: A bank's debit card lets a payment go through when the account does not hold enough, with no agreement from the holder, and adds interest on the shortfall until it is repaid. Which part of clause 3/1 does this break?
+    prompt: A bank's debit card terms forbid going below zero, but an offline terminal lets a payment through for more than the balance, and the bank then adds interest on the shortfall until it is repaid. Which condition of clause 3/1 does this situation break?
     options:
       - text: Only the condition that no interest arises
         correct: false
@@ -272,10 +272,10 @@ questions:
       - text: "Both conditions: the balance and the interest"
         correct: true
         why: Clause 3/1 needs both; this card breaks each.
-      - text: Neither, since the bank chose to cover the payment
+      - text: Neither, since the terminal fault was not the holder's doing
         correct: false
-        why: The bank's choice to cover it does not keep the card within clause 3/1.
-    explanation: Clause 3/1 permits debit cards only if the holder does not exceed the balance and no interest arises. Here the payment goes beyond the balance without any agreement, and interest is added, so the card fails both.
+        why: Whoever caused it, the balance was exceeded and interest was added.
+    explanation: Clause 3/1 permits debit cards only if the holder does not exceed the balance and no interest arises. Here the payment went beyond the balance against the issuer's own terms, and interest was added, so both conditions are broken.
 
   - id: SS02-L3-Q17
     type: mcq
@@ -421,7 +421,7 @@ questions:
         why: Clause 3/3 prohibits exactly this kind of card.
       - text: Not permissible, because all credit cards are banned
         correct: false
-        why: A credit card free from riba is permissible (Appendix B, item 3); the reason is the interest.
+        why: A credit card free from riba and from any other prohibition is permissible (Appendix B, item 3); the reason is the interest.
     explanation: Clause 3/3 prohibits credit cards with interest-bearing revolving credit; agreement does not change that.
 
   - id: SS02-L3-Q24
@@ -464,4 +464,4 @@ questions:
       - text: Neither, since only charge cards may be issued
         correct: false
         why: Debit cards and riba-free credit cards may be issued too.
-    explanation: The name does not decide the ruling. Clause 3/3 prohibits revolving credit that bears interest; a credit card free from riba is permissible (Appendix B, item 3).
+    explanation: The name does not decide the ruling. Clause 3/3 prohibits revolving credit that bears interest; a credit card free from riba and from any other prohibition is permissible (Appendix B, item 3).

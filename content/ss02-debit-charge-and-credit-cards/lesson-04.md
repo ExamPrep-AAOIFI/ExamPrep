@@ -90,7 +90,7 @@ An Institution **may pay** these organisations **membership fees, service charge
 
 The standard gives an example of indirect interest: **raising the service charge to cover the credit granted**.
 
-**Why?** Appendix B explains that these fees pay for **real services** given by the organisations, such as **granting a licence** and **carrying out the set-off** (netting) of transactions between members. A fee for a service is permitted; the limit on indirect interest above is clause 4/1/2's own.
+**Why?** Appendix B explains that these fees pay for **services** given by the organisations, such as **granting a licence** and **carrying out the set-off** (netting) of transactions between members. The limit on indirect interest above is clause 4/1/2's own.
 
 > [!invalid]
 > A network's contract adds an amount to its service charge **to cover credit granted**. The increase is interest in disguise.
@@ -112,7 +112,7 @@ question: "According to Appendix B, why may an Institution pay fees to internati
 options:
   - text: "The fees are small, so any interest in them can be overlooked"
     correct: false
-  - text: "The fees pay for real services, such as a licence and set-off"
+  - text: "The fees pay for services, such as a licence and set-off"
     correct: true
   - text: "The organisations are based outside Muslim countries"
     correct: false
@@ -131,8 +131,10 @@ The issuer is **permitted to take a commission from the merchant**, set as a **p
 
 **Why?** Appendix B explains the commission in two ways (SS 2, Appendix B, item 5):
 
-- partly a **brokerage and marketing fee**: the card brings customers to the merchant, and
-- partly a **service charge for collecting the debt**: the issuer collects the price for the merchant and pays it.
+- partly a **brokerage and marketing fee**, and
+- partly a **service charge for collecting the debt**.
+
+Our note: the card brings customers to the merchant, and the issuer collects the price and pays it over.
 
 > [!example]
 > A restaurant in Johor Bahru sells meals worth **RM 20,000** by card in a month. At a **2%** commission, the issuer keeps **RM 400** and pays the restaurant **RM 19,600**. The diners pay the menu price only.
@@ -172,13 +174,13 @@ explanation: "SS 2, Appendix B, items 4, 5 and 6."
 
 *SS 2, clause 4/4*
 
-A cardholder may use a **debit card** or a **charge card** to **buy gold, silver or currency**, as long as the issuer **is able to pay the merchant at once, with no delay**.
+Paying by **debit card** or **charge card** for **gold, silver or currency** is permitted, as long as the issuer **is able to pay the merchant at once, with no delay**.
 
 **Why is the card payment accepted?** Appendix B treats a debit card payment as **constructive possession** (qabḍ ḥukmī, قبض حكمي): possession without a physical handover. In our words, the steps are:
 
 1. The buyer takes the gold, silver or currency.
 2. The buyer pays by card and signs the slip for the merchant.
-3. At that point the price counts as received.
+3. At that point constructive possession has taken place.
 
 Appendix B rests this on a resolution of the **International Islamic Fiqh Academy** treating an accounting entry as constructive possession (SS 2, Appendix B, item 7). The full rules for exchanging currencies are not in SS 2: **SS 1** deals with them.
 

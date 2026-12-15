@@ -246,7 +246,7 @@ questions:
     options:
       - text: 27 Ṣafar 1421 AH (31 May 2000)
         correct: true
-        why: Section 5 gives this date, the same day as SS 1.
+        why: Section 5 gives this date.
       - text: April 2000, at the public hearing
         correct: false
         why: The public hearing collected comments; it did not issue the standard.

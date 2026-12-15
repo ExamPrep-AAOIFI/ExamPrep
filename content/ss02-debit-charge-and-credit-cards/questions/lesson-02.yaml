@@ -247,8 +247,8 @@ questions:
     options:
       - text: Nothing; clause 2/3/3 permits interest on deferred amounts
         correct: false
-        why: The trainee took a description for a ruling; Section 2 describes cards as found in the market.
-      - text: Clause 2/3/3 describes market practice; Section 3 rules on it
+        why: The trainee took a description for a ruling; Section 2 only describes the cards.
+      - text: Clause 2/3/3 only describes the card; Section 3 rules on it
         correct: true
         why: Section 2 only describes; clause 3/3 prohibits issuing cards with interest-bearing revolving credit.
       - text: Clause 2/3/3 allows interest only on cash withdrawals
@@ -257,7 +257,7 @@ questions:
       - text: Clause 2/3/3 is about debit cards, not about the credit card
         correct: false
         why: Clause 2/3 is the credit card section; the debit card is clause 2/1.
-    explanation: "Clause 2/3/3 describes how credit cards work in the market. The ruling comes in Section 3: an Institution may not issue credit cards with interest-bearing revolving credit (clause 3/3)."
+    explanation: "Clause 2/3/3 describes how the credit card works. The ruling comes in Section 3: an Institution may not issue credit cards with interest-bearing revolving credit (clause 3/3)."
 
   - id: SS02-L2-Q16
     type: mcq
@@ -460,7 +460,7 @@ questions:
         why: The card has a limit (clause 2/3/1), but carrying a balance shows revolving credit.
       - text: Revolving credit, with interest on the deferred amount
         correct: true
-        why: Clauses 2/3/1 and 2/3/3 describe revolving credit and, in the market, interest for deferring.
+        why: Clauses 2/3/1 and 2/3/3 describe revolving credit and interest for deferring.
       - text: The free credit period on cash withdrawals
         correct: false
         why: Cash has no free credit period (clause 2/3/3), and she made purchases.

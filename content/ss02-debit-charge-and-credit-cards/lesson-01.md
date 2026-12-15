@@ -48,7 +48,7 @@ SS 2 is AAOIFI's standard on **payment cards** issued by an **Institution** (an 
 2. It sets the **Shari'ah principles** that apply when Islamic financial institutions issue cards, and when their customers hold and use them.
 3. It gives the **Shari'ah rulings** on using cards in different situations, such as buying gold or withdrawing cash.
 
-**Why a standard on cards?** Cards are part of daily life. A single tap can involve a payment, a loan, a fee and a currency exchange at the same time. Some of these are fine. Others, such as interest added for paying late, are **usury or interest** (ribā, ربا): an extra amount charged for time on a debt, which the Shari'ah prohibits. SS 2 shows which features an Institution may offer and which it may not.
+**Why a standard on cards?** Cards are part of daily life. A single tap can involve a payment, a loan, a fee and a currency exchange at the same time. Some of these are fine. Others, such as interest added for paying late, are **usury or interest** (ribā, ربا): a prohibited excess, such as an extra amount charged for time on a debt. SS 2 shows which features an Institution may offer and which it may not.
 
 <!-- card: content -->
 
@@ -240,7 +240,7 @@ explanation: "Clause 2/1/5: the commission is charged to the party accepting pay
 
 *SS 2, Section 5, Adoption of the Standard and Appendix A*
 
-**Date of issuance** *(Section 5):* SS 2 was issued on **27 Ṣafar 1421 AH (31 May 2000)**, the same day as SS 1.
+**Date of issuance** *(Section 5):* SS 2 was issued on **27 Ṣafar 1421 AH (31 May 2000)**. SS 1 gives the same date for itself (SS 1, Section 3).
 
 > [!deeper] How the standard was prepared
 > *SS 2, Adoption of the Standard and Appendix A*
@@ -324,7 +324,7 @@ explanation: "Funds in the account, payments only up to the balance, debited at 
 > "A debit card is a small loan from the bank." No. It spends the cardholder's own money and gives no credit (clause 2/1/2).
 
 > [!mistake]
-> "A debit card must always be free." No. The Institution may charge a fee for issuing it, or none (clause 2/1/4).
+> "A debit card must always be free." No. Issuing it free is allowed, and so is charging for it (clause 2/1/4).
 
 > [!mistake]
 > "SS 2 only covers credit cards." It covers three cards: debit, charge and credit (Section 1).

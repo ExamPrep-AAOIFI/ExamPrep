@@ -68,7 +68,7 @@ questions:
     section: org-fees
     prompt: An Institution may pay an international card organisation a membership fee and a charge for each transaction processed, as long as no part of the fees is in return for credit.
     answer: true
-    explanation: Clause 4/1/2 permits membership fees and service charges that include no interest, even indirectly; Appendix B, item 4, says they pay for real services.
+    explanation: Clause 4/1/2 permits membership fees and service charges that include no interest, even indirectly; Appendix B, item 4, says they pay for services.
 
   - id: SS02-L4-Q07
     type: mcq
@@ -383,7 +383,7 @@ questions:
       - text: Yes, but only for withdrawals within the balance
         correct: false
         why: Clause 4/5/2 sets no such limit on a flat fee.
-    explanation: "SS 2, clause 4/5/2: a flat service fee proportionate to the service is permitted; a fee that varies with the amount is not."
+    explanation: "SS 2, clause 4/5/2: a flat fee in proportion to the service is permitted; one that changes with the sum withdrawn is not."
 
   - id: SS02-L4-Q22
     type: scenario

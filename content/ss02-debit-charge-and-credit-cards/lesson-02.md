@@ -62,7 +62,7 @@ explanation: "Keep this in mind: the two cards in this lesson do give credit, wh
 >
 > His colleague **Mei Ling** holds a **conventional credit card**. Last month she spent **RM 3,000**, paid only **RM 500**, and was charged **interest** on the rest. She also withdrew **RM 1,000 in cash** and was charged interest from that day.
 >
-> **Question:** How do the two cards differ, according to the features in SS 2? And what may Hafiz's bank do if he pays late?
+> **Question:** How do the two cards differ, according to the features in SS 2? And does Hafiz's bank charge interest if he pays late?
 >
 > Keep this case in mind. We return to it at the end of the lesson.
 
@@ -117,7 +117,7 @@ What if the cardholder pays **after** the **free credit period** ends: the time 
 - The clause notes that an **interest** charge is imposed on a cardholder who pays late.
 - It adds that **Institutions** (Islamic financial institutions) impose **no** such interest.
 
-Clause 2/2/4 does not say who charges the interest; read it as a description of how charge cards often work, set against what Institutions do.
+Clause 2/2/4 does not say who charges the interest.
 
 > [!valid]
 > Hafiz pays his RM 2,400 statement **five days late**. His Islamic bank charges **no interest** on the late payment.
@@ -160,7 +160,7 @@ explanation: "Clause 2/2/4 notes that interest is charged on late payment, and s
 The issuer of a charge card:
 
 - does **not** charge the **cardholder** a percentage commission on purchases, but
-- **receives** a percentage commission from the **merchant** on purchases made with the card.
+- on purchases made with the card, takes a **percentage commission** from the **merchant** instead.
 
 > [!example]
 > Hafiz spends **RM 1,000** at a furniture shop with his charge card. He owes exactly **RM 1,000**. If the commission is **1.5%**, the issuer pays the shop **RM 985** and keeps **RM 15** from the shop's side.
@@ -257,7 +257,7 @@ The holder may **pay for goods and services** and **withdraw cash**, within the 
 
 *SS 2, clause 2/3/3*
 
-SS 2 describes how credit cards work in the market:
+SS 2 describes how the credit card works:
 
 - **Purchases:** the cardholder gets a **free credit period**. If the amount due is paid within it, **no interest** is charged.
 - **Deferring payment:** the cardholder may choose to pay later, and is then **charged interest** for the period of the credit.
@@ -277,7 +277,7 @@ columns:
     tone: invalid
     items:
       - "No free credit period"
-caption: "Clause 2/3/3 describes the credit card as found in the market. Lesson 3 gives the Shari'ah ruling (SS 2, clauses 2/3/3 and 3/3)."
+caption: "Clause 2/3/3 describes how the credit card works. Lesson 3 gives the Shari'ah ruling (SS 2, clauses 2/3/3 and 3/3)."
 ```
 
 > [!mistake]
@@ -404,12 +404,12 @@ explanation: "Credit up to a ceiling for a set period, paid in full after the st
 >
 > His colleague **Mei Ling** holds a **conventional credit card**. Last month she spent **RM 3,000**, paid only **RM 500**, and was charged **interest** on the rest. She also withdrew **RM 1,000 in cash** and was charged interest from that day.
 >
-> **Question:** How do the two cards differ, according to the features in SS 2? And what may Hafiz's bank do if he pays late?
+> **Question:** How do the two cards differ, according to the features in SS 2? And does Hafiz's bank charge interest if he pays late?
 
 > [!case] The answer
 > - **Hafiz's charge card** gives credit up to RM 10,000 for a set period (**clause 2/2/1**). It does not revolve: he must pay the full amount due by the end of the credit period after his statement (**clause 2/2/3**).
 > - If Hafiz pays late, **his Islamic bank does not charge interest** (**clause 2/2/4**).
-> - **Mei Ling's conventional credit card** gives revolving credit: she paid part and carried the rest forward (**clauses 2/3/1 and 2/3/3**). The interest she paid is the market practice that clause 2/3/3 describes. Her cash withdrawal had **no free credit period** at all (**clause 2/3/3**). Lesson 3 explains why an Institution may not issue a card like hers.
+> - **Mei Ling's conventional credit card** gives revolving credit: she paid part and carried the rest forward (**clauses 2/3/1 and 2/3/3**). Clause 2/3/3 describes such interest as part of how the card works. Her cash withdrawal had **no free credit period** at all (**clause 2/3/3**). Lesson 3 explains why an Institution may not issue a card like hers.
 
 > [!mistake]
 > "A charge card and a credit card are the same." The charge card must be paid in full after each statement; the credit card revolves (clauses 2/2/3 and 2/3/1).
@@ -424,5 +424,5 @@ explanation: "Credit up to a ceiling for a set period, paid in full after the st
 3. **Commission from the merchant.** The issuer takes a percentage commission from the merchant, not from the cardholder (2/2/5).
 4. **Two direct relationships.** The issuer's duty to pay the merchant (2/2/6) and its right to be repaid by the cardholder (2/2/7) are direct, and each is independent of the dealings between cardholder and merchant.
 5. **Credit card: revolving credit.** It gives revolving credit within a limit and period, and is a means of payment (2/3/1), for purchases and cash within the limit (2/3/2).
-6. **Free period, interest and cash.** Purchases have a free credit period; deferred amounts are described as carrying interest; cash withdrawals have no free period (2/3/3). This only describes the market: Lesson 3 gives the ruling.
+6. **Free period, interest and cash.** Purchases have a free credit period; deferred amounts are described as carrying interest; cash withdrawals have no free period (2/3/3). This only describes the card: Lesson 3 gives the ruling.
 7. **Shared features.** Clause 2/3/4 applies three charge card features to the credit card, read here as 2/2/5 to 2/2/7.

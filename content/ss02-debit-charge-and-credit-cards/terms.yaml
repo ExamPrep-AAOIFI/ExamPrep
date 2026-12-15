@@ -29,7 +29,7 @@ terms:
     search: [credit card]
     arabic: null
     category: finance
-    meaning: A card that gives revolving credit within a limit and period set by the issuer, and is also a means of payment. SS 2 prohibits issuing one whose revolving credit bears interest; one free from riba is permissible.
+    meaning: A card that gives revolving credit within a limit and period set by the issuer, and is also a means of payment. SS 2 prohibits issuing one whose revolving credit bears interest; one free from riba and from any other prohibition is permissible.
     example: A card where the holder may pay part of the balance and carry the rest into the next month.
     non_example: A debit card, which spends only the holder's own balance.
     appears_in: [{standard: SS02, clause: "2/3, 3/3"}]
