@@ -63,7 +63,7 @@ questions:
     difficulty: hard
     clause: "Appendix B"
     section: riba
-    prompt: "The ban on compensation for delay applies only if the condition is agreed at the start of the contract, not if it is agreed when the debt becomes due."
+    prompt: "The ban on compensation for delay applies only if the condition is agreed at the start of the contract, not if it is agreed when the debt falls due."
     answer: false
     explanation: "Appendix B says the ban applies whether the arrangement is made at the start of the contract or at its maturity."
 

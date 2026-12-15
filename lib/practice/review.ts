@@ -2,12 +2,13 @@ import "server-only";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-import { getTerms } from "@/lib/content/load";
+import { getExpressions, getTerms, WORDS_SLUG } from "@/lib/content/load";
 import { routes } from "@/lib/content/routes";
 import type { Term } from "@/lib/content/types";
 import { getMockQuestions, getQuestions, type Question } from "@/lib/learning/questions";
 import type { QuizQuestionView } from "@/lib/learning/types";
 import { isValidTimeZone, todayIn } from "@/lib/profile/dates";
+import { profileRoutes } from "@/lib/profile/routes";
 
 import { parseReviewKey, reviewKeyFor as reviewKey, type ReviewKind } from "./keys";
 import { schedule, type ReviewResult } from "./schedule";
@@ -111,6 +112,7 @@ export async function countMistakes(
 }
 
 export function findTerm(standard: string, id: string): Term | undefined {
+  if (standard === WORDS_SLUG) return getExpressions().find((t) => t.id === id);
   return getTerms(standard).find((t) => t.id === id);
 }
 
@@ -136,7 +138,10 @@ export function toTermCard(standard: string, t: Term): TermCardView {
     meaning: t.meaning,
     example: t.example,
     clauses: t.clauses,
-    href: `${routes.terms(standard)}#${encodeURIComponent(t.id)}`,
+    href:
+      standard === WORDS_SLUG
+        ? `${profileRoutes.words}#${encodeURIComponent(t.id)}`
+        : `${routes.terms(standard)}#${encodeURIComponent(t.id)}`,
   };
 }
 

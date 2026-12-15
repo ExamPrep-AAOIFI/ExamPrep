@@ -28,7 +28,7 @@ goals:
 > An importer wants certainty about the cost of USD it must pay next quarter. Its Islamic bank offers two options:
 >
 > - **Option 1:** the importer and the bank both sign **binding promises**: in three months the importer will buy, and the bank will sell, USD 100,000 at RM 4.70.
-> - **Option 2:** only the bank gives a **binding promise** to sell USD 100,000 at RM 4.70 if the importer asks within three months; the exchange itself would then be made immediately.
+> - **Option 2:** only the bank gives a **binding promise** to sell USD 100,000 at RM 4.70 if the importer asks within three months; the exchange itself would then be made on the spot.
 >
 > **Question:** Which option, if either, is permissible under SS 1?
 
@@ -65,8 +65,8 @@ A promise is not yet a contract. It is a statement about the future: "I will sel
 
 **Why the difference?** Think about what each party can do tomorrow:
 
-- **Both bound:** neither can withdraw. The rate, the amount and the date are fixed for both. That is exactly a contract made today with delivery later: a forward.
-- **Only one bound:** the other party is still free. No exchange exists yet. If they choose to go ahead, the real exchange is made later, immediately, hand to hand.
+- **Both bound:** neither can walk away. The rate, the amount and the date are fixed for both. That is exactly a contract made today with delivery later: a forward.
+- **Only one bound:** the other party is still free. No exchange exists yet. If they choose to go ahead, the real exchange is made later, on the spot, hand to hand.
 
 > [!valid]
 > The bank alone promises: "If you ask within three months, we will sell you USD 100,000 at RM 4.70." The customer has promised nothing. When she asks, both amounts are exchanged at once.
@@ -81,7 +81,7 @@ question: "Which of the following is permissible under SS 1?"
 options:
   - text: "The bank and the customer both sign binding promises to exchange USD for RM in three months at today's rate"
     correct: false
-  - text: "Only the bank gives a binding promise to sell USD if the customer asks, with the exchange then made immediately"
+  - text: "Only the bank gives a binding promise to sell USD if the customer asks, with the exchange then made on the spot"
     correct: true
   - text: "A binding bilateral promise, provided it is used only for hedging"
     correct: false
@@ -119,7 +119,7 @@ Parallel purchase and sale of currencies is **not permitted**, because it always
 | **(b) A linking condition** | One exchange is made **conditional on another** | The second exchange is locked in today for a later date |
 | **(c) A binding bilateral promise** | Both parties are bound to the future exchange | Prohibited under clause 2/9/1 |
 
-**The common thread:** every version locks in a future exchange today. Whatever the product is called, and however it is presented, it does what a forward does.
+**The common thread:** every version locks in a future exchange today. However the package is dressed up, it ends up doing what a forward does.
 
 > [!invalid]
 > A bank tells a customer: "We will buy your USD 50,000 today **on condition** that you buy it back from us in six months at RM 4.75." One exchange depends on the other.
@@ -192,14 +192,14 @@ explanation: "Clause 2/9/3: a partner may not guarantee the other against curren
 
 | Product idea | Structure | Ruling |
 | --- | --- | --- |
-| "Rate lock" for importers | Bank alone promises a rate; customer free to use it or not; exchange made immediately when used | Permitted (2/9/1) |
+| "Rate lock" for importers | Bank alone promises a rate; customer free to use it or not; exchange made on the spot when used | Permitted (2/9/1) |
 | "Two-way rate agreement" | Bank and customer both bound to exchange later | Prohibited (2/9/1) |
 | "Buy now, sell back later" package | Second exchange conditional on the first | Prohibited (2/9/2) |
 | Investment account with "currency protection" by the bank as manager | Partner guaranteeing partner | Prohibited (2/9/3) |
 | Currency cover volunteered by an unrelated party, outside the contract | Voluntary third-party guarantee | Permitted (2/9/3) |
 
 > [!example] What Shari'ah reviewers look for
-> In a "rate lock" product, reviewers check that only the bank is bound, that nothing in the documents binds the customer to buy, and that the exchange itself happens immediately when the customer uses the promise.
+> In a "rate lock" product, reviewers check that only the bank is bound, that nothing in the documents binds the customer to buy, and that the exchange itself happens on the spot when the customer uses the promise.
 
 > [!link] Related standards
 > - **SS 49** (Unilateral and Bilateral Promise): the general rules on promises.
@@ -236,12 +236,12 @@ explanation: "Clause 2/9/3: a partner may not guarantee the other against curren
 > An importer wants certainty about the cost of USD it must pay next quarter. Its Islamic bank offers two options:
 >
 > - **Option 1:** the importer and the bank both sign **binding promises**: in three months the importer will buy, and the bank will sell, USD 100,000 at RM 4.70.
-> - **Option 2:** only the bank gives a **binding promise** to sell USD 100,000 at RM 4.70 if the importer asks within three months; the exchange itself would then be made immediately.
+> - **Option 2:** only the bank gives a **binding promise** to sell USD 100,000 at RM 4.70 if the importer asks within three months; the exchange itself would then be made on the spot.
 >
 > **Question:** Which option, if either, is permissible under SS 1?
 
 > [!case] The answer
-> **Option 1 is prohibited:** both parties give binding promises, which amounts to a forward (clause 2/9/1). **Option 2 is permitted:** only the bank is bound, and the exchange itself is made immediately when the importer asks.
+> **Option 1 is prohibited:** both parties give binding promises, which amounts to a forward (clause 2/9/1). **Option 2 is permitted:** only the bank is bound, and the exchange itself is made on the spot when the importer asks.
 
 > [!mistake]
 > "Any promise to exchange currency later is prohibited." Only a binding bilateral promise is; a unilateral promise is permitted, even if binding.
@@ -251,7 +251,7 @@ explanation: "Clause 2/9/3: a partner may not guarantee the other against curren
 
 **Summary**
 
-- **Promises from both sides:** binding promises by both parties to exchange currencies later are prohibited, even for hedging, because together they work like a forward (2/9/1).
-- **A promise from one side only:** permitted, even if it is binding, because the other party stays free and the exchange itself happens later, immediately and hand to hand (2/9/1).
+- **Promises from both sides:** binding bilateral promises to exchange currencies are prohibited, even for hedging, because together they work like a forward (2/9/1).
+- **A promise from one side only:** a unilateral promise is permitted, even if binding (2/9/1).
 - Parallel purchase and sale of currencies is prohibited because of no delivery, a linking condition, or a binding bilateral promise (2/9/2).
 - A partner may not guarantee another partner against currency risk; a volunteer third party may, if it is not in the contract (2/9/3).

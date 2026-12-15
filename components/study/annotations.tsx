@@ -1,6 +1,6 @@
 "use client";
 
-import { BookA, Highlighter, LogIn, Trash2, X } from "lucide-react";
+import { BookA, Check, Highlighter, LogIn, MessageSquareQuote, Trash2, X } from "lucide-react";
 import Link from "next/link";
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
@@ -19,6 +19,10 @@ import { cn } from "@/lib/utils";
  */
 
 export type AnnotationTerm = {
+  /** A standard's term, or a real-world expression (content/expressions.yaml). */
+  kind: "term" | "expression";
+  /** Where it is filed for "Understood": the slug of the terms.yaml that holds it, or "words". */
+  home: string;
   id: string;
   term: string;
   arabic?: string;
@@ -174,6 +178,9 @@ export function LessonAnnotations({
   const [openHighlight, setOpenHighlight] = useState<Highlight | null>(null);
   const [openTerm, setOpenTerm] = useState<AnnotationTerm | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  // Words this student marked "Understood": no longer underlined.
+  const [understood, setUnderstood] = useState<Set<string>>(() => new Set());
+  const [saving, setSaving] = useState(false);
   // The word that was tapped: the box opens right next to it, not far away.
   const anchorRange = useRef<Range | null>(null);
   const [anchor, setAnchor] = useState<DOMRect | null>(null);
@@ -204,6 +211,8 @@ export function LessonAnnotations({
         .eq("lesson", lesson)
         .order("created_at");
       if (!cancelled) setHighlights((rows ?? []) as Highlight[]);
+      const { data: words } = await supabase.from("understood_words").select("standard, item_id");
+      if (!cancelled) setUnderstood(new Set((words ?? []).map((w) => `${w.standard}:${w.item_id}`)));
     })().catch(() => !cancelled && setUserId(null));
     return () => {
       cancelled = true;
@@ -219,7 +228,12 @@ export function LessonAnnotations({
   useEffect(() => {
     const css = cssHighlights();
     const longest = (x: AnnotationTerm) => Math.max(0, ...x.surfaces.map((s) => s.length));
-    const byLongest = [...terms].sort((a, b) => longest(b) - longest(a));
+    const open = terms.filter((t) => !understood.has(`${t.home}:${t.id}`));
+    // The standard's terms first, then expressions, each longest name first.
+    const byLongest = [
+      ...open.filter((t) => t.kind === "term").sort((a, b) => longest(b) - longest(a)),
+      ...open.filter((t) => t.kind === "expression").sort((a, b) => longest(b) - longest(a)),
+    ];
     const byColor: Record<Color, Range[]> = { gold: [], green: [], blue: [] };
     const termRanges: Range[] = [];
     const hl: { h: Highlight; range: Range }[] = [];
@@ -256,7 +270,7 @@ export function LessonAnnotations({
       for (const c of Object.keys(byColor)) css.registry.delete(`sh-${c}`);
       css.registry.delete("sh-term");
     };
-  }, [highlights, terms, sections]);
+  }, [highlights, terms, understood, sections]);
 
   // A selection inside one card offers the colours.
   useEffect(() => {
@@ -374,6 +388,23 @@ export function LessonAnnotations({
     setMessage(null);
   };
 
+  const markUnderstood = async (t: AnnotationTerm) => {
+    if (!userId || saving) return;
+    setSaving(true);
+    const supabase = createClient();
+    const { error } = await supabase
+      .from("understood_words")
+      .upsert({ kind: t.kind, standard: t.home, item_id: t.id }, { onConflict: "user_id,standard,item_id", ignoreDuplicates: true });
+    setSaving(false);
+    if (error) {
+      setMessage(error.message.includes("Too many") ? "Your word bank is full." : "That wasn't saved. Please try again.");
+      return;
+    }
+    setUnderstood((set) => new Set(set).add(`${t.home}:${t.id}`));
+    setMessage(null);
+    setOpenTerm(null);
+  };
+
   const remove = async (h: Highlight) => {
     const supabase = createClient();
     const { error } = await supabase.from("lesson_highlights").delete().eq("id", h.id);
@@ -464,7 +495,11 @@ export function LessonAnnotations({
     return onBody(
       <div role="dialog" aria-label={`Term: ${openTerm.term}`} className={cn(sheet, "overflow-y-auto")} style={near} data-no-annotate="">
         <div className="flex items-start gap-2">
-          <BookA aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />
+          {openTerm.kind === "expression" ? (
+            <MessageSquareQuote aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />
+          ) : (
+            <BookA aria-hidden className="mt-0.5 size-5 shrink-0 text-primary" />
+          )}
           <div className="min-w-0 flex-1">
             <p className="font-serif text-lg leading-snug font-semibold text-heading">
               {openTerm.term}
@@ -484,6 +519,23 @@ export function LessonAnnotations({
             {openTerm.clauses.length ? (
               <p className="mt-2 text-xs text-muted-foreground">Clause {openTerm.clauses.join(", ")}</p>
             ) : null}
+            {userId ? (
+              <div className="mt-3">
+                <Button type="button" size="sm" onClick={() => markUnderstood(openTerm)} disabled={saving}>
+                  <Check aria-hidden />
+                  {saving ? "Saving…" : "Understood"}
+                </Button>
+                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                  Once you tap Understood, it won&apos;t be underlined again, and it goes to your word bank and flashcards.
+                </p>
+              </div>
+            ) : userId === null ? (
+              <Link href="/login" className="mt-3 flex min-h-11 items-center gap-2 text-sm text-muted-foreground">
+                <LogIn aria-hidden className="size-4" />
+                Log in to keep a word bank of the words you understand.
+              </Link>
+            ) : null}
+            {message ? <p role="alert" className="mt-2 text-sm text-invalid-strong">{message}</p> : null}
           </div>
           <Button type="button" variant="ghost" size="icon" aria-label="Close" onClick={() => setOpenTerm(null)}>
             <X aria-hidden />

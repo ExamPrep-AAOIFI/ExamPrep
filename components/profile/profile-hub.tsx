@@ -26,6 +26,7 @@ import {
   UserCog,
   UserRound,
   UsersRound,
+  MessageSquareQuote,
 } from "lucide-react";
 import { BADGES } from "@/lib/badges/settings";
 import { LOCALE_INFO, t, tn } from "@/lib/i18n";
@@ -188,6 +189,12 @@ export async function ProfileView({ group }: { group?: ProfileGroup }) {
                 bookmarks: tn("profile.counts.bookmarks", counts.bookmarks),
                 notes: tn("profile.counts.notes", counts.notes),
               })}
+            />
+            <ListRow
+              href={profileRoutes.words}
+              icon={<MessageSquareQuote />}
+              title={t("profile.rows.words")}
+              details={t("profile.details.words")}
             />
             <ListRow
               href={profileRoutes.reports}

@@ -26,7 +26,7 @@ questions:
     difficulty: hard
     clause: "2/10/2"
     section: case-2
-    prompt: A debt in USD may be settled in RM at any rate both parties agree, as long as it is paid immediately.
+    prompt: A debt in USD may be settled in RM at any rate both parties agree, as long as it is paid on the spot.
     answer: false
     explanation: SS 1, clause 2/10/2 requires the spot exchange rate on the day of settlement, not any agreed rate.
 
@@ -67,7 +67,7 @@ questions:
     section: margin
     prompt: A customer has USD 1,000. The bank's platform lets him trade USD 100,000 of currency using the bank's credit. What is the ruling?
     options:
-      - text: Permitted, as long as each trade is settled immediately
+      - text: Permitted, as long as each trade is settled on the spot
         correct: false
         why: Trading beyond what he owns using the Institution's credit is forbidden.
       - text: Not permitted, because he trades more than he owns using the Institution's credit facilities
@@ -130,7 +130,7 @@ questions:
     section: case-2
     prompt: Ali owes Farid USD 2,000. On the settlement day the rate is USD 1 = RM 4.65. Which settlement is valid?
     options:
-      - text: Ali pays RM 9,300 immediately
+      - text: Ali pays RM 9,300 on the spot
         correct: true
         why: Spot settlement at the day's spot rate.
       - text: Ali pays RM 4,000 now and the rest in RM next month
@@ -294,7 +294,7 @@ questions:
       why: That is set-off under 2/10/1, not settlement in another currency.
     - text: Within 30 days, at an average rate
       correct: false
-      why: Settlement must be immediately.
+      why: Settlement must be on the spot.
     explanation: SS 1, clause 2/10/2.
 
   - id: SS01-L6-Q18
@@ -451,7 +451,7 @@ questions:
     section: case-2
     prompt: Hakim owes USD 1,500. On the settlement day the spot rate is USD 1 = RM 4.60. The lender asks him to pay RM 7,200 (USD 1 = RM 4.80) to cover an "expected loss". Which settlement complies with SS 1?
     options:
-    - text: RM 6,900, paid immediately
+    - text: RM 6,900, paid on the spot
       correct: true
       why: 1,500 × 4.60 = 6,900, at the spot rate on the day.
     - text: RM 7,200, if Hakim agrees

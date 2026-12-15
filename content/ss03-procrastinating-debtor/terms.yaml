@@ -134,14 +134,3 @@ terms:
     non_example: "A customer paying the bank 2% of an overdue amount as compensation for the delay."
     appears_in: [{standard: SS03, clause: "2/1/8"}]
     related: [penalty-clause]
-
-  - id: due
-    term: "Due (a payment that is due)"
-    search: [becomes due, become due, is due, was due, made due, due at once]
-    arabic: null
-    category: finance
-    meaning: "A payment is due when the date for paying it has come, so the debtor must pay it now. When a contract makes all instalments due at once, the debtor must pay all the unpaid instalments immediately instead of month by month. The total does not grow; only the timing changes."
-    example: "An RM 10,000 instalment with a payment date of 1 May is due on 1 May."
-    non_example: "An instalment whose payment date is next month is not yet due."
-    appears_in: [{standard: SS03, clause: "Appendix C, 2/1/6, 2/6"}]
-    related: [default-in-payment]

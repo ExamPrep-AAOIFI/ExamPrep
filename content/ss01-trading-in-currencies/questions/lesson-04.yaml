@@ -130,7 +130,7 @@ questions:
     difficulty: easy
     clause: "2/7/1"
     section: way-1
-    prompt: Yusuf authorises his brother to exchange RM for USD for him, and to hand over and receive the money. The brother does it immediately. This is
+    prompt: Yusuf authorises his brother to exchange RM for USD for him, and to hand over and receive the money. The brother does it on the spot. This is
     options:
       - text: Not permitted, because only the owner may exchange currency
         correct: false
@@ -388,7 +388,7 @@ questions:
     difficulty: medium
     clause: 2/7/1
     section: way-1
-    prompt: A company authorises its treasurer to agree a currency exchange with the bank and to pay and receive the funds immediately. Which clause covers this?
+    prompt: A company authorises its treasurer to agree a currency exchange with the bank and to pay and receive the funds on the spot. Which clause covers this?
     options:
     - text: Clause 2/7/1
       correct: true
@@ -411,7 +411,7 @@ questions:
     section: distance
     prompt: A bank in Kuala Lumpur and a client in Penang agree by live video call to exchange RM 940,000 for USD 200,000. During the call, the bank debits the client's RM account and credits its USD account at once. What is the ruling?
     options:
-    - text: 'Valid: a distance contract has the same effect as face to face, and possession took place immediately'
+    - text: 'Valid: a distance contract has the same effect as face to face, and possession took place on the spot'
       correct: true
       why: Clauses 2/8/1 and 2/6/5 (a) are both met.
     - text: Invalid, because the parties are in different cities
