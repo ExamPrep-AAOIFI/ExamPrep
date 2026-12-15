@@ -691,6 +691,30 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   lesson's `covers` (`lib/content/lesson-scope.ts`). These routes are in
   `lib/focus-routes.ts` (no bottom nav).
 
+## Study helper (AI)
+
+- "Ask" on every lesson card (`AskHelper`, `components/study/ask-helper.tsx`,
+  inside `CardTools`): signed-in students ask about that card;
+  `askHelper` (`app/ai/actions.ts`) answers from the card's own Markdown
+  and the standard's terms used in it (`cardContext()`, `lib/ai/helper.ts`)
+  with the rules in `lib/ai/prompt.ts` (`HELPER_RULES`: only the lesson, no
+  fatwa or new rulings, plain English, cite the clause, never pick a quiz
+  answer, 150 words). Numbers in `lib/ai/settings.ts` (`AI_DAILY_LIMIT` = 10
+  a day in the student's time zone, question length, timeout).
+- Never during assessment: the helper is only on lesson cards, and
+  `askHelper` refuses while a quiz, practice quiz, standard test, mock exam,
+  challenge run or live match was started in the last
+  `AI_PAUSE_DURING_ATTEMPT_HOURS` and not submitted.
+- Privacy: only the question and the card text are sent; nothing personal;
+  questions and answers are not stored. Migration
+  `20270108000000_ai_helper.sql`: `ai_helper_usage` (user, day, count;
+  students read their own) and `take_ai_question()` (service role: atomic
+  take or give back one question). A failed answer is given back.
+- Provider (server-only env): `AI_GATEWAY_API_KEY` (or `VERCEL_OIDC_TOKEN`)
+  → Vercel AI Gateway (`GATEWAY_MODEL`), else `GEMINI_API_KEY` → Google's
+  OpenAI-compatible Gemini endpoint (`GEMINI_MODEL`); `AI_HELPER_MODEL`
+  overrides the model. Without any, the panel says it isn't switched on.
+
 ## Learning path and lesson quizzes
 
 - Two ways to use StudyHub: **off the pathway** (goal `learn`, and signed-out

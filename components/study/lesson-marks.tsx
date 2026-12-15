@@ -1,6 +1,6 @@
 "use client";
 
-import { Bookmark, BookmarkCheck, LogIn, NotebookPen } from "lucide-react";
+import { Bookmark, BookmarkCheck, LogIn, NotebookPen, Sparkles } from "lucide-react";
 import Link from "next/link";
 import {
   createContext,
@@ -13,6 +13,7 @@ import {
 } from "react";
 
 import { ReportButton } from "@/components/report/report-button";
+import { AskHelper } from "@/components/study/ask-helper";
 import { marksChanged } from "@/app/profile/actions";
 import { Button } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/client";
@@ -162,6 +163,7 @@ export function CardTools({ cardKey, title }: { cardKey: string; title: string }
   const marks = use(MarksContext);
   const noteId = useId();
   const [open, setOpen] = useState(false);
+  const [asking, setAsking] = useState(false);
   const [draft, setDraft] = useState<string | null>(null);
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
   if (!marks || !marks.ready) return <div className="mt-10 h-11" aria-hidden />;
@@ -190,7 +192,7 @@ export function CardTools({ cardKey, title }: { cardKey: string; title: string }
           className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm text-muted-foreground hover:bg-secondary hover:text-secondary-foreground"
         >
           <LogIn aria-hidden className="size-4" />
-          Log in to bookmark and add notes
+          Log in to bookmark, add notes and ask the study helper
         </Link>
         <span className="flex-1" />
         {extra}
@@ -226,9 +228,14 @@ export function CardTools({ cardKey, title }: { cardKey: string; title: string }
           <NotebookPen aria-hidden className="size-4" />
           {saved ? "My note ✓" : "My note"}
         </Button>
+        <Button variant="ghost" size="sm" aria-expanded={asking} onClick={() => setAsking(!asking)} className={cn(asking && "text-primary")}>
+          <Sparkles aria-hidden className="size-4" />
+          Ask
+        </Button>
         <span className="flex-1" />
         {extra}
       </div>
+      <AskHelper standard={marks.standard} lesson={marks.lesson} cardKey={cardKey} open={asking} />
       {open ? (
         <form
           id={noteId}
