@@ -60,7 +60,7 @@ questions:
       - text: The firm may cancel if it pays the client a small fee
         correct: false
         why: SS 1 gives no right to buy back a binding offer with a fee.
-    explanation: Under SS 1, clause 2/8/2, an offer made for a stated period remains binding on the offeror during that period.
+    explanation: Under SS 1, clause 2/8/2, an offer open for a stated time binds the person who made it until that time ends.
 
   - id: SS01-L4-Q05
     type: mcq
@@ -318,7 +318,7 @@ questions:
       - text: the principal confirms the deal in writing afterwards
         correct: false
         why: Written confirmation does not replace possession.
-    explanation: "SS 1, clause 2/7/2: the principal or another agent must take possession at the closing of the transaction, before the principals part."
+    explanation: "SS 1, clause 2/7/2: the principal or a second agent must receive the money when the deal closes, before the principals part."
 
   - id: SS01-L4-Q19
     type: mcq
@@ -486,7 +486,7 @@ questions:
       - text: Valid, because a delay of five hours is short in practice
         correct: false
         why: Any deferment after parting spoils the exchange.
-    explanation: "SS 1, clause 2/7/2: a deal-only agent is permitted if the principal or another agent takes possession at the closing of the transaction, before the principals part."
+    explanation: "SS 1, clause 2/7/2: an agent who only makes the deal is fine, as long as the principal or a second agent receives the money when the deal closes, before the principals part."
 
   - id: SS01-L4-Q27
     type: scenario

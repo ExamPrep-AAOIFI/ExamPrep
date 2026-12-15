@@ -58,11 +58,11 @@ questions:
         why: Discounting bills of exchange looks like money for money, but Section 1 expressly excludes it.
       - text: Two firms settle what they owe each other in RM and in USD
         correct: true
-        why: Exchanging currencies to settle debts owed by the parties is one of the areas Section 1 covers.
+        why: Exchanging currencies to settle debts the two sides owe each other is one of the areas Section 1 covers.
       - text: A jeweller prices the craftsmanship in a pair of gold bangles
         correct: false
         why: Gold is close to currency, but the effect of goldsmithery on selling gold and silver is excluded (Section 1).
-    explanation: SS 1 covers exchanging currencies to settle debts owed by the parties; the other three are listed as not covered (Section 1).
+    explanation: SS 1 covers exchanging currencies to settle debts the two sides owe each other; the other three are listed as not covered (Section 1).
 
   - id: SS01-L1-Q05
     type: mcq

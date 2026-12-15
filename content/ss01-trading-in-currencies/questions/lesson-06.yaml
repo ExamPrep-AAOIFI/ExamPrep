@@ -19,7 +19,7 @@ questions:
     section: remittance
     prompt: An Islamic bank may charge a fee for a remittance sent in a currency different from the one the customer paid in.
     answer: true
-    explanation: SS 1, clause 2/11 permits the Institution to charge a fee for the transfer.
+    explanation: SS 1, clause 2/11 lets the Institution take a fee for sending the money.
 
   - id: SS01-L6-Q02
     type: true_false
@@ -28,7 +28,7 @@ questions:
     section: case-2
     prompt: A debt in USD may be settled in RM at any rate both parties agree, as long as it is paid on the spot.
     answer: false
-    explanation: SS 1, clause 2/10/2 requires the spot exchange rate on the day of settlement, not any agreed rate.
+    explanation: SS 1, clause 2/10/2 requires the spot rate of the payment day, not any rate the parties like.
 
   - id: SS01-L6-Q03
     type: true_false
@@ -149,7 +149,7 @@ questions:
     difficulty: medium
     clause: "2/10; Appendix B"
     section: basis
-    prompt: According to Appendix B, exchanging currencies that are debts owed by the parties is permitted mainly because
+    prompt: According to Appendix B, exchanging currencies the parties already owe each other as debts is permitted mainly because
     options:
       - text: It settles the debts by clearing them, with no prohibited sale of debt
         correct: true

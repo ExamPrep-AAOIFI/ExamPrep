@@ -447,7 +447,7 @@ questions:
       - text: No; he may dispose of it only once the transfer takes effect
         correct: true
         why: The delay is accepted, but disposal waits until the money can actually be handed on.
-    explanation: SS 1, clause 2/6/5 (a) accepts the customary delay in a transfer, but the payee may not dispose of the currency during the transfer period.
+    explanation: SS 1, clause 2/6/5 (a) accepts the customary delay in a transfer, but the payee may not use the money until the transfer takes effect.
 
   - id: SS01-L3-Q25
     type: scenario
@@ -468,7 +468,7 @@ questions:
       - text: Yes, if the bank converts at the day's rate
         correct: false
         why: A conversion would be a separate exchange, not possession under this cheque.
-    explanation: "SS 1, clause 2/6/5 (b): a cheque is constructive possession only if the amount is available in the issuer's account in the currency of the cheque and is blocked."
+    explanation: "SS 1, clause 2/6/5 (b): a cheque is constructive possession only if the issuer's account holds the amount, in the cheque's own currency, and the bank has blocked it."
 
   - id: SS01-L3-Q26
     type: scenario

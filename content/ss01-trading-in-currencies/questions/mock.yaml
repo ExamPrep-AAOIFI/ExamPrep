@@ -87,7 +87,7 @@ questions:
     clause: "2/3, 2/4/1, 2/4/2"
     section: method-a
     shuffle_options: false
-    prompt: "Which of the following are permissible ways for an IFI to protect itself against currency risk under SS 1? (a) Back-to-back interest-free loans in two different currencies, with no contractual link between them. (b) Selling goods on credit or by Murabahah in the currency of an amount the IFI owes. (c) A forward contract to buy the currency later at today's rate."
+    prompt: "Which of the following are permissible ways for an IFI to protect itself against currency risk under SS 1? (a) Back-to-back interest-free loans in two different currencies, with no contractual link between them. (b) Credit or Murabahah sales priced in the currency of an amount the IFI owes. (c) A forward contract to buy the currency later at today's rate."
     options:
       - text: "(a) only."
         correct: false
@@ -101,7 +101,7 @@ questions:
       - text: "All of the above are true."
         correct: false
         why: "Method (c) is a forward, which clause 2/3 prohibits."
-    explanation: "SS 1 prohibits forward currency dealing even for hedging (2/3), but permits back-to-back interest-free loans with no extra benefit and no contractual link (2/4/1), and selling goods on credit or by Murabahah in the currency owed (2/4/2)."
+    explanation: "SS 1 prohibits forward currency dealing even for hedging (2/3), but permits back-to-back interest-free loans with no extra benefit and no contractual link (2/4/1), and credit or Murabahah sales priced in the currency owed (2/4/2)."
 
   - id: SS01-MOCK-Q05
     paper: 5
@@ -124,7 +124,7 @@ questions:
       - text: "The drawer has an overdraft facility with his bank that covers the amount."
         correct: false
         why: "Credit facilities are not funds available and blocked in the cheque's currency."
-    explanation: "SS 1, clause 2/6/5 (b): a cheque counts as constructive possession if the amount is available in the drawer's account in the currency of the cheque and the institution has blocked it for the cheque's payment."
+    explanation: "SS 1, clause 2/6/5 (b): a cheque counts as constructive possession if the drawer's account holds the amount, in the cheque's own currency, and the bank has blocked it for the cheque's payment."
 
   - id: SS01-MOCK-Q06
     paper: 6
@@ -296,7 +296,7 @@ questions:
     section: transfer-delay
     prompt: "In reviewing a currency exchange settled by bank transfer, the Shari'ah reviewer should accept a delay in completing the transfer that is in line with normal market practice, provided the payee does not dispose of the currency before the transfer takes effect."
     answer: true
-    explanation: "SS 1, clause 2/6/5 (a) tolerates the customary delay in completing a transfer, but the payee may not dispose of the currency during the transfer period."
+    explanation: "SS 1, clause 2/6/5 (a) tolerates the customary delay in completing a transfer, but the payee may not use the money until the transfer takes effect."
 
   - id: SS01-MOCK-Q15
     paper: 4
@@ -320,7 +320,7 @@ questions:
     options:
       - text: "The bank may withdraw at any time before the client accepts, because an offer by email binds no one."
         correct: false
-        why: "An offer made for a stated period binds the offeror for that period."
+        why: "An offer open for a stated time binds the person who made it until then."
       - text: "The bank stays bound by its offer until 4 pm."
         correct: true
         why: "Clause 2/8/2: an offer for a stated period binds the offeror until the period ends."

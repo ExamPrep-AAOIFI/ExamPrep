@@ -186,7 +186,7 @@ questions:
       - text: The rule that hedging may use a forward contract
         correct: false
         why: There is no such rule; clause 2/3 says a forward stays prohibited even for hedging.
-    explanation: SS 1, clause 2/4/2 permits selling on credit or by Murabahah in the currency of an account payable.
+    explanation: SS 1, clause 2/4/2 lets an Institution sell on credit or by Murabahah, priced in the currency it owes.
 
   - id: SS01-L2-Q11
     type: scenario
@@ -304,7 +304,7 @@ questions:
     difficulty: hard
     clause: "2/4/2"
     section: method-b
-    prompt: The hedging method in clause 2/4/2 (selling goods on credit or by Murabahah in the currency of the exposure) applies where the exposure arises from
+    prompt: The hedging method in clause 2/4/2 (credit or Murabahah sales priced in the currency at risk) applies where the exposure arises from
     options:
       - text: an amount the Institution owes in that currency
         correct: true
@@ -318,7 +318,7 @@ questions:
       - text: a forward contract the Institution has already signed
         correct: false
         why: A forward is itself prohibited (clause 2/2).
-    explanation: Where an Institution owes an amount in a currency, it may sell goods on credit or by Murabahah in that currency, so that it receives the same currency (SS 1, clause 2/4/2).
+    explanation: Where an Institution owes an amount in a currency, it may make credit or Murabahah sales priced in that currency, so that it receives the same currency (SS 1, clause 2/4/2).
 
   - id: SS01-L2-Q19
     type: mcq
@@ -423,7 +423,7 @@ questions:
       - text: Neither option, since hedging is not allowed
         correct: false
         why: Hedging is allowed by the methods in clause 2/4, and option 2 is one of them.
-    explanation: Forwards are prohibited (SS 1, clauses 2/2 and 2/3). Selling goods on credit or by Murabahah in the currency owed is a permitted hedge (clause 2/4/2).
+    explanation: Forwards are prohibited (SS 1, clauses 2/2 and 2/3). A credit or Murabahah sale priced in the currency owed is a permitted hedge (clause 2/4/2).
 
   - id: SS01-L2-Q24
     type: scenario

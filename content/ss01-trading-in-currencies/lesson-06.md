@@ -208,7 +208,7 @@ explanation: "Appendix B explains that the condition joins the loan to the excha
 type: true_false
 question: "An Islamic bank may charge a transfer fee on a remittance that involves a currency exchange."
 answer: true
-explanation: "Clause 2/11 allows the Institution to charge a fee for the transfer. The fee pays for the transfer service, not for the exchange."
+explanation: "Clause 2/11 lets the Institution take a fee for sending the money. The fee pays for the transfer service, not for the exchange."
 ```
 
 <!-- card: content -->
