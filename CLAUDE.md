@@ -100,7 +100,10 @@ Code:
 - `lib/auth/profile.ts`: `getCurrentUser()` returns `{ id, email,
   displayName, username, avatarUrl, role, goal, dailyGoalMinutes, examDate,
   timeZone, learnerRole, studyTime, onboarded, hasProfile, … }` or `null`. Call it from a component inside
-  `<Suspense>`. Client Components import the role/goal types and lists from
+  `<Suspense>`. A failed profile read is tried once more, then thrown
+  (`readProfile`, `lib/auth/read-profile.ts`), never treated as "no
+  profile": that made an admin a student for one page, so admin pages
+  answered 404. Client Components import the role/goal types and lists from
   `lib/auth/profile-types.ts` (profile.ts is server-only).
 - `lib/supabase/proxy.ts`: sends signed-out visitors from protected pages
   (`PROTECTED_PATHS`: `/profile`, `/notifications`, `/admin`, and a pattern for lesson quizzes and their
@@ -587,6 +590,9 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   (`studyhub:lesson-finished` from `CardDeck`); Android prompt, iPhone steps.
 - Updates are quiet (`components/update-notice.tsx`): a new build is taken
   at the next page change that is not `isHeld()`, with a short note after.
+  `app/not-found.tsx` (our 404 page) first checks `/api/version` and, when a
+  newer build is live, reloads into it once (`NotFoundRecovery`), since a
+  tab from the old build can land there during a deploy.
   A stale Server Function (`unstable_isUnrecognizedActionError`) reloads:
   `recoverFromStaleBuild()` in the players, an `unhandledrejection` guard,
   and `app/error.tsx`.
