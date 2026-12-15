@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { LoginHelpLink } from "@/components/auth/login-help-link";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -25,6 +26,7 @@ export default function ForgotPasswordPage() {
       <Suspense fallback={<div className="h-40" aria-hidden />}>
         <ForgotForm />
       </Suspense>
+      <LoginHelpLink className="mt-4" text="No reset email? Ask an admin for help" />
     </AuthCard>
   );
 }
