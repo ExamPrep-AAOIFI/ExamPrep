@@ -159,19 +159,14 @@ export function LessonMarksProvider({
 }
 
 /** The bar at the end of each lesson card: bookmark, "My note" and "Report". */
-/**
- * Bookmark, note, Ask and Report for one card. `compact` (Book mode) is one
- * short row in the Back / Next bar for the card on the page; its note and
- * Ask panels open above the bar, over the page, so the pages never move.
- */
-export function CardTools({ cardKey, title, compact = false }: { cardKey: string; title: string; compact?: boolean }) {
+export function CardTools({ cardKey, title }: { cardKey: string; title: string }) {
   const marks = use(MarksContext);
   const noteId = useId();
   const [open, setOpen] = useState(false);
   const [asking, setAsking] = useState(false);
   const [draft, setDraft] = useState<string | null>(null);
   const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
-  if (!marks || !marks.ready) return <div className={compact ? "h-11" : "mt-10 h-11"} aria-hidden />;
+  if (!marks || !marks.ready) return <div className="mt-10 h-11" aria-hidden />;
 
   const saved = marks.notes.get(cardKey) ?? "";
   const text = draft ?? saved;
@@ -191,15 +186,13 @@ export function CardTools({ cardKey, title, compact = false }: { cardKey: string
 
   if (!marks.userId) {
     return (
-      <div className={cn("flex items-center gap-2", compact ? "flex-nowrap" : "mt-10 flex-wrap")}>
+      <div className="mt-10 flex flex-wrap items-center gap-2">
         <Link
           href="/login"
-          className="inline-flex min-h-11 min-w-0 items-center gap-2 rounded-lg px-2 text-sm text-muted-foreground hover:bg-secondary hover:text-secondary-foreground"
+          className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm text-muted-foreground hover:bg-secondary hover:text-secondary-foreground"
         >
-          <LogIn aria-hidden className="size-4 shrink-0" />
-          <span className="truncate">
-            {compact ? "Log in to bookmark, note and ask" : "Log in to bookmark, add notes and ask the study helper"}
-          </span>
+          <LogIn aria-hidden className="size-4" />
+          Log in to bookmark, add notes and ask the study helper
         </Link>
         <span className="flex-1" />
         {extra}
@@ -207,56 +200,9 @@ export function CardTools({ cardKey, title, compact = false }: { cardKey: string
     );
   }
 
-  const panels = (
-    <>
-      <AskHelper standard={marks.standard} lesson={marks.lesson} cardKey={cardKey} open={asking} />
-      {open ? noteForm() : null}
-    </>
-  );
-
-  function noteForm() {
-    return (
-        <form
-          id={noteId}
-          className="mt-2 grid gap-2"
-          onSubmit={async (e) => {
-            e.preventDefault();
-            setStatus("saving");
-            const ok = await marks!.saveNote(cardKey, title, text);
-            setStatus(ok ? "saved" : "error");
-            if (ok) setDraft(null);
-          }}
-        >
-          <label htmlFor={`${noteId}-text`} className="sr-only">
-            My note on this card
-          </label>
-          <textarea
-            id={`${noteId}-text`}
-            value={text}
-            maxLength={NOTE_MAX}
-            rows={4}
-            placeholder="Write a note for yourself…"
-            onChange={(e) => {
-              setDraft(e.target.value);
-              setStatus("idle");
-            }}
-            className="w-full rounded-lg border border-input bg-card px-3 py-2.5 text-base leading-relaxed outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/30"
-          />
-          <div className="flex items-center gap-3">
-            <Button type="submit" size="sm" disabled={status === "saving" || text === saved}>
-              {status === "saving" ? "Saving…" : "Save note"}
-            </Button>
-            <span aria-live="polite" className="text-sm text-muted-foreground">
-              {status === "saved" ? "Saved" : status === "error" ? "Could not save. Try again." : `${text.length} / ${NOTE_MAX}`}
-            </span>
-          </div>
-        </form>
-    );
-  }
-
   return (
-    <div className={compact ? "relative" : "mt-10"}>
-      <div className={cn("flex items-center gap-1", compact ? "flex-nowrap overflow-x-auto" : "flex-wrap")}>
+    <div className="mt-10">
+      <div className="flex flex-wrap items-center gap-1">
         <Button
           variant="ghost"
           size="sm"
@@ -289,15 +235,44 @@ export function CardTools({ cardKey, title, compact = false }: { cardKey: string
         <span className="flex-1" />
         {extra}
       </div>
-      {compact ? (
-        open || asking ? (
-          <div className="surface absolute inset-x-0 bottom-full z-30 mb-2 max-h-[55dvh] overflow-y-auto p-3 shadow-lift">
-            {panels}
+      <AskHelper standard={marks.standard} lesson={marks.lesson} cardKey={cardKey} open={asking} />
+      {open ? (
+        <form
+          id={noteId}
+          className="mt-2 grid gap-2"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            setStatus("saving");
+            const ok = await marks.saveNote(cardKey, title, text);
+            setStatus(ok ? "saved" : "error");
+            if (ok) setDraft(null);
+          }}
+        >
+          <label htmlFor={`${noteId}-text`} className="sr-only">
+            My note on this card
+          </label>
+          <textarea
+            id={`${noteId}-text`}
+            value={text}
+            maxLength={NOTE_MAX}
+            rows={4}
+            placeholder="Write a note for yourself…"
+            onChange={(e) => {
+              setDraft(e.target.value);
+              setStatus("idle");
+            }}
+            className="w-full rounded-lg border border-input bg-card px-3 py-2.5 text-base leading-relaxed outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/30"
+          />
+          <div className="flex items-center gap-3">
+            <Button type="submit" size="sm" disabled={status === "saving" || text === saved}>
+              {status === "saving" ? "Saving…" : "Save note"}
+            </Button>
+            <span aria-live="polite" className="text-sm text-muted-foreground">
+              {status === "saved" ? "Saved" : status === "error" ? "Could not save. Try again." : `${text.length} / ${NOTE_MAX}`}
+            </span>
           </div>
-        ) : null
-      ) : (
-        panels
-      )}
+        </form>
+      ) : null}
     </div>
   );
 }

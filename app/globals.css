@@ -707,54 +707,6 @@ html.dark[data-accent="eid"] {
 }
 
 /*
- * Book reading mode (components/study/card-deck.tsx, BookPages): the lesson
- * flows into columns one page wide; each card starts a new page, and boxes
- * are kept whole on a page when they fit.
- */
-.book-flow {
-  column-fill: auto;
-}
-/* Less room above the first page, so more fits on it. */
-article:has(.book-viewport) {
-  padding-top: 0.75rem;
-  min-height: 0;
-}
-/* The "On this page" list beside the pages (laptops) must not make the
-   page taller than the screen. */
-main:has(.book-viewport) aside > div {
-  max-height: calc(100dvh - 10.5rem);
-}
-.book-flow section[data-card][data-index]:not([data-index="0"]) {
-  break-before: column;
-}
-.book-flow :is(h2, h3, h4) {
-  break-after: avoid;
-}
-.book-flow :is(figure, svg, tr, li, button, pre) {
-  break-inside: avoid;
-}
-/* A scrolling box can't be split across pages (it would be cut off at the
-   bottom), so in Book mode tables flow onto the next page row by row. */
-.book-flow [role="region"] {
-  overflow: visible;
-  max-height: none;
-}
-.book-flow table {
-  width: 100%;
-  table-layout: fixed;
-  overflow-wrap: anywhere;
-}
-/* No trailing margin at the end of a card: it could push an empty page. */
-.book-flow section[data-card] > :nth-last-child(-n + 2),
-.book-flow section[data-card] > :nth-last-child(-n + 2) > :last-child {
-  margin-bottom: 0;
-}
-.book-flow section[data-card] > :first-child,
-.book-flow section[data-card] > [data-no-annotate]:first-child + * {
-  margin-top: 0;
-}
-
-/*
  * Text size (Profile → Appearance, or "Aa" on lessons). lib/text-size.ts
  * sets data-text-size on <html> before first paint. All sizes are in rem,
  * so this one rule scales every piece of text, lesson text included

@@ -35,7 +35,7 @@ export function ReadingTip() {
         <p className="font-semibold text-gold-strong">Make the lesson yours</p>
         <ul className="mt-1 list-disc space-y-0.5 pl-5">
           <li>
-            Read as <strong>Slides</strong>, a <strong>Book</strong> or one long <strong>Scroll</strong>: choose in the
+            Read as <strong>Slides</strong> or one long <strong>Scroll</strong>: choose in the
             &ldquo;Aa&rdquo; menu at the top.
           </li>
           <li>Select any words to highlight them in gold, green or blue.</li>

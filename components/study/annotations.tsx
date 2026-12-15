@@ -455,7 +455,7 @@ export function LessonAnnotations({
   }, [terms]);
 
   // Keep the box next to its word while the page scrolls; close it when the
-  // word leaves the screen (another card in Slides or Book).
+  // word leaves the screen (another card in Slides).
   const anchored = openTerm !== null || openHighlight !== null || openRef !== null;
   useEffect(() => {
     if (!anchored) return;

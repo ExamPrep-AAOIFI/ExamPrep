@@ -627,21 +627,14 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   `remark-lesson.ts` groups the Markdown into `<section data-card>` elements
   and turns ```` ```checkpoint ```` blocks into `<Checkpoint>`; `lib/content/cards.ts`
   holds the shared parsing. Each card has a stable `key` (its first heading
-  id, or `card-N`), used in links (`lesson#key`) and for bookmarks and notes. `components/study/card-deck.tsx` has three
+  id, or `card-N`), used in links (`lesson#key`) and for bookmarks and notes. `components/study/card-deck.tsx` has two
   reading modes (`ViewSwitch` in the top bar's "Aa" menu; saved in
   `localStorage` as `studyhub:lesson-view`): Slides (`cards`, default: one
-  card at a time, progress line along the top of the Back/Next bar, swipe, arrow keys), Book
-  (`book`: real pages: `BookPages` flows the lesson into CSS columns one page
-  wide and exactly as tall as the screen above the Back / Next bar, each card
-  starting a new page; Back / Next, swipes and arrow keys turn pages; the
-  page number in the bar opens the Contents; the card tools (bookmark, note,
-  Ask, Report) sit in the bar for the card on the page (`CardTools compact`,
-  panels open above the bar), never on a page of their own; tables are not
-  scroll boxes there, so they flow on by row; re-measured on resize, text
-  size and content changes; the saved place keeps the page) and
+  card at a time, progress line along the top of the Back/Next bar, swipe, arrow keys) and
   Scroll (`page`: the whole lesson, reading progress line along the top of
   the lesson bar); see "Continue where you left off" below.
-  `isPaged(mode)` is true for Slides and Book. Each card section carries
+  `isPaged(mode)` is true for Slides. (A Book mode existed and was removed;
+  a saved `book` choice opens as Slides.) Each card section carries
   `data-key`; its tools and the quiz sit in `[data-no-annotate]`.
   Checkpoints are ungraded and checked in the browser (kinds: multiple
   choice, scenario, true/false, fill in the blank, matching, short answer
