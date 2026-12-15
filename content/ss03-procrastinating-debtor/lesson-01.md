@@ -5,12 +5,12 @@ order: 1
 title: Who the standard covers, and why default is prohibited
 covers: ["Preface", "Section 1 (Scope)", "Appendix C", "2/1", "2/1/1", "Section 3 (Date of issuance)", "Adoption", "Appendix A"]
 status: published
-estimated_minutes: 17
+estimated_minutes: 20
 goals:
   - Explain the purpose of SS 3 and who it covers and does not cover
   - Define default in payment, a procrastinating debtor and a penalty clause
   - Explain why default by a debtor who is able to pay is prohibited
-  - Tell a procrastinating debtor apart from an insolvent one
+  - Decide whether a late payer falls under SS 3, and name the element that decides it
 ---
 
 <!-- card: overview -->
@@ -60,7 +60,7 @@ SS 3 covers three cases:
 
 1. **Default by a solvent debtor** (malī', مليء): someone who owes money, is able to pay, and does not.
 2. **Default by a solvent guarantor** (kafīl, كفيل): someone who has taken on responsibility for paying another person's debt, is able to pay, and does not.
-3. **A contractor or concessionaire who is late in completing work**, and so becomes a **debtor** under a **penalty clause** in the contract.
+3. **A late contractor or concessionaire**: one who finishes the work behind time and, through a **penalty clause** in the contract, comes to **owe money**.
 
 **Why include the contractor?** A contractor who is late may become liable to pay an agreed penalty. Once that amount is due, the contractor owes money like any other debtor (Lesson 4).
 
@@ -103,22 +103,22 @@ caption: "SS 3 is about people who can pay but do not (SS 3, Section 1)."
 ```checkpoint
 question: "Which of these falls within the scope of SS 3?"
 options:
-  - text: "A guarantor with ample funds who refuses to pay the guaranteed debt"
-    correct: true
   - text: "A debtor who has been declared bankrupt"
     correct: false
   - text: "A debtor whose business collapsed and who has no means to pay"
     correct: false
+  - text: "A guarantor with ample funds who refuses to pay the guaranteed debt"
+    correct: true
   - text: "A debtor who delays for a reason the Shari'ah accepts"
     correct: false
-explanation: "Section 1 covers default by a solvent debtor or a solvent guarantor, and a late contractor under a penalty clause. Insolvent or bankrupt debtors, and those with a reason the Shari'ah accepts, are outside the scope."
+explanation: "Section 1 covers debtors and guarantors who can pay but default, and late contractors who owe a penalty. Insolvent or bankrupt debtors, and those with a reason the Shari'ah accepts, are outside the scope."
 ```
 
 ```checkpoint
 type: true_false
-question: "SS 3 covers a contractor who finishes work late and becomes a debtor under a penalty clause."
-answer: true
-explanation: "Section 1 names the contractor or concessionaire who is late in completing work and becomes a debtor by virtue of a penalty clause."
+question: "A builder who hands over a project late, and owes the agreed penalty as a result, is outside SS 3 because he is not a borrower."
+answer: false
+explanation: "Section 1 brings the late contractor or concessionaire into SS 3: once the penalty is owed, the contractor is a debtor like any other."
 ```
 
 <!-- card: content -->
@@ -130,7 +130,7 @@ explanation: "Section 1 names the contractor or concessionaire who is late in co
 Appendix C defines three terms used throughout SS 3:
 
 1. **Default in payment** (mumāṭalah, مماطلة): delaying the settlement of an obligation, or the payment of an amount due, **without a legitimate reason**.
-2. **Procrastinating debtor** (mumāṭil, مماطل): a debtor who is **solvent** but **refuses to pay** a debt that is **due**, **without a legitimate reason**, **after** receiving the **normal demand** for payment.
+2. **Procrastinating debtor** (mumāṭil, مماطل): a debtor who **can pay** and has had the **usual request** to pay a debt that has **fallen due**, yet **refuses**, with **no legitimate reason**.
 3. **Penalty clause** (al-sharṭ al-jazā'ī, الشرط الجزائي): an agreement between the parties to a contract that a **set amount of compensation** will be due to the party owed the obligation if the other party is **late** in carrying it out.
 
 ```diagram
@@ -193,14 +193,14 @@ explanation: "The first three definitions are in Appendix C; the scope in Sectio
 
 ```checkpoint
 type: fill_blank
-question: "Default in payment by a debtor who is able to pay the debt is ___."
+question: "When a debtor who can pay holds back a payment that is due, clause 2/1/1 says this is ___."
 options:
-  - text: "ḥarām (prohibited)"
-    correct: true
   - text: "disliked but allowed"
     correct: false
   - text: "allowed if the creditor is a bank"
     correct: false
+  - text: "ḥarām (prohibited)"
+    correct: true
 explanation: "SS 3, clause 2/1/1: default by a debtor capable of paying is ḥarām."
 ```
 
@@ -217,9 +217,9 @@ explanation: "SS 3, clause 2/1/1: default by a debtor capable of paying is ḥar
 > [!deeper] How the original standard was prepared
 > *SS 3, Adoption of the Standard and Appendix A*
 >
-> - The Shari'ah Board gave the standard **priority** and asked a Shari'ah consultant to prepare a **juristic study** and an **exposure draft**.
+> - The Shari'ah Board chose to prepare this standard **early**. A Shari'ah consultant then wrote a **juristic study** (a study of the fiqh) and a first draft for comment, called an **exposure draft**.
 > - The **Shari'ah Studies Committee** discussed the study and the draft and asked for changes; the Shari'ah Board made further changes and sent the draft to specialists for comments.
-> - A **public hearing** was held in Bahrain in **April 2000**, with more than 30 participants: central banks, Institutions, accounting firms, Shari'ah scholars and academics.
+> - A **public hearing** was held in Bahrain in **April 2000**. More than 30 people took part, among them central banks, Institutions, accounting firms, academics and Shari'ah scholars.
 > - The Shari'ah Board adopted the standard at its meeting No. (4) in Al-Madīnah Al-Munawwarah, **25–27 Ṣafar 1421 AH**. Some paragraphs were adopted **unanimously**, others **by majority**.
 
 <!-- card: content -->
@@ -256,6 +256,24 @@ explanation: "SS 3, clause 2/1/1: default by a debtor capable of paying is ḥar
 > [!basis]
 > **Hadith:** delay in payment by a solvent person is injustice (al-Bukhārī and Muslim); and such delay makes it lawful to dishonour and punish him (Aḥmad and others). The Prophet ﷺ approved Salmān's saying, "Give everyone their due." The jurists agree that such a debtor may be punished. An insolvent debtor should be given time (SS 3, Appendix B).
 
+<!-- card: checkpoint -->
+
+```checkpoint
+type: scenario
+scenario: "Hana owes an Islamic bank RM 8,000, due on 1 June. She has the money in her savings. On 3 June, before the bank has sent any payment notice, a colleague says she is already a procrastinating debtor."
+question: "Under the definition in Appendix C, is Hana a procrastinating debtor yet?"
+options:
+  - text: "Yes, because she is able to pay and the debt has fallen due"
+    correct: false
+  - text: "No, because she has not yet had the usual request to pay"
+    correct: true
+  - text: "No, because a debtor who has savings can never be in default"
+    correct: false
+  - text: "Yes, because even one day's delay makes any debtor procrastinating"
+    correct: false
+explanation: "Appendix C needs all the elements: the debt is due, the debtor can pay, the usual request has been made, and the debtor still refuses with no legitimate reason. The request has not been made yet. Choosing 'able to pay and due' leaves out the request; choosing 'savings' confuses being able to pay with having paid."
+```
+
 <!-- card: summary -->
 
 ## Case study resolved, and summary
@@ -280,8 +298,9 @@ explanation: "SS 3, clause 2/1/1: default by a debtor capable of paying is ḥar
 
 **Summary**
 
-- SS 3 gives the rulings for Institutions dealing with solvent debtors or guarantors who delay, and with late contractors under a penalty clause (Preface, Section 1).
-- It does not cover insolvent or bankrupt debtors, or those who delay for a reason the Shari'ah accepts (Section 1).
-- Appendix C defines default in payment, the procrastinating debtor and the penalty clause.
-- Default by a debtor able to pay is ḥarām (2/1/1); an insolvent debtor should be given time (Appendix B).
-- SS 3 was issued on 27 Ṣafar 1421 AH (31 May 2000) and revised in 2014 (Section 3, Appendix A).
+1. **Purpose.** SS 3 gives the rulings for Institutions dealing with solvent debtors or guarantors who delay, and with late contractors under a penalty clause (Preface).
+2. **Inside the scope.** A solvent debtor, a solvent guarantor, and a contractor who owes a penalty for lateness (Section 1).
+3. **Outside the scope.** Insolvent or bankrupt debtors, and those who delay for a reason the Shari'ah accepts (Section 1).
+4. **Definitions.** Default in payment, the procrastinating debtor (due debt, able to pay, usual request made, still refuses with no legitimate reason) and the penalty clause (Appendix C).
+5. **The ruling.** Default by a debtor able to pay is ḥarām (2/1/1); an insolvent debtor should be given time (Appendix B).
+6. **Dates.** Issued on 27 Ṣafar 1421 AH (31 May 2000), and revised in 2014 (Section 3, Appendix A).

@@ -19,450 +19,450 @@ questions:
     difficulty: easy
     clause: "2/1/1"
     section: prohibited
-    prompt: "Default in payment by a debtor who is able to pay the debt is prohibited (haram)."
+    prompt: A debtor with enough money who keeps putting off a payment that has fallen due commits something prohibited, according to clause 2/1/1.
     answer: true
-    explanation: "Clause 2/1/1 states that default by a debtor capable of paying is haram."
+    explanation: Clause 2/1/1 says default by a debtor who is able to pay is ḥarām.
 
   - id: SS03-L1-Q02
     type: true_false
     difficulty: easy
     clause: "Section 1 (Scope)"
     section: not-covered
-    prompt: "SS 3 covers debtors who have been declared bankrupt."
+    prompt: SS 3 covers debtors who have been declared bankrupt.
     answer: false
-    explanation: "Section 1 says the standard does not cover debtors who are insolvent or bankrupt."
+    explanation: Section 1 leaves insolvent and bankrupt debtors outside the scope of SS 3.
 
   - id: SS03-L1-Q03
     type: true_false
-    difficulty: easy
+    difficulty: medium
     clause: "Section 1 (Scope)"
     section: covered
-    prompt: "SS 3 applies to a solvent guarantor who fails to pay a debt they have guaranteed, as well as to a solvent debtor."
+    prompt: SS 3 applies to a solvent guarantor who fails to pay a debt they have guaranteed, as well as to a solvent debtor.
     answer: true
-    explanation: "Section 1 covers default by a solvent debtor or a solvent guarantor."
+    explanation: Section 1 covers default by a solvent debtor or a solvent guarantor.
 
   - id: SS03-L1-Q04
     type: true_false
     difficulty: medium
     clause: "Appendix C"
     section: definitions
-    prompt: "Under SS 3, any debtor who pays late is a procrastinating debtor, whether or not they are able to pay."
+    prompt: Under SS 3, any debtor who pays late is a procrastinating debtor, whether or not they are able to pay.
     answer: false
-    explanation: "Appendix C defines a procrastinating debtor as one who is solvent and refuses to pay a due debt without a legitimate reason, after the normal demand for payment."
+    explanation: Appendix C defines the procrastinating debtor as one who is solvent; a debtor unable to pay is insolvent and outside SS 3.
 
   - id: SS03-L1-Q05
     type: true_false
     difficulty: medium
     clause: "Appendix B"
     section: basis
-    prompt: "According to the Shari'ah basis of SS 3, an insolvent debtor should be given time to pay."
-    answer: true
-    explanation: "Appendix B notes that an insolvent debtor should be granted a grace period."
+    prompt: According to the Shari'ah basis of SS 3, an insolvent debtor should be pressed to pay at once, in the same way as a solvent one.
+    answer: false
+    explanation: Appendix B says an insolvent debtor should be given time to pay.
 
   - id: SS03-L1-Q06
     type: true_false
     difficulty: hard
     clause: "Section 1 (Scope)"
     section: covered
-    prompt: "A contractor who is late in completing work falls within SS 3 only because they become a debtor under a penalty clause in the contract."
+    prompt: A contractor who is late in finishing work falls within SS 3 because, under a penalty clause in the contract, the contractor comes to owe money.
     answer: true
-    explanation: "Section 1 covers a contractor or concessionaire who is late in completing work and so becomes a debtor by virtue of a penalty clause."
+    explanation: Section 1 brings in the late contractor or concessionaire because the penalty clause makes them a debtor.
 
   - id: SS03-L1-Q07
     type: mcq
     difficulty: easy
     clause: "Section 1 (Scope)"
     section: not-covered
-    prompt: "Which of these debtors is outside the scope of SS 3?"
+    prompt: Which of these late payers is outside the scope of SS 3?
     options:
-      - text: "A debtor who is insolvent"
+      - text: A wealthy trader who ignores every payment notice
+        correct: false
+        why: A solvent debtor in default is the main case SS 3 covers (Section 1).
+      - text: A shop owner left with nothing after a fire
         correct: true
-        why: "Section 1 leaves insolvent and bankrupt debtors out of the standard."
-      - text: "A solvent debtor who ignores repeated demands"
+        why: An insolvent debtor is outside SS 3 (Section 1).
+      - text: A guarantor with savings who will not pay
         correct: false
-        why: "This is exactly the debtor SS 3 is about."
-      - text: "A solvent guarantor who refuses to pay"
+        why: A solvent guarantor in default is covered (Section 1).
+      - text: A builder who now owes a penalty for lateness
         correct: false
-        why: "Solvent guarantors in default are covered."
-      - text: "A late contractor who owes an agreed penalty"
-        correct: false
-        why: "Section 1 includes this case."
-    explanation: "SS 3 does not cover debtors who are insolvent or bankrupt, or those who delay for a reason the Shari'ah accepts (Section 1)."
+        why: A late contractor who owes a penalty is covered (Section 1).
+    explanation: Section 1 covers solvent debtors and guarantors in default and late contractors; the insolvent are left out.
 
   - id: SS03-L1-Q08
     type: mcq
     difficulty: easy
     clause: "Appendix C"
     section: definitions
-    prompt: "How does Appendix C of SS 3 describe default in payment?"
+    prompt: How does Appendix C of SS 3 describe default in payment?
     options:
-      - text: "Delaying an obligation or an amount due without a legitimate reason"
+      - text: Any payment made after the due date, for whatever reason
+        correct: false
+        why: The definition requires the delay to be without a legitimate reason.
+      - text: Delay in paying what is due, with no legitimate reason
         correct: true
-        why: "This is the definition in Appendix C."
-      - text: "Any payment made after the due date, for any reason"
+        why: This matches the definition in Appendix C.
+      - text: Being unable to pay one's debts when they fall due
         correct: false
-        why: "A delay with a legitimate reason is not default."
-      - text: "Being unable to pay one's debts"
+        why: That describes insolvency, which SS 3 does not cover.
+      - text: Paying less than the full instalment on the due date
         correct: false
-        why: "That describes insolvency, which is outside SS 3."
-      - text: "Paying less than the full instalment"
-        correct: false
-        why: "The definition is about delay without a legitimate reason."
-    explanation: "Appendix C: default in payment is delay in settling an obligation or paying an amount due, without any legitimate reason."
+        why: The definition is about delay without a legitimate reason, not part-payment.
+    explanation: Appendix C defines default in payment as delay in settling an obligation or an amount due without a legitimate reason.
 
   - id: SS03-L1-Q09
     type: mcq
-    difficulty: easy
+    difficulty: medium
     clause: "Appendix C"
     section: definitions
-    prompt: "In SS 3, what is a penalty clause?"
+    prompt: In SS 3, what is a penalty clause?
     options:
-      - text: "An agreement that a set amount of compensation will be due if a party is late in carrying out its obligation"
+      - text: A fine that a court orders a bankrupt debtor to pay
+        correct: false
+        why: A penalty clause is agreed by the parties, not ordered by a court.
+      - text: Interest that is added to every late instalment of a debt
+        correct: false
+        why: That is late-payment interest, which Lesson 2 shows is not permitted.
+      - text: Compensation agreed in advance for late performance
         correct: true
-        why: "This matches the definition in Appendix C."
-      - text: "A fine imposed by a court on a bankrupt debtor"
+        why: Appendix C defines it as a set compensation agreed between the parties for delay.
+      - text: A list that names customers who have failed to pay
         correct: false
-        why: "A penalty clause is agreed by the parties to a contract."
-      - text: "Interest charged on every late instalment"
-        correct: false
-        why: "That would be riba; it is not the definition of a penalty clause."
-      - text: "A list of customers who have defaulted"
-        correct: false
-        why: "That is the black list in clause 2/4."
-    explanation: "Appendix C: a penalty clause is an agreement between the contracting parties on a pre-set amount of compensation due to the party owed the obligation if the other party delays carrying it out."
+        why: That is a black list (Lesson 4), not a penalty clause.
+    explanation: Appendix C defines a penalty clause as an agreement that a set amount of compensation will be due if the obligation is carried out late.
 
   - id: SS03-L1-Q10
     type: mcq
     difficulty: easy
     clause: "Preface"
     section: purpose
-    prompt: "What does SS 3 set out?"
+    prompt: What does SS 3 set out?
     options:
-      - text: "The Shari'ah rulings for Institutions when solvent debtors or guarantors delay payment, and when contractors are late"
+      - text: How Institutions should work out late-payment interest
+        correct: false
+        why: Institutions may not charge late-payment interest; SS 3 does not set a rate.
+      - text: Rulings on solvent late payers and late contractors
         correct: true
-        why: "This is the purpose given in the Preface."
-      - text: "How Institutions should calculate late-payment interest"
+        why: The Preface describes this purpose.
+      - text: How a court should declare a customer bankrupt
         correct: false
-        why: "Interest on late payment is not allowed; SS 3 explains the alternatives."
-      - text: "How to declare a customer bankrupt"
+        why: Bankrupt debtors are outside SS 3, which says nothing about court procedure.
+      - text: The rules for issuing payment cards to customers
         correct: false
-        why: "Bankrupt debtors are outside its scope."
-      - text: "The rules for issuing payment cards"
-        correct: false
-        why: "Cards are the subject of SS 2."
-    explanation: "The Preface says SS 3 sets out the Shari'ah rulings for Institutions dealing with solvent debtors or guarantors who delay settling their obligations, and contractors who delay, which brings in a penalty agreed in the contract."
+        why: Cards are the subject of SS 2.
+    explanation: The Preface says SS 3 gives the Shari'ah rulings for Institutions when solvent debtors or guarantors delay and when contractors are late, which brings in an agreed penalty.
 
   - id: SS03-L1-Q11
     type: mcq
-    difficulty: medium
+    difficulty: hard
     clause: "Appendix C"
     section: definitions
-    prompt: "Which of these is NOT part of the definition of a procrastinating debtor in Appendix C?"
+    prompt: Which of these is NOT part of the definition of a procrastinating debtor in Appendix C?
     options:
-      - text: "The debtor has been declared bankrupt"
+      - text: The debtor is able to pay
+        correct: false
+        why: Being solvent is part of the definition.
+      - text: The debt has fallen due
+        correct: false
+        why: A due debt is part of the definition.
+      - text: The debtor refuses after the usual request
+        correct: false
+        why: Refusing after the normal demand is part of the definition.
+      - text: A court has declared the debtor in default
         correct: true
-        why: "A procrastinating debtor is solvent; bankrupt debtors are outside SS 3."
-      - text: "The debtor is solvent"
-        correct: false
-        why: "Solvency is part of the definition."
-      - text: "The debt is due"
-        correct: false
-        why: "The definition refers to a debt that is due."
-      - text: "The debtor refuses to pay after the normal demand for payment"
-        correct: false
-        why: "This is part of the definition."
-    explanation: "Appendix C: a procrastinating debtor is solvent, refuses to pay a debt that is due, has no legitimate reason, and has received the normal demand for payment."
+        why: The definition needs no court decision.
+    explanation: Appendix C needs a solvent debtor, a due debt, the normal demand, and a refusal without a legitimate reason. No court decision is part of it.
 
   - id: SS03-L1-Q12
     type: mcq
     difficulty: medium
     clause: "Appendix B"
     section: prohibited
-    prompt: "Which saying of the Prophet ﷺ is given in Appendix B as evidence that default by a solvent debtor is prohibited?"
+    prompt: Which saying of the Prophet ﷺ is given in Appendix B as evidence that default by a solvent debtor is prohibited?
     options:
-      - text: "Delay in payment by a solvent person is injustice"
+      - text: The best of you is the one who repays a debt in the best way
+        correct: false
+        why: This hadith supports accepting an unasked-for extra payment (Lesson 5).
+      - text: Take what is enough for you and your child, in a fair way
+        correct: false
+        why: This supports set-off from the debtor's accounts (Lesson 5).
+      - text: Muslims are bound by the conditions they agree to
+        correct: false
+        why: This is cited for contract conditions, such as penalty clauses (Lessons 2 and 4).
+      - text: Delay in payment by a solvent person is injustice
         correct: true
-        why: "Appendix B cites this hadith, reported by al-Bukhari and Muslim."
-      - text: "The best of you is the one who repays a debt in the best way"
-        correct: false
-        why: "Appendix B uses this hadith for accepting a voluntary extra payment, not for the prohibition of default."
-      - text: "Take what is enough for you and your child, in a fair way"
-        correct: false
-        why: "Appendix B uses this hadith for the right of set-off."
-      - text: "Muslims are bound by their conditions"
-        correct: false
-        why: "Appendix B uses this hadith for stipulations in contracts."
-    explanation: "Appendix B: the Prophet ﷺ said that default by a solvent debtor is injustice, and that it makes it lawful to dishonour and punish him."
+        why: Appendix B cites this hadith for the prohibition of default.
+    explanation: Appendix B cites the hadith that delay by a solvent debtor is injustice, with the hadith that it makes dishonour and punishment lawful.
 
   - id: SS03-L1-Q13
     type: mcq
     difficulty: medium
     clause: "Section 3 (Date of issuance)"
     section: issuance
-    prompt: "When was SS 3 first issued?"
+    prompt: When was SS 3 first issued?
     options:
-      - text: "27 Safar 1421 AH (31 May 2000)"
+      - text: In November 2011, in Qatar
+        correct: false
+        why: That is when the Review Committee reviewed the standard (Appendix A).
+      - text: 27 Ṣafar 1421 AH (31 May 2000)
         correct: true
-        why: "This is the date in Section 3."
-      - text: "27 February 1998"
+        why: Section 3 gives this date.
+      - text: In June 2014, at meeting No. (38)
         correct: false
-        why: "Appendix A gives this as the date the Shari'ah Board decided to give the standard priority."
-      - text: "November 2011"
+        why: That is when the Board approved the amended version (Appendix A).
+      - text: In April 2000, at the public hearing
         correct: false
-        why: "This is when the Review Committee reviewed the standard."
-      - text: "26-28 June 2014"
-        correct: false
-        why: "This is when the amended version was approved."
-    explanation: "Section 3: SS 3 was issued on 27 Safar 1421 AH, which corresponds to 31 May 2000. The amended version was adopted in June 2014."
+        why: The public hearing collected comments; it did not issue the standard.
+    explanation: Section 3 says SS 3 was issued on 27 Ṣafar 1421 AH, corresponding to 31 May 2000.
 
   - id: SS03-L1-Q14
     type: mcq
     difficulty: medium
     clause: "Appendix A"
     section: issuance
-    prompt: "Which body reviewed SS 3 in 2011 and proposed amendments to it?"
+    prompt: Which body reviewed SS 3 in 2011 and proposed amendments to it?
     options:
-      - text: "The Shari'ah Standards Review Committee"
+      - text: The International Islamic Fiqh Academy
+        correct: false
+        why: The Academy's resolutions are cited in Appendix B; it did not review SS 3.
+      - text: The participants in the public hearing
+        correct: false
+        why: The public hearing was held in 2000, on the first draft.
+      - text: The Shari'ah Standards Review Committee
         correct: true
-        why: "Appendix A says this committee reviewed the standard in November 2011 in Qatar."
-      - text: "The International Islamic Fiqh Academy"
+        why: Appendix A says this committee reviewed SS 3 in November 2011.
+      - text: The central bank of the host country
         correct: false
-        why: "The Academy's resolutions are cited in Appendix B, but it did not review the standard."
-      - text: "A central bank"
-        correct: false
-        why: "Central banks attended the public hearing in 2000, but did not review the standard."
-      - text: "The participants of the public hearing"
-        correct: false
-        why: "The public hearing was held in 2000, before the standard was issued."
-    explanation: "Appendix A: the Shari'ah Standards Review Committee reviewed SS 3 in November 2011 and proposed amendments, which the Shari'ah Board approved in meeting No. (38) in 2014."
+        why: Central banks took part in the public hearing; they did not review SS 3.
+    explanation: Appendix A says the Shari'ah Standards Review Committee reviewed SS 3 in 2011 and proposed amendments, which the Shari'ah Board approved in 2014.
 
   - id: SS03-L1-Q15
     type: mcq
     difficulty: medium
     clause: "Section 1 (Scope)"
     section: covered
-    prompt: "Which three cases does the scope of SS 3 cover?"
+    prompt: Which three cases does the scope of SS 3 cover?
     options:
-      - text: "Default by a solvent debtor, default by a solvent guarantor, and a late contractor who owes a penalty"
+      - text: Any late debtor, the bankrupt, and the insolvent
+        correct: false
+        why: Bankrupt and insolvent debtors are outside the scope.
+      - text: A solvent debtor, an insolvent debtor, and currency loss
+        correct: false
+        why: Insolvent debtors are outside the scope; currency loss is a topic of Lesson 2, not a case of scope.
+      - text: A solvent debtor, a solvent guarantor, a late contractor
         correct: true
-        why: "These are the three cases named in Section 1."
-      - text: "Default by any debtor, bankruptcy, and insolvency"
+        why: These are the three cases in Section 1.
+      - text: Guarantors only, since debtors are in SS 5
         correct: false
-        why: "Bankrupt and insolvent debtors are left out."
-      - text: "Default by a solvent debtor, late payment by an insolvent debtor, and currency losses"
-        correct: false
-        why: "Insolvent debtors are left out, and currency losses are a topic within clause 2/1/2, not a separate case."
-      - text: "Default by a guarantor only"
-        correct: false
-        why: "Guarantors are one of three cases."
-    explanation: "Section 1: SS 3 covers default by a solvent debtor or solvent guarantor, and a contractor or concessionaire who is late and becomes a debtor under a penalty clause."
+        why: Debtors are the main case of SS 3.
+    explanation: Section 1 covers default by a solvent debtor or guarantor, and a late contractor who owes a penalty.
 
   - id: SS03-L1-Q16
     type: mcq
     difficulty: hard
     clause: "Section 1 (Scope)"
     section: not-covered
-    prompt: "Apart from insolvent and bankrupt debtors, which debtors does SS 3 leave out?"
+    prompt: Apart from insolvent and bankrupt debtors, which debtors does SS 3 leave out?
     options:
-      - text: "Debtors who delay payment for a reason the Shari'ah accepts"
+      - text: Debtors who owe money under a Murabahah sale
+        correct: false
+        why: Murabahah debtors are a typical case for SS 3.
+      - text: Debtors who are companies rather than individuals
+        correct: false
+        why: SS 3 makes no such distinction.
+      - text: Debtors whose debts are backed by a guarantor
+        correct: false
+        why: A guaranteed debt is still covered, and so is the guarantor.
+      - text: Those with a reason the Shari'ah accepts
         correct: true
-        why: "Section 1 leaves out debtors who delay for an established Shari'ah reason."
-      - text: "Debtors who owe money under a Murabahah sale"
-        correct: false
-        why: "Murabahah debtors are a main example in SS 3."
-      - text: "Debtors who are companies rather than individuals"
-        correct: false
-        why: "The standard makes no such distinction."
-      - text: "Debtors whose debts are guaranteed"
-        correct: false
-        why: "Guaranteed debts are covered, and so are guarantors."
-    explanation: "Section 1: SS 3 does not cover debtors who are insolvent or bankrupt, or debtors who delay payment for an established Shari'ah reason."
+        why: Section 1 leaves out debtors who delay for a reason the Shari'ah accepts.
+    explanation: Section 1 excludes insolvent or bankrupt debtors and debtors who delay for an established Shari'ah reason.
 
   - id: SS03-L1-Q17
     type: which_clause
     difficulty: easy
     clause: "2/1/1"
     section: prohibited
-    prompt: "Which clause of SS 3 says that default by a debtor who is able to pay is haram?"
+    prompt: Which clause of SS 3 says that default by a debtor who is able to pay is ḥarām?
     options:
-      - text: "Clause 2/1/1"
+      - text: Clause 2/1/2
+        correct: false
+        why: Clause 2/1/2 bans compensation clauses for delay.
+      - text: Clause 2/1/1
         correct: true
-        why: "This is the first ruling in clause 2/1."
-      - text: "Clause 2/1/2"
+        why: Clause 2/1/1 gives this ruling.
+      - text: Clause 2/6
         correct: false
-        why: "Clause 2/1/2 forbids stipulating compensation for late payment."
-      - text: "Clause 2/6"
+        why: Clause 2/6 says when default is established.
+      - text: Section 1 (Scope)
         correct: false
-        why: "Clause 2/6 says when default is established."
-      - text: "Section 1 (Scope)"
-        correct: false
-        why: "Section 1 sets out who the standard covers."
-    explanation: "Clause 2/1/1: default in payment by a debtor capable of paying is haram."
+        why: Section 1 sets the scope, not the ruling.
+    explanation: SS 3, clause 2/1/1.
 
   - id: SS03-L1-Q18
     type: which_clause
     difficulty: easy
     clause: "Appendix C"
     section: definitions
-    prompt: "Where in SS 3 are default in payment, the procrastinating debtor and the penalty clause defined?"
+    prompt: Where in SS 3 are default in payment, the procrastinating debtor and the penalty clause defined?
     options:
-      - text: "Appendix C"
+      - text: Appendix A
+        correct: false
+        why: Appendix A is the history of the standard.
+      - text: Appendix B
+        correct: false
+        why: Appendix B is the Shari'ah basis.
+      - text: Section 3
+        correct: false
+        why: Section 3 gives the date of issuance.
+      - text: Appendix C
         correct: true
-        why: "Appendix C holds the definitions."
-      - text: "Appendix A"
-        correct: false
-        why: "Appendix A is the brief history of the standard."
-      - text: "Appendix B"
-        correct: false
-        why: "Appendix B is the Shari'ah basis."
-      - text: "Section 3"
-        correct: false
-        why: "Section 3 gives the date of issuance."
-    explanation: "Appendix C of SS 3 gives the three definitions."
+        why: Appendix C holds the definitions.
+    explanation: SS 3, Appendix C (Definitions).
 
   - id: SS03-L1-Q19
-    type: which_clause
+    type: mcq
     difficulty: medium
     clause: "Section 1 (Scope)"
     section: not-covered
-    prompt: "Which part of SS 3 says that insolvent or bankrupt debtors are not covered?"
+    prompt: A bank's officer says, "SS 3 is our guide for every customer who misses an instalment, whatever the reason." What does Section 1 say that the officer has missed?
     options:
-      - text: "Section 1 (Scope)"
+      - text: SS 3 covers guarantors only, not the debtors themselves
+        correct: false
+        why: Section 1 covers both solvent debtors and solvent guarantors.
+      - text: SS 3 covers only debts arising from a Murabahah sale
+        correct: false
+        why: Section 1 does not limit SS 3 to Murabahah.
+      - text: It leaves out the insolvent, the bankrupt and those with a valid reason
         correct: true
-        why: "The scope says who is in and who is out."
-      - text: "Clause 2/1/1"
+        why: Section 1 excludes these debtors.
+      - text: SS 3 applies only after a court has given a judgment
         correct: false
-        why: "Clause 2/1/1 says default by a capable debtor is haram."
-      - text: "Clause 2/1/7"
-        correct: false
-        why: "Clause 2/1/7 is about taking back an asset from a buyer who later became bankrupt."
-      - text: "Appendix C"
-        correct: false
-        why: "Appendix C defines terms."
-    explanation: "Section 1 (Scope) excludes insolvent or bankrupt debtors, and those who delay for an established Shari'ah reason."
+        why: Section 1 says nothing of a court judgment.
+    explanation: Section 1 covers debtors who can pay and do not; it leaves out insolvent or bankrupt debtors and those who delay for an established Shari'ah reason.
 
   - id: SS03-L1-Q20
-    type: which_clause
+    type: mcq
     difficulty: hard
     clause: "Appendix B"
     section: basis
-    prompt: "Where does SS 3 cite Salman al-Farisi's saying \"Give everyone their due\", which the Prophet ﷺ approved?"
+    prompt: In Appendix B, what point does Salmān al-Fārisī's saying "Give everyone their due", which the Prophet ﷺ approved, support?
     options:
-      - text: "Appendix B (Shari'ah basis), on default by a debtor"
+      - text: That an extra payment by the debtor may be accepted
+        correct: false
+        why: That point rests on other evidence (Lesson 5).
+      - text: That a debt must be paid, so default by one able to pay is prohibited
         correct: true
-        why: "Appendix B uses it as evidence that a debtor must pay when the debt is due."
-      - text: "Appendix A (history)"
+        why: Appendix B cites it with the hadiths on default.
+      - text: That a penalty clause may be put in a building contract
         correct: false
-        why: "Appendix A is about how the standard was prepared."
-      - text: "Appendix C (definitions)"
+        why: That point rests on other evidence (Lesson 4).
+      - text: That an insolvent debtor must be given more time to pay
         correct: false
-        why: "Appendix C has no evidence, only definitions."
-      - text: "Clause 2/4"
-        correct: false
-        why: "Clause 2/4 is about the black list."
-    explanation: "Appendix B, on default by a debtor, cites Salman's saying, which the Prophet ﷺ approved."
+        why: Appendix B states this separately; the saying is about giving people their rights.
+    explanation: Appendix B cites the saying, with the hadiths on delay by a solvent debtor, as evidence that default by a debtor able to pay is prohibited.
 
   - id: SS03-L1-Q21
     type: scenario
     difficulty: easy
     clause: "Appendix C"
     section: definitions
-    prompt: "Kedai Aman owes its Islamic bank RM 15,000, due on 1 June. The bank sent the usual payment notice. Kedai Aman has enough cash and no legitimate reason, but still has not paid. How does SS 3 describe Kedai Aman?"
+    prompt: Kedai Aman owes its Islamic bank RM 15,000, due on 1 June. The bank sent the usual payment notice. Kedai Aman has enough cash and no legitimate reason, but still has not paid. How does SS 3 describe Kedai Aman?
     options:
-      - text: "As a procrastinating debtor"
+      - text: As an insolvent debtor
+        correct: false
+        why: Kedai Aman has enough cash, so it is not insolvent.
+      - text: As a guarantor in default
+        correct: false
+        why: Kedai Aman owes its own debt; it is not a guarantor.
+      - text: As outside the scope of SS 3
+        correct: false
+        why: A solvent debtor in default is inside the scope.
+      - text: As a procrastinating debtor
         correct: true
-        why: "It is solvent, the debt is due, the normal demand was made, and it refuses without a legitimate reason."
-      - text: "As an insolvent debtor"
-        correct: false
-        why: "It has enough cash, so it is not insolvent."
-      - text: "As a guarantor in default"
-        correct: false
-        why: "It owes its own debt; it is not guaranteeing someone else's."
-      - text: "As outside the scope of SS 3"
-        correct: false
-        why: "A solvent debtor in default is the main case SS 3 covers."
-    explanation: "Appendix C: a procrastinating debtor is solvent and refuses to pay a due debt, without a legitimate reason, after the normal demand."
+        why: Every element of the definition in Appendix C is present.
+    explanation: The debt is due, the usual notice was sent, Kedai Aman can pay, and it has no legitimate reason, so it is a procrastinating debtor (Appendix C).
 
   - id: SS03-L1-Q22
     type: scenario
-    difficulty: medium
+    difficulty: hard
     clause: "Section 1 (Scope)"
     section: not-covered
-    prompt: "Encik Azlan's workshop burned down and he has no assets left. He misses two Murabahah instalments to his Islamic bank. Does SS 3 apply to him?"
+    prompt: Encik Azlan's workshop burned down and he has no assets left. He misses two Murabahah instalments to his Islamic bank. Does SS 3 apply to him?
     options:
-      - text: "No. He is insolvent, and SS 3 does not cover insolvent debtors"
+      - text: Yes, every customer who misses an instalment is covered
+        correct: false
+        why: SS 3 covers only debtors who are able to pay.
+      - text: No, he is insolvent, so he is outside SS 3
         correct: true
-        why: "Section 1 leaves out insolvent and bankrupt debtors; Appendix B says such a debtor should be given time."
-      - text: "Yes. Every customer who misses an instalment is covered"
+        why: Section 1 leaves insolvent debtors out.
+      - text: Yes, but only after a court declares him bankrupt
         correct: false
-        why: "Only debtors who can pay but do not are covered."
-      - text: "Yes, but only after a court declares him bankrupt"
+        why: A bankrupt debtor is also outside SS 3.
+      - text: Yes, because a Murabahah debt may never be delayed
         correct: false
-        why: "Bankrupt debtors are also outside the scope."
-      - text: "Yes, because a Murabahah debt can never be delayed"
-        correct: false
-        why: "An insolvent debtor should be granted time to pay."
-    explanation: "SS 3 is about solvent debtors who delay; insolvent or bankrupt debtors are outside its scope (Section 1)."
+        why: The type of debt does not decide the scope; ability to pay does.
+    explanation: Section 1 leaves out insolvent debtors, and Appendix B says an insolvent debtor should be given time to pay.
 
   - id: SS03-L1-Q23
     type: scenario
     difficulty: medium
     clause: "Section 1 (Scope)"
     section: covered
-    prompt: "Puan Rosnah guaranteed her brother's Murabahah debt to an Islamic bank. Her brother did not pay. Puan Rosnah has ample savings but refuses to pay the bank. How does SS 3 treat her?"
+    prompt: Puan Rosnah guaranteed her brother's Murabahah debt to an Islamic bank. Her brother did not pay. Puan Rosnah has ample savings but refuses to pay the bank. How does SS 3 treat her?
     options:
-      - text: "She is a solvent guarantor in default, so SS 3 applies to her"
+      - text: SS 3 does not apply, because she is not the debtor
+        correct: false
+        why: Section 1 covers solvent guarantors as well as debtors.
+      - text: SS 3 applies to her only if she becomes insolvent
+        correct: false
+        why: Insolvency takes a person out of SS 3, not into it.
+      - text: She is a contractor who owes a penalty under a clause
+        correct: false
+        why: She gave a guarantee; no penalty clause is involved.
+      - text: As a solvent guarantor in default, inside SS 3
         correct: true
-        why: "Section 1 covers default by a solvent guarantor."
-      - text: "SS 3 does not apply, because she is not the debtor"
-        correct: false
-        why: "SS 3 covers solvent guarantors as well as debtors."
-      - text: "SS 3 applies only if she is insolvent"
-        correct: false
-        why: "Insolvent people are outside SS 3; she is solvent."
-      - text: "She is a contractor under a penalty clause"
-        correct: false
-        why: "She guaranteed a debt; there is no construction or supply contract."
-    explanation: "Section 1: SS 3 covers default by a solvent debtor or a solvent guarantor."
+        why: Section 1 covers default by a solvent guarantor.
+    explanation: Section 1 covers a solvent guarantor who fails to pay; Lesson 4 shows the same rulings apply to her as to a debtor.
 
   - id: SS03-L1-Q24
     type: scenario
     difficulty: hard
     clause: "Section 1 (Scope)"
     section: covered
-    prompt: "Binaan Jaya agreed to build a branch office for an Islamic bank, with a clause that it pays RM 1,000 for each week of delay. It finishes four weeks late, and the RM 4,000 is now due. How does SS 3 view Binaan Jaya?"
+    prompt: Binaan Jaya agreed to build a branch office for an Islamic bank, with a clause that it pays RM 1,000 for each week of delay. It finishes four weeks late, and the RM 4,000 is now due. How does SS 3 view Binaan Jaya?
     options:
-      - text: "As a contractor who has become a debtor under a penalty clause, so SS 3 applies"
+      - text: As outside SS 3, because it never borrowed any money
+        correct: false
+        why: Section 1 brings in contractors who owe money under a penalty clause.
+      - text: As a debtor under a penalty clause, so SS 3 applies
         correct: true
-        why: "Section 1 names a contractor who is late and becomes a debtor by virtue of a penalty clause."
-      - text: "As outside SS 3, because it borrowed no money"
+        why: Once the penalty is due, the contractor is a debtor within SS 3.
+      - text: As an insolvent debtor who must be given more time
         correct: false
-        why: "The penalty makes it a debtor, and Section 1 covers this case."
-      - text: "As an insolvent debtor"
+        why: Nothing suggests Binaan Jaya cannot pay.
+      - text: As a guarantor of the bank's building project
         correct: false
-        why: "Nothing suggests it cannot pay."
-      - text: "As a guarantor"
-        correct: false
-        why: "It has not guaranteed anyone's debt."
-    explanation: "Section 1 covers a contractor or concessionaire who is late in completing work and so becomes a debtor under a penalty clause. Lesson 4 covers the rulings on contractors (clause 2/3)."
+        why: Binaan Jaya is the contractor, not a guarantor.
+    explanation: Section 1 covers a contractor who is late and so becomes a debtor under a penalty clause.
 
   - id: SS03-L1-Q25
     type: scenario
     difficulty: hard
     clause: "Appendix C"
     section: definitions
-    prompt: "A customer has enough money, but the bank has not yet asked for payment in the usual way, and the instalment fell due only yesterday. Which element of the definition of a procrastinating debtor is still missing?"
+    prompt: A customer's instalment is due and the bank has sent the usual notice. The customer does not pay, explaining that her shop has closed and she has nothing left, and the bank confirms this. Which element of the definition of a procrastinating debtor is missing?
     options:
-      - text: "The normal demand for payment"
+      - text: A debt that has fallen due
+        correct: false
+        why: The instalment is due.
+      - text: The usual request to pay
+        correct: false
+        why: The bank has sent the usual notice.
+      - text: Being able to pay
         correct: true
-        why: "Appendix C requires refusal after receiving the normal demand for payment."
-      - text: "Solvency"
+        why: She is insolvent, so she is not a procrastinating debtor and is outside SS 3.
+      - text: A written guarantee from a third party
         correct: false
-        why: "The customer has enough money, so is solvent."
-      - text: "A debt that is due"
-        correct: false
-        why: "The instalment is already due."
-      - text: "A court judgment"
-        correct: false
-        why: "The definition does not require a court judgment."
-    explanation: "Appendix C: a procrastinating debtor is solvent and refuses to pay a debt that is due, without a legitimate reason, after receiving the normal demand. Clause 2/6 also ties default to a normal demand."
+        why: A guarantee is not part of the definition.
+    explanation: Appendix C requires a solvent debtor. A debtor who truly cannot pay is insolvent, outside SS 3 (Section 1), and should be given time (Appendix B).
