@@ -22,8 +22,17 @@ export function SignupForm() {
         <FormMessage type="success">
           <p className="font-medium">Check your email to confirm your account</p>
           <p className="mt-1 text-sm">
-            We&apos;ve sent you a link. Open it on this device to finish signing
-            up. It may take a minute; check your spam folder too.
+            If this email is new to StudyHub, we&apos;ve sent you a link. Open it
+            on this device to finish signing up. It may take a minute; check
+            your spam folder too.
+          </p>
+          <p className="mt-2 text-sm">
+            Already have an account with this email? No new link is sent: log
+            in, or use{" "}
+            <Link href="/forgot-password" className="font-medium underline underline-offset-2">
+              Forgot password
+            </Link>
+            .
           </p>
         </FormMessage>
         <Button asChild variant="outline" size="lg" className="h-12 w-full text-base">
