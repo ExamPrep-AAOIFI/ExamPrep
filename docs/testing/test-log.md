@@ -81,6 +81,10 @@ points, certificate ids, content, redirects and avatar URLs.
 ## 5. Frontend (production)
 
 - Every page as a visitor, student, learn-mode student and admin at 375, 768 and 1280 px and in every theme: clean, apart from L5 (redeploy only) and my own test data.
+- Journeys (live): onboarding (answers saved, then Home), Edit profile (name kept after reopening), Contact us with a screenshot (preview, sent, in My messages; the admin sees the image, replies; the student gets "We replied to your message"), notifications.
+- Offline (`tests/e2e/offline.mjs`): manifest and icons, service worker in control, "Download for offline", then offline: lessons and key points open from the saved copy, a quiz shows the offline page. Pass.
+- Speed (`tests/e2e/speed.mjs`, slow 4G and a 4x slower CPU): first paint 0.3 to 1.4 s, largest paint under 2 s except the standard page (about 3 s: a short note streamed in late; the lesson list shows by 1.5 s).
+- WebKit (Safari): not tested; the WebKit browser is not installed in this environment and may not be installed here.
 - Accessibility (`tests/e2e/a11y.mjs`): no sideways scroll at Extra large text, tap targets at least 44px, visible focus, Escape closes sheets: 24/24 signed out, 32/32 signed in. `node scripts/check-contrast.mjs`: 1000 pairs pass AA.
 
 ## 6. Live app
@@ -111,3 +115,23 @@ points, certificate ids, content, redirects and avatar URLs.
 | L6 | Low | Sign-up says "This email already has an account", so someone could check whether an email is registered. Forgot password and Can't log in give the same answer either way. | `app/auth/actions.ts` | Left as is (helpful message); your decision |
 | L7 | Low | The Supabase login cookie had no `Secure` flag (the app's own cookies did). Vercel serves only https, so the risk was small. | `lib/supabase/*.ts` | Fixed: `cookieOptions.secure` on https |
 | L8 | Low | Names could hold Unicode direction overrides (U+202E…), which show a name reversed or disguise it in friends, league and challenge lists. | sign-up, Edit profile, team names | Fixed: `cleanName()` (`lib/clean-name.ts`), database check (migration `20270108000000_no_direction_overrides_in_names.sql`, applied) |
+
+## Final re-run on production (after every fix was merged, with #69)
+
+- Section 2: lint, `npx tsc --noEmit`, `npm run test` (46), build, `npm audit --omit=dev` (0) pass; no secrets in `.next/static` or in the 24 JS files production serves (1.2 MB).
+- Section 3: 0 of 65 API attacks succeed; advisors: only "leaked password protection" (dashboard) and the by-design definer warnings (each checks the role itself).
+- Section 4: cross-account access re-checked (no unexpected access); lesson quiz with the new lesson features: no answers before submitting.
+- Section 5: every page as visitor, student, learn-mode student and admin at 375/768/1280 px and in every theme; accessibility 24/24 (signed out).
+- Section 6: no runtime errors since the grants migration on 14 Dec; the keep-awake job ran at 03:54 UTC today and saved its time; the daily-ready job ran.
+- Signed-in sweeps (student and learn mode, 360 page loads each): 357 clean; the 3 others were Home's hydration error #418 at 375px, during the production deploys of #70 (03:57 UTC) and #71 (04:12 UTC), so L5 again. Re-run on the stable build afterwards: 8 of 8 Home loads clean.
+
+## Changes merged by the other work stream during the test (#70–#76)
+
+- Study helper (AI, `app/ai/actions.ts`): signed in only; card text only (no question files reach it); at most 10 a day through the atomic `take_ai_question` (service role only, checked); paused while a quiz, test, mock or challenge is open (every column it reads exists). Migration `20270108000000_ai_helper.sql` is applied.
+- Note: it shares the timestamp `20270108000000` with `..._no_direction_overrides_in_names.sql`. Both are applied and independent, so the order doesn't matter; future migrations should use a new timestamp.
+- On the merged code: lint, `npx tsc --noEmit` and `npm run test` (47) pass.
+
+## Cleanup (15 Dec)
+
+- Deleted the 5 test accounts (`qa+21479e{a,b,l,rev,adm}@example.com`, ids listed above), so everything they created went with them (profiles, attempts, reviews, reports, messages, matches, notifications), plus the 1 test screenshot in `feedback/` and the 5 Activity log rows about them (2 exports, 1 reply, 2 role changes).
+- Checked afterwards: no `qa+` account, no `qa_` profile, no file in their folders, no log row, report, message or team of theirs, no orphan notifications, no empty match or team.
