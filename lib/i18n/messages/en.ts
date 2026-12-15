@@ -22,6 +22,13 @@ export const en = {
     privacy: "Privacy",
     terms: "Terms",
   },
+  notFound: {
+    title: "We couldn't find that page",
+    body: "The link may be old, or the page has moved. Your progress is safe.",
+    home: "Go to Home",
+    learn: "Browse the standards",
+    checking: "Checking for a newer version of StudyHub…",
+  },
   updateNotice: {
     text: "A new version of StudyHub is available.",
     refresh: "Refresh",

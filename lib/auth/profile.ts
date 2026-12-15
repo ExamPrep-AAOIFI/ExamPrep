@@ -8,6 +8,8 @@ import { DEFAULT_LOCALE, isLocale, type Locale } from "@/lib/i18n/config";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 
+import { readProfile, type ProfileClient } from "./read-profile";
+
 import { DEFAULT_REST_DAY } from "@/lib/plan/settings";
 import { DEFAULT_REVIEW_SIZE, REVIEW_SIZES, type ReviewSize } from "@/lib/practice/settings";
 
@@ -101,9 +103,8 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
   const id = claims.sub;
   const email = typeof claims.email === "string" ? claims.email : "";
 
-  // "*" so this still works before newer profile columns exist.
-  const { data: row } = await supabase.from("profiles").select("*").eq("id", id).maybeSingle();
-  const profile = row as Record<string, unknown> | null;
+  // The cast skips a structural check that is too deep for TypeScript.
+  const profile = await readProfile(supabase as unknown as ProfileClient, id);
 
   // A suspended account (Profile → Admin → Users) is signed out at once,
   // even while its old login token is still valid: /auth/suspended signs
