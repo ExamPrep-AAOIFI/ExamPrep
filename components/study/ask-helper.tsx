@@ -102,7 +102,7 @@ export function AskHelper({
         />
         <div className="flex flex-wrap items-center gap-3">
           <Button type="submit" size="sm" disabled={pending || question.trim().length < 3 || left === 0}>
-            {pending ? "Thinking…" : "Ask"}
+            {pending ? "Thinking… (up to a minute)" : "Ask"}
           </Button>
           <span className="text-xs text-muted-foreground">
             {left === null ? `Up to ${AI_DAILY_LIMIT} questions a day` : `${left} of ${AI_DAILY_LIMIT} questions left today`}

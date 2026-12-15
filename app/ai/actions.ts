@@ -1,5 +1,7 @@
 "use server";
 
+import { headers } from "next/headers";
+
 import { askModel, cardContext, helperProvider } from "@/lib/ai/helper";
 import { AI_DAILY_LIMIT, AI_PAUSE_DURING_ATTEMPT_HOURS, AI_QUESTION_MAX } from "@/lib/ai/settings";
 import { getCurrentUser } from "@/lib/auth/profile";
@@ -56,7 +58,9 @@ export async function askHelper(input: {
   }
   const context = cardContext(input.standard, input.lesson, input.cardKey);
   if (!context) return { ok: false, message: "This card wasn't found." };
-  if (!helperProvider()) return { ok: false, message: "The study helper isn't switched on yet. Please try again later." };
+  // On Vercel, the deployment's own OIDC token signs in to AI Gateway.
+  const oidc = (await headers()).get("x-vercel-oidc-token");
+  if (!helperProvider(oidc)) return { ok: false, message: "The study helper isn't switched on yet. Please try again later." };
 
   if (await hasOpenAttempt(user.id)) {
     return { ok: false, message: "The study helper is paused while you have a quiz, test, mock exam or challenge open. Finish or submit it first." };
@@ -79,7 +83,7 @@ export async function askHelper(input: {
     return { ok: false, message: `You've asked ${AI_DAILY_LIMIT} questions today. The helper is ready again tomorrow.`, left: 0 };
   }
 
-  const reply = await askModel(context, question);
+  const reply = await askModel(context, question, oidc);
   if (!reply.ok) {
     // A failed answer doesn't count.
     const { data: back } = await admin.rpc("take_ai_question", { p_user: user.id, p_day: day, p_limit: AI_DAILY_LIMIT, p_delta: -1 });

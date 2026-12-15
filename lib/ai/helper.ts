@@ -7,7 +7,7 @@ import {
   AI_CONTEXT_MAX,
   AI_MAX_OUTPUT_TOKENS,
   AI_TIMEOUT_MS,
-  GATEWAY_BACKUP_MODEL,
+  GATEWAY_BACKUP_MODELS,
   GATEWAY_MODEL,
   GATEWAY_URL,
   GEMINI_MODEL,
@@ -22,14 +22,18 @@ import {
 
 type Provider = { url: string; key: string; model: string };
 
-/** The providers to try, in order; empty when the helper is switched off. */
-export function helperProviders(): Provider[] {
+/**
+ * The providers to try, in order; empty when the helper is switched off.
+ * `oidc` is the deployment's own token (x-vercel-oidc-token header).
+ */
+export function helperProviders(oidc?: string | null): Provider[] {
   const out: Provider[] = [];
-  const gateway = process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN;
+  const gateway = oidc || process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN;
   if (gateway) {
     const first = process.env.AI_HELPER_MODEL?.trim() || GATEWAY_MODEL;
-    out.push({ url: GATEWAY_URL, key: gateway, model: first });
-    if (first !== GATEWAY_BACKUP_MODEL) out.push({ url: GATEWAY_URL, key: gateway, model: GATEWAY_BACKUP_MODEL });
+    for (const model of [first, ...GATEWAY_BACKUP_MODELS.filter((m) => m !== first)]) {
+      out.push({ url: GATEWAY_URL, key: gateway, model });
+    }
   }
   const gemini = process.env.GEMINI_API_KEY;
   if (gemini) out.push({ url: GEMINI_URL, key: gemini, model: GEMINI_MODEL });
@@ -37,8 +41,8 @@ export function helperProviders(): Provider[] {
 }
 
 /** Whether the helper is switched on. */
-export function helperProvider(): Provider | null {
-  return helperProviders()[0] ?? null;
+export function helperProvider(oidc?: string | null): Provider | null {
+  return helperProviders(oidc)[0] ?? null;
 }
 
 const CARD_MARKER = /^<!--\s*card:\s*[a-z]+\s*-->[ \t]*$/gm;
@@ -117,8 +121,8 @@ async function askOne(provider: Provider, context: CardContext, question: string
 }
 
 /** Sends the question with the card to the first model that answers. */
-export async function askModel(context: CardContext, question: string): Promise<HelperReply> {
-  const providers = helperProviders();
+export async function askModel(context: CardContext, question: string, oidc?: string | null): Promise<HelperReply> {
+  const providers = helperProviders(oidc);
   if (!providers.length) return { ok: false, reason: "off" };
   for (const provider of providers) {
     const answer = await askOne(provider, context, question);
