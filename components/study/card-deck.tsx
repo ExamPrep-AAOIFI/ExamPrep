@@ -538,7 +538,9 @@ export function LessonCard({
       {/* Highlights and term taps only look at the lesson text, not the tools below it. */}
       <div data-no-annotate="">
         {type === "summary" ? endOfLesson : null}
-        <CardTools cardKey={key} title={title} />
+        {/* In Book mode the tools sit in the Back / Next bar instead, so they
+            never take a page of their own. */}
+        {mode === "book" ? null : <CardTools cardKey={key} title={title} />}
         {type === "summary" ? quiz : null}
         {type === "summary" && cardsMode ? <NextLessonCard /> : null}
       </div>
@@ -627,7 +629,7 @@ function BookContents() {
         aria-expanded={open}
         aria-haspopup="true"
         onClick={() => setOpen((o) => !o)}
-        className="mx-auto flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        className="mx-auto flex min-h-11 items-center gap-1.5 rounded-full px-2.5 text-sm whitespace-nowrap text-muted-foreground tabular-nums transition-colors hover:bg-muted hover:text-foreground"
       >
         <ListOrdered aria-hidden className="size-4" />
         <span className="sr-only">Contents, page </span>
@@ -890,13 +892,18 @@ export function CardNav() {
       )}
     >
       <CardProgress />
+      {inBook && cards[index] ? (
+        <div className="-mt-1 mb-1.5">
+          <CardTools compact cardKey={cards[index].key} title={cards[index].title} />
+        </div>
+      ) : null}
       <div className="flex items-center gap-3">
         <Button
           variant="outline"
           size="lg"
           disabled={first}
           onClick={() => (inBook ? turn(-1) : go(index - 1))}
-          className="min-w-28"
+          className={inBook ? "min-w-24 px-4" : "min-w-28"}
         >
           <ArrowLeft aria-hidden />
           Back
@@ -914,7 +921,7 @@ export function CardNav() {
         {last && (quizToTake || nextLocked) ? (
           <Button
             size="lg"
-            className="min-w-28"
+            className={inBook ? "min-w-24 px-4" : "min-w-28"}
             onClick={() => {
               const panel = document.getElementById("lesson-quiz");
               if (panel && inBook) showInBook(panel);
@@ -926,14 +933,14 @@ export function CardNav() {
             <ArrowDown aria-hidden />
           </Button>
         ) : last ? (
-          <Button asChild size="lg" className="min-w-28">
+          <Button asChild size="lg" className={inBook ? "min-w-24 px-4" : "min-w-28"}>
             <Link href={next.href}>
               {next.label}
               <ArrowRight aria-hidden />
             </Link>
           </Button>
         ) : (
-          <Button size="lg" onClick={() => (inBook ? turn(1) : go(index + 1))} className="min-w-28">
+          <Button size="lg" onClick={() => (inBook ? turn(1) : go(index + 1))} className={inBook ? "min-w-24 px-4" : "min-w-28"}>
             Next
             <ArrowRight aria-hidden />
           </Button>

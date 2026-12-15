@@ -634,7 +634,10 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   (`book`: real pages: `BookPages` flows the lesson into CSS columns one page
   wide and exactly as tall as the screen above the Back / Next bar, each card
   starting a new page; Back / Next, swipes and arrow keys turn pages; the
-  page number in the bar opens the Contents; re-measured on resize, text
+  page number in the bar opens the Contents; the card tools (bookmark, note,
+  Ask, Report) sit in the bar for the card on the page (`CardTools compact`,
+  panels open above the bar), never on a page of their own; tables are not
+  scroll boxes there, so they flow on by row; re-measured on resize, text
   size and content changes; the saved place keeps the page) and
   Scroll (`page`: the whole lesson, reading progress line along the top of
   the lesson bar); see "Continue where you left off" below.
