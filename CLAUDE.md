@@ -710,10 +710,12 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   `20270108000000_ai_helper.sql`: `ai_helper_usage` (user, day, count;
   students read their own) and `take_ai_question()` (service role: atomic
   take or give back one question). A failed answer is given back.
-- Provider (server-only env): `AI_GATEWAY_API_KEY` (or `VERCEL_OIDC_TOKEN`)
-  → Vercel AI Gateway (`GATEWAY_MODEL`), else `GEMINI_API_KEY` → Google's
-  OpenAI-compatible Gemini endpoint (`GEMINI_MODEL`); `AI_HELPER_MODEL`
-  overrides the model. Without any, the panel says it isn't switched on.
+- Providers, tried in order until one answers (`helperProviders()`): with
+  `AI_GATEWAY_API_KEY` (or `VERCEL_OIDC_TOKEN`), Vercel AI Gateway with
+  Claude Haiku 5.5 (`GATEWAY_MODEL`; `AI_HELPER_MODEL` overrides it), then
+  Gemini (`GATEWAY_BACKUP_MODEL`); then, with `GEMINI_API_KEY`, Google's
+  OpenAI-compatible Gemini endpoint (`GEMINI_MODEL`). Each try has
+  `AI_TIMEOUT_MS`. Without any key, the panel says it isn't switched on.
 
 ## Learning path and lesson quizzes
 
