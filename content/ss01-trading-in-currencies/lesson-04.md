@@ -10,7 +10,7 @@ goals:
   - Explain the three ways an agent may be used in currency exchange
   - Identify whose parting matters when an agent is involved, and why
   - Apply the rules for exchanging by phone, email and online platforms
-  - Explain when a currency exchange made at a distance is complete
+  - Check whether an exchange made through agents or at a distance was completed in time
 ---
 
 <!-- card: overview -->
@@ -20,6 +20,30 @@ goals:
 
 > [!exam] Exam focus
 > Expect questions on: the **three forms of agency** in clause 2/7; that possession must be completed **before the principals part**; that contracts made by **modern means of communication** have the same effect as face-to-face contracts (clause 2/8/1); and that an exchange is complete only after **acceptance and possession by both parties** (clause 2/8/2).
+
+<!-- card: checkpoint -->
+
+## Before you start
+
+```checkpoint
+type: true_false
+question: "A USD cheque counts as received in an exchange as long as the issuer's account holds enough USD, even if nothing has been blocked for it."
+answer: false
+explanation: "Clause 2/6/5 (b) needs both: funds available in the cheque's currency and blocked for its payment (Lesson 3)."
+```
+
+```checkpoint
+type: fill_blank
+question: "If only part of one amount is received before parting, the exchange is valid for ___."
+options:
+  - text: "the whole amount"
+    correct: false
+  - text: "the part received only"
+    correct: true
+  - text: "no part of it"
+    correct: false
+explanation: "Clause 2/6/2: possession of part is valid for that part; the rest is invalid (Lesson 3). In this lesson the same timing rule applies when agents do the receiving."
+```
 
 <!-- card: case -->
 
@@ -36,9 +60,9 @@ goals:
 
 *SS 1, clause 2/7*
 
-People rarely exchange large amounts in person. A company's treasurer acts for the company, a bank acts for its customer, a son changes money for his father. This is **agency** (wakālah, وكالة): giving another person the authority to act for you. The **agent** (wakīl, وكيل) acts; the **principal** (muwakkil, موكّل) is the person the agent acts for. SS 1 allows this. The only question is **who must receive the money, and by when**.
+People rarely exchange large amounts in person. A company's treasurer acts for the company, a bank acts for its customer, a son changes money for his father. This is **agency** (wakālah, وكالة): giving another person the authority to act for you. The **agent** (wakīl, وكيل) acts; the **principal** (muwakkil, موكّل) is the person the agent acts for. SS 1 allows this. The real question is **who must receive the money, and by when**.
 
-**Why agency is allowed.** Anything you may do yourself, you may authorise someone else to do for you. Since you may exchange currency personally, you may appoint an agent to do it. What the agent may **not** do is bend the possession rule: the deal is still the principal's deal.
+**Why agency is allowed.** Appendix B explains that agency is allowed for any act the principal could do personally. Since you may exchange currency yourself, you may authorise someone to do it for you. What an agent may **not** do is bend the possession rule: the deal is still the principal's deal.
 
 <!-- card: content -->
 
@@ -46,7 +70,7 @@ People rarely exchange large amounts in person. A company's treasurer acts for t
 
 *SS 1, clauses 2/7/1 to 2/7/3*
 
-SS 1 recognises three ways to use an agent. The difference between them is **what the agent is authorised to do**.
+SS 1 recognises three ways to use an agent. They differ in **what the agent is authorised to do**.
 
 | Form | The agent makes the deal? | The agent receives the money? | Clause |
 | --- | --- | --- | --- |
@@ -59,15 +83,12 @@ SS 1 recognises three ways to use an agent. The difference between them is **wha
 > [!valid]
 > Yusuf authorises his brother Hamzah to change RM 4,700 into USD 1,000. At the money changer, Hamzah hands over the RM and takes the USD at the counter.
 
-**Form 2: the agent only makes the deal** *(clause 2/7/2).* The agent agrees the sale but has no authority to collect. That is fine, **as long as** the principal, or another agent, collects the money when the deal closes, **before the principals part**.
+**Form 2: the agent only makes the deal** *(clause 2/7/2).* The agent agrees the sale but has no authority to receive. That is fine, **as long as** the principal, or another agent, receives the money when the deal closes, **before the principals part**.
 
 > [!valid]
 > A company's sales manager agrees an exchange with the bank by phone. He cannot receive funds, but the company's finance team receives the USD in the company account during the same call, before the call ends.
 
-> [!invalid]
-> The sales manager agrees the exchange and the call ends. The company's account receives the USD the following week.
-
-**Form 3: an agent appointed to receive, after the deal** *(clause 2/7/3).* The parties first make the exchange themselves, then authorise agents to collect. Again, collection must finish when the deal closes, **before the principals part**.
+**Form 3: an agent appointed to receive, after the deal** *(clause 2/7/3).* The parties make the exchange themselves, then authorise agents to receive. Again, receiving must be finished when the deal closes, **before the principals part**.
 
 > [!valid]
 > Two traders agree an exchange in a meeting. Each phones an assistant, who collects the money from the other's office while the traders are still in the meeting.
@@ -83,15 +104,15 @@ SS 1 recognises three ways to use an agent. The difference between them is **wha
 
 This is one of the trickiest points in SS 1.
 
-When the agent is appointed **only to collect**, the moment that matters is when the **principals** part, not when the agent leaves. Collection by the agents must be finished **before the principals separate**.
+When an agent is appointed **only to receive**, the moment that matters is when the **principals** part, not when the agent leaves (Appendix B). Receiving by the agents must be finished **before the principals separate**.
 
-**Why the principals?** The contract is between the principals: they made the offer and the acceptance, so their "session" is the contract session. The collecting agent is only an arm for receiving. If the principals walk away while the money is still uncollected, the deal has ended with something still owed, which is a deferred exchange.
+**Why the principals?** The contract is between the principals: their offer and acceptance made it, so their session is the contract session. A receiving agent is only an arm for taking delivery. If the principals walk away while money is still uncollected, the deal has ended with something still owed, which is a deferred exchange.
 
 | Who left first? | Collected before that? | Result |
 | --- | --- | --- |
 | Principals left | Yes | Valid |
 | Principals left | No | Invalid |
-| Collecting agent left, principals still together | Collection already done | Valid |
+| Receiving agent left, principals still together | Collection already done | Valid |
 
 > [!mistake]
 > Using an agent does not relax the main rule. Possession must still be completed before the principals part.
@@ -103,11 +124,11 @@ question: "Two business owners agree an exchange of RM for USD at a meeting. Eac
 options:
   - text: "Valid, because agents may take possession for the principals"
     correct: false
-  - text: "Invalid, because the principals parted before possession was completed"
-    correct: true
   - text: "Valid, as long as the assistants collect the money the same day"
     correct: false
-  - text: "Invalid, because assistants cannot act as agents"
+  - text: "Invalid, because the principals parted before possession"
+    correct: true
+  - text: "Invalid, because assistants can never act as agents"
     correct: false
 explanation: "Agents may collect, but collection must be finished before the principals part (clause 2/7/3). Here the principals left first."
 ```
@@ -115,17 +136,16 @@ explanation: "Agents may collect, but collection must be finished before the pri
 <!-- card: checkpoint -->
 
 ```checkpoint
-question: "Match the case to the form of agency: Fatimah tells her son to go to the money changer, agree the rate and bring back the USD."
-options:
-  - text: "Form 1: the agent makes the deal and receives (2/7/1)"
-    correct: true
-  - text: "Form 2: the agent makes the deal only (2/7/2)"
-    correct: false
-  - text: "Form 3: the agent receives after the deal (2/7/3)"
-    correct: false
-  - text: "Not agency, so SS 1 does not apply"
-    correct: false
-explanation: "Her son both makes the exchange and receives the money, so he is a full agent under clause 2/7/1."
+type: matching
+question: "Match each case to its form of agency."
+pairs:
+  - left: "Fatimah tells her son to agree the rate at a money changer and bring back the USD"
+    right: "Form 1: the agent makes the deal and receives (2/7/1)"
+  - left: "A sales manager agrees an exchange by phone; the finance team receives the funds"
+    right: "Form 2: the agent makes the deal only (2/7/2)"
+  - left: "Two traders agree an exchange, then send assistants to collect the money"
+    right: "Form 3: agents receive after the deal (2/7/3)"
+explanation: "The forms differ in what the agent is authorised to do. In all three, receiving is finished before the principals part."
 ```
 
 <!-- card: content -->
@@ -134,11 +154,11 @@ explanation: "Her son both makes the exchange and receives the money, so he is a
 
 *SS 1, clauses 2/8 and 2/8/1*
 
-When two parties in **different places** make a deal by **modern means of communication** (phone, email, messaging, online platforms), the deal has the **same legal effect** as one made face to face.
+When two parties in **different places** make a deal by **modern means of communication** (phone, email, messaging, online platforms), the deal has the **same legal effect** as one made face to face in one place.
 
-A contract is made by an **offer** (ījāb, إيجاب) from one party and an **acceptance** (qabūl, قبول) from the other, within a **contract session** (majlis al-'aqd, مجلس العقد). On a phone call or a live online chat, the session is the call or the chat itself.
+A contract is made by an **offer** (ījāb, إيجاب) from one party and an **acceptance** (qabūl, قبول) from the other, within a **contract session** (majlis al-ʿaqd, مجلس العقد). On a phone call or a live online chat, the session is the call or the chat itself.
 
-**Why allow it?** Islamic law cares about clear consent, not about being in one room. Jurists accepted contracts by letter and messenger long ago. A phone call or a platform gives an even clearer, faster record of the offer and the acceptance.
+**Why allow it?** Islamic law looks for clear consent, not for one room. Appendix B notes that jurists had long accepted contracts made in writing and by any understood means of communication; modern means simply carry the offer and acceptance faster.
 
 **But the possession rule still applies.** Agreeing by phone settles the contract; the money must still move hand to hand, usually by simultaneous account debits and credits (Lesson 3).
 
@@ -155,12 +175,9 @@ The contract is **not complete** until both of these have happened:
 1. the other party **accepts**, and
 2. **both parties receive** their amounts, actually or constructively.
 
-**Why is the offeror bound?** The other party relies on the stated period: they check their funds, get internal approvals, compare options. Withdrawing early would harm them unfairly.
+**Why is the offeror bound?** The other party relies on the stated period: they check their funds, get approvals, compare options. An early withdrawal would leave them stranded.
 
-**Why is acceptance not enough?** In a currency exchange, receiving both amounts is part of completing the deal itself (Lesson 1). An "Accepted" email with no money moving is still an unfinished exchange.
-
-> [!valid]
-> The client accepts at 3 pm; at the same moment the bank debits the client's RM account and credits its USD account. The exchange is complete.
+**Why is acceptance not enough?** In a currency exchange, receiving both amounts is part of completing the deal itself (Lesson 1). An "Accepted" email with no money moving is an unfinished exchange.
 
 > [!invalid]
 > The client accepts at 3 pm and the bank credits the USD at once, but the client pays the RM the next day. One amount was deferred, so the exchange is invalid (clauses 2/1/1 and 2/1/3).
@@ -172,25 +189,74 @@ question: "A treasurer agrees an exchange with the bank by phone but has no auth
 options:
   - text: "The treasurer must receive the money personally anyway"
     correct: false
-  - text: "The company, or another authorised agent, must receive the money before the principal parties part"
+  - text: "Anyone in the company may collect the money within the week"
+    correct: false
+  - text: "Nothing more; the call alone completes the exchange"
+    correct: false
+  - text: "The company or another agent receives before the principals part"
     correct: true
-  - text: "Anyone may collect the money within the week"
-    correct: false
-  - text: "Nothing; such an agent cannot make an exchange at all"
-    correct: false
 explanation: "Clause 2/7/2 allows an agent to sell currency without authority to receive, provided the principal or another agent receives at closing, before the principals part."
 ```
 
 <!-- card: checkpoint -->
 
 ```checkpoint
-question: "True or false: once both parties have typed 'agreed' on an online platform, the currency exchange is complete, even if the transfers happen tomorrow."
+type: true_false
+question: "Once both parties have typed 'agreed' on an online platform, the currency exchange is complete, even if the transfers happen tomorrow."
+answer: false
+explanation: "Under clause 2/8/2, the contract is complete only on acceptance and possession by both parties. Agreement alone, with transfers tomorrow, is a deferred exchange."
+```
+
+<!-- card: content -->
+
+## Worked example: checking an exchange made through an agent by phone
+
+*SS 1, clauses 2/7/2, 2/8/1 and 2/8/2*
+
+**The deal.** Encik Lim, the purchasing manager of a furniture company, is authorised to agree currency deals but not to receive funds. At 9:00 he phones Bank R and agrees to buy **USD 30,000 for RM 141,000** (RM 4.70 for each USD 1). The bank debits the company's RM account during the call. The call ends at 9:06. The USD reaches the company's account at 9:40.
+
+**The check, one step at a time:**
+
+1. **Authority (clause 2/7/2):** an agent may agree a sale without authority to receive, if the principal receives in time: **met** so far.
+2. **Contract by phone (clause 2/8/1):** same effect as a face-to-face deal: **met**.
+3. **Offer and acceptance (clause 2/8/2):** both given on the call: **met**.
+4. **RM side received:** the bank received the RM during the call: **met**.
+5. **USD side received before the principals parted (clause 2/7/2):** the session ended at 9:06; the USD came at 9:40: **not met**.
+
+**Ruling:** the exchange is **not valid**. Step 5 decided it. Crediting the USD during the call, as the RM was debited, would have completed the deal.
+
+<!-- card: checkpoint -->
+
+```checkpoint
+type: scenario
+scenario: "At 11 am Bank S emails Syarikat T: 'We offer EUR 50,000 for RM 260,000 (RM 5.20 for each EUR 1), open until 4 pm.' At 3 pm Syarikat T replies 'Accepted'. Steps already checked: email is an accepted means (2/8/1) met; the offer was still binding at 3 pm (2/8/2) met; acceptance given (2/8/2) met. At 3 pm the bank debits the company's RM account and credits its EUR account, usable at once."
+question: "What is the last step, possession by both parties (clause 2/8/2), and the ruling?"
 options:
-  - text: "True"
+  - text: "Not met, because the deal was made by email: not complete"
     correct: false
-  - text: "False"
+  - text: "Met, because both accounts were updated on acceptance: complete"
     correct: true
-explanation: "Under clause 2/8/2, the contract completes only on acceptance and possession by both parties. Agreement alone, with transfers tomorrow, is a deferred exchange."
+  - text: "Not met, because the offer had not yet expired: not complete"
+    correct: false
+  - text: "Met, but an emailed deal needs a signed paper copy: not complete"
+    correct: false
+explanation: "The contract completes on acceptance plus possession of both amounts (clause 2/8/2). Both accounts were updated at 3 pm, so the exchange is complete. Email has the same effect as a face-to-face deal (clause 2/8/1), and no paper copy is required."
+```
+
+```checkpoint
+type: scenario
+scenario: "A junior Shari'ah reviewer writes: 'Mr Ong and Ms Devi agreed an exchange in Ms Devi's office and stayed there. Mr Ong sent his driver, appointed only to collect, to fetch the USD; the driver left on another errand before collecting. Ms Devi's clerk then delivered the USD to Mr Ong in the office, before the two of them parted. Because the receiving agent left before collecting, the exchange is invalid.'"
+question: "What is the error in the note?"
+options:
+  - text: "Drivers cannot be appointed as agents in a currency exchange"
+    correct: false
+  - text: "The exchange needed a written agency contract to be valid"
+    correct: false
+  - text: "It is the principals' parting that counts, not the agent's"
+    correct: true
+  - text: "An agent appointed to collect must stay until both parties leave"
+    correct: false
+explanation: "When an agent is appointed only to receive, the rule looks at the principals leaving before possession, not at the agent (Appendix B; clause 2/7/3). The USD reached Mr Ong before the principals parted, so the exchange is valid."
 ```
 
 <!-- card: content -->
@@ -203,19 +269,21 @@ explanation: "Under clause 2/8/2, the contract completes only on acceptance and 
 | --- | --- | --- |
 | Corporate client calls the dealing room | Client's treasurer is the agent; the call is the session | Both accounts debited and credited before the call ends |
 | Bank exchanges currency for a customer's payment abroad | Bank acts as the customer's agent | The exchange is completed at once, then the transfer follows (Lesson 6) |
-| Online FX platform | Platform screen is the session | Rate quoted, accepted and both balances updated together |
+| Online FX platform | The platform screen is the session | Rate quoted, accepted and both balances updated together |
 | Email quotation "valid until 5 pm" | Bank is bound until 5 pm | Deal completes only on acceptance plus simultaneous settlement |
 
-> [!example] Why dealing rooms quote "firm until"
-> A dealer who quotes a firm rate until a set time is bound by it under clause 2/8/2. This is why Islamic banks set clear expiry times on quotes, and settle the exchange at the moment of acceptance, not in a separate later step.
+> [!example] Why dealing rooms give "firm until" times
+> A dealer who **quotes a firm rate** until a set time is bound by it under clause 2/8/2. This is why Islamic banks set clear expiry times on quotes, and settle the exchange at the moment of acceptance, not in a separate later step.
 
 > [!link] Related standards
-> - **SS 23** (Agency and the Act of an Uncommissioned Agent, Fodooli): the general rules of agency.
+> - **SS 23** on agency and the uncommissioned agent (fuḍūlī): the general rules of agency.
 > - **SS 38** (Online Financial Dealings): contracts made online.
 
 <!-- card: content -->
 
 ## Summary table and Shari'ah basis
+
+*SS 1, clauses 2/7 and 2/8; Appendix B*
 
 | Situation | Allowed? | Clause |
 | --- | --- | --- |
@@ -227,10 +295,28 @@ explanation: "Under clause 2/8/2, the contract completes only on acceptance and 
 | Acceptance without both parties receiving | Contract not complete | SS 1, clause 2/8/2 |
 
 > [!basis]
-> **Agency.** Agency is allowed in anything the principal could do personally. Since a person may exchange currency personally, they may authorise someone else to do it. Because immediate possession is a condition, it must be completed by the parties, directly or through agents. Where the agency is only for receiving, the rule concerns the principals leaving before possession, not the agent (SS 1, Appendix B).
+> **Agency.** Agency is allowed in any act the principal could do personally, so a person who may exchange currency may authorise another to do it. Because receiving straight after the contract is a condition, the parties must complete it, themselves or through agents. Where the agency is only for receiving, the rule looks at the principals leaving before possession, not at the agent (SS 1, Appendix B).
 
 > [!basis]
-> **Modern communication.** The **International Islamic Fiqh Academy, Resolution No. 52 (3/6)**, confirmed what jurists had accepted: a contract may be made in writing and through any clearly understood communication, including modern means such as telex, fax and the internet (SS 1, Appendix B).
+> **Modern communication.** Appendix B cites the **International Islamic Fiqh Academy, Resolution No. 52 (3/6)**, which confirmed what jurists had accepted: a contract may be made in writing and by any clearly understood communication, which covers modern means such as telex, fax and the internet.
+
+<!-- card: checkpoint -->
+
+```checkpoint
+type: scenario
+scenario: "Four currency exchanges are made through agents or at a distance."
+question: "Which one was completed in time?"
+options:
+  - text: "An agent agrees the deal by phone; the USD reaches the principal next morning"
+    correct: false
+  - text: "Two principals agree, send assistants, leave, and the assistants collect later"
+    correct: false
+  - text: "Both parties type 'agreed' online, and both transfers are made the next day"
+    correct: false
+  - text: "Assistants collect both amounts while the principals are still together"
+    correct: true
+explanation: "Receiving must be complete before the principals part (clauses 2/7/2 and 2/7/3), and acceptance alone does not complete the deal (clause 2/8/2). Choosing the phone deal means thinking the agent's authority is enough without timely receipt. Choosing the assistants who collect later means thinking agents may receive after the principals leave. Choosing 'agreed' online means treating acceptance as completion."
+```
 
 <!-- card: summary -->
 
@@ -252,7 +338,7 @@ explanation: "Under clause 2/8/2, the contract completes only on acceptance and 
 
 **Summary**
 
-- An agent may make the deal, receive and deliver (2/7/1); make the deal only, with the principal or another agent receiving (2/7/2); or be appointed to receive after the deal (2/7/3).
-- In every case, receiving must be finished before the principals part, because the contract is theirs.
-- Deals made at a distance by modern means have the same effect as face-to-face deals (2/8/1).
-- An offer open for a stated period binds the offeror; the deal completes only on acceptance and possession by both parties (2/8/2).
+1. **Three forms of agency.** An agent may make the deal, receive and deliver (2/7/1); make the deal only, with the principal or another agent receiving (2/7/2); or be appointed to receive after the deal (2/7/3).
+2. **The principals' parting counts.** In every form, receiving is finished before the principals part, because the contract is theirs.
+3. **Distance is no obstacle.** Deals made by modern means between parties in different places have the same effect as face-to-face deals (2/8/1).
+4. **Offers and completion.** An offer open for a stated period binds the offeror; the deal completes only on acceptance and possession by both parties (2/8/2).
