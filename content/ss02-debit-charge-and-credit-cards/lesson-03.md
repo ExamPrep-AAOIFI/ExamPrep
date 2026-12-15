@@ -83,10 +83,7 @@ An Institution **may issue charge cards**, on **three conditions** (clauses 3/2/
 
 The cardholder must **not be obliged to pay interest** if they are late in paying the amount due.
 
-**Why?** The amount on the statement is a **debt** the cardholder owes the issuer. Charging extra because the debt is paid later is charging for time on a debt, which is riba. This is the line between a charge card an Institution may issue and a conventional one (Lesson 2, clause 2/2/4).
-
-> [!plain] Riba (ربا)
-> Here: an extra amount charged on a debt or loan in return for more time. Riba is prohibited in Islam.
+**Why?** The amount on the statement is a **debt** the cardholder owes the issuer. Charging extra because the debt is paid later is charging for time on a debt, which is **usury or interest** (ribā, ربا), prohibited in Islam. This is the line between a charge card an Institution may issue and a conventional one (Lesson 2, clause 2/2/4).
 
 > [!invalid]
 > A charge card agreement that says: "Any amount unpaid after the due date will attract interest of 1.5% a month."
@@ -128,11 +125,8 @@ explanation: "Clause 3/2/1 makes it a condition that the cardholder is not oblig
 
 Some Institutions require the cardholder to place a **sum of money as a guarantee** (security) for the card. If that money is **not available for the cardholder to use**, the Institution must make clear that:
 
-- it will **invest the money for the cardholder's benefit** on the basis of **Mudarabah**, and
+- it will **invest the money for the cardholder's benefit** on the basis of an **investment partnership** (muḍārabah, مضاربة), in which the cardholder provides the money, the Institution manages it, and profit is shared, and
 - any **profit** will be **shared** between the cardholder and the Institution at an **agreed percentage**.
-
-> [!plain] Mudarabah (مضاربة)
-> An investment partnership: one party provides the money, the other manages it, and profit is shared at an agreed ratio.
 
 **Why?** Appendix B explains that the Institution may **not stop the cardholder from investing** the deposit. Keeping the money blocked with no return for the cardholder would be like a **loan that brings an extra benefit**, which is not permitted. The proper alternative is to invest the deposit for the cardholder on a **profit-and-loss sharing** basis (SS 2, Appendix B, item 9).
 

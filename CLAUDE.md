@@ -427,9 +427,13 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   `--primary-foreground`, `--ring`, `--secondary(-foreground)` and `--glow`;
   content-box colours never change. Saved in `localStorage`
   (`studyhub:accent`, `studyhub:special-days`, `studyhub:hijri-offset`).
-- Text size: Small, Default, Large, Extra large. `lib/text-size.ts` sets
-  `data-text-size` on `<html>` before first paint (saved as
-  `studyhub:text-size`); `app/globals.css` scales the root font size. So use
+- Text size: two settings in `lib/text-size.ts`, both set on `<html>`
+  before first paint. App text size (`data-text-size`, `studyhub:text-size`):
+  Extra small, Small, Default, Large, Extra large; `app/globals.css` scales
+  the root font size, and Extra small / Small go smaller only on phones
+  (below 768px). Lesson text size (`data-lesson-size`,
+  `studyhub:lesson-size`): sets `--lesson-scale`, used by `LessonMarkdown`'s
+  text and headings, on phones and tablets only (below 1024px). So use
   rem-based sizes (Tailwind's defaults or `text-[1.0625rem]`), not px, for
   any text that should scale.
 - Appearance settings (`components/appearance/`): `AppearanceSettings`
@@ -623,14 +627,14 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   `remark-lesson.ts` groups the Markdown into `<section data-card>` elements
   and turns ```` ```checkpoint ```` blocks into `<Checkpoint>`; `lib/content/cards.ts`
   holds the shared parsing. Each card has a stable `key` (its first heading
-  id, or `card-N`), used in links (`lesson#key`) and for bookmarks and notes. `components/study/card-deck.tsx` has three
+  id, or `card-N`), used in links (`lesson#key`) and for bookmarks and notes. `components/study/card-deck.tsx` has two
   reading modes (`ViewSwitch` in the top bar's "Aa" menu; saved in
   `localStorage` as `studyhub:lesson-view`): Slides (`cards`, default: one
-  card at a time, progress line along the top of the Back/Next bar, swipe, arrow keys), Book
-  (`book`: one page at a time, "Page n of N" and a Contents list) and
+  card at a time, progress line along the top of the Back/Next bar, swipe, arrow keys) and
   Scroll (`page`: the whole lesson, reading progress line along the top of
   the lesson bar); see "Continue where you left off" below.
-  `isPaged(mode)` is true for Slides and Book. Each card section carries
+  `isPaged(mode)` is true for Slides. (A Book mode existed and was removed;
+  a saved `book` choice opens as Slides.) Each card section carries
   `data-key`; its tools and the quiz sit in `[data-no-annotate]`.
   Checkpoints are ungraded and checked in the browser (kinds: multiple
   choice, scenario, true/false, fill in the blank, matching, short answer
@@ -649,12 +653,17 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
 - Expressions and "Understood" (migration `20270107100000_understood_words.sql`):
   lessons keep real, exam-style wording; `content/expressions.yaml`
   (`getExpressions()`, filed under `WORDS_SLUG` = `words`) lists real-world
-  expressions and jargon, underlined like terms (the standard's terms first,
-  then expressions; first mention per card). The tap box (rendered on
+  expressions and jargon, underlined more lightly than terms (`sh-word`;
+  the standard's terms first, then expressions; first mention per card).
+  Terms are **always** underlined (`sh-term`) and their box has no
+  Understood button; only words in `terms.yaml` `search:` are matched (the
+  term's name is not added). The tap box (rendered on
   `<body>`, placed right below or above the word, following it on scroll)
-  has an **Understood** button: it writes `understood_words` (own rows, RLS,
-  written from the browser; at most 3000) and the word is no longer
-  underlined for that student. Understood words join the flashcards
+  of an expression has an **Understood** button: it writes `understood_words` (own rows, RLS,
+  written from the browser; at most 3000) and the expression is no longer
+  underlined for that student (older rows for terms are ignored, and the
+  word bank lists expressions only). Lessons never use `[!plain]` boxes:
+  terms are written inline, English first ("**Custom** ('urf, عرف)"). Understood words join the flashcards
   (`getDeck`) and Profile → My learning → Word bank (`/profile/words`,
   "Underline it again" = `forgetWord`). Writing rules for content are in
   `content/README.md` ("Writing rules"); the standards prompt is
@@ -690,6 +699,35 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   Key points and Terms tabs show the parts whose clauses overlap the
   lesson's `covers` (`lib/content/lesson-scope.ts`). These routes are in
   `lib/focus-routes.ts` (no bottom nav).
+
+## Study helper (AI)
+
+- "Ask" on every lesson card (`AskHelper`, `components/study/ask-helper.tsx`,
+  inside `CardTools`): signed-in students ask about that card;
+  `askHelper` (`app/ai/actions.ts`) answers from the card's own Markdown
+  and the standard's terms used in it (`cardContext()`, `lib/ai/helper.ts`)
+  with the rules in `lib/ai/prompt.ts` (`HELPER_RULES`: only the lesson, no
+  fatwa or new rulings, plain English, cite the clause, never pick a quiz
+  answer, 150 words). Numbers in `lib/ai/settings.ts` (`AI_DAILY_LIMIT` = 10
+  a day in the student's time zone, question length, timeout).
+- Never during assessment: the helper is only on lesson cards, and
+  `askHelper` refuses while a quiz, practice quiz, standard test, mock exam,
+  challenge run or live match was started in the last
+  `AI_PAUSE_DURING_ATTEMPT_HOURS` and not submitted.
+- Privacy: only the question and the card text are sent; nothing personal;
+  questions and answers are not stored. Migration
+  `20270108000000_ai_helper.sql`: `ai_helper_usage` (user, day, count;
+  students read their own) and `take_ai_question()` (service role: atomic
+  take or give back one question). A failed answer is given back.
+- Providers, tried in order until one answers (`helperProviders()`): Vercel
+  AI Gateway, signed in with the deployment's own OIDC token (the
+  `x-vercel-oidc-token` header, read in `askHelper`; no key to manage),
+  else `AI_GATEWAY_API_KEY` / `VERCEL_OIDC_TOKEN`: `GATEWAY_MODEL` (the free
+  NVIDIA model; `AI_HELPER_MODEL` overrides it, e.g.
+  `anthropic/claude-haiku-5.5` once there is paid credit), then
+  `GATEWAY_BACKUP_MODELS`; then, with `GEMINI_API_KEY`, Google's Gemini
+  endpoint. The free model reasons first, so `AI_MAX_OUTPUT_TOKENS` is large
+  and `AI_TIMEOUT_MS` is 45 s; the panel shows "Thinking…" meanwhile.
 
 ## Learning path and lesson quizzes
 

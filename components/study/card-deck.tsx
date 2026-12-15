@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, ArrowLeft, ArrowRight, BookOpen, GalleryHorizontal, History, ListOrdered, Lock, RotateCcw, ScrollText } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, GalleryHorizontal, History, Lock, RotateCcw, ScrollText } from "lucide-react";
 import Link from "next/link";
 import { createPortal } from "react-dom";
 import {
@@ -26,18 +26,17 @@ import { cn } from "@/lib/utils";
  * this file decides which card is shown. Three reading modes, chosen in the
  * "Aa" menu and remembered per device:
  *   cards (Slides) — one card at a time, swipe or Back / Next
- *   book           — one page at a time with contents and page numbers
  *   page (Scroll)  — the whole lesson on one page
  * In every mode the place is saved as the student reads; reopening the
  * lesson asks "Continue where you left off" or "Start over".
  */
 
-export type ViewMode = "cards" | "book" | "page";
+export type ViewMode = "cards" | "page";
 
 /** localStorage: the last lesson opened on this device ({ path, title }). */
 export const LAST_LESSON_KEY = "studyhub:last-lesson";
 
-/** One card at a time (Slides and Book). */
+/** One card at a time (Slides). */
 export const isPaged = (mode: ViewMode) => mode !== "page";
 export type NextLink = { href: string; label: string; title: string };
 
@@ -49,7 +48,8 @@ const VIEW_EVENT = "studyhub:lesson-view";
 function readView(): ViewMode {
   try {
     const v = localStorage.getItem(VIEW_KEY);
-    return v === "page" || v === "book" ? v : "cards";
+    // A saved "book" (the old Book mode, now removed) opens as Slides.
+    return v === "page" ? v : "cards";
   } catch {
     return "cards";
   }
@@ -83,7 +83,7 @@ function readPlace(): Place | null {
   try {
     const v = JSON.parse(localStorage.getItem(placeKey()) ?? "null") as Partial<Place> | null;
     if (!v || !Number.isInteger(v.i) || (v.i ?? 0) < 0) return null;
-    return { i: v.i!, y: Number(v.y) || 0, mode: v.mode === "page" || v.mode === "book" ? v.mode : "cards" };
+    return { i: v.i!, y: Number(v.y) || 0, mode: v.mode === "page" ? v.mode : "cards" };
   } catch {
     return null;
   }
@@ -517,58 +517,8 @@ export function CardStage({ children }: { children: React.ReactNode }) {
         go(index + (dx < 0 ? 1 : -1));
       }}
     >
-      {mode === "book" ? <BookContents /> : null}
       {children}
     </div>
-  );
-}
-
-/**
- * Book mode's header: the page number and a "Contents" list of every page.
- */
-function BookContents() {
-  const { cards, index, go } = useCardDeck();
-  const [open, setOpen] = useState(false);
-  const list = (onPick?: () => void) => (
-    <ol className="space-y-0.5">
-      {cards.map((c, i) => (
-        <li key={c.key}>
-          <button
-            type="button"
-            aria-current={i === index ? "page" : undefined}
-            onClick={() => {
-              go(i);
-              onPick?.();
-            }}
-            className={cn(
-              "flex min-h-11 w-full items-baseline gap-2 rounded-md px-2 py-1.5 text-left text-sm leading-snug transition-colors",
-              i === index ? "bg-primary/10 font-semibold text-primary" : "text-muted-foreground hover:text-foreground",
-            )}
-          >
-            <span className="w-5 shrink-0 text-right tabular-nums">{i + 1}</span>
-            <span className="min-w-0 flex-1">{c.title}</span>
-          </button>
-        </li>
-      ))}
-    </ol>
-  );
-  return (
-    <>
-      <div className="mb-6 flex items-center justify-between gap-3 border-b border-border/70 pb-3">
-        <span className="text-sm text-muted-foreground">
-          Page {index + 1} of {cards.length}
-        </span>
-        <Button type="button" variant="outline" size="sm" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-          <ListOrdered aria-hidden />
-          Contents
-        </Button>
-      </div>
-      {open ? (
-        <nav aria-label="Book contents" className="surface mb-6 p-2">
-          {list(() => setOpen(false))}
-        </nav>
-      ) : null}
-    </>
   );
 }
 
@@ -607,7 +557,6 @@ export function CardProgress({ className }: { className?: string }) {
 
 const MODES: { mode: ViewMode; label: string; detail: string; icon: React.ReactNode }[] = [
   { mode: "cards", label: "Slides", detail: "One idea per card", icon: <GalleryHorizontal aria-hidden className="size-4" /> },
-  { mode: "book", label: "Book", detail: "Pages with contents; reopens where you left off", icon: <BookOpen aria-hidden className="size-4" /> },
   { mode: "page", label: "Scroll", detail: "The whole lesson on one page", icon: <ScrollText aria-hidden className="size-4" /> },
 ];
 
@@ -708,8 +657,7 @@ export function CardNav() {
           Back
         </Button>
         <span className="min-w-0 flex-1 truncate text-center text-sm text-muted-foreground">
-          <span className="sr-only">{mode === "book" ? "Page " : "Card "}</span>
-          {mode === "book" ? "Page " : ""}
+          <span className="sr-only">Card </span>
           {index + 1} of {cards.length}
         </span>
         {last && (quizToTake || nextLocked) ? (

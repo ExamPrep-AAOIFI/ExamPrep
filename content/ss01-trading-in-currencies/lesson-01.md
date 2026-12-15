@@ -38,15 +38,9 @@ goals:
 
 *SS 1, Preface*
 
-SS 1 is AAOIFI's rulebook for **buying and selling currencies**. It says which deals are allowed, which are not, and what every currency exchange needs in order to be valid. It also looks at how Islamic banks and other institutions handle currency in practice.
+SS 1 is AAOIFI's rulebook for **buying and selling currencies**, which the fiqh calls **currency exchange** (ṣarf, صرف). It says which deals are allowed, which are not, and what every currency exchange needs in order to be valid. It also looks at how an **Institution** (an Islamic financial institution, such as an Islamic bank) handles currency in practice.
 
 **Why a whole standard for currencies?** Currency is not like a car or a phone. In Islamic law, money belongs to a special group of assets where **riba** can easily slip in. A small change in timing or amount can turn a normal trade into a prohibited one. SS 1 draws those lines clearly.
-
-> [!plain] Ṣarf (صرف)
-> The fiqh name for a currency exchange: money given for money.
-
-> [!plain] Institution
-> In all AAOIFI standards, "Institution" means an Islamic financial institution, such as an Islamic bank.
 
 <!-- card: content -->
 
@@ -130,8 +124,8 @@ Buying and selling currencies is **allowed**. Trade is permitted in Islam, and c
 **Why such strict conditions?** Money is a **ribawi item**: a type of asset where **riba** (prohibited excess) can arise. The conditions exist to stop a currency exchange from quietly becoming a loan with interest, or a bet on future prices.
 
 > [!deeper] Two kinds of riba
-> - **Ribā al-faḍl** (ربا الفضل): an excess when two amounts of the same kind are exchanged, such as RM 100 for RM 98.
-> - **Ribā al-nasī'ah** (ربا النسيئة): riba that comes from delay, when one side of an exchange of ribawi items is paid later.
+> - **Riba of excess** (ribā al-faḍl, ربا الفضل): an excess when two amounts of the same kind are exchanged, such as RM 100 for RM 98.
+> - **Riba of delay** (ribā al-nasī'ah, ربا النسيئة): riba that comes from delay, when one side of an exchange of ribawi items is paid later.
 >
 > The five conditions in this lesson are designed to block both.
 
@@ -156,13 +150,7 @@ Compare two deals:
 
 *SS 1, clause 2/1/1*
 
-Both sides must **receive what is due to them before they separate**. The deal is closed in one sitting: no one walks away still waiting for their money.
-
-> [!plain] Countervalues ('iwaḍān, عوضان)
-> The two amounts being exchanged, one from each party.
-
-> [!plain] Parting (tafarruq, تفرّق)
-> The end of the contract session: the parties leave the counter, end the call, or close the exchange.
+Both sides must **receive the two countervalues** ('iwaḍān, عوضان), the amounts being exchanged, **before parting** (tafarruq, تفرّق): before they leave the counter, end the call or close the exchange. The deal is closed in one sitting: no one walks away still waiting for their money.
 
 ```diagram
 type: flow

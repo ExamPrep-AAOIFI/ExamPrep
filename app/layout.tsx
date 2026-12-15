@@ -16,7 +16,7 @@ import { UpdateNotice } from "@/components/update-notice";
 import { accentScript } from "@/lib/accent";
 import { modeScript } from "@/lib/mode";
 import { getMainNav } from "@/lib/navigation";
-import { textSizeScript } from "@/lib/text-size";
+import { lessonSizeScript, textSizeScript } from "@/lib/text-size";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -77,6 +77,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: accentScript }} />
         <script dangerouslySetInnerHTML={{ __html: textSizeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: lessonSizeScript }} />
         <script dangerouslySetInnerHTML={{ __html: modeScript }} />
       </head>
       <body className="flex min-h-dvh flex-col">

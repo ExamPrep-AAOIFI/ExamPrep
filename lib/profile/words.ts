@@ -1,6 +1,6 @@
 import "server-only";
 
-import { getExpressions, getStandard, getTerms, WORDS_SLUG } from "@/lib/content/load";
+import { getExpressions, WORDS_SLUG } from "@/lib/content/load";
 import type { CurrentUser } from "@/lib/auth/profile";
 import { createClient } from "@/lib/supabase/server";
 
@@ -30,9 +30,8 @@ export async function getWordBank(user: CurrentUser): Promise<BankWord[]> {
       const e = getExpressions().find((x) => x.id === id);
       return e ? [{ standard, id, kind: "expression" as const, word: e.term, meaning: e.meaning, example: e.example, from: null }] : [];
     }
-    const t = getStandard(standard) ? getTerms(standard).find((x) => x.id === id) : undefined;
-    return t
-      ? [{ standard, id, kind: "term" as const, word: t.term, meaning: t.meaning, example: t.example, from: getStandard(standard)?.label ?? null }]
-      : [];
+    // Terms of the standards are always underlined now, so they are not
+    // part of the word bank (they stay in the flashcards).
+    return [];
   });
 }

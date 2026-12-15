@@ -98,3 +98,21 @@ test("expressions: unique ids, a meaning, and search words that really occur in 
     for (const w of words) assert.ok(!termWords.has(w.toLowerCase()), `expression ${e.id}: "${w}" is already a term's search word`);
   }
 });
+
+test("study helper: a card's context is its own lesson text, with the question in the message", async () => {
+  const { cardContext } = await import("@/lib/ai/helper");
+  const { helperMessage, HELPER_RULES } = await import("@/lib/ai/prompt");
+  const { getLessons } = await import("@/lib/content/load");
+  const slug = published[0].slug;
+  const lesson = getLessons(slug)[0];
+  const card = lesson.cards.find((c) => c.type === "content")!;
+  const ctx = cardContext(slug, 1, card.key);
+  assert.ok(ctx, "card context found");
+  assert.ok(ctx.cardText.length > 50);
+  assert.ok(!ctx.cardText.includes("<!-- card:"), "no card markers");
+  assert.equal(cardContext(slug, 1, "no-such-card"), null);
+  assert.equal(cardContext("no-such-standard", 1, card.key), null);
+  const message = helperMessage({ ...ctx, question: "What does this mean?" });
+  assert.ok(message.includes("What does this mean?") && message.includes(ctx.cardTitle));
+  assert.match(HELPER_RULES, /do not give the letter or the answer/);
+});

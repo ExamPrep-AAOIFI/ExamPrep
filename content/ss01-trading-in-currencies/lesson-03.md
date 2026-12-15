@@ -68,10 +68,7 @@ Three rules follow:
 
 *SS 1, clauses 2/6/3 and 2/6/4*
 
-Possession can be **actual** (physical) or **constructive**. Which form applies depends on the **type of asset** and on **business custom** (clause 2/6/3).
-
-> [!plain] Custom ('urf, عرف)
-> What people or a market normally accept. Here: what the business world treats as "having received the money".
+Possession can be **actual** (physical) or **constructive**. Which form applies depends on the **type of asset** and on **business custom** ('urf, عرف): what the business world treats as "having received the money" (clause 2/6/3).
 
 **Actual possession** (qabḍ ḥaqīqī, قبض حقيقي) is **handing over by hand, at the same time**, such as cash passed across a counter (clause 2/6/4).
 
@@ -83,10 +80,7 @@ Possession can be **actual** (physical) or **constructive**. Which form applies 
 
 *SS 1, clause 2/6/5*
 
-**Constructive possession** (qabḍ ḥukmī, قبض حكمي) happens when one party **puts the other in a position to take the money and use it**, even though nothing is physically handed over.
-
-> [!plain] Disposal (taṣarruf, تصرّف)
-> The freedom to use something as you wish: spend it, transfer it, withdraw it.
+**Constructive possession** (qabḍ ḥukmī, قبض حكمي) happens when one party **puts the other in a position to take the money and use it**, even though nothing is physically handed over. The receiver gains **disposal** (taṣarruf, تصرّف) of the money: the freedom to spend it, transfer it or withdraw it.
 
 **The two-part test:** Does the receiver **control** the money? Can they **use it now**? If both answers are yes, they have received it.
 
@@ -118,7 +112,7 @@ explanation: "One side received without the other does not make the exchange per
 <!-- card: checkpoint -->
 
 ```checkpoint
-question: "A deal is RM 9,400 for USD 2,000. The customer pays RM 9,400 but receives only USD 1,500 before leaving. How much RM should be returned?"
+question: "A deal is RM 9,400 for USD 2,000, a rate of RM 4.70 for each USD 1. The customer pays RM 9,400 but receives only USD 1,500 before leaving. How much RM should be returned?"
 options:
   - text: "None; the customer should collect USD 500 later"
     correct: false
@@ -128,7 +122,7 @@ options:
     correct: false
   - text: "RM 500"
     correct: false
-explanation: "The exchange stands only for the USD 1,500 received, worth RM 7,050 at 4.70. The remaining RM 2,350 is not part of any valid exchange and goes back (clause 2/6/2)."
+explanation: "The exchange stands only for the USD 1,500 received, worth RM 7,050 at RM 4.70 per USD (1,500 × 4.70). The remaining RM 2,350 is not part of any valid exchange and goes back (clause 2/6/2)."
 ```
 
 <!-- card: content -->
@@ -173,10 +167,7 @@ But there is a limit: during that time, the payee **may not use the money**. The
 **(b) Receiving a cheque** counts as constructive possession if **both** of these are true:
 
 - the money is **available** in the issuer's account, **in the cheque's currency**, and
-- the Institution has **blocked** that amount to pay the cheque.
-
-> [!plain] Blocked balance
-> An amount set aside in an account so it cannot be used for anything else.
+- the Institution has **blocked** that amount to pay the cheque, so that it cannot be used for anything else.
 
 **Why both?** Available funds can still be spent before the cheque is cashed. Blocking them guarantees the money is reserved for the receiver, which is what gives them real control.
 

@@ -30,9 +30,9 @@ const ARTICLE_ID = "lesson-article";
 /** The standard's terms, with the words that count as each one in the text (tap a term). */
 function annotationTerms(slug: string): AnnotationTerm[] {
   return getTerms(slug).map((t) => {
-    const base = t.term.replace(/\s*\(.*\)\s*$/, "").replace(/^['’ʿ]/, "").trim();
-    const inner = /\(([^)]+)\)/.exec(t.term)?.[1]?.trim();
-    const surfaces = [...new Set([base, inner, ...t.search].filter((s): s is string => !!s && s.length >= 4))];
+    // Only the term's own search words: its name in English ("Custom") and
+    // in transliteration ("'urf") are both listed there.
+    const surfaces = [...new Set(t.search.filter((s) => s.length >= 4))];
     return {
       kind: "term" as const,
       home: t.home ?? slug,

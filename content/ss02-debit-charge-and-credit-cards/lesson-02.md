@@ -40,15 +40,9 @@ goals:
 
 *SS 2, clauses 2/2/1 and 2/2/2*
 
-A charge card gives the cardholder **credit up to a set ceiling** (a limit), **for a set period of time** *(clause 2/2/1)*.
+A charge card is a **credit facility**: it gives the cardholder **credit up to a set ceiling** (the highest amount they may owe on the card at one time), **for a set period of time** *(clause 2/2/1)*.
 
 The card is used to **pay for goods and services** and to **obtain cash** *(clause 2/2/2)*.
-
-> [!plain] Credit facility
-> Permission to buy now and pay later, up to an agreed limit.
-
-> [!plain] Ceiling (credit limit)
-> The highest amount the cardholder may owe on the card at one time.
 
 **How is this different from a debit card?** A debit card spends money already in the account. A charge card lets the cardholder spend first and pay the issuer **later**, so the issuer is giving credit.
 
@@ -61,13 +55,7 @@ The card is used to **pay for goods and services** and to **obtain cash** *(clau
 
 *SS 2, clause 2/2/3*
 
-The charge card does **not** give **revolving credit**. After the issuer sends the statement, the cardholder must pay for the goods and services bought **by the end of a fixed credit period**.
-
-> [!plain] Revolving credit
-> Credit that rolls over: you may pay only part of what you owe, carry the rest into the next month, and keep spending up to your limit.
-
-> [!plain] Statement
-> The issuer's list of what was spent with the card during the period, and the amount due.
+The charge card does **not** give **revolving credit**, credit that rolls over so that you may pay only part of what you owe and carry the rest into the next month. After the issuer sends the **statement** (its list of what was spent with the card during the period, and the amount due), the cardholder must pay for the goods and services bought **by the end of a fixed credit period**.
 
 ```diagram
 type: flow
@@ -92,13 +80,10 @@ caption: "A charge card gives credit for a set period only; it does not revolve 
 
 *SS 2, clause 2/2/4*
 
-What if the cardholder pays **after** the free credit period ends?
+What if the cardholder pays **after** the **free credit period** ends: the time between the statement and the payment date, during which the cardholder owes the amount but is charged nothing extra?
 
 - With conventional charge cards, the cardholder is charged **interest** on the late amount.
 - **Institutions** (Islamic financial institutions) impose **no** such interest.
-
-> [!plain] Free credit period
-> The time between the statement and the payment date, during which the cardholder owes the amount but is charged nothing extra.
 
 > [!valid]
 > Hafiz pays his RM 2,400 statement **five days late**. His Islamic bank charges **no interest** on the late payment.

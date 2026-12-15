@@ -42,20 +42,14 @@ goals:
 
 *SS 3, clause 2/1/2*
 
-A contract may **not** require a debtor who delays payment to pay **financial compensation** for the delay. This applies:
+A contract may **not** require a debtor who delays payment to pay **financial compensation** (ta'wīḍ, تعويض), an amount meant to make up for a loss, for the delay. This applies:
 
 - whether the compensation is **cash** or **something else** (for example, goods or a service), and
 - whether the amount is **fixed in advance** or **left to be worked out later**.
 
 Writing such compensation into the contract as a **penalty clause** is not allowed.
 
-> [!plain] Compensation (ta'wīḍ, تعويض)
-> An amount paid to make up for a loss or harm someone has suffered.
-
-> [!plain] Riba (ربا)
-> Here: any increase over the amount of a debt, charged in return for time. It is prohibited.
-
-**Why?** Once a sale on credit is made, the price is a **debt**. Anything the debtor must pay **on top of** that debt because of **time** is an increase on a debt, and that is **riba** (SS 3, Appendix B).
+**Why?** Once a sale on credit is made, the price is a **debt**. Anything the debtor must pay **on top of** that debt because of **time** is an increase on a debt, and that is **usury or interest** (ribā, ربا), which is prohibited (SS 3, Appendix B).
 
 > [!valid]
 > A Murabahah contract that fixes the price at **RM 60,000**, payable in 60 instalments, and says nothing about extra payments for delay.
@@ -135,10 +129,7 @@ Appendix B gives several reasons for the ban:
 - **Many Companions** reported that the Prophet ﷺ prohibited any loan that requires a payment above the amount lent.
 - The **International Islamic Fiqh Academy** (Resolution No. 51) decided that it is impermissible to stipulate compensation for delay in paying a debt.
 
-**A debt is different from a building job.** Appendix B explains that a penalty clause may **not** apply to delay in paying a **debt**, because any increase in a debt is riba. A penalty clause **may** apply to other delays, such as delay in finishing a **construction** or **Istiṣnā'** contract (Lesson 4).
-
-> [!plain] Istiṣnā' (استصناع)
-> A contract to manufacture or build something to an agreed description, for an agreed price.
+**A debt is different from a building job.** Appendix B explains that a penalty clause may **not** apply to delay in paying a **debt**, because any increase in a debt is riba. A penalty clause **may** apply to other delays, such as delay in finishing a **construction** contract or a **manufacturing contract** (istiṣnā', استصناع), a contract to manufacture or build something to an agreed description for an agreed price (Lesson 4).
 
 > [!deeper] When the condition is made
 > Appendix B says the ban applies whether the arrangement is made **at the start** of the contract or **when the debt falls due**.
@@ -192,10 +183,7 @@ explanation: "Clauses 2/1/2 and 2/1/3 rule out compensation for delay by contrac
 
 *SS 3, clause 2/1/4*
 
-The **procrastinating debtor** must bear the **legal and other expenses** that the creditor incurs to **recover** the debt.
-
-> [!plain] Recovery expenses
-> Costs the creditor pays in order to get its money back, such as court fees and lawyer's fees.
+The **procrastinating debtor** must bear the **legal and other expenses** that the creditor incurs to **recover** the debt, such as court fees and lawyer's fees.
 
 **Why?** Appendix B explains that the defaulting debtor is the **cause** of these expenses. If he had paid on time, the creditor would not have had to spend anything to recover the debt.
 

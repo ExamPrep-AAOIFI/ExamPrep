@@ -202,3 +202,9 @@ expressions:
     phrase: juristic study
     search: [juristic study]
     meaning: "A research paper on the fiqh (Islamic jurisprudence) of a topic, prepared before a standard is drafted."
+
+  - id: concessionaire
+    phrase: concessionaire
+    search: [concessionaire, concessionaires]
+    meaning: "A company given the right, under an agreement with a government or another owner, to build or run a project, and often to earn income from it."
+    example: "The concessionaire builds the highway and collects the tolls for 30 years."
