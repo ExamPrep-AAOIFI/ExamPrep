@@ -21,6 +21,7 @@ import { modeFromGoal } from "@/lib/mode";
 import { setModeCookie } from "@/lib/mode-server";
 import { planRoutes } from "@/lib/plan/routes";
 import { REVIEW_SIZES } from "@/lib/practice/settings";
+import { cleanName } from "@/lib/clean-name";
 import { isPushServiceEndpoint, PUSH_MAX_DEVICES, PUSH_SWITCHES } from "@/lib/push/settings";
 import { USERNAME_COOKIE } from "@/lib/auth/username-gate";
 import { FEEDBACK_BUCKET } from "@/lib/help/feedback";
@@ -136,7 +137,7 @@ export type DetailsState = { error?: string; saved?: boolean };
 /** Profile → Edit: name and username. */
 export async function saveDetails(_prev: DetailsState, formData: FormData): Promise<DetailsState> {
   const user = await requireUser();
-  const name = String(formData.get("name") ?? "").trim();
+  const name = cleanName(String(formData.get("name") ?? ""));
   const username = String(formData.get("username") ?? "").trim();
   if (!name) return { error: "Please enter your name." };
   if (name.length > 80) return { error: "Please keep your name under 80 characters." };

@@ -4,6 +4,7 @@ import { randomBytes } from "node:crypto";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 
+import { cleanName } from "@/lib/clean-name";
 import { isBlockedBetween } from "@/lib/friends/data";
 
 import { TEAM_INVITE_CODE_BYTES, TEAM_MAX_MEMBERS, TEAM_MIN_MEMBERS, TEAM_NAME_LENGTH } from "./settings";
@@ -52,7 +53,7 @@ const TEAM_COLUMNS = "id, name, creator_id, invite_code, created_at";
 const MEMBER_COLUMNS = "team_id, user_id, status, created_at, joined_at";
 
 export function cleanTeamName(name: string): string {
-  return name.replace(/\s+/g, " ").trim();
+  return cleanName(name);
 }
 
 export function checkTeamName(name: string): string | null {

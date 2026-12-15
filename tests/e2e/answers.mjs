@@ -40,7 +40,8 @@ export function leaksIn(text, secrets) {
 /** The pool question shown on screen, matched by its prompt. */
 export function findShown(questions, prompt) {
   const p = norm(prompt);
-  return questions.find((q) => norm(q.prompt) === p) ?? null;
+  // Exact, else by prefix (the page may add "…" to a prompt that ends mid-sentence).
+  return questions.find((q) => norm(q.prompt) === p) ?? questions.find((q) => p.startsWith(norm(q.prompt)) || norm(q.prompt).startsWith(p)) ?? null;
 }
 
 /** Option index to click: the right one, or a wrong one when `wrong`. */
@@ -48,6 +49,7 @@ export function choice(q, optionTexts, wrong = false) {
   if (q.type === "true_false") return (q.answer === true) !== wrong ? 0 : 1;
   const texts = optionTexts.map(norm);
   const right = texts.findIndex((t) => q.options.some((o) => o.correct && norm(o.text) === t));
+  if (right < 0) throw new Error(`no shown option matches the right answer of ${q.id}: ${JSON.stringify(texts)}`);
   if (!wrong) return right;
   return texts.findIndex((_, i) => i !== right);
 }

@@ -28,7 +28,7 @@ test("CSV cells that look like formulas are made safe", () => {
 
 test("username pattern: 3–20 letters, numbers or _", () => {
   for (const good of ["abc", "qa_tester_01", "A".repeat(20)]) assert.equal(usernameProblem(good), null, good);
-  for (const bad of ["ab", "A".repeat(21), "has space", "émile", "<script>", "a-b", "a.b", "ab‮"]) {
+  for (const bad of ["ab", "A".repeat(21), "has space", "émile", "<script>", "a-b", "a.b", "ab\u202e"]) {
     assert.notEqual(usernameProblem(bad), null, bad);
     assert.ok(!USERNAME_PATTERN.test(bad));
   }
