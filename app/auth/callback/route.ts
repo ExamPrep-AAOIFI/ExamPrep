@@ -1,6 +1,7 @@
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { NextResponse, type NextRequest } from "next/server";
 
+import { safeNextPath } from "@/lib/safe-path";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 
@@ -22,7 +23,7 @@ export async function GET(request: NextRequest) {
 
   // Where to go after signing in (only our own pages), e.g. /reset-password.
   const nextParam = searchParams.get("next");
-  const next = nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : "/profile";
+  const next = safeNextPath(nextParam, "/profile");
   const isReset = next === "/reset-password" || type === "recovery";
 
   const loginWith = (error: string) =>

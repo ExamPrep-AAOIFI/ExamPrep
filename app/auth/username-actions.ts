@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth/profile";
 import { USERNAME_COOKIE } from "@/lib/auth/username-gate";
 import { usernameProblem, type UsernameCheck } from "@/lib/auth/username";
+import { safeNextPath } from "@/lib/safe-path";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import { revalidateProfilePages, updateOwnProfile } from "@/lib/profile/save";
 import { createClient } from "@/lib/supabase/server";
@@ -72,5 +73,5 @@ export async function updateUsername(value: string): Promise<string | null> {
 
 /** Only same-site paths, never another site. */
 function safeNext(next: string): string {
-  return next.startsWith("/") && !next.startsWith("//") ? next : "/";
+  return safeNextPath(next);
 }

@@ -1,3 +1,4 @@
+import { isOwnAvatarUrl } from "@/lib/profile/avatar-url";
 import { cn } from "@/lib/utils";
 
 /** Colour families for initials; all pass WCAG AA in every theme. */
@@ -38,7 +39,7 @@ export function Avatar({
   className?: string;
 }) {
   const style = { width: size, height: size };
-  if (url) {
+  if (url && isOwnAvatarUrl(url)) {
     return (
       // eslint-disable-next-line @next/next/no-img-element -- small, already-resized photo from Supabase Storage
       <img

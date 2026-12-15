@@ -1085,6 +1085,19 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
 - Secret keys stay on the server only, never in client code. Only variables
   prefixed `NEXT_PUBLIC_` reach the browser, so never give a secret that prefix.
 - Never commit `.env` files.
+- Redirects to a path taken from the request (`?next=`, a form field, a
+  notification link) go through `safeNextPath()` (`lib/safe-path.ts`):
+  checking only "starts with `/`, not `//`" lets `/\evil.com` through.
+- Every response carries the security headers in `next.config.ts`
+  (`nosniff`, `Referrer-Policy`, no framing, `Permissions-Policy`); there is
+  no full CSP because the theme scripts are inline.
+- Profile photos: `avatar_url` must point at our own `avatars` bucket and
+  the user's own folder (database check `profiles_avatar_url_own_bucket`);
+  `Avatar` shows initials for anything else (`isOwnAvatarUrl`).
+- Migration `20270106000000_security_hardening.sql`: anon and signed-in
+  users hold no `TRUNCATE`/`REFERENCES`/`TRIGGER` on tables, trigger
+  functions are not executable through the API, and new functions get no
+  `EXECUTE` by default: grant it in the migration to the roles that need it.
 
 ## Dependencies
 
