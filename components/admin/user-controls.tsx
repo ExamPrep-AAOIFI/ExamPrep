@@ -80,12 +80,12 @@ export function SuspendControl({
         trigger={
           <Button variant="outline">
             <ShieldCheck aria-hidden />
-            Unsuspend
+            Enable account
           </Button>
         }
-        title={`Unsuspend ${name}?`}
+        title={`Enable ${name}'s account?`}
         description="They can log in again straight away."
-        confirmLabel="Unsuspend"
+        confirmLabel="Enable account"
         onConfirm={() => unsuspendUser(id)}
       />
     );
@@ -99,12 +99,12 @@ export function SuspendControl({
       trigger={
         <Button variant="outline" className="border-invalid/50 text-invalid-strong hover:border-invalid hover:bg-invalid-soft">
           <ShieldBan aria-hidden />
-          Suspend
+          Disable account
         </Button>
       }
-      title={`Suspend ${name}?`}
-      description="They are signed out and cannot log in until you unsuspend them. They see a page asking them to contact us. The reason is for the team only."
-      confirmLabel="Suspend"
+      title={`Disable ${name}'s account?`}
+      description="They are signed out and cannot log in until you enable the account again. They see a page asking them to contact us. The reason is for the team only."
+      confirmLabel="Disable account"
       reason={{ label: "Reason (for the team)", placeholder: "For example: sending abusive reports." }}
       onConfirm={(reason) => suspendUser(id, reason)}
     />

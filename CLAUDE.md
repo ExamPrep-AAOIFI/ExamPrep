@@ -122,6 +122,24 @@ Code:
   them in Admin → Can't log in (`/admin/login-help`: confirm the email or
   send a reset link, then mark done; logged `login_help`). Never set or ask
   for anyone's password.
+- Account help (Admin → Users, admins only; migration
+  `20270109000000_account_help_log.sql`): open "Can't log in" requests sit
+  at the top of `/admin/users` (a request opens its user,
+  `adminRoutes.user(id, request)`, where it can be marked done); each user
+  shows email (Copy email), role, email confirmed and disabled
+  (`admin_auth_status(ids)`, definer, admins). On a user page:
+  "Copy reset link" / "Copy login link" (`makeAccountLink` in
+  `app/admin/users/account-actions.ts`: `auth.admin.generateLink`, then our
+  own `/auth/callback?token_hash=…` link on the production domain,
+  `linkOrigin()` from `VERCEL_PROJECT_PRODUCTION_URL`; never for admin or
+  disabled accounts) with `LINK_WARNING` and "Copy ready message"
+  (`readyMessage()`, `lib/admin/account-help-labels.ts`), "Confirm email"
+  (`confirmUserEmail`), and Disable / Enable account (the suspension
+  above). The app sends no email for these: the admin sends the link from
+  `SUPPORT_EMAIL`. Every action is a row in `account_help_log` (admin,
+  user, action, time; never the link; admins read it through RLS, the
+  server writes it with `logAccountHelp()`), listed as "Recent account
+  help".
 - The server's admin client (service_role) needs table rights: migration
   `20270104000000_service_role_grants.sql` grants them and sets default
   privileges for new tables. Grant them in every new migration too.

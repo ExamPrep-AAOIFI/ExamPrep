@@ -13,9 +13,9 @@ export function LoginHelpForm() {
   if (state.sent) {
     return (
       <FormMessage type="success">
-        <p className="font-medium">Thank you. Your request is with our admins.</p>
+        <p className="font-medium">Thanks! We&apos;ll reply from studyhub.cpss@gmail.com.</p>
         <p className="mt-1 text-sm">
-          We&apos;ll check your account and email you. Watch your inbox and spam folder for a message from StudyHub.
+          Please check your inbox, and your spam or promotions folder, for an email from us.
         </p>
       </FormMessage>
     );

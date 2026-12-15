@@ -2,6 +2,7 @@
 
 import { refresh, revalidatePath } from "next/cache";
 
+import { adminLabel, logAccountHelp } from "@/lib/admin/account-help";
 import { getAdmin } from "@/lib/admin/auth";
 import { getAdminUser, UUID } from "@/lib/admin/data";
 import { adminRoutes } from "@/lib/admin/routes";
@@ -99,6 +100,7 @@ export async function suspendUser(id: string, reason: string): Promise<UserActio
     await authAdmin.auth.admin.updateUserById(id, { ban_duration: "none" });
     return { ok: false, error: dbError(error.message) };
   }
+  await logAccountHelp(authAdmin, { adminId: admin.id, adminLabel: adminLabel(admin), userId: id, userEmail: target.email, action: "disable" });
   revalidateUser(id);
   refresh();
   return { ok: true };
@@ -128,6 +130,8 @@ export async function unsuspendUser(id: string): Promise<UserActionResult> {
     console.error("[admin] unsuspend failed", { code: error.code, message: error.message });
     return { ok: false, error: dbError(error.message) };
   }
+  const target = await getAdminUser(supabase, id);
+  await logAccountHelp(authAdmin, { adminId: admin.id, adminLabel: adminLabel(admin), userId: id, userEmail: target?.email ?? "", action: "enable" });
   revalidateUser(id);
   refresh();
   return { ok: true };
