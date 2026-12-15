@@ -230,13 +230,13 @@ caption: "In both cases Condition 1 applies: each side receives its amount befor
 <!-- card: checkpoint -->
 
 ```checkpoint
-question: "A customer exchanges RM for USD in her bank's mobile app. Her RM is debited and the USD credited instantly, and she can use the USD at once. No cash changes hands. Is the exchange valid?"
+question: "A customer exchanges RM for USD in her bank's mobile app. Her RM is debited and the USD credited instantly, and she can use the USD at once. No cash is handed over. Is the exchange valid?"
 options:
-  - text: "No. Cash must change hands for possession to occur"
+  - text: "No. Cash must be handed over for possession to occur"
     correct: false
   - text: "No. Exchanges through apps fall outside SS 1"
     correct: false
-  - text: "Yes. Constructive possession took place on the spot"
+  - text: "Yes. Constructive possession took place immediately"
     correct: true
   - text: "Yes, but only if the RM and USD amounts are equal"
     correct: false
@@ -291,7 +291,7 @@ The contract must be **final and immediate** from the moment it is made. Two kin
 > Same exchange, both amounts handed over, but the contract adds: "The customer may return the USD within 24 hours for a full refund."
 
 > [!mistake]
-> An option clause spoils the exchange **even if both amounts were delivered on the spot**.
+> An option clause spoils the exchange **even if both amounts were delivered immediately**.
 
 <!-- card: content -->
 
@@ -318,7 +318,7 @@ The contract must be **final and immediate** from the moment it is made. Two kin
 ```checkpoint
 question: "RM 4,700 is exchanged for USD 1,000. Both amounts are delivered immediately, but the contract lets the customer cancel within 24 hours. What is the ruling?"
 options:
-  - text: "Valid, because possession took place on the spot"
+  - text: "Valid, because possession took place immediately"
     correct: false
   - text: "Valid, because the cancellation right protects the customer"
     correct: false
@@ -332,7 +332,7 @@ explanation: "Clause 2/1/3 prohibits any conditional option. The conditions are 
 <!-- card: checkpoint -->
 
 ```checkpoint
-question: "A trader buys USD hand to hand at the market rate, each deal complete on the spot. His plan is to buy so much that he can dictate the price to others. Which condition does this break?"
+question: "A trader buys USD hand to hand at the market rate, each deal complete immediately. His plan is to buy so much that he can dictate the price to others. Which condition does this break?"
 options:
   - text: "Condition 1: possession before parting"
     correct: false
@@ -357,7 +357,7 @@ Here is where the five conditions show up in everyday banking:
 | --- | --- | --- |
 | **Money changer counter** | Cash for cash | Both amounts handed over in the same visit; no "collect the rest tomorrow" |
 | **Mobile banking app** | Customer converts RM to USD | Debit and credit happen at the same moment; the USD is usable at once |
-| **Corporate treasury desk** | A company buys USD 2 million for an import payment | The deal is spot, not for a future date; no cancellation window |
+| **Corporate treasury desk** (the team that manages a company's money) | A company buys USD 2 million for an import payment | The deal is spot, not for a future date; no cancellation window |
 | **Interbank dealing** | Banks trade currencies with each other | No forward or futures contracts; no deals aimed at cornering a currency |
 
 > [!example] A typical review finding
@@ -390,7 +390,12 @@ Here is where the five conditions show up in everyday banking:
 
 ## Case study resolved, and summary
 
-> [!case] Omar's exchange: the answer
+> [!case] Omar's exchange: the case again
+> Omar, a customer of an Islamic bank in Kuala Lumpur, asks the bank to change **RM 4,700 into USD 1,000** at USD 1 = RM 4.70. The bank takes the RM from his account on **1 March**, and tells him the USD will reach his account on **8 March**.
+>
+> **Question:** Under SS 1, is this a valid currency exchange (ṣarf)?
+
+> [!case] The answer
 > Omar's RM left his account on 1 March, but his USD arrived on 8 March. **The exchange is not valid.** One side was deferred, so possession did not happen before the parties parted (**clause 2/1/1**), and the delay amounts to deferred delivery (**clause 2/1/3**). To be valid, the USD should have been credited, and usable, **at the same time** as the RM was taken.
 
 > [!mistake]

@@ -356,7 +356,14 @@ explanation: "Clause 2/3/1: the credit card provides a revolving credit facility
 
 ## Case study resolved, and summary
 
-> [!case] Hafiz and Mei Ling: the answer
+> [!case] Hafiz and Mei Ling: the case again
+> **Hafiz**, a sales manager in Penang, holds a **charge card** from an Islamic bank with a limit of **RM 10,000**. Each month he receives a statement and must pay the full amount by a set date.
+>
+> His colleague **Mei Ling** holds a **conventional credit card**. Last month she spent **RM 3,000**, paid only **RM 500**, and was charged **interest** on the rest. She also withdrew **RM 1,000 in cash** and was charged interest from that day.
+>
+> **Question:** How do the two cards differ, according to the features in SS 2? And what may Hafiz's bank do if he pays late?
+
+> [!case] The answer
 > - **Hafiz's charge card** gives credit up to RM 10,000 for a set period (**clause 2/2/1**). It does not revolve: he must pay the full amount due by the end of the credit period after his statement (**clause 2/2/3**).
 > - If Hafiz pays late, **his Islamic bank does not charge interest** (**clause 2/2/4**).
 > - **Mei Ling's conventional credit card** gives revolving credit: she paid part and carried the rest forward (**clauses 2/3/1 and 2/3/3**). The interest she paid is the conventional practice that SS 2 describes. For her cash withdrawal there is **no free credit period** (**clause 2/3/3**). Lesson 3 explains why an Institution may not issue a card like hers.

@@ -370,7 +370,18 @@ explanation: "SS 2, clauses 4/6/1 and 4/6/2."
 
 ## Case study resolved, and summary
 
-> [!case] The Nusantara Gold Card: the answer
+> [!case] The Nusantara Gold Card: the case again
+> An Islamic bank in Kuala Lumpur plans a premium charge card, the "Nusantara Gold Card". The product team proposes:
+>
+> 1. Joining an **international card network**. The network's draft contract **raises its service fee "to cover the credit granted"**.
+> 2. An **RM 150 annual membership fee** and an **RM 25 replacement fee** for lost cards.
+> 3. A cash withdrawal fee of **2% of the amount withdrawn**.
+> 4. Free **conventional life insurance** and **10% off hotel bookings** for cardholders.
+> 5. Letting cardholders **buy gold bars** at partner jewellers with the card.
+>
+> **Question:** Which features may the bank offer, and which must change?
+
+> [!case] The answer
 > 1. **Joining the network:** permitted (**clause 4/1/1**). But the bank may **not** agree to a service fee raised "to cover the credit granted"; that is indirect interest (**clause 4/1/2**).
 > 2. **RM 150 membership and RM 25 replacement fees:** permitted (**clause 4/3**).
 > 3. **2% cash withdrawal fee:** **not** permitted, because it varies with the amount. The bank may charge a **flat** fee in proportion to the service (**clause 4/5/2**).
