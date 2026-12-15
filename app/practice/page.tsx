@@ -1,4 +1,4 @@
-import { CalendarCheck, CircleX, ClipboardCheck, Dumbbell, Layers, LibraryBig, LogIn } from "lucide-react";
+import { CalendarCheck, CircleX, ClipboardCheck, Dumbbell, LibraryBig, LogIn } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -12,7 +12,7 @@ import { PageSection, PageShell, PageTitle } from "@/components/ui/page";
 import { CpssOnly } from "@/components/mode/cpss-only";
 import { getCurrentUser } from "@/lib/auth/profile";
 import { isOnPathway } from "@/lib/learning/progress";
-import { getPracticeSummary, isVisibleItem } from "@/lib/practice/data";
+import { getPracticeSummary, isVisibleItem, todaysReviewSize } from "@/lib/practice/data";
 import { countMistakes } from "@/lib/practice/review";
 import { practiceRoutes } from "@/lib/practice/routes";
 import { todayIn } from "@/lib/profile/dates";
@@ -30,7 +30,7 @@ export default function PracticePage() {
       <PageTitle
         eyebrow="Keep it fresh"
         title="Practice"
-        description="A short review each day, flashcards, practice quizzes and mock exams."
+        description="Three steps: review a little every day, test yourself, then sit a mock exam."
       />
       <Suspense fallback={<p className="mt-10 text-muted-foreground" role="status">Loading…</p>}>
         <PracticeHome />
@@ -80,104 +80,75 @@ async function PracticeHome() {
     return <Notice className="mt-10" tone="warning" title="Practice could not be loaded">Please try again in a moment.</Notice>;
   }
   const due = s.dueQuestions + s.dueTerms;
-  const today = Math.min(due, user.dailyReviewSize);
+  const today = todaysReviewSize(due, s.deckNew, user.dailyReviewSize);
 
   return (
     <>
       <NextStep
         step={
-          due > 0
-            ? { href: practiceRoutes.review, title: "Do today's daily review", why: `${plural(today, "item")}, about 5 minutes. It brings back what you're about to forget.` }
+          today > 0
+            ? { href: practiceRoutes.review, title: "Do today's review", why: `${plural(today, "item")}, about 5 minutes. It brings back what you're about to forget.` }
             : mistakes > 0
               ? { href: practiceRoutes.mistakes, title: "Fix your mistakes", why: `${plural(mistakes, "question")} you got wrong. Answer each right twice and it's gone.` }
-              : s.deckDue > 0
-                ? { href: practiceRoutes.flashcards(), title: "Study your due flashcards", why: `${plural(s.deckDue, "card")} due. Terms stick best in short, regular rounds.` }
-                : s.passedLessons > 0
-                  ? { href: practiceRoutes.setup(), title: "Take a practice quiz", why: "You're all caught up. A mixed quiz on passed lessons keeps them fresh." }
-                  : { href: "/learn", title: "Start with a lesson", why: "Practice builds on what you've studied. Pass a lesson quiz to unlock most of it." }
+              : s.passedLessons > 0
+                ? { href: practiceRoutes.setup(), title: "Take a practice quiz", why: "You're all caught up. A mixed quiz on passed lessons keeps them fresh." }
+                : { href: "/learn", title: "Start with a lesson", why: "Practice builds on what you've studied. Pass a lesson quiz to unlock most of it." }
         }
       />
 
       <PageSection
         id="review"
-        title="1 · Daily review"
+        title="1 · Today's review"
         action={
-          <Guide title="Daily review" when="Every day, about 5 minutes." why="Spaced review brings back each question and term just before you'd forget it. Wrong answers wait in My mistakes until you get them right twice in a row." />
+          <InfoButton title="Today's review">
+            <InfoLine label="When">Every day, about 5 minutes.</InfoLine>
+            <InfoLine label="What">
+              One short session that mixes the questions you got wrong, the questions and flashcards due today, and a
+              few new flashcards from the lessons you have started.
+            </InfoLine>
+            <InfoLine label="Why">
+              Answering from memory, just before you would forget, is what makes it stick. A wrong answer comes back
+              until you get it right twice in a row.
+            </InfoLine>
+            <p>
+              Size: {plural(user.dailyReviewSize, "item")} a day.{" "}
+              <Link href={profileRoutes.dailyReview} className="font-medium text-primary underline underline-offset-4">
+                Change it
+              </Link>
+            </p>
+          </InfoButton>
         }
       >
         <ListGroup>
           <ListRow
-            href={due > 0 ? practiceRoutes.review : undefined}
+            href={today > 0 ? practiceRoutes.review : undefined}
             icon={<CalendarCheck />}
-            tone={due > 0 ? "primary" : "valid"}
-            title={due > 0 ? "Start today's review" : "Nothing due today"}
-            details={
-              due > 0
-                ? `${plural(today, "item")} · about 5 minutes`
-                : "You're all caught up"
-            }
-          />
-          <ListRow
-            href={mistakes > 0 ? practiceRoutes.mistakes : undefined}
-            icon={<CircleX />}
-            tone={mistakes > 0 ? "gold" : "muted"}
-            title="My mistakes"
-            details={
-              mistakes > 0
-                ? plural(mistakes, "question")
-                : "None right now"
-            }
-          />
-          <ListRow
-            href={profileRoutes.dailyReview}
-            icon={<Layers />}
-            tone="muted"
-            title="Review size"
-            details={`${user.dailyReviewSize} items a day`}
+            tone={today > 0 ? "primary" : "valid"}
+            title={today > 0 ? "Start today's review" : "All caught up today"}
+            details={today > 0 ? `${plural(today, "item")} · about 5 minutes` : "New items arrive tomorrow"}
           />
         </ListGroup>
-      </PageSection>
-
-      <PageSection
-        id="flashcards"
-        title="2 · Flashcards"
-        action={<Guide title="Flashcards" when="Whenever you have a few spare minutes." why="Short rounds make the Arabic terms and their meanings stick." />}
-      >
-        {s.deckSize > 0 ? (
-          <ListGroup>
-            <ListRow
-              href={practiceRoutes.flashcards()}
-              icon={<LibraryBig />}
-              tone={s.deckDue > 0 ? "primary" : "soft"}
-              title={s.deckDue > 0 ? "Study due cards" : "All cards reviewed"}
-              details={`${plural(s.deckDue, "card")} due · ${plural(s.deckSize, "term")}`}
-            />
-            <ListRow
-              href={practiceRoutes.flashcards("browse")}
-              icon={<Layers />}
-              tone="muted"
-              title="Browse all"
-              details="Every card, no schedule"
-            />
-          </ListGroup>
-        ) : (
-          <ListGroup>
-            <ListRow
-              href="/learn"
-              icon={<LibraryBig />}
-              tone="muted"
-              title="No flashcards yet"
-              details="Start a lesson to unlock its terms"
-            />
-          </ListGroup>
-        )}
+        <div className="mt-2 flex flex-wrap gap-x-4 px-1 text-sm">
+          {mistakes > 0 ? (
+            <Link href={practiceRoutes.mistakes} className="inline-flex min-h-11 items-center gap-1.5 font-medium text-primary underline-offset-4 hover:underline">
+              <CircleX aria-hidden className="size-4" />
+              Practise my mistakes ({mistakes})
+            </Link>
+          ) : null}
+          {s.deckSize > 0 ? (
+            <Link href={practiceRoutes.flashcards("browse")} className="inline-flex min-h-11 items-center gap-1.5 font-medium text-primary underline-offset-4 hover:underline">
+              <LibraryBig aria-hidden className="size-4" />
+              Browse all flashcards
+            </Link>
+          ) : null}
+        </div>
       </PageSection>
 
       <PageSection
         id="quiz"
-        title="3 · Practice quiz"
+        title="2 · Practice quiz"
         action={
-          <Guide title="Practice quiz" when="About once a week, after you've passed some lessons." why="Mixed questions from several lessons show what you really remember. Practice never changes your lesson progress." />
+          <Guide title="Practice quiz" when="After you pass a lesson, and about once a week." why="Mixed questions from the lessons you choose show what you really remember. Practice never changes your lesson progress." />
         }
       >
         <ListGroup>
@@ -187,7 +158,7 @@ async function PracticeHome() {
               icon={<Dumbbell />}
               tone="primary"
               title="New practice quiz"
-              details={`${plural(s.passedLessons, "passed lesson")} to choose from`}
+              details={`Choose from ${plural(s.passedLessons, "passed lesson")}`}
             />
           ) : (
             <ListRow
@@ -203,9 +174,9 @@ async function PracticeHome() {
 
       <PageSection
         id="mock"
-        title="4 · Mock exams"
+        title="3 · Mock exam"
         action={
-          <Guide title="Mock exams" when="In the last 2–3 weeks before your CPSS exam (your plan suggests dates)." why="Timed papers across every standard rehearse the real exam." />
+          <Guide title="Mock exam" when="In the last 2–3 weeks before your CPSS exam (your plan suggests dates)." why="Timed papers across every standard rehearse the real exam." />
         }
       >
         <ListGroup>
@@ -218,7 +189,6 @@ async function PracticeHome() {
           />
         </ListGroup>
       </PageSection>
-
     </>
   );
 }

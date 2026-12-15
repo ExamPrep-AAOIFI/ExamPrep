@@ -798,9 +798,13 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   `drawPractice` and graded with the lesson quiz helpers; they never write
   `lesson_progress`.
 - Pages (`lib/practice/routes.ts`): `/practice` ("Your next step" as the
-  hero `ContinueCard`, then a numbered routine; each section's When / Why
-  opens from its "i" (`Guide` → `InfoButton`): 1 daily review and
-  mistakes, 2 flashcards, 3 practice quiz, 4 mock exams),
+  hero `ContinueCard`, then three steps; each section's When / Why opens
+  from its "i" (`Guide` → `InfoButton`): 1 Today's review (one session:
+  due questions, due mistakes and due flashcards, topped up with new
+  flashcards: `withNewCards()` in `lib/practice/today.ts`; small links
+  "Practise my mistakes" and "Browse all flashcards" under it and on the
+  review's end screen; the size is in the "i" and Profile), 2 practice
+  quiz, 3 mock exam),
   `/practice/review`, `/practice/flashcards` (`?mode=browse`: no scheduling),
   `/practice/quiz` (setup; `?standard=&lessons=1,2` preselects),
   `/practice/quiz/[attempt]` and `.../results`. Server Functions in
@@ -896,7 +900,9 @@ production, `http://localhost:3000/auth/callback`, and Vercel previews.
   `can_use_channel()`. `useLiveChannel()` (`components/challenge/`) joins
   them; the match screen also polls (`LIVE_POLL_MS`), so it works without
   Realtime. Answers always go through Server Functions.
-- Pages (`lib/challenge/routes.ts`): `/challenge` (hub, invites waiting),
+- Pages (`lib/challenge/routes.ts`): `/challenge` (hub: invites waiting,
+  then Daily challenge, Challenge a friend and Weekly league; Speed round,
+  Team challenge and My challenges under a closed "More"),
   `/challenge/daily`, `/challenge/speed`, `/challenge/duel` (`?username=`
   prefills), `/challenge/teams` (+ `/[team]`, `/join/[code]`),
   `/challenge/run/[run]` (+ `/results`), `/challenge/match/[match]` (lobby,

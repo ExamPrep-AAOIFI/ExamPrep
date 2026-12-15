@@ -42,6 +42,8 @@ export type PracticeSummary = {
   /** Flashcards: all eligible terms, and those due or new. */
   deckSize: number;
   deckDue: number;
+  /** Flashcards never studied yet (they top up Today's review). */
+  deckNew: number;
   startedLessons: number;
   passedLessons: number;
 };
@@ -57,6 +59,7 @@ export async function getPracticeSummary(db: Db, userId: string, today: string):
     dueTerms: due.terms,
     deckSize: deck.cards.length,
     deckDue: deck.cards.filter((c) => c.due).length,
+    deckNew: deck.cards.filter((c) => c.box === 0).length,
     startedLessons: deck.startedLessons,
     passedLessons: choices.reduce((n, s) => n + s.lessons.length, 0),
   };
@@ -76,3 +79,6 @@ export function isVisibleItem(standard: string, lesson: number | null): boolean 
   if (!getStandard(standard)) return false;
   return lesson === null || lesson <= getLessons(standard).length;
 }
+
+
+export { todaysReviewSize, withNewCards } from "./today";

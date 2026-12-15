@@ -28,3 +28,15 @@ test("due dates follow the box intervals 1/3/7/14/30", () => {
   assert.deepEqual(schedule("2026-12-14", 2, "correct"), { box: 3, dueOn: "2026-12-21" });
   assert.deepEqual(schedule("2026-12-14", 3, "wrong"), { box: 1, dueOn: "2026-12-15" });
 });
+
+test("today's review tops up due items with new flashcards, up to the size", async () => {
+  const { withNewCards, todaysReviewSize } = await import("@/lib/practice/today");
+  const card = (id: string, box: number) => ({ standard: "ss01", id, term: id, meaning: "m", clauses: [], href: "#", box, due: true });
+  const due = [{ kind: "term" as const, key: "term:ss01:a", standard: "ss01", box: 2, card: card("a", 2) }];
+  const deck = [card("a", 0), card("b", 0), card("c", 3), card("d", 0), card("e", 0)];
+  const out = withNewCards(due, deck, 3);
+  assert.deepEqual(out.map((i) => i.key), ["term:ss01:a", "term:ss01:b", "term:ss01:d"]);
+  assert.equal(withNewCards(due, deck, 1).length, 1);
+  assert.equal(todaysReviewSize(4, 10, 10), 10);
+  assert.equal(todaysReviewSize(0, 0, 10), 0);
+});

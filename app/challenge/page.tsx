@@ -1,4 +1,4 @@
-import { CalendarDays, History, LogIn, Swords, Trophy, Users, Zap } from "lucide-react";
+import { CalendarDays, ChevronDown, History, LogIn, Swords, Trophy, Users, Zap } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -123,36 +123,19 @@ async function ChallengeHome() {
       ) : null}
 
       <PageSection
-        id="mine"
-        title="League"
+        id="challenges"
+        title="Challenges"
         action={
-          <InfoButton title="The weekly league">
-            <p>Points from every challenge add up each week. Check it on Mondays to see where you finished.</p>
-          </InfoButton>
-        }
-      >
-        <ListGroup>
-          <ListRow
-            href={challengeRoutes.league}
-            icon={<Trophy />}
-            tone="gold"
-            title="Weekly league"
-            details={league?.me ? `${ordinalRank(league.me.rank)} this week · ${league.me.points} points` : "Earn points from every challenge"}
-          />
-          <ListRow href={challengeRoutes.mine} icon={<History />} tone="muted" title="My challenges" details="Scores, duels and team results" />
-        </ListGroup>
-      </PageSection>
-
-      <PageSection
-        id="solo"
-        title="Solo"
-        action={
-          <InfoButton title="Solo challenges">
+          <InfoButton title="Challenges">
             <InfoLine label="Daily challenge">
               Once a day, a quick warm-up. Everyone gets the same {DAILY_QUESTIONS} questions; a new set comes at
               midnight {CHALLENGE_TIME_ZONE_LABEL}.
             </InfoLine>
-            <InfoLine label="Speed round">When you have a spare minute and want to test your recall.</InfoLine>
+            <InfoLine label="Challenge a friend">
+              A live duel, for fun and motivation. Questions only come from lessons you have both passed.
+            </InfoLine>
+            <InfoLine label="Weekly league">Points from every challenge add up each week.</InfoLine>
+            <p>Challenges count towards your daily minutes and streak, never your lesson progress.</p>
           </InfoButton>
         }
       >
@@ -169,32 +152,34 @@ async function ChallengeHome() {
             }
           />
           <ListRow
-            href={challengeRoutes.speed}
-            icon={<Zap />}
-            tone="gold"
-            title="Speed round"
-            details={best ? `Best ${best.points} points · ${runSeconds(best)} s` : `${SPEED_ROUND_LENGTHS.join(", ")} seconds on the clock`}
-          />
-        </ListGroup>
-      </PageSection>
-
-      <PageSection
-        id="live"
-        title="With others"
-        action={
-          <InfoButton title="Challenges with others">
-            <p>With friends or classmates, for fun and motivation. Questions only come from lessons every player has passed.</p>
-            <p>Challenges count towards your daily minutes and streak, never your lesson progress.</p>
-          </InfoButton>
-        }
-      >
-        <ListGroup>
-          <ListRow
             href={challengeRoutes.duel}
             icon={<Swords />}
             tone="soft"
             title="Challenge a friend"
             details={`Live duel · ${LIVE_QUESTION_COUNTS.join(", ")} questions`}
+          />
+          <ListRow
+            href={challengeRoutes.league}
+            icon={<Trophy />}
+            tone="gold"
+            title="Weekly league"
+            details={league?.me ? `${ordinalRank(league.me.rank)} this week · ${league.me.points} points` : "Earn points from every challenge"}
+          />
+        </ListGroup>
+      </PageSection>
+
+      <details className="group mt-10">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-lg px-1 font-semibold text-heading [&::-webkit-details-marker]:hidden">
+          More
+          <ChevronDown aria-hidden className="size-5 text-muted-foreground transition-transform group-open:rotate-180" />
+        </summary>
+        <ListGroup className="mt-3">
+          <ListRow
+            href={challengeRoutes.speed}
+            icon={<Zap />}
+            tone="gold"
+            title="Speed round"
+            details={best ? `Best ${best.points} points · ${runSeconds(best)} s` : `${SPEED_ROUND_LENGTHS.join(", ")} seconds on the clock`}
           />
           <ListRow
             href={challengeRoutes.teams}
@@ -207,8 +192,9 @@ async function ChallengeHome() {
                 : `Teams of ${TEAM_MIN_MEMBERS}–${TEAM_MAX_MEMBERS} · team vs team`
             }
           />
+          <ListRow href={challengeRoutes.mine} icon={<History />} tone="muted" title="My challenges" details="Scores, duels and team results" />
         </ListGroup>
-      </PageSection>
+      </details>
     </>
   );
 }
