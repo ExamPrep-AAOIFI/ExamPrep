@@ -32,6 +32,14 @@ export default function PrivacyPage() {
         printed on it and the date).
       </p>
       <p>
+        <strong>The study helper (AI).</strong> When you ask the study helper about a lesson card, we send your question
+        and that card&apos;s lesson text to an AI service (through Vercel AI Gateway or Google&apos;s Gemini API) to
+        write the answer. We never send your name, email or any other account details with it, and we don&apos;t keep
+        your questions or the answers: we only count how many questions you ask each day, for the daily limit. Please
+        don&apos;t write personal details in your questions. The AI service may keep the text it receives under its own
+        terms.
+      </p>
+      <p>
         <strong>Challenges and friends.</strong> Daily challenges, speed rounds, duels and team challenges (questions,
         answers, points), the teams you create or join, your friends, friend requests and the people you block, your
         study partner (and when each of you last sent a nudge), and your weekly league points.
