@@ -27,7 +27,7 @@ questions:
     difficulty: easy
     clause: "2/1/4"
     section: expenses
-    prompt: "A procrastinating debtor is liable for the legal and other expenses the creditor incurs to recover the debt."
+    prompt: "When a creditor has to pay court and other costs to get back what a procrastinating debtor owes, the debtor bears those costs."
     answer: true
     explanation: "Clause 2/1/4 makes the procrastinating debtor liable for these recovery expenses."
 

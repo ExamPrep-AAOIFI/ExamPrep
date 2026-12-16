@@ -431,7 +431,7 @@ terms:
     meaning: "A sale in which the buyer receives the goods now and pays the price later."
     example: "A bank sells equipment today for USD 50,000, payable in six months."
     non_example: "A sale in which goods and price are handed over at the same time."
-    appears_in: [{standard: SS01, clause: "2/4/2"}, {standard: SS03, clause: "2/1/7"}]
+    appears_in: [{standard: SS01, clause: "2/4/2"}, {standard: SS03, clause: "2/1/2, 2/1/6"}]
     related: [murabahah]
 
   - id: spot-rate

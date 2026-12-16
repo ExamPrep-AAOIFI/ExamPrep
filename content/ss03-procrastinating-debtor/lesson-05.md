@@ -160,7 +160,7 @@ explanation: "Clause 2/5/2 names a contractual condition 'whether written or ver
 
 *SS 3, clause 2/5/3*
 
-In a contract that creates a debt, the Institution may stipulate that, if the debtor is **late**, it may **recover** the amount due from **any** of the customer's **accounts** with it, by **set-off** (muqāṣṣah, مقاصّة) against the money it holds for the customer. This covers **current accounts**, which the customer can withdraw from at any time, and **investment accounts**, whose money the Institution invests for the customer.
+A financing contract may give the Institution a right: when the customer pays **late**, it may take what is overdue from **any** of his **accounts** with it, by **set-off** (muqāṣṣah, مقاصّة) against the money it holds for the customer. This covers **current accounts**, which the customer can withdraw from at any time, and **investment accounts**, whose money the Institution invests for the customer.
 
 - If the account is in the **same currency** as the debt, this may be done **without any further consent** from the debtor.
 - If it is in a **different currency**, the exchange must be at the **rate prevailing at that time**.
@@ -320,7 +320,7 @@ explanation: "Clause 2/5/3: when the currencies differ, the then prevailing rate
 | Accept an extra payment only with no condition (written or verbal), custom or agreement | SS 3, clause 2/5/2 |
 | Stipulate recovery from current or investment accounts; same currency needs no further consent | SS 3, clause 2/5/3 |
 | A different currency is converted at the then prevailing rate | SS 3, clause 2/5/3 |
-| Default is established when, after a normal demand, a debtor who has not proved insolvency does not pay by the due date | SS 3, clause 2/6 |
+| Default needs three things: a normal demand, an unpaid due date, and no proof of insolvency | SS 3, clause 2/6 |
 
 > [!basis]
 > The jurists recognised pursuing a defaulter to find hidden assets. A voluntary extra payment is good settlement (al-Tawbah 9:91; "the best of you are the best in settling debts", al-Nasā'ī), but it may not be accepted where a condition, custom or agreement lies behind it, since the extra must be voluntary and unstipulated. A set-off stipulation is valid as believers are bound by their stipulations, and rests on the hadith to the wife of Abū Sufyān (al-Bukhārī and Muslim) (SS 3, Appendix B).
@@ -330,7 +330,7 @@ explanation: "Clause 2/5/3: when the currencies differ, the then prevailing rate
 ```checkpoint
 type: scenario
 scenario: "Bank S sent Encik Hakim its usual demand for an overdue RM 9,000 instalment. He has not paid and has shown no proof that he cannot pay. His contract has a set-off clause, and his only account with the bank is a US dollar investment account. Bank S plans to convert at the rate on the day he signed the contract."
-question: "Which statement is correct?"
+question: "If Bank S recovers from this account under clause 2/5/3, which statement is correct?"
 options:
   - text: "He is not in default until a court rules that he can pay"
     correct: false
@@ -370,5 +370,5 @@ explanation: "Clause 2/6: after a normal demand, he has not paid and has not pro
 1. **Investigating.** An Institution may investigate a defaulting debtor by permissible and lawful means; Appendix B calls this monitoring his affairs (2/5/1).
 2. **An extra payment.** It may accept more than the debt only if no condition (written or verbal), custom or agreement lies behind it (2/5/2).
 3. **Set-off from accounts.** It may stipulate recovery from the customer's current or investment accounts: in the **same currency** without further consent, in **another currency** at the then prevailing rate (2/5/3).
-4. **When default is established.** After a normal demand, a debtor who has not proved he is insolvent does not pay by the due date (2/6).
+4. **When default is established.** Three things together: a normal demand, an unpaid due date, and no proof of insolvency (2/6).
 5. **Who must prove what.** It is for the debtor to prove insolvency; until he does, the rulings of SS 3 apply to him (2/6).

@@ -72,7 +72,7 @@ questions:
     section: established
     prompt: "When is default in payment established under SS 3?"
     options:
-      - text: "After a normal demand, when a debtor who has not proved insolvency does not pay on time"
+      - text: "Once a normal demand has gone unpaid by the due date and he has given no proof of insolvency"
         correct: true
         why: "This is clause 2/6."
       - text: "As soon as the due date passes, whether or not the creditor has asked for payment in any way"
@@ -428,7 +428,7 @@ questions:
     difficulty: hard
     clause: "2/5/3"
     section: accounts
-    prompt: "A customer owes RM 6,000, now overdue, and his contract has a set-off clause. He has RM 2,000 in a ringgit current account and USD 3,000 in an investment account with the bank. Today USD 1 = RM 4.00. After emptying the current account, how much may the bank take from the dollar account?"
+    prompt: "A customer owes RM 6,000, now overdue, and his contract has a set-off clause. He has RM 2,000 in a ringgit current account and USD 3,000 in an investment account with the bank. Today USD 1 = RM 4.00. If the bank empties the current account and recovers the rest from the dollar account under clause 2/5/3, how much does it take from the dollar account?"
     options:
       - text: "USD 1,000"
         correct: true

@@ -126,11 +126,11 @@ options:
     correct: false
   - text: "Only the one missed instalment, as before"
     correct: false
-  - text: "The RM 60,000 at once, and nothing more"
+  - text: "The RM 60,000 at once, with nothing added for the delay"
     correct: true
   - text: "RM 60,000 plus the bank's lost profit for the delay"
     correct: false
-explanation: "Clause 2/1/6 makes the outstanding instalments due; it adds nothing to them. Our explanation: only the timing changes, so adding anything for the delay would be compensation, which clause 2/1/2 rules out."
+explanation: "Clause 2/1/6 brings the outstanding instalments forward. Our explanation: only the timing changes, so adding anything for the delay would be compensation, which clause 2/1/2 rules out."
 ```
 
 ```checkpoint
@@ -346,7 +346,7 @@ explanation: "Clause 2/1/8 allows an undertaking to donate, spent on charitable 
 > - Taking back the **lorry** under clause 2/1/7 applies only if Delima **becomes bankrupt** and the lorry is still available as it was sold.
 
 > [!mistake]
-> "Making all instalments due increases the debt." Clause 2/1/6 makes the outstanding instalments due and adds nothing to them. Our explanation: it changes only **when** the debt is paid, not **how much** is owed.
+> "Making all instalments due increases the debt." Clause 2/1/6 brings the outstanding instalments forward. Our explanation: it changes only **when** the debt is paid, not **how much** is owed.
 
 > [!mistake]
 > "A charity undertaking is the same as a late-payment charge." A late-payment charge is compensation for the creditor (not allowed, 2/1/2); the undertaking is the debtor's commitment to donate to charitable causes (allowed, 2/1/8).
@@ -355,6 +355,6 @@ explanation: "Clause 2/1/8 allows an undertaking to donate, spent on charitable 
 
 1. **Mortgaged asset.** A creditor may ask for the sale of a mortgaged asset, and may stipulate a mandate to sell it without going to court (2/1/5).
 2. **All instalments due.** A contract may make every remaining instalment due when one is missed, except where force majeure caused it; preferably after notice and a reasonable time (2/1/6).
-3. **Nothing is added.** Clause 2/1/6 makes the instalments due and adds nothing to them; anything added for the delay would be compensation (2/1/2).
+3. **Nothing added for the delay.** Clause 2/1/6 brings the instalments forward; anything added for the delay would be compensation (2/1/2).
 4. **Taking the asset back.** A Murabahah seller may take back the asset from a buyer who failed to pay and later became bankrupt, if it is unchanged (2/1/7).
 5. **Charity undertaking.** A debtor may undertake to give a sum or a percentage of the debt to charitable causes through the Institution if he delays (2/1/8).

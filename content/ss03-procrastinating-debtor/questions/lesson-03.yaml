@@ -242,7 +242,7 @@ questions:
     options:
       - text: "It rises by the profit for the remaining period"
         correct: false
-        why: "Clause 2/1/6 makes the outstanding instalments due; it adds nothing."
+        why: "Clause 2/1/6 brings the outstanding instalments forward; nothing may be added for the delay (2/1/2)."
       - text: "It rises by a charge for the instalment that was late"
         correct: false
         why: "Compensation for delay is not allowed (2/1/2)."
@@ -252,7 +252,7 @@ questions:
       - text: "It stays the same; only the timing changes"
         correct: true
         why: "The outstanding instalments become due; nothing is added to them."
-    explanation: "Clause 2/1/6 makes all outstanding instalments due and adds nothing to them. Our explanation: the amount owed is the same; only the time of payment changes."
+    explanation: "Clause 2/1/6 brings all outstanding instalments forward. Our explanation: the amount owed is the same; only the time of payment changes, and anything added for the delay would be compensation (2/1/2)."
 
   - id: SS03-L3-Q16
     type: mcq
@@ -357,7 +357,7 @@ questions:
       - text: "The instalments may fall due, with profit added for paying early"
         correct: false
         why: "Anything added because of the delay would be compensation (2/1/2)."
-    explanation: "Clause 2/1/6: such a clause may be applied unless force majeure caused the missed instalment. The instalments become due as they are; clause 2/1/2 rules out adding anything for the delay."
+    explanation: "Clause 2/1/6: such a clause may be applied unless force majeure caused the missed instalment. The instalments are brought forward; clause 2/1/2 rules out adding anything for the delay."
 
   - id: SS03-L3-Q21
     type: scenario

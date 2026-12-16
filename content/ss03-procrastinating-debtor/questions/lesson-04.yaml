@@ -76,7 +76,7 @@ questions:
       - text: "A Murabahah sale on instalments, for late payment"
         correct: false
         why: "A penalty for late payment of a debt is riba (2/1/2)."
-      - text: "A loan (qard), for late repayment"
+      - text: "A loan, for late repayment"
         correct: false
         why: "Any increase on a debt for delay is riba."
       - text: "An Istisna'a contract to build a factory"
@@ -302,7 +302,7 @@ questions:
     difficulty: medium
     clause: "2/2 (b)"
     section: guarantor
-    prompt: "Which clause says that all rulings on debtors in default apply equally to guarantors in default?"
+    prompt: "Which clause treats a guarantor who defaults exactly as a defaulting debtor?"
     options:
       - text: "Clause 2/2 (a)"
         correct: false
@@ -421,7 +421,7 @@ questions:
       - text: "It may, if the guarantor agreed in writing"
         correct: false
         why: "A condition that makes riba allowed does not bind."
-    explanation: "Clause 2/2 (b): all rulings on debtors in default apply equally to guarantors in default; compensation for delay is not allowed (2/1/2)."
+    explanation: "Clause 2/2 (b): a defaulting guarantor is treated exactly as a defaulting debtor, so the ban on compensation for delay (2/1/2) applies to him too."
 
   - id: SS03-L4-Q24
     type: scenario

@@ -67,7 +67,7 @@ terms:
     example: "A father guarantees his son's home financing; if the son does not pay, the bank may ask the father."
     non_example: "A friend who only promises to remind the debtor to pay."
     appears_in: [{standard: SS03, clause: "Section 1, 2/2"}, {standard: SS05, clause: "whole standard"}]
-    related: [penalty-clause]
+    related: [procrastinating-debtor]
 
   - id: rahn
     term: "Mortgage or pledge (rahn)"
@@ -96,7 +96,7 @@ terms:
     search: [force majeure]
     arabic: null
     category: finance
-    meaning: "An event beyond a person's control that prevents him from doing what he agreed. Under SS 3, all instalments may not be made due when a missed payment was caused by force majeure."
+    meaning: "An event beyond a person's control that prevents him from doing what he agreed. Under SS 3, all instalments cannot be made due when a missed payment was caused by force majeure."
     example: "An earthquake destroys a debtor's factory, and he misses an instalment."
     non_example: "A debtor who chooses to spend his money elsewhere."
     appears_in: [{standard: SS03, clause: "2/1/6"}]
@@ -162,7 +162,7 @@ terms:
     search: [haram]
     arabic: حرام
     category: arabic
-    meaning: "Prohibited by the Shari'ah; doing it is a sin."
+    meaning: "Prohibited by the Shari'ah."
     example: "A solvent debtor who will not settle a due debt commits something ḥarām."
     non_example: "Something permitted, such as paying a debt early."
     appears_in: [{standard: SS03, clause: "2/1/1"}]

@@ -75,7 +75,7 @@ explanation: "Lesson 3. This lesson turns to the guarantor, the contractor and n
 
 *SS 3, clause 2/2 (a)*
 
-Under a **guarantee** (kafālah, كفالة), the guarantor's responsibility is added to the debtor's for the same debt. So a creditor may ask **either** the **debtor** **or** the debtor's **guarantor** to settle the debt. The exception: if the guarantor **stipulated** that payment must **first** be sought from the debtor, the creditor must ask the debtor first.
+Under a **guarantee** (kafālah, كفالة), the guarantor's responsibility is added to the debtor's for the same debt. So a creditor may ask **either** the **debtor** **or** the debtor's **guarantor** to settle the debt. The exception: a guarantor may make it a **term** of his guarantee that the debtor is asked **first**; the creditor must then keep to that order.
 
 **Why?** A guarantor may agree that the creditor must go to the debtor first and come to him only if the debtor refuses. Appendix B upholds such a term, since **believers are bound by their stipulations**. Without it, the creditor may choose: Appendix B explains that the guarantor takes on the **same liability** as the debtor, alongside him, and that this choice is the whole **point** of a guarantee.
 
@@ -105,7 +105,7 @@ caption: "SS 3, clause 2/2 (a); Appendix B."
 
 *SS 3, clause 2/2 (b)*
 
-**All** the rulings on debtors in default apply **equally** to **guarantors in default**.
+A guarantor who defaults is treated **exactly as** a defaulting debtor: **every** ruling of SS 3 on debtors in default reaches him too.
 
 So, for a solvent guarantor who delays without a legitimate reason:
 
@@ -366,7 +366,7 @@ explanation: "Clause 2/4 allows a warning when another company makes an inquiry.
 **Summary**
 
 1. **Debtor or guarantor.** A creditor may ask either, unless the guarantor stipulated that the debtor be asked first (2/2 a).
-2. **Guarantors in default.** Every ruling on debtors in default applies to guarantors in default (2/2 b).
+2. **Guarantors in default.** A defaulting guarantor is treated exactly as a defaulting debtor (2/2 b).
 3. **Penalty clauses.** Allowed in construction, Istisna'a and supply contracts, and only for non-financial obligations; never for late payment of a debt (2/3; Appendix B).
 4. **A contractor who will not pay.** He is treated as a debtor in default, and the penalty may be deducted from what he is owed (2/3).
 5. **Non-material penalties.** An Institution may black-list a defaulter and warn other companies on inquiry or by exchanging lists (2/4).

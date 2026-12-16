@@ -75,7 +75,7 @@ SS 3 covers three cases:
 SS 3 does **not** cover:
 
 - debtors who are **insolvent** (muʿsir, معسر), unable to pay their debts, or **bankrupt**, and
-- debtors who delay payment for a **reason the Shari'ah accepts**.
+- debtors who delay payment for an **established Shari'ah reason** (a reason the Shari'ah accepts).
 
 ```diagram
 type: compare
@@ -159,7 +159,7 @@ caption: "All four elements come from the definition in SS 3, Appendix C."
 
 *SS 3, clause 2/1/1*
 
-When a debtor who is **able to pay** defaults, that default is **prohibited** (ḥarām, حرام): a sin.
+When a debtor who is **able to pay** defaults, that default is **prohibited** (ḥarām, حرام).
 
 **Why?** A debt must be paid when it falls due. Holding back money that belongs to someone else, when you are able to pay, is an injustice to them. Appendix B gives the evidence:
 

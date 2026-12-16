@@ -28,7 +28,7 @@ questions:
     difficulty: easy
     clause: "Section 1 (Scope)"
     section: not-covered
-    prompt: "SS 3 covers debtors who are bankrupt."
+    prompt: "Section 1 brings bankrupt debtors within the scope of SS 3."
     answer: false
     explanation: "Section 1 leaves insolvent and bankrupt debtors outside the scope of SS 3."
 
@@ -227,7 +227,7 @@ questions:
         why: "The Academy's resolutions are cited in Appendix B; it did not review SS 3."
       - text: "The participants in the public hearing"
         correct: false
-        why: "The public hearing was held in 2000, on the first draft."
+        why: "The public hearing was held in 2000, on the exposure draft."
       - text: "The Shari'ah Standards Review Committee"
         correct: true
         why: "Appendix A says this committee reviewed SS 3 in November 2011."
