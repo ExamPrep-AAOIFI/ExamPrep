@@ -57,7 +57,7 @@ terms:
     example: You exchange RM for USD in your bank's app, and the USD appears in your account at once, ready to use.
     non_example: The bank's own terms hold the USD for 30 days, and it cannot be used until then.
     opposite: qabd-haqiqi
-    appears_in: [{standard: SS01, clause: "2/6/5"}, {standard: SS02, clause: "4/4"}, {standard: SS18, clause: "whole standard"}]
+    appears_in: [{standard: SS01, clause: "2/6/5"}, {standard: SS02, clause: "4/4, Appendix B, item 7"}, {standard: SS18, clause: "whole standard"}]
     related: [qabd, qabd-haqiqi, tasarruf]
 
   - id: tafarruq
@@ -196,7 +196,7 @@ terms:
     meaning: A loan in which the lender gets an extra benefit because of the loan; this is not permitted, and in general fiqh it is treated as riba.
     example: A bank lends on condition the borrower trades currencies only with that bank.
     non_example: A loan with no conditions or extra benefit.
-    appears_in: [{standard: SS01, clause: "2/12/2"}]
+    appears_in: [{standard: SS01, clause: "2/12/2"}, {standard: SS02, clause: "3/2/2, Appendix B, item 9"}]
     related: [qard]
 
   - id: murabahah
@@ -420,7 +420,7 @@ terms:
     meaning: "In AAOIFI standards, short for Islamic financial institutions, including Islamic banks."
     example: "An Islamic bank in Kuala Lumpur that exchanges currencies for its customers."
     non_example: "A conventional bank that charges interest."
-    appears_in: [{standard: SS01, clause: "Preface, Section 1"}, {standard: SS02, clause: "Section 1"}, {standard: SS03, clause: "Section 1"}]
+    appears_in: [{standard: SS01, clause: "Preface, Section 1"}, {standard: SS02, clause: "Preface, Section 1"}, {standard: SS03, clause: "Section 1"}]
     related: []
 
   - id: credit-sale
@@ -453,7 +453,7 @@ terms:
     meaning: "An amount set aside in an account so that it cannot be used for anything else."
     example: "The bank blocks RM 10,000 in the account to pay a certified cheque."
     non_example: "Money in the account that the holder can still spend."
-    appears_in: [{standard: SS01, clause: "2/6/5"}, {standard: SS02, clause: "Appendix B"}]
+    appears_in: [{standard: SS01, clause: "2/6/5"}, {standard: SS02, clause: "3/2/2"}]
     related: [qabd-hukmi]
 
   - id: parallel-purchase-and-sale
