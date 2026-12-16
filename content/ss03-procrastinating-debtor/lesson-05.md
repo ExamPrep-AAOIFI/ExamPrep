@@ -7,7 +7,7 @@ covers: ["2/5", "2/5/1", "2/5/2", "2/5/3", "2/6"]
 status: published
 estimated_minutes: 20
 goals:
-  - Explain the Institution's right to monitor and investigate a defaulting debtor
+  - Explain the Institution's right to investigate a defaulting debtor by lawful means
   - State when an Institution may accept a payment above the debt
   - Explain how an Institution may recover a debt from the customer's own accounts
   - Explain when default in payment is established
@@ -17,7 +17,7 @@ goals:
 <!-- card: overview -->
 
 > [!exam] Exam focus
-> Expect questions on: **monitoring and investigating** a defaulting debtor by **permissible means** (clause 2/5/1); accepting an **extra payment** only when there is **no condition, custom or agreement** about it (2/5/2); recovering from the customer's **current or investment accounts** without further consent, and the **exchange rate** for another currency (2/5/3); and when default is **established**: after a **normal demand**, a debtor who has **not proved insolvency** does not pay by the **due date** (2/6).
+> Expect questions on: **investigating** a defaulting debtor by **permissible and lawful means** (clause 2/5/1); accepting an **extra payment** only when there is **no condition, custom or agreement** about it (2/5/2); recovering from the customer's **current or investment accounts** without further consent, and the **exchange rate** for another currency (2/5/3); and when default is **established**: after a **normal demand**, a debtor who has **not proved insolvency** does not pay by the **due date** (2/6).
 
 > [!link] Where this lesson fits
 > This is the last lesson of SS 3. It covers the general rulings in clause 2/5, then clause 2/6, which says when a debtor is in default. That decides when the rulings in Lessons 1 to 4 begin to apply.
@@ -77,10 +77,10 @@ explanation: "Lesson 4. This lesson ends SS 3 with its general rulings and the r
 
 *SS 3, clause 2/5/1*
 
-An Institution may **monitor** and **investigate** the **financial position** and **activities** of a debtor in default, using **all permissible and lawful means**.
+Clause 2/5/1 allows an Institution to **investigate** a debtor in default, using **all permissible and lawful means**. Appendix B speaks of this as **monitoring** the defaulting debtor's affairs.
 
 > [!deeper] Words in square brackets
-> In the English text of the revised standard, the words "monitor and" and "the financial status and activities" appear **in square brackets**. The standard does not say why. The words outside the brackets already allow a defaulting debtor to be investigated by permissible and lawful means.
+> In the English text of the revised standard, the words "monitor and" and "the financial status and activities" appear **in square brackets**. The standard does not say why, so this lesson teaches the words outside the brackets, with Appendix B's description of monitoring.
 
 **Why?** Appendix B explains that the jurists recognised this kind of **pursuit** of a defaulting debtor. Its aim is to recover the debt from **assets he may have hidden** from the creditor. In these circumstances, it is **not** improper interference in other people's affairs.
 
@@ -160,7 +160,7 @@ explanation: "Clause 2/5/2 names a contractual condition 'whether written or ver
 
 *SS 3, clause 2/5/3*
 
-In a contract that creates a debt, the Institution may stipulate that, if the debtor is **late**, it may **recover** the amount due from **any** of the customer's **accounts** with it, by **set-off** (muqāṣṣah, مقاصة) against the money it holds for the customer. This covers **current accounts**, which the customer can withdraw from at any time, and **investment accounts**, whose money the Institution invests for the customer.
+In a contract that creates a debt, the Institution may stipulate that, if the debtor is **late**, it may **recover** the amount due from **any** of the customer's **accounts** with it, by **set-off** (muqāṣṣah, مقاصّة) against the money it holds for the customer. This covers **current accounts**, which the customer can withdraw from at any time, and **investment accounts**, whose money the Institution invests for the customer.
 
 - If the account is in the **same currency** as the debt, this may be done **without any further consent** from the debtor.
 - If it is in a **different currency**, the exchange must be at the **rate prevailing at that time**.
@@ -168,7 +168,7 @@ In a contract that creates a debt, the Institution may stipulate that, if the de
 **Why?** Appendix B explains that this stipulation is **valid**, because **believers are bound by their stipulations**. It rests on the right to take what one is owed **fairly**, shown in the hadith in which the Prophet ﷺ told the **wife of Abū Sufyān** to take from his wealth what was enough for her and her child, in a fair way (reported by al-Bukhārī and Muslim).
 
 > [!deeper] Consent and the contract
-> Appendix B says this right of set-off does **not** need the debtor's consent. Even so, it advises writing it into the contract that creates the debt, so that any dispute can be settled with fewer steps.
+> Appendix B advises writing this right of set-off into the contract that creates the debt, so that any dispute can be settled with fewer steps.
 
 > [!example]
 > A debtor owes **USD 1,000**, now overdue. His only account with the Institution is in ringgit. The conversion uses today's rate, not the rate on the day of the contract: at **USD 1 = RM 4.50**, the amount due is **RM 4,500**.
@@ -231,7 +231,7 @@ caption: "SS 3, clause 2/6; compare the definition of a procrastinating debtor i
 type: matching
 question: "Match each general ruling to its clause."
 pairs:
-  - left: "Investigating a defaulter's financial position by lawful means"
+  - left: "Investigating a defaulting debtor by lawful means"
     right: "2/5/1"
   - left: "Accepting a voluntary extra payment"
     right: "2/5/2"
@@ -305,7 +305,7 @@ explanation: "Clause 2/5/3: when the currencies differ, the then prevailing rate
 | Step | What SS 3 allows | Clause |
 | --- | --- | --- |
 | Instalment due; normal demand sent; no payment; no proof of insolvency | Default is established | 2/6 |
-| The customer seems to be hiding assets | Investigate his finances and activities by lawful means | 2/5/1 |
+| The customer seems to be hiding assets | Investigate him by lawful means to find hidden assets | 2/5/1 |
 | The contract has a set-off clause; he has a current account in the same currency | Take the amount due without further consent | 2/5/3 |
 | His only account is in another currency | Convert at the rate prevailing at the time | 2/5/3 |
 | On settling, he offers more of his own choice; no condition, custom or agreement | Accept it | 2/5/2 |
@@ -316,7 +316,7 @@ explanation: "Clause 2/5/3: when the currencies differ, the then prevailing rate
 
 | Point | Clause |
 | --- | --- |
-| Monitor and investigate a defaulter's finances and activities by permissible means | SS 3, clause 2/5/1 |
+| Investigate a defaulting debtor by permissible and lawful means | SS 3, clause 2/5/1 |
 | Accept an extra payment only with no condition (written or verbal), custom or agreement | SS 3, clause 2/5/2 |
 | Stipulate recovery from current or investment accounts; same currency needs no further consent | SS 3, clause 2/5/3 |
 | A different currency is converted at the then prevailing rate | SS 3, clause 2/5/3 |
@@ -367,7 +367,7 @@ explanation: "Clause 2/6: after a normal demand, he has not paid and has not pro
 
 **Summary**
 
-1. **Monitoring.** An Institution may monitor and investigate a defaulting debtor by permissible and lawful means (2/5/1).
+1. **Investigating.** An Institution may investigate a defaulting debtor by permissible and lawful means; Appendix B calls this monitoring his affairs (2/5/1).
 2. **An extra payment.** It may accept more than the debt only if no condition (written or verbal), custom or agreement lies behind it (2/5/2).
 3. **Set-off from accounts.** It may stipulate recovery from the customer's current or investment accounts: in the **same currency** without further consent, in **another currency** at the then prevailing rate (2/5/3).
 4. **When default is established.** After a normal demand, a debtor who has not proved he is insolvent does not pay by the due date (2/6).

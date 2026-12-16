@@ -21,7 +21,7 @@ papers 1–10). About 20 minutes to check.
 
 ## Left out because the text was unclear
 
-- **2/5/1 square brackets** (p. 90): part of the English clause is in square brackets. The lesson says it is bracketed, that the standard does not say why, and teaches only the words outside the brackets (investigation by permissible and lawful means).
+- **2/5/1 square brackets** (p. 90): "monitor and" and "the financial status and activities" are in square brackets. The lesson, key points and questions now teach only the words outside the brackets (investigating a defaulting debtor by permissible and lawful means), plus App. B (a)'s own description of this as "monitoring" his affairs. Open question 5.
 - **Set-off from an account in another currency** (2/5/3, App. B (d)): whether further consent is needed. See point 10.
 - **"In his possession"** (App. B, p. 96): see point 4.
 - **Most dates of the committee meetings in Appendix A** (pp. 91–92): summarised only.
@@ -40,6 +40,10 @@ papers 1–10). About 20 minutes to check.
 3. **2/1/5, App. B**: in the phrase about the debtor's other property "in his possession", whose possession is meant?
 
 4. **2/5/3, App. B (d)**: when the customer's account is in a different currency from the debt, may the Institution set off without his further consent (as App. B (d) suggests), or only with it (as a literal reading of 2/5/3 might suggest)?
+
+5. **2/5/1**: do the bracketed words ("monitor and", "the financial status and activities") form part of the ruling? If so, the lesson can name them again.
+
+Open question 1 (2/1/8), narrow reading: the Shari'ah review agreed that, because the clause says the amount is to be spent for charitable causes, the Institution may not keep it as its own income (L3 hinge, mock Q19). Only wider uses (for example holding it for a time before passing it on) remain open.
 
 ## Arabic to check
 
@@ -64,10 +68,12 @@ The PDF has no Arabic. Every Arabic form below is ours; please confirm the spell
 | Cost-plus sale (murābaḥah) | مرابحة | L3 |
 | Undertaking (iltizām) | التزام | L3, terms |
 | Undertaking to donate (iltizām bi-l-tabarruʿ) | التزام بالتبرع | terms |
-| Set-off (muqāṣṣah) | مقاصة | L5 |
+| Set-off (muqāṣṣah) | مقاصّة (as on the SS 1 card) | L5 |
 | Title of SS 3 | المدين المماطل | standard.yaml |
 
 ## Other notes
+
+- **Card order in Lesson 1**: Appendix C's definitions, Section 3, the Adoption page and Appendix A are taught in Lesson 1, before clause 2/1/2, so that learners know the key terms and the standard's history first. This departs from the standard's order on purpose.
 
 - **Arabic title** (standard.yaml): المدين المماطل, and the Arabic of some terms (for example التزام بالتبرع) are not in the English PDF; they come from our knowledge of AAOIFI's Arabic edition. Please confirm.
 - **Terms**: Kafālah, Rahn and Istiṣnā' have their own cards here. Shared terms from SS 1 and SS 2 (for example Riba) now also show in SS 3's Terms tab through `appears_in`.

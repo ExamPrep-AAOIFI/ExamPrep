@@ -313,7 +313,7 @@ questions:
         why: "Clause 2/1/2 deals with stipulating compensation in the contract."
       - text: "Clause 2/1/1"
         correct: false
-        why: "Clause 2/1/1 says default by a capable debtor is haram."
+        why: "Clause 2/1/1 says default by a capable debtor is ḥarām."
       - text: "Clause 2/6"
         correct: false
         why: "Clause 2/6 says when default is established."
@@ -455,13 +455,13 @@ questions:
       - text: "Nothing at all beyond the debt itself"
         correct: false
         why: "He also bears recovery expenses (2/1/4)."
-      - text: "Recovery costs, but nothing for the delay"
+      - text: "Recovery costs, but no compensation for the delay"
         correct: true
         why: "Clause 2/1/4 allows recovery expenses; clause 2/1/2 rules out compensation for delay."
-      - text: "Recovery costs and the creditor's lost profit"
+      - text: "Recovery costs and the profit the creditor lost meanwhile"
         correct: false
         why: "Lost profit may not be compensated (2/1/2)."
-      - text: "Whatever amount a court sets for the delay"
+      - text: "Whatever amount a court decides to set for the delay"
         correct: false
         why: "A judicial claim for compensation for delay is not allowed (2/1/3)."
     explanation: "SS 3 separates recovery expenses, which the procrastinating debtor bears (2/1/4), from compensation for delay, which is ruled out by contract or by court (2/1/2, 2/1/3)."

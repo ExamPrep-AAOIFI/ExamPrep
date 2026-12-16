@@ -1,6 +1,6 @@
 # One card per term. A term used by several standards keeps one card; add the new standard to `appears_in`.
 # Shared terms already on other standards' cards list SS03 in their `appears_in` there:
-# Ribā (SS 2's file); Murābaḥah, Dayn, Ḍamān, Muqāṣṣah, Wakālah and 'Urf (SS 1's file).
+# Ribā (SS 2's file); Murābaḥah, Dayn, Muqāṣṣah, Wakālah, ʿUrf, Institution and Credit sale (SS 1's file).
 status: published
 terms:
   - id: procrastinating-debtor
@@ -170,12 +170,12 @@ terms:
 
   - id: tawid
     term: "Compensation (taʿwīḍ)"
-    search: [compensation, tawid]
+    search: [compensation, taʿwid]
     arabic: تعويض
     category: arabic
-    meaning: "An amount paid to make up for a loss or harm someone has suffered."
+    meaning: "An amount paid to make up for a loss or harm someone has suffered. SS 3 does not allow compensation for a debtor's delay in payment (2/1/2)."
     example: "A contractor pays the agreed amount for each week a building is late."
-    non_example: "An extra amount charged on a debt for late payment, which is riba."
+    non_example: "A gift made freely, with no loss or harm behind it."
     appears_in: [{standard: SS03, clause: "2/1/2, 2/3"}]
     related: [penalty-clause]
 

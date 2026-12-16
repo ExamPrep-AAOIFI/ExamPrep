@@ -54,7 +54,7 @@ questions:
     options:
       - text: "Prohibited"
         correct: true
-        why: "Clause 2/1/1: such default is haram."
+        why: "Clause 2/1/1: such default is ḥarām."
       - text: "Disliked, but not prohibited"
         correct: false
         why: "Clause 2/1/1 uses the strongest ruling: it is prohibited."
@@ -166,7 +166,6 @@ questions:
     paper: 4
     clause: "2/2 (a)"
     section: claim
-    shuffle_options: false
     prompt: "A debt owed to an Islamic bank is guaranteed. The guarantee contains no condition about the order of claims. From whom may the bank demand payment when the debt falls due?"
     options:
       - text: "From the debtor only, and from the guarantor only after a court ruling"
@@ -214,21 +213,21 @@ questions:
     clause: "2/2 (b)"
     section: guarantor
     shuffle_options: false
-    prompt: "A solvent guarantor refuses to pay a guaranteed debt that is overdue. Which of the following is true under SS 3? (A) The rulings on debtors in default apply to him. (B) Because he is only a guarantor, the bank may charge him a fixed late fee for its own account."
+    prompt: "A solvent guarantor refuses to pay a guaranteed debt that is overdue. Which of the following is true under SS 3? (A) The rulings on debtors in default apply to him. (B) The bank may ask him to pay only after a court has ruled against the debtor."
     options:
       - text: "(A) only"
         correct: true
-        why: "Clause 2/2 (b) applies the rulings to him; (B) would be compensation for delay."
+        why: "Clause 2/2 (b) applies the rulings to him; (B) adds a condition SS 3 does not set."
       - text: "(B) only"
         correct: false
-        why: "A late fee for the bank is compensation for delay, which clause 2/1/2 rules out."
+        why: "No court ruling is needed: clause 2/2 (a) lets the creditor ask the debtor or the guarantor."
       - text: "Both (A) and (B)"
         correct: false
-        why: "(B) is ruled out by clause 2/1/2, which applies to him as to any defaulter."
+        why: "(B) is wrong: clause 2/2 (a) sets no such condition."
       - text: "Neither (A) nor (B)"
         correct: false
         why: "(A) is what clause 2/2 (b) says."
-    explanation: "SS 3, clause 2/2 (b): every ruling on defaulting debtors also applies to defaulting guarantors, including the ban on compensation for delay (clause 2/1/2)."
+    explanation: "SS 3, clause 2/2: the creditor may ask the debtor or the guarantor, unless the guarantor stipulated otherwise (a), and every ruling on defaulting debtors applies to a defaulting guarantor (b)."
 
   - id: SS03-MOCK-Q11
     type: true_false
@@ -328,21 +327,21 @@ questions:
     paper: 8
     clause: "2/5/3"
     section: accounts
-    prompt: "A financing contract allows the Islamic bank to recover overdue amounts from the customer's accounts with it. The debt is in US dollars and the customer's account is in ringgit. What does SS 3 require?"
+    prompt: "An Islamic bank recovers an overdue US dollar debt from a customer's ringgit account under a set-off clause. Its operations manager suggests using the exchange rate of the day the financing was signed, because it suits the bank better. Under SS 3, this suggestion is:"
     options:
-      - text: "Conversion at the exchange rate at the time of recovery"
+      - text: "Not acceptable: the rate at the time of recovery must be used"
         correct: true
         why: "Clause 2/5/3 requires the then prevailing rate."
-      - text: "Conversion at the exchange rate on the date the contract was signed"
+      - text: "Acceptable, since the contract date fixes every term of the financing"
         correct: false
-        why: "Clause 2/5/3 requires the rate at the time of recovery."
-      - text: "The rate on the contract date, plus a margin for the bank's risk"
+        why: "Clause 2/5/3 sets the rate at the time of recovery."
+      - text: "Acceptable, as long as the customer is already in default"
         correct: false
-        why: "Clause 2/5/3 requires the rate prevailing at the time; nothing may be added."
-      - text: "No recovery at all, because the two currencies are different"
+        why: "Default allows recovery, but the rate is still the then prevailing one."
+      - text: "Not acceptable, because set-off across two currencies is never allowed"
         correct: false
-        why: "Recovery is allowed at the prevailing rate."
-    explanation: "SS 3, clause 2/5/3: when the account is in another currency, the Institution converts at the rate prevailing at that time."
+        why: "Clause 2/5/3 allows it at the prevailing rate."
+    explanation: "SS 3, clause 2/5/3: when the account is in another currency, the Institution converts at the rate prevailing at that time, not at an earlier rate."
 
   - id: SS03-MOCK-Q17
     type: mcq
@@ -351,21 +350,21 @@ questions:
     paper: 9
     clause: "2/1/7"
     section: repossess
-    prompt: "An Islamic bank sold equipment by Murabahah. The buyer defaulted and later became bankrupt. The equipment is still with the buyer, unchanged since the sale. According to SS 3, the bank:"
+    prompt: "An Islamic bank sold a machine by Murabahah. The buyer defaulted and later became bankrupt. Before that, he had built the machine into a much larger production line, so it is no longer as it was sold. May the bank take it back under clause 2/1/7?"
     options:
-      - text: "May take back the equipment instead of seeking a bankruptcy order"
+      - text: "No: clause 2/1/7 needs the asset to be unchanged since the sale"
         correct: true
-        why: "Clause 2/1/7 applies."
-      - text: "Must share the equipment's value equally with all the other creditors"
+        why: "The asset must still be as it was sold."
+      - text: "Yes: a seller always has more right to what it sold than other creditors"
         correct: false
-        why: "Clause 2/1/7 lets the seller take back the item rather than share it."
-      - text: "May take back the equipment and also charge rent for the months of delay"
+        why: "Only when the asset is still as it was sold (2/1/7)."
+      - text: "Yes, but only once a court has made a bankruptcy order"
         correct: false
-        why: "A charge for the delay has no basis and would be an increase on a debt."
-      - text: "Has no remedy, since bankruptcy is outside SS 3"
+        why: "Clause 2/1/7 is an alternative to seeking a bankruptcy order, and the asset has changed."
+      - text: "No: an asset sold by Murabahah can never be taken back"
         correct: false
-        why: "Clause 2/1/7 deals with this case expressly."
-    explanation: "SS 3, clause 2/1/7: when the buyer defaulted and later became bankrupt, and the sold item is still unchanged, the seller may take it back instead of seeking a bankruptcy order."
+        why: "Clause 2/1/7 allows it when its conditions are met."
+    explanation: "SS 3, clause 2/1/7: the seller may take the asset back instead of seeking a bankruptcy order only if it is still available and unchanged since the sale."
 
   - id: SS03-MOCK-Q18
     type: mcq
@@ -374,21 +373,21 @@ questions:
     paper: 9
     clause: "2/6"
     section: established
-    prompt: "According to SS 3, default in payment is established when:"
+    prompt: "A debtor received the creditor's normal demand, has not proved that he is insolvent, and did not pay on the due date. Under SS 3, he is:"
     options:
-      - text: "After a normal demand, a debtor who has not proved insolvency does not pay when due"
+      - text: "In default"
         correct: true
-        why: "This is clause 2/6."
-      - text: "The due date passes without payment, whether or not the creditor has demanded it"
+        why: "All three elements of clause 2/6 are present."
+      - text: "Insolvent, and so to be given time to pay"
         correct: false
-        why: "A normal demand is required."
-      - text: "The creditor proves to a court that the debtor has the means to pay"
+        why: "He has not proved insolvency, and the proof is for him to give."
+      - text: "Not yet in default until a court has ruled on it"
         correct: false
-        why: "The debtor must prove insolvency, not the creditor solvency."
-      - text: "Three instalments in a row are missed, with or without a demand"
+        why: "Clause 2/6 needs no court ruling."
+      - text: "In default only once he has missed three instalments"
         correct: false
         why: "SS 3 sets no such number."
-    explanation: "SS 3, clause 2/6: default needs a normal demand, an unpaid due date and a debtor who has given no proof that he cannot pay."
+    explanation: "SS 3, clause 2/6: default is established by a normal demand, non-payment on the due date and no proof of insolvency from the debtor."
 
   - id: SS03-MOCK-Q19
     type: true_false

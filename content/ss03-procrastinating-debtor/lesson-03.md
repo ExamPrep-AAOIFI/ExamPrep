@@ -151,9 +151,9 @@ In a **cost-plus sale** (murābaḥah, مرابحة), a sale at cost plus an agr
 1. the seller can still find the asset, **unchanged** since the sale, and
 2. the buyer **failed to pay** the price and **later became bankrupt**.
 
-This fits Lesson 1: SS 3 does not cover a debtor who is bankrupt, but clause 2/1/7 is about a buyer who **defaulted first**, while still able to pay, and became bankrupt only afterwards.
+This fits Lesson 1: SS 3 does not cover a debtor who is bankrupt, but clause 2/1/7 is about a buyer who **defaulted first** and became bankrupt only afterwards.
 
-**Why?** Appendix B relies on a hadith reported by **Abu Hurayrah**: if someone sells an item and the buyer becomes bankrupt, and the seller finds his item still there, he has **more right to it** than the other creditors. Appendix B applies this to a sale by **Murabahah or another sales contract**.
+**Why?** Appendix B relies on a hadith reported by **Abū Hurayrah**: if someone sells an item and the buyer becomes bankrupt, and the seller finds his item still there, he has **more right to it** than the other creditors. Appendix B applies this to a sale by **Murabahah or another sales contract**.
 
 ```diagram
 type: compare
@@ -270,7 +270,7 @@ options:
     correct: false
   - text: "The note is right; any late Murabahah buyer loses the asset"
     correct: false
-explanation: "Clause 2/1/7 applies when the buyer defaulted and later became bankrupt, and the asset is still available as sold. Being late alone does not give the right; the bank's tools for a late but solvent buyer are clauses 2/1/5, 2/1/6 and 2/1/8."
+explanation: "Clause 2/1/7 applies when the buyer defaulted and later became bankrupt, and the asset is still available as sold. Being late alone does not give the right; the bank's tools for a late but solvent buyer include clauses 2/1/5, 2/1/6 and 2/1/8."
 ```
 
 <!-- card: content -->
@@ -288,7 +288,7 @@ explanation: "Clause 2/1/7 applies when the buyer defaulted and later became ban
 | The customer pays the bank a percentage of an overdue amount as compensation | No | 2/1/2 (Lesson 2) |
 
 > [!link] Related standards
-> - **SS 5** (Guarantees), item 5/1: on making instalments due early.
+> - **SS 5** (Guarantees), item 5/1, which clause 2/1/6 refers to.
 > - **SS 8** (Murabahah): the sale most of these protections are used with.
 
 <!-- card: content -->
@@ -305,7 +305,7 @@ explanation: "Clause 2/1/7 applies when the buyer defaulted and later became ban
 | The debtor may undertake to donate to charity, through the Institution, if he delays | SS 3, clause 2/1/8 |
 
 > [!basis]
-> Selling a pledge is the creditor's right, and a mandate speeds it up. **IIFA Resolution No. 51** allows instalments to fall due early if the debtor agreed when the contract was made; there is no text against it and it serves a lawful purpose. The hadith of **Abu Hurayrah** gives the seller more right to his item, if found with a bankrupt buyer, than other creditors. The undertaking to donate is a **commitment to make a donation**, well established in the **Mālikī** school (SS 3, Appendix B).
+> Selling a pledge is the creditor's right, and a mandate speeds it up. **IIFA Resolution No. 51** allows instalments to fall due early if the debtor agreed when the contract was made; there is no text against it and it serves a lawful purpose. The hadith of **Abū Hurayrah** gives the seller more right to his item, if found with a bankrupt buyer, than other creditors. The undertaking to donate is a **commitment to make a donation**, well established in the **Mālikī** school (SS 3, Appendix B).
 
 <!-- card: checkpoint -->
 

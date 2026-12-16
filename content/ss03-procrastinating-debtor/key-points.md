@@ -40,7 +40,7 @@ status: published
 
 ## General rulings and establishing default (clauses 2/5 and 2/6)
 
-- The Institution may monitor and investigate a defaulter's financial status and activities by permissible means (2/5/1).
+- The Institution may investigate a defaulting debtor by permissible and lawful means; Appendix B describes this as monitoring his affairs (2/5/1).
 - It may accept an extra payment only if there is no condition (written or verbal), custom or agreement about it (2/5/2).
 - It may stipulate recovery from the customer's current or investment accounts: without further consent in the same currency; at the then prevailing rate in another currency (2/5/3).
 - Default is established when, after a normal demand, a debtor who has not proved he is insolvent fails to pay on the due date (2/6).

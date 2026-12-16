@@ -172,7 +172,7 @@ Appendix B gives several reasons for the ban:
 
 A creditor may **not** go to **court** to ask that a debtor in default pay **financial compensation**, in cash or in kind, for the **delay** in paying the debt.
 
-**Why?** A court's judgment is **binding**. If a creditor could not write the compensation into the contract, it cannot reach the same result through the courts. Appendix B says it is not permitted to stipulate such a condition in the contract **or** to enforce it later by going to court.
+**Why?** A court's judgment is **binding**. Our explanation: if a creditor could not write the compensation into the contract, it cannot reach the same result through the courts. Appendix B says it is not permitted to stipulate such a condition in the contract **or** to enforce it later by going to court.
 
 ```diagram
 type: flow
@@ -184,7 +184,7 @@ steps:
     note: "A compensation clause: not allowed (2/1/2)"
   - label: Route 2, the court
     note: "A claim for compensation: not allowed (2/1/3)"
-  - label: What remains
+  - label: What remains, among others
     note: "Recover the debt itself, and the recovery expenses (2/1/4)"
 caption: "Compensation for delay is ruled out whether by contract or by a court claim (SS 3, clauses 2/1/2 to 2/1/4)."
 ```

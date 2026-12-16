@@ -250,10 +250,10 @@ questions:
       - text: "The verse on Yūsuf's guarantee, and Abū Qatādah's"
         correct: true
         why: "Appendix B cites both."
-      - text: "The statement of the judge Shurayḥ on conditions"
+      - text: "The statement of Shurayḥ on conditions"
         correct: false
         why: "That is cited for penalty clauses."
-    explanation: "Appendix B cites Yusuf 12:72 and the Prophet's acceptance of Abu Qatadah's guarantee of a dead man's debt."
+    explanation: "Appendix B cites Yūsuf 12:72 and the Prophet's acceptance of Abū Qatādah's guarantee of a dead man's debt."
 
   - id: SS03-L4-Q16
     type: mcq
@@ -265,12 +265,12 @@ questions:
       - text: "Salmān al-Fārisī"
         correct: false
         why: "Salman's saying is 'Give everyone their due'."
-      - text: "The judge Shurayḥ"
+      - text: "Shurayḥ"
         correct: true
         why: "Appendix B quotes Shurayh for penalty clauses."
       - text: "Abū Qatādah"
         correct: false
-        why: "Abu Qatadah is mentioned for guarantees."
+        why: "Abū Qatādah is mentioned for guarantees."
       - text: "Ibn ʿĀbidīn"
         correct: false
         why: "Ibn Abidin is quoted on instalments falling due."
@@ -294,7 +294,7 @@ questions:
         why: "This is the clause on non-material punishments."
       - text: "Clause 2/1/1"
         correct: false
-        why: "Clause 2/1/1 says default is haram."
+        why: "Clause 2/1/1 says default is ḥarām."
     explanation: "SS 3, clause 2/4 (non-material penalties for default)."
 
   - id: SS03-L4-Q18

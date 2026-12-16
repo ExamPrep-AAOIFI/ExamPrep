@@ -147,7 +147,7 @@ questions:
       - text: "The hadith said to the wife of Abū Sufyān about her rights"
         correct: false
         why: "That is the basis for the right of set-off (Lesson 5)."
-    explanation: "Appendix B: Abu Hurayrah reported that if the buyer becomes bankrupt and the seller finds his item, the seller is more entitled to it than other creditors."
+    explanation: "Appendix B: Abū Hurayrah reported that if the buyer becomes bankrupt and the seller finds his item, the seller is more entitled to it than other creditors."
 
   - id: SS03-L3-Q11
     type: mcq
@@ -343,21 +343,21 @@ questions:
     difficulty: hard
     clause: "2/1/6"
     section: instalments
-    prompt: "Clause 2/1/6 of SS 3 refers the reader to another standard on making instalments due early. Which one?"
+    prompt: "A financing contract says all remaining instalments fall due if one is missed. A solvent customer misses an instalment with no force majeure. Which statement is correct under SS 3?"
     options:
-      - text: "SS 5 (Guarantees), item 5/1"
+      - text: "The bank may first need a court order before any instalment falls due"
+        correct: false
+        why: "Clause 2/1/6 needs no court order; notice and a reasonable time are only preferable."
+      - text: "The remaining instalments may fall due at once, with nothing added to them"
         correct: true
-        why: "Clause 2/1/6 refers to this item."
-      - text: "SS 8 (Murabahah)"
+        why: "Clause 2/1/6 allows this, and clause 2/1/2 rules out any addition."
+      - text: "The clause is void unless the customer has also become bankrupt"
         correct: false
-        why: "Clause 2/1/6 does not refer to SS 8."
-      - text: "SS 1 (Trading in Currencies)"
+        why: "Bankruptcy is the condition of clause 2/1/7, not 2/1/6."
+      - text: "The instalments may fall due, with profit added for paying early"
         correct: false
-        why: "Clause 2/1/6 does not refer to SS 1."
-      - text: "SS 2 (Cards)"
-        correct: false
-        why: "Clause 2/1/6 does not refer to SS 2."
-    explanation: "Clause 2/1/6 points the reader to SS 5 (Guarantees), item 5/1."
+        why: "Anything added because of the delay would be compensation (2/1/2)."
+    explanation: "Clause 2/1/6: such a clause may be applied unless force majeure caused the missed instalment. The instalments become due as they are; clause 2/1/2 rules out adding anything for the delay."
 
   - id: SS03-L3-Q21
     type: scenario

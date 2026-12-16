@@ -158,7 +158,7 @@ Recall from Lesson 1: a penalty clause sets in advance the **compensation** due 
 Appendix B gives more support:
 
 - The hadith that Muslims are bound by their conditions, except those that make the prohibited allowed or the allowed prohibited. A penalty for late work does **neither**.
-- The judge **Shurayḥ** said that whoever binds himself to a condition willingly, without being forced, is bound by it.
+- **Shurayḥ** said that whoever binds himself to a condition willingly, without being forced, is bound by it.
 - The **International Islamic Fiqh Academy**, Resolution No. 56 (3/7), allows a penalty clause in an Istisna'a contract as the parties agree, **provided there are no unusual circumstances**.
 - It is a principle in the **Ḥanbalī** school, and the **Council of Eminent Scholars** of Saudi Arabia agreed by consensus that a penalty clause in a contract is valid and binding.
 
@@ -222,7 +222,7 @@ An Institution may use two **non-material penalties** (penalties that take no mo
    - when another company **asks** about the debtor, or
    - when companies **exchange** such black lists directly.
 
-**Why?** Appendix B relies on the hadith that delay by a solvent debtor makes it lawful to **publicly criticise and punish** him. Making his default known is **not** forbidden slander. In fact, there is a **duty** to warn other companies about him, as part of the **advice** that it is a duty to give.
+**Why?** Appendix B rests on the jurists' reading of the hadith that delay by a solvent debtor makes it lawful to **publicly criticise and punish** him. Making his default known is **not** forbidden slander. In fact, there is a **duty** to warn other companies about him, as part of the **advice** that it is a duty to give.
 
 > [!mistake]
 > "Telling other banks about a defaulter is backbiting." Appendix B says it is not forbidden slander; warning others is advice that is a duty.

@@ -16,7 +16,7 @@ questions:
     difficulty: easy
     clause: "2/5/1"
     section: monitor
-    prompt: "An Institution may investigate the financial position of a defaulting debtor through permissible and lawful means."
+    prompt: "An Institution may investigate a defaulting debtor through permissible and lawful means."
     answer: true
     explanation: "Clause 2/5/1 allows it, as long as the means used are permissible and lawful."
 
@@ -112,21 +112,21 @@ questions:
     difficulty: medium
     clause: "2/5/1"
     section: monitor
-    prompt: "What may an Institution monitor and investigate under clause 2/5/1?"
+    prompt: "Under clause 2/5/1, whom may an Institution investigate, and how?"
     options:
-      - text: "A defaulting debtor's finances and activities"
+      - text: "A defaulting debtor, by permissible and lawful means"
         correct: true
-        why: "Clause 2/5/1 names these."
-      - text: "The private lives and spending of all its customers"
+        why: "This is clause 2/5/1."
+      - text: "Any of its customers, by whatever means it finds useful"
         correct: false
-        why: "Clause 2/5/1 is about debtors in default only."
-      - text: "Customers of other banks who owe it nothing at all"
+        why: "Clause 2/5/1 is about debtors in default, and only lawful means."
+      - text: "Customers of other banks who owe it nothing, by lawful means"
         correct: false
         why: "Clause 2/5/1 is about its own defaulting debtors."
-      - text: "Only debtors who have already been declared bankrupt"
+      - text: "Only debtors already declared bankrupt, and only through a court"
         correct: false
-        why: "Bankrupt debtors are outside SS 3."
-    explanation: "Clause 2/5/1 covers the financial position and activities of a debtor in default, by permissible and lawful means."
+        why: "Bankrupt debtors are outside SS 3, and no court is required."
+    explanation: "Clause 2/5/1 allows an Institution to investigate a debtor in default by permissible and lawful means."
 
   - id: SS03-L5-Q10
     type: mcq
@@ -162,13 +162,13 @@ questions:
       - text: "IIFA Resolution No. 51 on compensation for delay"
         correct: false
         why: "Resolution No. 51 is cited against compensation for delay and for instalments falling due."
-      - text: "The hadith of Abu Hurayrah on buyers who become bankrupt"
+      - text: "The hadith of Abū Hurayrah on buyers who become bankrupt"
         correct: false
         why: "That supports taking back a sold asset."
-      - text: "The Maliki view that a commitment to donate is binding"
+      - text: "The Mālikī view that a commitment to donate is binding"
         correct: false
         why: "That supports the charity undertaking."
-    explanation: "Appendix B: paying extra freely is good settlement (al-Tawbah 9:91; the hadith reported by al-Nasa'i), and the Prophet ﷺ sometimes paid extra himself."
+    explanation: "Appendix B: paying extra freely is good settlement (al-Tawbah 9:91; the hadith reported by al-Nasā'ī), and the Prophet ﷺ sometimes paid extra himself."
 
   - id: SS03-L5-Q12
     type: mcq
@@ -177,7 +177,7 @@ questions:
     section: accounts
     prompt: "On which hadith does Appendix B say the right of set-off itself rests?"
     options:
-      - text: "His words to the wife of Abu Sufyan on taking fairly"
+      - text: "His words to the wife of Abū Sufyān on taking fairly"
         correct: true
         why: "Appendix B cites this hadith."
       - text: "Delay in payment by a solvent debtor is injustice"
@@ -185,11 +185,11 @@ questions:
         why: "That hadith is cited for the prohibition of default."
       - text: "Believers are bound by the stipulations they make"
         correct: false
-        why: "Appendix B uses 'believers are bound by their stipulations' for the validity of the clause, but grounds the right itself in the hadith to Abu Sufyan's wife."
-      - text: "The hadith of Abu Qatadah taking on a dead man's debt"
+        why: "Appendix B uses 'believers are bound by their stipulations' for the validity of the clause, but grounds the right itself in the hadith to Abū Sufyān's wife."
+      - text: "The hadith of Abū Qatādah taking on a dead man's debt"
         correct: false
         why: "That is cited for guarantees."
-    explanation: "Appendix B grounds the right of set-off in the right to take what one is owed fairly, citing the hadith to the wife of Abu Sufyan."
+    explanation: "Appendix B grounds the right of set-off in the right to take what one is owed fairly, citing the hadith to the wife of Abū Sufyān."
 
   - id: SS03-L5-Q13
     type: mcq
@@ -239,14 +239,14 @@ questions:
     difficulty: hard
     clause: "Appendix B"
     section: accounts
-    prompt: "Appendix B says the right of set-off does not need the debtor's consent. Why, then, does it say the right should preferably be written into the contract?"
+    prompt: "Appendix B says the right of set-off should preferably be written into the contract that creates the debt. Why?"
     options:
       - text: "To shorten the procedures if there is a dispute"
         correct: true
         why: "Appendix B gives this reason."
       - text: "Because the right is void without it"
         correct: false
-        why: "Appendix B says the right does not require the debtor's consent."
+        why: "Appendix B does not make the right depend on this."
       - text: "To allow the Institution to charge a fee for the set-off"
         correct: false
         why: "This is not in Appendix B."
@@ -288,7 +288,7 @@ questions:
         why: "Clause 2/6 is headed 'Establishment of default in payment'."
       - text: "Clause 2/1/1"
         correct: false
-        why: "Clause 2/1/1 says default by a capable debtor is haram."
+        why: "Clause 2/1/1 says default by a capable debtor is ḥarām."
       - text: "Appendix C"
         correct: false
         why: "Appendix C defines terms; clause 2/6 says when default is established."
@@ -358,7 +358,7 @@ questions:
       - text: "Threaten the directors' families until they say where the assets are"
         correct: false
         why: "This is not a permissible means."
-    explanation: "Clause 2/5/1 allows a defaulter to be monitored and investigated by permissible and lawful means only. Appendix B: the aim is to find assets he may have hidden."
+    explanation: "Clause 2/5/1 allows a defaulting debtor to be investigated by permissible and lawful means only. Appendix B: monitoring his affairs aims to find assets he may have hidden."
 
   - id: SS03-L5-Q21
     type: scenario
