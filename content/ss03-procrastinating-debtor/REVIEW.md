@@ -4,6 +4,22 @@ Source: AAOIFI Shari'ah Standards, English, 2015 edition, SS 3 (book pp. 85–10
 Five lessons, 125 quiz questions (25 per lesson), 20 mock questions (two in each of
 papers 1–10). About 20 minutes to check.
 
+
+## Open issues for the admin (give these to Claude to fix)
+
+SS 3 is published so students can learn from it now. These items are still open; none changes a ruling or an answer key that the reviews found wrong.
+
+1. **Final Shari'ah review not yet confirmed.** Passes 1–4 found no wrong ruling or key; all their findings were fixed, but a fifth pass to confirm "ready to publish" was not run. Ask Claude: "Run the shariah-reviewer on SS 3 with its PDF and fix what it finds."
+2. **Set-off from an account in another currency** (2/5/3, App. B (d)): does it need the debtor's further consent? Lessons test only the exchange rate. Open question 4.
+3. **Set-off without a term in the contract**: allowed at all? Lessons teach only the stipulated right. Open question 6.
+4. **2/5/1 square brackets**: are "monitor and" and "the financial status and activities" part of the ruling? Lessons teach the words outside the brackets. Open question 5.
+5. **2/1/7 and the scope**: how a buyer who defaulted and later became bankrupt fits with Section 1 leaving bankrupt debtors out. L3 gives our own, labelled explanation. Open question 7.
+6. **2/1/8 donation**: may the Institution benefit from it in any wider way? Open question 1.
+7. **2/1/4**: a fixed recovery fee set in advance, or only actual costs? Open question 2.
+8. **App. B "in his possession"** (2/1/5): whose possession? Left out. Open question 3.
+9. **Arabic spellings**: confirm the list under "Arabic to check".
+10. **Shared riba card** (SS 2's terms.yaml): its meaning starts "In SS 2"; make it general for SS 3 learners.
+
 ## The 10 points most worth an expert's check
 
 | # | Clause (page) | What we teach | Why check |
