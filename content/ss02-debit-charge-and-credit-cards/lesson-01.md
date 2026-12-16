@@ -11,6 +11,7 @@ goals:
   - Describe the five features of a debit card in clause 2/1
   - Explain why a debit card gives the cardholder no credit
   - Say who may be charged what when a debit card is issued and used
+  - Decide whether a card, as described, has the features of a debit card in SS 2
 ---
 
 <!-- card: overview -->
@@ -47,7 +48,7 @@ SS 2 is AAOIFI's standard on **payment cards** issued by an **Institution** (an 
 2. It sets the **Shari'ah principles** that apply when Islamic financial institutions issue cards, and when their customers hold and use them.
 3. It gives the **Shari'ah rulings** on using cards in different situations, such as buying gold or withdrawing cash.
 
-**Why a standard on cards?** Cards are part of daily life. A single tap can involve a payment, a loan, a fee and a currency exchange at the same time. Some of these are fine; others, such as interest on late payment, are riba. SS 2 shows which features an Islamic bank may offer and which it may not.
+**Why a standard on cards?** Cards are part of daily life. A single tap can involve a payment, a loan, a fee and a currency exchange at the same time. Some of these are fine. Others, such as interest added for paying late, are **usury or interest** (ribā, ربا): a prohibited excess, such as an extra amount charged for time on a debt. SS 2 shows which features an Institution may offer and which it may not.
 
 <!-- card: content -->
 
@@ -71,6 +72,15 @@ It names three types:
 
 **How Section 2 is organised.** Section 2 describes the features of each card. Some features are shared by more than one type of card; others belong to one type only. Section 2 only **describes** the cards. The **rulings** (what an Institution may and may not do) come in Sections 3 and 4. Throughout, the **merchant** is the party that accepts payment by card, such as a shop, hotel or airline; SS 2 calls it "the party accepting the card".
 
+<!-- card: checkpoint -->
+
+```checkpoint
+type: true_false
+question: "Section 2 of SS 2 gives the Shari'ah rulings on each card: which cards an Institution may issue and on what conditions."
+answer: false
+explanation: "Section 2 only describes the features of the three cards. The rulings come in Section 3 (the cards) and Section 4 (general provisions)."
+```
+
 <!-- card: content -->
 
 ## Debit card: who can get one
@@ -79,7 +89,7 @@ It names three types:
 
 An Institution issues a debit card to a customer who **has funds available** in their account. The card is linked to that account.
 
-**Why?** A debit card does not lend money. It only lets the customer use money that is already theirs, so there must be money in the account to begin with.
+**Why?** SS 2 states the rule without a reason. Our explanation: a debit card does not lend money. It only lets the customer use money that is already theirs, so there must be money in the account to begin with.
 
 > [!example]
 > Farhan opens a current account at an Islamic bank in Johor Bahru and deposits **RM 2,000**. The bank issues him a debit card linked to that account.
@@ -95,7 +105,7 @@ The debit card gives its holder the right to:
 - **withdraw cash** from their account, and
 - **pay for goods or services**,
 
-up to the limit of the **available funds** (the credit balance) in the account. The account is **debited immediately**, and the card gives the cardholder **no credit at all**.
+but only as far as the **available funds** (the credit balance) allow. Each payment or withdrawal leaves the account **at once**, and the card gives the cardholder **no credit at all**.
 
 ```diagram
 type: flow
@@ -112,26 +122,26 @@ steps:
 caption: "A debit card spends only the money in the account and gives no credit (SS 2, clause 2/1/2)."
 ```
 
-**Why does this matter?** Because the cardholder spends **their own money**, no loan is created, and so no interest can arise. This is what makes the debit card the simplest card from a Shari'ah point of view (Lesson 3).
+**Why does this matter?** Our explanation: because the cardholder spends **their own money**, no loan is created, so no interest should arise while the balance is respected. This is what makes the debit card the simplest card from a Shari'ah point of view (Lesson 3).
 
 > [!valid]
 > Aisyah has **RM 800** in her account and pays **RM 250** for groceries with her debit card. RM 250 is debited at once; RM 550 remains.
 
 > [!example] Not a debit card feature
-> A card that lets the holder spend **RM 2,000** when the account holds only **RM 800**, and bills the difference later, is giving **credit**. That is not how SS 2 describes a debit card. (Lesson 4 explains when a cardholder may withdraw cash beyond the balance by agreement with the issuer, clause 4/5/1.)
+> A card that lets the holder spend **RM 2,000** when the account holds only **RM 800**, and bills the difference later, is giving **credit**. That is not how SS 2 describes a debit card.
 
 <!-- card: checkpoint -->
 
 ```checkpoint
 question: "Farhan's account holds RM 2,000. He uses his debit card to pay RM 450 at a petrol station. What happens, according to the features in SS 2?"
 options:
-  - text: "RM 450 is debited from his account immediately"
+  - text: "The bank pays the station and bills Farhan after his monthly statement"
+    correct: false
+  - text: "The bank lends Farhan RM 450, which he repays in instalments"
+    correct: false
+  - text: "RM 450 leaves his account at once, and no credit is involved"
     correct: true
-  - text: "The bank pays the station and bills Farhan at the end of the month"
-    correct: false
-  - text: "The bank lends Farhan RM 450 and he repays it in instalments"
-    correct: false
-  - text: "Farhan may pay any amount, because the bank will cover him"
+  - text: "Farhan may pay any amount, because the bank will cover the rest"
     correct: false
 explanation: "A debit card is limited to the available funds, the account is debited at once, and the card gives no credit (SS 2, clause 2/1/2)."
 ```
@@ -140,7 +150,7 @@ explanation: "A debit card is limited to the available funds, the account is deb
 type: true_false
 question: "A debit card is issued to a customer who has funds available in their account."
 answer: true
-explanation: "Clause 2/1/1: the Institution issues the debit card to a customer with available funds in their account."
+explanation: "Clause 2/1/1: a debit card goes to a customer who already has money available in the account it is linked to."
 ```
 
 <!-- card: content -->
@@ -151,12 +161,12 @@ explanation: "Clause 2/1/1: the Institution issues the debit card to a customer 
 
 Normally, the cardholder **pays no charge** for using a debit card.
 
-The standard mentions exceptions where a charge may apply: when the card is used to **withdraw cash**, or to **buy another currency**, through an Institution **other than the one that issued the card**.
+The standard names the exceptions where a charge may apply: using the card to **withdraw cash**, or to **buy another currency**, through an Institution **other than the issuer**.
 
 > [!example]
 > Aina pays for books and groceries with her debit card in Malaysia. She pays no charge for these purchases. If she later uses the card through another bank to withdraw cash or to buy another currency, a charge may apply.
 
-**Why might a charge apply then?** These uses involve a service beyond a simple payment from the cardholder's own balance: handing over cash, or exchanging currency through another Institution. Lesson 4 gives the rulings on such fees.
+**Why might a charge apply then?** SS 2 does not say. Our explanation: these uses involve a service beyond a simple payment from the cardholder's own balance: handing over cash, or exchanging currency through another Institution. Lesson 4 gives the rulings on such fees.
 
 > [!deeper] How to read the exception
 > The English text lists "withdraw cash" and "purchase another currency", followed by "through another Institution". It is clear for buying currency. It can also be read as applying to cash withdrawals. Lesson 4 gives the separate ruling on **fees for cash withdrawal** (clause 4/5/2).
@@ -167,9 +177,9 @@ The standard mentions exceptions where a charge may apply: when the card is used
 
 *SS 2, clauses 2/1/4 and 2/1/5*
 
-**Issuing fee** *(clause 2/1/4).* The issuing Institution **may charge a fee** for issuing the card, or it **may issue the card free**. Both are found in practice.
+**Issuing fee** *(clause 2/1/4).* The issuer is free to ask a **fee** for the card, or to give the card **free of charge**.
 
-**Merchant commission** *(clause 2/1/5).* **Some** Institutions charge the merchant (the party accepting the card) a **commission**, calculated as a **percentage** of the payments it receives by card.
+**Merchant commission** *(clause 2/1/5).* **Some** issuers take a **commission** from the merchant (the party accepting the card). It is worked out as a **percentage** of the card payments the merchant receives.
 
 ```diagram
 type: compare
@@ -198,30 +208,28 @@ caption: "Clauses 2/1/3 to 2/1/5 describe practice. Lesson 4 gives the rulings o
 
 ```checkpoint
 type: matching
-question: "Match each debit card feature to its clause."
+question: "Match each debit card charge to the way SS 2 describes it."
 pairs:
-  - left: "Issued to a customer with funds in the account"
-    right: "2/1/1"
-  - left: "Limited to the available balance; no credit"
-    right: "2/1/2"
-  - left: "Usually no charge to the cardholder for using it"
-    right: "2/1/3"
-  - left: "A fee for issuing the card, or none"
-    right: "2/1/4"
-  - left: "A percentage commission charged to the merchant"
-    right: "2/1/5"
-explanation: "Clause 2/1 describes the debit card in five features, in this order."
+  - left: "A fee to have the card issued"
+    right: "Charged by some issuers; others issue the card free (2/1/4)"
+  - left: "A charge for paying at a shop from your own balance"
+    right: "Not normally paid by the cardholder (2/1/3)"
+  - left: "A charge for buying another currency through another Institution"
+    right: "One of the cases where the cardholder may pay (2/1/3)"
+  - left: "A percentage of the card payments a shop receives"
+    right: "A commission some issuers take from the merchant (2/1/5)"
+explanation: "Clauses 2/1/3 to 2/1/5 describe who may pay what for a debit card. Lesson 4 gives the rulings on these fees (clauses 4/2, 4/3 and 4/5/2)."
 ```
 
 ```checkpoint
 type: fill_blank
 question: "Some Institutions charge the ___ a commission worked out as a percentage of card payments."
 options:
-  - text: "merchant accepting the card"
-    correct: true
   - text: "cardholder"
     correct: false
-  - text: "central bank"
+  - text: "merchant accepting the card"
+    correct: true
+  - text: "card organisation"
     correct: false
 explanation: "Clause 2/1/5: the commission is charged to the party accepting payment by card, as a percentage of those payments."
 ```
@@ -232,14 +240,14 @@ explanation: "Clause 2/1/5: the commission is charged to the party accepting pay
 
 *SS 2, Section 5, Adoption of the Standard and Appendix A*
 
-**Date of issuance** *(Section 5):* SS 2 was issued on **27 Ṣafar 1421 AH (31 May 2000)**, the same day as SS 1.
+**Date of issuance** *(Section 5):* SS 2 was issued on **27 Ṣafar 1421 AH (31 May 2000)**. SS 1 gives the same date for itself (SS 1, Section 3).
 
 > [!deeper] How the standard was prepared
 > *SS 2, Adoption of the Standard and Appendix A*
 >
-> - The Shari'ah Board gave the standard **priority** and asked a Shari'ah consultant to prepare a **juristic study** and an **exposure draft** (a first draft for comment).
+> - The Shari'ah Board put the standard high on its list. A Shari'ah consultant then wrote a **juristic study** (a research paper on the fiqh) and an **exposure draft** (a first version published for comments).
 > - The **Shari'ah Studies Committee** discussed the study and the draft and asked for changes. The Shari'ah Board then made further changes and sent the draft to specialists for comments.
-> - A **public hearing** was held in Bahrain in **April 2000**, with more than 30 participants: central banks, Institutions, accounting firms, Shari'ah scholars and academics.
+> - A **public hearing** was held in Bahrain in **April 2000**, with more than 30 participants, among them central banks, Institutions, accounting firms, academics and Shari'ah scholars.
 > - The Shari'ah Board **adopted** the standard at its meeting No. (4) in Al-Madinah Al-Munawwarah, 25–27 Ṣafar 1421 AH (29–31 May 2000). Some paragraphs were adopted **unanimously**, others **by majority**.
 
 <!-- card: content -->
@@ -275,7 +283,25 @@ explanation: "Clause 2/1/5: the commission is charged to the party accepting pay
 | Some issuers charge the merchant a percentage commission | SS 2, clause 2/1/5 |
 
 > [!basis]
-> **Debit cards raise no Shari'ah objection.** Appendix B explains that issuing debit cards is permitted, subject to the conditions in the standard, because it involves nothing the Shari'ah prohibits (SS 2, Appendix B, item 1). The cardholder spends money that is already theirs, so no loan, and therefore no interest, is involved. Lesson 3 gives the full ruling (clause 3/1).
+> **Debit cards raise no Shari'ah objection.** Appendix B explains that issuing debit cards is permitted, subject to the conditions in the standard, because it involves nothing the Shari'ah prohibits (SS 2, Appendix B, item 1). Our note: the cardholder spends money that is already theirs, so no loan, and therefore no interest, is involved. Lesson 3 gives the full ruling (clause 3/1).
+
+<!-- card: checkpoint -->
+
+```checkpoint
+type: scenario
+scenario: "Bank A's new card is linked to a savings account. Payments leave the account at once, and the card stops working when the balance reaches zero. Bank A charges RM 10 to issue it, and takes 1% of the card payments that shops receive."
+question: "Does this card have the features of a debit card as SS 2 describes it?"
+options:
+  - text: "No, because a debit card must always be issued free of charge"
+    correct: false
+  - text: "No, because the 1% taken from shops is really a charge on the cardholder"
+    correct: false
+  - text: "Yes, every feature matches clauses 2/1/1 to 2/1/5"
+    correct: true
+  - text: "No, because a card that is debited at once is a charge card"
+    correct: false
+explanation: "Funds in the account, payments only up to the balance, debited at once with no credit (2/1/1, 2/1/2), an issuing fee or none (2/1/4), and a commission some issuers take from the merchant (2/1/5): this is a debit card. Choosing 'always free' misreads 2/1/4. Choosing 'a charge on the cardholder' confuses who pays the commission (2/1/5). Choosing 'charge card' mixes up the cards: a charge card gives credit for a set period (Lesson 2)."
+```
 
 <!-- card: summary -->
 
@@ -298,15 +324,15 @@ explanation: "Clause 2/1/5: the commission is charged to the party accepting pay
 > "A debit card is a small loan from the bank." No. It spends the cardholder's own money and gives no credit (clause 2/1/2).
 
 > [!mistake]
-> "A debit card must always be free." No. The Institution may charge a fee for issuing it, or none (clause 2/1/4).
+> "A debit card must always be free." No. Issuing it free is allowed, and so is charging for it (clause 2/1/4).
 
 > [!mistake]
 > "SS 2 only covers credit cards." It covers three cards: debit, charge and credit (Section 1).
 
 **Summary**
 
-- SS 2 explains the three cards, the Shari'ah principles for issuing and using them, and rulings on their use (Preface).
-- It covers the debit card, the charge card and the credit card (Section 1).
-- A debit card is issued to a customer with funds (2/1/1), works up to the available balance, is debited immediately and gives no credit (2/1/2).
-- The cardholder usually pays no charge for using it, with the exceptions named (2/1/3); there may be an issuing fee, or none (2/1/4); some issuers charge the merchant a percentage commission (2/1/5).
-- SS 2 was issued on 27 Ṣafar 1421 AH (31 May 2000) (Section 5).
+1. **Purpose.** SS 2 explains the three cards and their features, the Shari'ah principles for issuing and using them, and the rulings on their use (Preface).
+2. **Three cards.** It covers the debit card, the charge card and the credit card. Section 2 describes them; Sections 3 and 4 give the rulings (Sections 1 and 2).
+3. **Own money, no credit.** A debit card is issued to a customer with funds (2/1/1). It works only up to the available balance, the account is debited at once, and it gives no credit (2/1/2).
+4. **Who pays what.** The cardholder normally pays nothing for using the card, apart from the exceptions named (2/1/3). There may be an issuing fee, or none (2/1/4). Some issuers take a percentage commission from the merchant (2/1/5).
+5. **Date.** SS 2 was issued on 27 Ṣafar 1421 AH (31 May 2000) (Section 5).

@@ -18,450 +18,450 @@ questions:
     difficulty: easy
     clause: "3/1"
     section: debit-ruling
-    prompt: "An Institution may issue debit cards, as long as the cardholder does not exceed the available balance and no interest arises from the transaction."
+    prompt: An Institution may issue debit cards, provided the holder stays within the available balance and no interest comes out of the transaction.
     answer: true
-    explanation: "This is the ruling in SS 2, clause 3/1."
+    explanation: These are the two conditions in SS 2, clause 3/1.
 
   - id: SS02-L3-Q02
     type: true_false
-    difficulty: easy
+    difficulty: hard
     clause: "3/3"
     section: credit-ruling
-    prompt: "An Institution may issue a credit card whose revolving credit carries interest, provided the interest rate is disclosed to the cardholder."
+    prompt: An Institution may issue a credit card whose revolving credit carries interest, provided the rate is fully disclosed and the customer agrees in writing.
     answer: false
-    explanation: "Clause 3/3 prohibits issuing credit cards with interest-bearing revolving credit. Disclosure does not change the ruling."
+    explanation: Clause 3/3 prohibits issuing credit cards with interest-bearing revolving credit; disclosure and consent do not change the ruling.
 
   - id: SS02-L3-Q03
+    type: true_false
+    difficulty: easy
+    clause: "Appendix B, item 3"
+    section: credit-ruling
+    prompt: According to Appendix B of SS 2, issuing a credit card that is free from riba and from any other Shari'ah prohibition is permissible.
+    answer: true
+    explanation: Appendix B, item 3, says exactly this after explaining why interest-bearing credit cards are prohibited.
+
+  - id: SS02-L3-Q04
     type: true_false
     difficulty: medium
     clause: "Appendix B, item 3"
     section: credit-ruling
-    prompt: "According to Appendix B of SS 2, issuing a credit card that is free from riba and from any other Shari'ah prohibition is permissible."
+    prompt: According to Appendix B of SS 2, the prohibition of riba covers the party that pays it as well as the party that receives it.
     answer: true
-    explanation: "SS 2, Appendix B, item 3: the prohibition covers credit cards based on interest-bearing revolving credit; credit cards free from riba and other prohibitions are permissible."
-
-  - id: SS02-L3-Q04
-    type: true_false
-    difficulty: easy
-    clause: "Appendix B, item 3"
-    section: credit-ruling
-    prompt: "Appendix B of SS 2 says riba is prohibited only for the party that takes it."
-    answer: false
-    explanation: "Appendix B, item 3, says riba is prohibited whether it is taken or given."
+    explanation: Appendix B, item 3, says riba is prohibited both to the one who takes it and to the one who pays it.
 
   - id: SS02-L3-Q05
     type: true_false
     difficulty: hard
     clause: "3/2/2"
     section: deposit
-    prompt: "If an Institution requires a security deposit for a charge card and the cardholder cannot use that money, the Institution must make clear that it will invest the deposit for the cardholder by Mudarabah, sharing the profit at an agreed percentage."
-    answer: true
-    explanation: "This is the condition in SS 2, clause 3/2/2."
+    prompt: A charge card that requires no deposit at all fails clause 3/2/2, because that clause requires every charge card to be backed by a deposit invested by Mudarabah.
+    answer: false
+    explanation: Clause 3/2/2 applies only if the Institution requires a deposit the holder cannot use; it does not require a deposit.
 
   - id: SS02-L3-Q06
     type: true_false
     difficulty: medium
     clause: "3/2/3"
     section: prohibited-use
-    prompt: "Under SS 2, it is enough for an Institution to advise charge cardholders informally not to use the card for prohibited purposes."
+    prompt: Under SS 2, it is enough for an Institution to advise charge cardholders informally not to use the card for prohibited purposes.
     answer: false
-    explanation: "Clause 3/2/3 requires the Institution to stipulate that the card may not be used for prohibited purposes, and that it has the right to withdraw the card if this condition is broken."
+    explanation: Clause 3/2/3 requires the Institution to stipulate the ban in the terms and to keep the right to withdraw the card.
 
   - id: SS02-L3-Q07
     type: mcq
     difficulty: easy
     clause: "3/2/1"
     section: no-interest
-    prompt: "Which of the following is a condition for issuing a charge card under SS 2?"
+    prompt: Which of the following is a condition for issuing a charge card under SS 2?
     options:
-      - text: "The cardholder is not obliged to pay interest if payment is late"
+      - text: The holder places a deposit of at least one month's limit
+        correct: false
+        why: SS 2 does not require a deposit; clause 3/2/2 only governs one if it is taken.
+      - text: The holder pays an annual fee set by the card organisation
+        correct: false
+        why: Fees are dealt with in Section 4 (clause 4/3); they are not a condition of clause 3/2.
+      - text: The holder is not obliged to pay interest for late payment
         correct: true
-        why: "This is clause 3/2/1."
-      - text: "The cardholder pays interest only after 30 days of delay"
+        why: This is the first condition, clause 3/2/1.
+      - text: The holder uses the card only within their home country
         correct: false
-        why: "Any obligation to pay interest for delay breaks the condition."
-      - text: "The card may be used for any purpose the cardholder chooses"
-        correct: false
-        why: "Clause 3/2/3 requires a ban on prohibited use."
-      - text: "The cardholder must keep a deposit that the Institution may use for itself"
-        correct: false
-        why: "A blocked deposit must be invested for the cardholder (clause 3/2/2)."
-    explanation: "SS 2, clause 3/2/1: a charge card may be issued only if the cardholder is not obliged to pay interest in case of delay in paying the amount due."
+        why: SS 2 sets no rule on where the card is used.
+    explanation: "SS 2, clause 3/2/1: the cardholder must not be obliged to pay interest when payment is late."
 
   - id: SS02-L3-Q08
     type: mcq
     difficulty: easy
     clause: "3/2/3"
     section: prohibited-use
-    prompt: "Under clause 3/2/3, what must the Institution stipulate when it issues a charge card?"
+    prompt: Under clause 3/2/3, what must the Institution stipulate when it issues a charge card?
     options:
-      - text: "That the card may not be used for purposes prohibited by the Shari'ah, and that the Institution may withdraw the card if this is broken"
+      - text: A ban on prohibited use and its right to withdraw the card
         correct: true
-        why: "This is clause 3/2/3."
-      - text: "That the cardholder must spend a minimum amount each month"
+        why: Clause 3/2/3 needs both parts in the terms.
+      - text: A ban on prohibited use, but with no power at all to act on it
         correct: false
-        why: "SS 2 sets no such condition."
-      - text: "That the card may be used only in Malaysia"
+        why: This drops the second part; the Institution must keep the right to withdraw the card.
+      - text: A list of the shops where the card may be used
         correct: false
-        why: "SS 2 sets no such condition."
-      - text: "That the merchant must pay interest on late settlement"
+        why: SS 2 requires a ban on prohibited use, not a list of approved shops.
+      - text: The right to charge interest if the ban is broken
         correct: false
-        why: "SS 2 sets no such condition, and interest is not permitted."
-    explanation: "SS 2, clause 3/2/3: the Institution must stipulate that the cardholder may not use the card for prohibited purposes, and that it has the right to withdraw the card if the condition is violated."
+        why: Interest is never the remedy; the remedy in clause 3/2/3 is withdrawing the card.
+    explanation: "Clause 3/2/3: the holder may not use the card for anything the Shari'ah prohibits, and the Institution keeps the right to take the card back if this happens."
 
   - id: SS02-L3-Q09
     type: mcq
     difficulty: easy
     clause: "3/2/2"
     section: deposit
-    prompt: "On what basis must a blocked charge card security deposit be invested for the cardholder?"
+    prompt: On what basis must a blocked charge card security deposit be invested for the cardholder?
     options:
-      - text: "Mudarabah, with profit shared at an agreed percentage"
+      - text: A fixed annual return guaranteed by the bank
+        correct: false
+        why: SS 2 requires investment by Mudarabah with profit shared, not a fixed return.
+      - text: Mudarabah, with profit shared at an agreed rate
         correct: true
-        why: "Clause 3/2/2 names Mudarabah and a specified profit share."
-      - text: "A fixed interest rate agreed in advance"
+        why: Clause 3/2/2 names Mudarabah, with profit shared at a specified percentage.
+      - text: A gift, so the bank keeps any profit it earns on it
         correct: false
-        why: "Fixed interest on a deposit is riba."
-      - text: "It need not be invested at all"
+        why: Keeping the benefit is what Appendix B, item 9, rules out.
+      - text: A loan to the bank, repaid when the card ends
         correct: false
-        why: "If the cardholder cannot use it, it must be invested for them."
-      - text: "As a free loan to the Institution"
-        correct: false
-        why: "Appendix B, item 9, says this would amount to a loan that brings an extra benefit."
-    explanation: "SS 2, clause 3/2/2: the Institution must make clear that it will invest the deposit for the cardholder's benefit on the basis of Mudarabah, sharing any profit at a specified percentage."
+        why: Appendix B, item 9, says blocking the money with no return is like a loan that brings a benefit.
+    explanation: Clause 3/2/2 requires the deposit to be invested for the cardholder by Mudarabah, with profit shared at a specified percentage.
 
   - id: SS02-L3-Q10
     type: mcq
     difficulty: medium
     clause: "Appendix B, item 9"
     section: deposit
-    prompt: "According to Appendix B, why may an Institution not prevent the cardholder from investing a required card deposit?"
+    prompt: According to Appendix B, why may an Institution not prevent the cardholder from investing a required card deposit?
     options:
-      - text: "Because it would amount to a loan that brings an extra benefit"
+      - text: Because the deposit would then be lost if the card ended
+        correct: false
+        why: Appendix B gives no such reason; the deposit is not lost.
+      - text: Because it would amount to a loan that brings a benefit
         correct: true
-        why: "Appendix B, item 9 gives this reason."
-      - text: "Because security deposits are never allowed"
+        why: Appendix B, item 9, gives this reason and proposes profit-and-loss sharing instead.
+      - text: Because card deposits must always earn a fixed rate
         correct: false
-        why: "A deposit may be required; it must then be invested for the cardholder."
-      - text: "Because the cardholder might need the money for an emergency"
+        why: Appendix B proposes profit-and-loss sharing, not a fixed rate.
+      - text: Because only the central bank may hold card deposits
         correct: false
-        why: "This is not the reason given in Appendix B."
-      - text: "Because the merchant has a claim on the deposit"
-        correct: false
-        why: "SS 2 says nothing of this."
-    explanation: "SS 2, Appendix B, item 9: preventing the cardholder from investing the deposit would be tantamount to a loan that draws an extra benefit; the alternative is to invest it for the cardholder on a profit-and-loss sharing basis."
+        why: SS 2 says nothing about who may hold deposits.
+    explanation: "Appendix B, item 9: blocking the deposit would amount to a loan that brings an extra benefit, so the deposit is invested for the cardholder on a profit-and-loss sharing basis."
 
   - id: SS02-L3-Q11
     type: mcq
     difficulty: medium
     clause: "3/3"
     section: credit-ruling
-    prompt: "What exactly does clause 3/3 prohibit?"
+    prompt: What exactly does clause 3/3 prohibit?
     options:
-      - text: "Issuing credit cards with interest-bearing revolving credit, where the cardholder pays interest for paying the debt in instalments"
+      - text: Issuing any card at all that gives the holder revolving credit
+        correct: false
+        why: The prohibition is on interest-bearing revolving credit; a card free from riba and from any other prohibition is allowed (Appendix B, item 3).
+      - text: Issuing credit cards whose revolving credit bears interest
         correct: true
-        why: "This is the wording of the ruling, in short."
-      - text: "Issuing any card called a credit card"
+        why: Clause 3/3 targets cards where the holder pays interest for paying in instalments.
+      - text: Issuing charge cards that allow cash to be withdrawn
         correct: false
-        why: "Appendix B, item 3, permits credit cards free from riba."
-      - text: "Charging merchants a commission"
+        why: Cash use is a described feature (clause 2/2/2), not prohibited by clause 3/3.
+      - text: Charging merchants a commission on credit card sales
         correct: false
-        why: "Clause 3/3 does not deal with merchant commission."
-      - text: "Allowing cash withdrawals with a card"
-        correct: false
-        why: "Clause 3/3 does not deal with cash withdrawals."
-    explanation: "SS 2, clause 3/3 prohibits Institutions from issuing credit cards that provide interest-bearing revolving credit, in which the cardholder pays interest for being allowed to repay in instalments."
+        why: The merchant commission is permitted (clause 4/2).
+    explanation: Clause 3/3 bars credit cards whose revolving credit makes the holder pay interest for repaying in parts.
 
   - id: SS02-L3-Q12
     type: mcq
     difficulty: medium
     clause: "Appendix B, item 2"
     section: charge-ruling
-    prompt: "According to Appendix B, why is the charge card permissible?"
+    prompt: According to Appendix B, why is the charge card permissible?
     options:
-      - text: "It involves nothing prohibited, and its contract does not give credit in exchange for interest"
+      - text: Its credit period is short, so a little interest is tolerated
+        correct: false
+        why: No interest is tolerated; the card is permitted because it gives credit without interest.
+      - text: Its contract gives credit, but not in return for interest
         correct: true
-        why: "Appendix B, item 2 gives these reasons."
-      - text: "It is always issued free of charge"
+        why: Appendix B, item 2, gives this reason, with the absence of any prohibition.
+      - text: The merchant, not the holder, bears all its costs
         correct: false
-        why: "This is not a reason given in Appendix B."
-      - text: "The cardholder must place a security deposit"
+        why: Who bears costs is not the reason Appendix B gives.
+      - text: The holder must keep a deposit equal to the limit
         correct: false
-        why: "A deposit is optional; clause 3/2/2 applies only if one is required."
-      - text: "It gives revolving credit"
-        correct: false
-        why: "The charge card does not revolve (clause 2/2/3)."
-    explanation: "SS 2, Appendix B, item 2: the charge card is permissible because it involves no Shari'ah prohibition and its contract does not grant credit in exchange for interest."
+        why: A deposit is not required, and it is not the reason for permission.
+    explanation: "Appendix B, item 2: issuing charge cards involves no Shari'ah prohibition, and the contract does not grant credit in exchange for interest."
 
   - id: SS02-L3-Q13
     type: mcq
     difficulty: hard
     clause: "Appendix B, item 2"
     section: charge-ruling
-    prompt: "According to Appendix B, item 2, what could make the use of a charge card prohibited?"
+    prompt: A charge card meets every condition of clause 3/2 when issued. According to Appendix B, item 2, what could still bring prohibition into it?
     options:
-      - text: "Conditions placed in the contract, or the cardholder's dealings that go against the Shari'ah"
+      - text: The merchant's choice to raise its prices for card buyers
+        correct: false
+        why: Merchants' pricing is not one of the two sources that Appendix B names.
+      - text: The holder paying the statement early, before the due date
+        correct: false
+        why: Paying early raises no issue; Appendix B does not mention it.
+      - text: Conditions added to its contract, or the holder's prohibited dealings
         correct: true
-        why: "Appendix B, item 2 names these two causes."
-      - text: "The issuer receiving a commission from merchants"
+        why: Appendix B, item 2, names exactly these two sources of prohibition.
+      - text: A rise in the international card organisation's yearly membership fee
         correct: false
-        why: "Appendix B, item 2 does not name this as a cause of prohibition."
-      - text: "The credit being for a fixed period"
-        correct: false
-        why: "Credit for a fixed period is the normal feature of a charge card."
-      - text: "The card being used abroad"
-        correct: false
-        why: "Appendix B does not say this."
-    explanation: "SS 2, Appendix B, item 2: prohibition might be caused by conditions incorporated in the contract, or by dealings of the cardholder that contravene the Shari'ah."
+        why: Fees to organisations are dealt with in clause 4/1/2; a higher fee alone is not named.
+    explanation: "Appendix B, item 2: prohibition might come from conditions in the contract or from the cardholder's dealings that contravene the Shari'ah."
 
   - id: SS02-L3-Q14
     type: mcq
     difficulty: medium
     clause: "Appendix B, item 3"
     section: credit-ruling
-    prompt: "According to Appendix B, on what is the prohibition of riba established?"
+    prompt: According to Appendix B, on what is the prohibition of riba established?
     options:
-      - text: "The Qur'an, clear and definite Hadith, and the consensus of Muslim scholars"
+      - text: The Qur'an, clear and definite Hadith, and scholarly consensus
         correct: true
-        why: "Appendix B, item 3 names these three sources."
-      - text: "Only the decisions of central banks"
+        why: Appendix B, item 3, names these three sources.
+      - text: The Qur'an only, without any Hadith or consensus cited
         correct: false
-        why: "Appendix B does not mention central banks here."
-      - text: "Only the custom of the market"
+        why: Appendix B names Hadith and consensus as well.
+      - text: Central bank rules and the practice of Islamic banks
         correct: false
-        why: "Appendix B names the Qur'an, Hadith and consensus."
-      - text: "The terms of international card organisations"
+        why: Market practice and regulators are not the basis Appendix B gives.
+      - text: The later resolutions of the International Islamic Fiqh Academy
         correct: false
-        why: "These are not a source of Shari'ah rulings."
-    explanation: "SS 2, Appendix B, item 3: the prohibition of riba is established by Qur'anic texts, clear and definite Hadith and the consensus of Muslim scholars."
+        why: SS 2 cites the Academy for constructive possession (item 7), not for riba.
+    explanation: "Appendix B, item 3: the prohibition of riba is established by the Qur'an, direct and certain Hadith, and the consensus of Muslim scholars."
 
   - id: SS02-L3-Q15
     type: mcq
     difficulty: easy
     clause: "3/2"
     section: charge-ruling
-    prompt: "How many conditions does clause 3/2 set for issuing a charge card?"
+    prompt: How many conditions does clause 3/2 set for issuing a charge card?
     options:
-      - text: "Three"
+      - text: Two
+        correct: false
+        why: Two is the number for the debit card (clause 3/1).
+      - text: Four
+        correct: false
+        why: Clause 3/2 lists three, 3/2/1 to 3/2/3.
+      - text: Three
         correct: true
-        why: "Clauses 3/2/1, 3/2/2 and 3/2/3."
-      - text: "One"
+        why: Clauses 3/2/1, 3/2/2 and 3/2/3.
+      - text: Seven
         correct: false
-        why: "There are three."
-      - text: "Two"
-        correct: false
-        why: "There are three."
-      - text: "Five"
-        correct: false
-        why: "There are three."
-    explanation: "SS 2, clause 3/2 permits charge cards on three conditions: no interest on late payment (3/2/1), a blocked deposit invested by Mudarabah (3/2/2), and a ban on prohibited use with the right to withdraw the card (3/2/3)."
+        why: Seven is the number of charge card features in clause 2/2, not conditions in clause 3/2.
+    explanation: Clause 3/2 sets three conditions, 3/2/1 to 3/2/3.
 
   - id: SS02-L3-Q16
     type: mcq
-    difficulty: easy
+    difficulty: hard
     clause: "3/1"
     section: debit-ruling
-    prompt: "Which of these would break the ruling on debit cards in clause 3/1?"
+    prompt: A bank's debit card terms forbid going below zero, but an offline terminal lets a payment through for more than the balance, and the bank then adds interest on the shortfall until it is repaid. Which condition of clause 3/1 does this situation break?
     options:
-      - text: "Interest arising from a debit card transaction"
+      - text: Only the condition that no interest arises
+        correct: false
+        why: Going below zero also breaks the balance condition.
+      - text: Only the condition that the holder stays within the balance
+        correct: false
+        why: The interest also breaks the second condition.
+      - text: "Both conditions: the balance and the interest"
         correct: true
-        why: "Clause 3/1 requires that no interest arises."
-      - text: "A cardholder paying RM 100 from a balance of RM 500"
+        why: Clause 3/1 needs both; this card breaks each.
+      - text: Neither, since the terminal fault was not the holder's doing
         correct: false
-        why: "This stays within the balance."
-      - text: "A cardholder withdrawing cash from their own balance"
-        correct: false
-        why: "This stays within the balance, with no interest."
-      - text: "A cardholder using the card twice in one day"
-        correct: false
-        why: "Clause 3/1 sets no such limit."
-    explanation: "SS 2, clause 3/1: debit cards are permissible as long as the cardholder does not exceed the available balance and no interest arises."
+        why: Whoever caused it, the balance was exceeded and interest was added.
+    explanation: Clause 3/1 permits debit cards only if the holder does not exceed the balance and no interest arises. Here the payment went beyond the balance against the issuer's own terms, and interest was added, so both conditions are broken.
 
   - id: SS02-L3-Q17
-    type: which_clause
-    difficulty: easy
+    type: mcq
+    difficulty: medium
     clause: "3/3"
     section: credit-ruling
-    prompt: "Which clause prohibits Institutions from issuing credit cards with interest-bearing revolving credit?"
+    prompt: A card lets holders pay a minimum each month and charges 2% a month on the rest. Which rule of SS 2 decides whether an Institution may issue it?
     options:
-      - text: "Clause 3/3"
+      - text: The debit card rule on staying within the balance
+        correct: false
+        why: This is a credit card, not a debit card; clause 3/1 is the wrong rule.
+      - text: The charge card rule on investing a blocked deposit
+        correct: false
+        why: There is no deposit here; clause 3/2/2 does not arise.
+      - text: The ban on interest-bearing revolving credit cards
         correct: true
-        why: "It is the ruling on the credit card."
-      - text: "Clause 3/1"
+        why: Paying a minimum and paying 2% a month on the rest is interest-bearing revolving credit (clause 3/3).
+      - text: The rule on flat fees for cash withdrawal
         correct: false
-        why: "Clause 3/1 is the ruling on the debit card."
-      - text: "Clause 3/2/1"
-        correct: false
-        why: "Clause 3/2/1 is about charge cards and late payment."
-      - text: "Clause 2/3/3"
-        correct: false
-        why: "Clause 2/3/3 describes the credit card; it gives no ruling."
-    explanation: "SS 2, clause 3/3 is the ruling on credit cards."
+        why: Clause 4/5/2 concerns cash fees, not interest on the balance.
+    explanation: SS 2, clause 3/3 prohibits issuing credit cards with interest-bearing revolving credit, so this card may not be issued.
 
   - id: SS02-L3-Q18
     type: which_clause
     difficulty: medium
     clause: "3/2/2"
     section: deposit
-    prompt: "A charge card requires a RM 4,000 security deposit that the customer cannot use. Which clause says how that deposit must be treated?"
+    prompt: A charge card requires an RM 4,000 security deposit that the customer cannot use. Which clause says how that deposit must be treated?
     options:
-      - text: "Clause 3/2/2"
+      - text: Clause 3/2/1
+        correct: false
+        why: Clause 3/2/1 is about interest on late payment.
+      - text: Clause 3/2/3
+        correct: false
+        why: Clause 3/2/3 is about prohibited use.
+      - text: Clause 3/2/2
         correct: true
-        why: "It requires the deposit to be invested for the cardholder by Mudarabah."
-      - text: "Clause 3/2/1"
+        why: Clause 3/2/2 requires a blocked deposit to be invested for the cardholder by Mudarabah.
+      - text: Clause 3/1
         correct: false
-        why: "Clause 3/2/1 is about interest on late payment."
-      - text: "Clause 3/2/3"
-        correct: false
-        why: "Clause 3/2/3 is about prohibited use."
-      - text: "Clause 3/1"
-        correct: false
-        why: "Clause 3/1 is about debit cards."
-    explanation: "SS 2, clause 3/2/2: a security deposit not available to the cardholder must be invested for them by Mudarabah, with profit shared at a specified percentage."
+        why: Clause 3/1 is the debit card ruling.
+    explanation: SS 2, clause 3/2/2 governs a deposit that is not available to the cardholder.
 
   - id: SS02-L3-Q19
     type: which_clause
     difficulty: medium
     clause: "3/2/3"
     section: prohibited-use
-    prompt: "An Islamic bank cancels a customer's charge card after finding it was used to pay for gambling. Which clause requires the bank to have this right in the card terms?"
+    prompt: An Islamic bank cancels a customer's charge card after finding it was used to pay for gambling. Which clause requires the bank to have this right in the card terms?
     options:
-      - text: "Clause 3/2/3"
+      - text: Clause 3/2/3
         correct: true
-        why: "It requires a ban on prohibited use and the right to withdraw the card."
-      - text: "Clause 3/2/1"
+        why: Clause 3/2/3 requires the ban on prohibited use and the right to withdraw the card.
+      - text: Clause 3/2/1
         correct: false
-        why: "Clause 3/2/1 is about interest on late payment."
-      - text: "Clause 3/3"
+        why: Clause 3/2/1 is about interest on late payment.
+      - text: Clause 3/3
         correct: false
-        why: "Clause 3/3 is about credit cards."
-      - text: "Clause 2/2/7"
+        why: Clause 3/3 is the credit card ruling.
+      - text: Clause 3/2/2
         correct: false
-        why: "Clause 2/2/7 is about the issuer's right to be repaid."
-    explanation: "SS 2, clause 3/2/3: the Institution must stipulate that the card may not be used for purposes prohibited by the Shari'ah, and that it may withdraw the card if this is violated."
+        why: Clause 3/2/2 is about the security deposit.
+    explanation: "SS 2, clause 3/2/3: the Institution must set the ban as a term and keep the right to take the card back."
 
   - id: SS02-L3-Q20
-    type: which_clause
+    type: scenario
     difficulty: hard
     clause: "3/2/1"
     section: no-interest
-    prompt: "A charge card agreement states: \"Amounts unpaid after the due date attract 1.5% a month.\" Which condition for issuing charge cards does this break?"
+    prompt: Bank F's charge card terms say that late amounts "attract 0.5% a month, the lowest rate in the market". Bank F requires no deposit, and its terms ban prohibited use and allow it to withdraw the card. May it issue the card?
     options:
-      - text: "Clause 3/2/1"
+      - text: Yes, because the rate is the lowest on the market
+        correct: false
+        why: The rate is a tempting fact that doesn't matter; any interest for delay breaks clause 3/2/1.
+      - text: Yes, because the other conditions are all met
+        correct: false
+        why: All three conditions must be met; one failure is enough.
+      - text: No, because the holder must pay interest for delay
         correct: true
-        why: "The cardholder may not be obliged to pay interest for delay."
-      - text: "Clause 3/2/2"
+        why: Clause 3/2/1 requires that the holder is not obliged to pay interest for late payment.
+      - text: No, because it does not take a deposit as security
         correct: false
-        why: "Clause 3/2/2 is about security deposits."
-      - text: "Clause 3/2/3"
-        correct: false
-        why: "Clause 3/2/3 is about prohibited use."
-      - text: "Clause 3/1"
-        correct: false
-        why: "Clause 3/1 is the ruling on debit cards."
-    explanation: "SS 2, clause 3/2/1: a charge card may be issued only if the cardholder is not obliged to pay interest in case of delay."
+        why: Clause 3/2/2 applies only if a deposit is taken; none is required.
+    explanation: Clause 3/2/1 is broken by any interest on late payment, however low; the other conditions cannot make up for it.
 
   - id: SS02-L3-Q21
     type: scenario
     difficulty: easy
     clause: "3/1"
     section: debit-ruling
-    prompt: "Zarina's Islamic bank issues her a debit card. She can spend only up to her balance, and no interest is ever charged on her card transactions. Is the bank's debit card permissible under SS 2?"
+    prompt: Zarina's Islamic bank issues her a debit card. She can spend only up to her balance, and no interest is ever charged on her card transactions. Is the bank's debit card permissible under SS 2?
     options:
-      - text: "Yes; both conditions in clause 3/1 are met"
+      - text: No, unless the bank also charges her an issuing fee
+        correct: false
+        why: A fee is optional (clause 2/1/4); it is not a condition of the ruling.
+      - text: Yes, because both conditions in clause 3/1 are met
         correct: true
-        why: "She stays within the balance and no interest arises."
-      - text: "No; debit cards are never permitted"
+        why: She stays within her balance and no interest arises.
+      - text: No, because debit cards need a security deposit
         correct: false
-        why: "Clause 3/1 permits them on two conditions."
-      - text: "No; a debit card must also require a security deposit"
+        why: Deposits belong to the charge card ruling, and even there they are not required.
+      - text: Yes, but only for purchases and never for cash
         correct: false
-        why: "SS 2 sets no such condition for debit cards."
-      - text: "Only if the bank also offers a credit card"
-        correct: false
-        why: "SS 2 sets no such condition."
-    explanation: "SS 2, clause 3/1: debit cards are permissible as long as the cardholder does not exceed the available balance and no interest arises from the transaction."
+        why: Clause 3/1 does not bar cash; clause 2/1/2 includes it.
+    explanation: "SS 2, clause 3/1: a debit card is permissible as long as the holder stays within the balance and no interest arises."
 
   - id: SS02-L3-Q22
     type: scenario
     difficulty: medium
     clause: "3/2/2"
     section: deposit
-    prompt: "A bank requires RM 5,000 as security for its charge card, kept in a blocked account. It invests the money by Mudarabah and pays the cardholder 70% of the profit. Does this meet clause 3/2/2?"
+    prompt: Bank G holds RM 5,000 from each charge cardholder in a blocked account and keeps the profit it earns on the money, paying the holder nothing. What does clause 3/2/2 require Bank G to do?
     options:
-      - text: "Yes; the blocked deposit is invested for the cardholder by Mudarabah with an agreed profit share"
+      - text: Pay the holder a fixed return of 3% a year
+        correct: false
+        why: Clause 3/2/2 calls for profit sharing by Mudarabah, not a fixed return.
+      - text: Invest it for the holder by Mudarabah and share profit
         correct: true
-        why: "This is what clause 3/2/2 requires."
-      - text: "No; a security deposit may never be required"
+        why: Clause 3/2/2 requires investment for the holder by Mudarabah at an agreed percentage.
+      - text: Nothing, since security deposits belong to the bank
         correct: false
-        why: "Clause 3/2/2 accepts a required deposit, on its condition."
-      - text: "No; the bank must pay a fixed rate of return instead"
+        why: The money remains the holder's; Appendix B, item 9, rejects keeping the benefit.
+      - text: Release the deposit to the holder after the first statement
         correct: false
-        why: "A fixed return on a deposit would be interest."
-      - text: "No; all the profit must go to the bank"
-        correct: false
-        why: "The profit is shared between the cardholder and the bank at an agreed percentage."
-    explanation: "SS 2, clause 3/2/2: a blocked deposit must be invested for the cardholder's benefit by Mudarabah, with profit shared between the cardholder and the Institution at a specified percentage."
+        why: Clause 3/2/2 does not require release; it requires investment for the holder.
+    explanation: A deposit the holder cannot use must be invested for the holder by Mudarabah, with profit shared at an agreed percentage (clause 3/2/2; Appendix B, item 9).
 
   - id: SS02-L3-Q23
     type: scenario
     difficulty: medium
     clause: "3/3; Appendix B, item 3"
     section: credit-ruling
-    prompt: "A bank's card lets customers pay 5% of the balance each month and charges 1.5% a month on the rest. The bank says it is permissible because \"customers agree to it\". What is the ruling under SS 2?"
+    prompt: An "Easy Spread" card lets holders spread any purchase over 12 months, adding a "time charge" of 1% a month on what is still owed. The bank's brochure says customers sign up freely. What is the ruling under SS 2?
     options:
+      - text: Permissible, because the customers sign up of their own free will
+        correct: false
+        why: Free choice by the customer does not make riba permissible (clause 3/3).
+      - text: Permissible, if the rate is lower than other banks'
+        correct: false
+        why: The rate does not matter; any interest on revolving credit is prohibited.
       - text: "Not permissible: it is interest-bearing revolving credit"
         correct: true
-        why: "Clause 3/3 prohibits it; consent does not make riba permissible."
-      - text: "Permissible, because the customer agreed"
+        why: Clause 3/3 prohibits exactly this kind of card.
+      - text: Not permissible, because all credit cards are banned
         correct: false
-        why: "Agreement does not change the ruling on riba."
-      - text: "Permissible, as long as the rate is below the market rate"
-        correct: false
-        why: "Any interest on the revolving balance is prohibited."
-      - text: "Permissible, because it is called a credit card"
-        correct: false
-        why: "The name does not matter; the interest does."
-    explanation: "SS 2, clause 3/3 prohibits issuing credit cards with interest-bearing revolving credit. Riba is prohibited whether taken or given (Appendix B, item 3)."
+        why: A credit card free from riba and from any other prohibition is permissible (Appendix B, item 3); the reason is the interest.
+    explanation: Clause 3/3 prohibits credit cards with interest-bearing revolving credit; agreement does not change that.
 
   - id: SS02-L3-Q24
     type: scenario
     difficulty: hard
     clause: "3/2/1, 3/2/2, 3/2/3"
     section: charge-ruling
-    prompt: "A charge card has no interest on late payment. It requires a RM 2,000 blocked deposit, which the bank uses freely and pays nothing on. Its terms ban prohibited use and allow the bank to withdraw the card. Which condition of clause 3/2 is NOT met?"
+    prompt: A charge card has no interest on late payment, and its terms ban prohibited use and allow the bank to withdraw the card. It also requires RM 2,000 to sit in a blocked account, which the bank lends out for its own profit. Which condition of clause 3/2 is not met?
     options:
-      - text: "The condition on the security deposit (3/2/2)"
+      - text: The condition on interest for late payment
+        correct: false
+        why: The terms rule out interest on late payment, so clause 3/2/1 is met.
+      - text: The condition on prohibited use and withdrawal
+        correct: false
+        why: Both parts are in the terms, so clause 3/2/3 is met.
+      - text: None; a deposit may be used by the bank as it likes
+        correct: false
+        why: Appendix B, item 9, rules out keeping the benefit of a blocked deposit.
+      - text: The condition on the blocked security deposit
         correct: true
-        why: "The blocked deposit must be invested for the cardholder by Mudarabah."
-      - text: "The condition on late payment (3/2/1)"
-        correct: false
-        why: "No interest is charged on late payment, so this is met."
-      - text: "The condition on prohibited use (3/2/3)"
-        correct: false
-        why: "The terms ban prohibited use and allow withdrawal, so this is met."
-      - text: "All three conditions are met"
-        correct: false
-        why: "The deposit condition is not met."
-    explanation: "The card meets clauses 3/2/1 and 3/2/3, but a deposit that the cardholder cannot use must be invested for them by Mudarabah with an agreed profit share (SS 2, clause 3/2/2; Appendix B, item 9)."
+        why: The deposit is not invested for the holder by Mudarabah (clause 3/2/2).
+    explanation: Two conditions are met; the deposit condition (clause 3/2/2) fails because the bank keeps the benefit instead of investing for the holder.
 
   - id: SS02-L3-Q25
     type: scenario
     difficulty: hard
     clause: "3/3; Appendix B, item 3"
     section: credit-ruling
-    prompt: "An Islamic bank designs a credit card with revolving credit and no interest or other charge for time on the balance carried forward. A colleague says SS 2 forbids every credit card. Who is right?"
+    prompt: An Islamic bank's credit card lets holders pay only part of the balance and carry the rest, and adds nothing at all for time on what is carried. A colleague says that because it is called a "credit card", the bank may not issue it. Who is right?
     options:
-      - text: "The bank: Appendix B permits a credit card free from riba and from any other prohibition"
+      - text: The colleague, since SS 2 bans all credit cards
+        correct: false
+        why: Appendix B, item 3, permits a credit card free from riba and other prohibitions.
+      - text: The bank, since nothing is charged for time on the debt
         correct: true
-        why: "Clause 3/3 prohibits interest-bearing revolving credit, not credit cards as such."
-      - text: "The colleague: clause 3/3 bans every credit card"
+        why: Clause 3/3 targets interest-bearing revolving credit; without interest the card is permissible.
+      - text: The colleague, since carrying a balance is itself riba
         correct: false
-        why: "Clause 3/3 is limited to cards with interest-bearing revolving credit."
-      - text: "The colleague: revolving credit is always riba"
+        why: Carrying a balance is credit; riba would be an extra charged for the time (clause 3/3).
+      - text: Neither, since only charge cards may be issued
         correct: false
-        why: "Riba is the interest, not the revolving credit itself."
-      - text: "Neither: credit cards are outside the scope of SS 2"
-        correct: false
-        why: "The credit card is one of the three cards in the scope."
-    explanation: "SS 2, clause 3/3 prohibits credit cards with interest-bearing revolving credit. Appendix B, item 3 states that credit cards free from riba, or from any other prohibition, are permissible."
+        why: Debit cards and riba-free credit cards may be issued too.
+    explanation: The name does not decide the ruling. Clause 3/3 prohibits revolving credit that bears interest; a credit card free from riba and from any other prohibition is permissible (Appendix B, item 3).
