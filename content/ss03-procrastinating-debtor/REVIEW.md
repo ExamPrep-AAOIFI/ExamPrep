@@ -92,3 +92,14 @@ All five lessons were rewritten to method v5 (docs/content/standards-prompt.md, 
 - **Mock bank**: 20 questions, two per paper 1–10; 4 true/false (one from the Shari'ah reviewer's view), no clause-number questions, three combined-option questions (Q07, Q10, Q20; the combined option right in Q07 and Q20, wrong in Q10), difficulty 6/8/6. Q06, Q13 and Q19 got new situations so they are not repeats of quiz questions.
 - **Word overlap** with the PDF: none of 8+ words left in lessons, questions, key points or terms, except the name "International Islamic Fiqh Academy Resolution No. 56 (3/7)" in L4.
 - **Checks**: `node scripts/check-content-quality.mjs content/ss03-procrastinating-debtor --pdf-text …` passes.
+
+## Shari'ah review (December 2026)
+
+| Pass | Blockers | Majors | Minors | Doubts | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 0 | 5 | 14 | 3 | not ready |
+| 2 | 0 | 1 | 15 | 1 | not ready |
+| 3 | 0 | 4 | 14 | 2 | not ready |
+| 4 | 0 | 1 | 10 | 2 | not ready |
+
+Every pass found **no wrong ruling and no wrong answer key**. The majors were close paraphrase of the PDF, one misleading term card (compensation) and two keys with a second defensible answer; the doubts were points the standard leaves unclear (now left out or labelled, and logged as open questions 4–7). All findings of pass 4 were fixed (commit "fixes from Shari'ah review pass 4"). **A fifth pass, to confirm "ready to publish", has not been run yet** (the session stopped at the usage limit). Run it before merging.

@@ -148,3 +148,4 @@ established, and what may the Institution then do?".
 - Key points and terms: overlaps reworded. REVIEW.md: v5 section added.
 - Final script run with `--pdf-text`: all checks passed; overlap at 8 words only the IIFA resolution name.
 - Next: lint, test, build, PR "SS 3: v5 rewrite", then the Shari'ah review.
+- PR #91 "SS 3: v5 rewrite" opened. Shari'ah review passes 1–4: 0 blockers each time; majors 5, 1, 4, 1, all fixed; no wrong ruling or key. Pass 5 (to confirm "ready to publish") **not yet run**: the session stopped near the weekly usage limit. Next: run `shariah-reviewer` on this branch with the SS 3 PDF, fix anything it raises, then record the verdict here, in REVIEW.md and on PR #91.
