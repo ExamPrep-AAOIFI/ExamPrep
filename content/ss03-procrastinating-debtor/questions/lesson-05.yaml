@@ -16,9 +16,9 @@ questions:
     difficulty: easy
     clause: "2/5/1"
     section: monitor
-    prompt: "An Institution may investigate the financial position of a defaulting debtor through permissible and lawful means."
+    prompt: "An Institution may investigate a defaulting debtor through permissible and lawful means."
     answer: true
-    explanation: "Clause 2/5/1 allows this, through all permissible and legitimate means."
+    explanation: "Clause 2/5/1 allows it, as long as the means used are permissible and lawful."
 
   - id: SS03-L5-Q02
     type: true_false
@@ -36,7 +36,7 @@ questions:
     section: extra
     prompt: "An Institution may accept an extra payment from a debtor in default even if the contract required it."
     answer: false
-    explanation: "Clause 2/5/2: the extra may be accepted only if there is no contractual condition, written or verbal, and no custom or mutual agreement about it."
+    explanation: "Clause 2/5/2: an extra required by a condition (written or verbal), a custom or an agreement may not be accepted. A contract that requires it is such a condition."
 
   - id: SS03-L5-Q04
     type: true_false
@@ -45,7 +45,7 @@ questions:
     section: established
     prompt: "Under clause 2/6, default is established only after a normal demand for payment has been made."
     answer: true
-    explanation: "Clause 2/6: default is established when, following a normal demand, a debtor not proved insolvent fails to settle on the due date."
+    explanation: "Clause 2/6 needs a normal demand for payment, an unpaid due date and a debtor who has not proved he is insolvent."
 
   - id: SS03-L5-Q05
     type: true_false
@@ -54,7 +54,7 @@ questions:
     section: accounts
     prompt: "When the customer's account is in the same currency as the debt, the Institution needs the customer's fresh consent each time before recovering from it."
     answer: false
-    explanation: "Clause 2/5/3: with the stipulation in the contract, it may be done without any further consent if the currency is the same."
+    explanation: "Clause 2/5/3: once the contract has the stipulation, an account in the same currency may be used with no further consent."
 
   - id: SS03-L5-Q06
     type: true_false
@@ -63,7 +63,7 @@ questions:
     section: established
     prompt: "Under clause 2/6, it is for the creditor to prove that the debtor is solvent before default is established."
     answer: false
-    explanation: "Clause 2/6 refers to 'a debtor who has not proved that he is insolvent': the debtor must prove insolvency."
+    explanation: "Clause 2/6 speaks of a debtor who has not proved his insolvency: the proof is for the debtor to give, not for the creditor."
 
   - id: SS03-L5-Q07
     type: mcq
@@ -72,19 +72,19 @@ questions:
     section: established
     prompt: "When is default in payment established under SS 3?"
     options:
-      - text: "When, after a normal demand, a debtor who has not proved he is insolvent fails to pay on the due date"
+      - text: "Once a normal demand has gone unpaid by the due date and he has given no proof of insolvency"
         correct: true
         why: "This is clause 2/6."
-      - text: "As soon as the due date passes, with or without a demand"
+      - text: "As soon as the due date passes, whether or not the creditor has asked for payment in any way"
         correct: false
         why: "Clause 2/6 requires a normal demand."
-      - text: "Only after a court declares the debtor bankrupt"
+      - text: "Only after a court has declared the debtor bankrupt"
         correct: false
         why: "Bankrupt debtors are outside SS 3."
-      - text: "After three missed instalments"
+      - text: "After three instalments in a row have been missed"
         correct: false
         why: "SS 3 sets no such number."
-    explanation: "Clause 2/6: default in payment is established when, following a normal demand for payment, a debtor who has not proved that he is insolvent fails to settle the debt on its due date."
+    explanation: "Clause 2/6: three things together: a normal demand, the due date passing without payment, and no proof of insolvency from the debtor."
 
   - id: SS03-L5-Q08
     type: mcq
@@ -105,28 +105,28 @@ questions:
       - text: "A rate fixed in advance in the contract"
         correct: false
         why: "Clause 2/5/3 refers to the then prevailing rate."
-    explanation: "Clause 2/5/3: if the currency is different, the rate of exchange must be the then prevailing rate."
+    explanation: "Clause 2/5/3: when the currencies differ, the Institution converts at the rate prevailing at the time it recovers the amount."
 
   - id: SS03-L5-Q09
     type: mcq
-    difficulty: easy
+    difficulty: medium
     clause: "2/5/1"
     section: monitor
-    prompt: "What may an Institution monitor and investigate under clause 2/5/1?"
+    prompt: "Under clause 2/5/1, whom may an Institution investigate, and how?"
     options:
-      - text: "The financial status and activities of a defaulting debtor"
+      - text: "A defaulting debtor, by permissible and lawful means"
         correct: true
-        why: "Clause 2/5/1 names these."
-      - text: "The private lives of all its customers"
+        why: "This is clause 2/5/1."
+      - text: "Any of its customers, by whatever means it finds useful"
         correct: false
-        why: "Clause 2/5/1 is about defaulting debtors' financial status and activities."
-      - text: "Other banks' customers who owe it nothing"
+        why: "Clause 2/5/1 is about debtors in default, and only lawful means."
+      - text: "Customers of other banks who owe it nothing, by lawful means"
         correct: false
         why: "Clause 2/5/1 is about its own defaulting debtors."
-      - text: "Only debtors who are bankrupt"
+      - text: "Only debtors already declared bankrupt, and only through a court"
         correct: false
-        why: "Bankrupt debtors are outside SS 3."
-    explanation: "Clause 2/5/1: the Institution may monitor and investigate the financial status and activities of a defaulting debtor through permissible means."
+        why: "Bankrupt debtors are outside SS 3, and no court is required."
+    explanation: "Clause 2/5/1 allows an Institution to investigate a debtor in default by permissible and lawful means."
 
   - id: SS03-L5-Q10
     type: mcq
@@ -135,19 +135,19 @@ questions:
     section: extra
     prompt: "Which of these would make it NOT permissible for an Institution to accept an extra payment from a debtor?"
     options:
-      - text: "A custom among its customers of paying extra when settling late debts"
+      - text: "A custom among its customers of paying extra"
         correct: true
         why: "Clause 2/5/2 rules out the extra if there is a custom about it."
-      - text: "The debtor offering it freely, with no prior understanding"
+      - text: "The debtor offering it freely, with no prior understanding at all"
         correct: false
         why: "This is exactly when it may be accepted."
-      - text: "The debtor being a company"
+      - text: "The debtor being a company rather than an individual"
         correct: false
         why: "Clause 2/5/2 makes no such distinction."
-      - text: "The extra being paid in cash"
+      - text: "The extra being paid in cash rather than by transfer"
         correct: false
         why: "The form of payment is not the test."
-    explanation: "Clause 2/5/2: an extra payment may be accepted only if there is no contractual condition, written or verbal, or custom or mutual agreement about it."
+    explanation: "Clause 2/5/2: a condition (written or verbal), a custom or a mutual agreement about the extra rules it out. A custom is one of the three."
 
   - id: SS03-L5-Q11
     type: mcq
@@ -156,40 +156,40 @@ questions:
     section: extra
     prompt: "What does Appendix B give as support for accepting a voluntary extra payment?"
     options:
-      - text: "The hadith 'the best of you are those who are best in settling debts', and the Prophet's own practice"
+      - text: "Al-Tawbah 9:91 and the hadith on the best in settling debts"
         correct: true
-        why: "Appendix B cites these, with al-Tawbah 9:91."
-      - text: "IIFA Resolution No. 51"
+        why: "Appendix B cites both for good settlement."
+      - text: "IIFA Resolution No. 51 on compensation for delay"
         correct: false
         why: "Resolution No. 51 is cited against compensation for delay and for instalments falling due."
-      - text: "The hadith of Abu Hurayrah on bankrupt buyers"
+      - text: "The hadith of Abū Hurayrah on buyers who become bankrupt"
         correct: false
         why: "That supports taking back a sold asset."
-      - text: "The Maliki commitment to donate"
+      - text: "The Mālikī view that a commitment to donate is binding"
         correct: false
         why: "That supports the charity undertaking."
-    explanation: "Appendix B: paying extra freely is good settlement (al-Tawbah 9:91; 'the best of you is the best in settling debts', al-Nasa'i), and the Prophet ﷺ sometimes paid extra himself."
+    explanation: "Appendix B: paying extra freely is good settlement (al-Tawbah 9:91; the hadith reported by al-Nasā'ī), and the Prophet ﷺ sometimes paid extra himself."
 
   - id: SS03-L5-Q12
     type: mcq
     difficulty: medium
     clause: "Appendix B"
     section: accounts
-    prompt: "Which hadith does Appendix B cite as the basis for the Institution's right of set-off against a defaulter's accounts?"
+    prompt: "On which hadith does Appendix B say the right of set-off itself rests?"
     options:
-      - text: "The Prophet's words to the wife of Abu Sufyan: take what is enough for you and your child, fairly"
+      - text: "His words to the wife of Abū Sufyān on taking fairly"
         correct: true
         why: "Appendix B cites this hadith."
-      - text: "Delay by a solvent debtor is injustice"
+      - text: "Delay in payment by a solvent debtor is injustice"
         correct: false
         why: "That hadith is cited for the prohibition of default."
-      - text: "Muslims are bound by their conditions"
+      - text: "Believers are bound by the stipulations they make"
         correct: false
-        why: "Appendix B uses 'believers are bound by their stipulations' for the validity of the clause, but grounds the right itself in the hadith to Abu Sufyan's wife."
-      - text: "The hadith of Abu Qatadah's guarantee"
+        why: "Appendix B uses 'believers are bound by their stipulations' for the validity of the clause, but grounds the right itself in the hadith to Abū Sufyān's wife."
+      - text: "The hadith of Abū Qatādah taking on a dead man's debt"
         correct: false
         why: "That is cited for guarantees."
-    explanation: "Appendix B: the right of set-off rests on the amicable right of recovery, including the hadith to the wife of Abu Sufyan."
+    explanation: "Appendix B grounds the right of set-off in the right to take what one is owed fairly, citing the hadith to the wife of Abū Sufyān."
 
   - id: SS03-L5-Q13
     type: mcq
@@ -210,50 +210,50 @@ questions:
       - text: "To publish his details in newspapers"
         correct: false
         why: "This is not the aim given."
-    explanation: "Appendix B: the pursuit aims to recover from the defaulting debtor out of assets he may have concealed; it is not interference in others' affairs."
+    explanation: "Appendix B: the aim is to recover the debt from assets the debtor may have hidden from the creditor, so it is not improper interference."
 
   - id: SS03-L5-Q14
     type: mcq
     difficulty: medium
     clause: "2/5/2"
     section: extra
-    prompt: "Clause 2/5/2 lists the things that would make an extra payment unacceptable. Which list is complete and correct?"
     shuffle_options: false
+    prompt: "Clause 2/5/2 lists the things that would make an extra payment unacceptable. Which list is complete and correct?"
     options:
-      - text: "A contractual condition (written or verbal), a custom, or a mutual agreement"
+      - text: "A condition (written or verbal), a custom or an agreement"
         correct: true
         why: "These are the three things clause 2/5/2 names."
-      - text: "A written condition only"
+      - text: "A written condition in the contract, and nothing else"
         correct: false
         why: "Verbal conditions, custom and agreement count too."
-      - text: "A custom only"
+      - text: "A custom among customers, and nothing else"
         correct: false
         why: "Conditions and agreements count too."
-      - text: "A court order only"
+      - text: "A court order or a ruling by the Shari'ah board"
         correct: false
         why: "Clause 2/5/2 does not mention courts."
-    explanation: "Clause 2/5/2: there must be no contractual condition, whether written or verbal, or custom or mutual agreement about the extra amount."
+    explanation: "Clause 2/5/2 names three things: a condition, whether written or verbal; a custom; and a mutual agreement about the extra."
 
   - id: SS03-L5-Q15
     type: mcq
     difficulty: hard
     clause: "Appendix B"
     section: accounts
-    prompt: "Appendix B says the right of set-off does not need the debtor's consent. Why, then, does it say the right should preferably be written into the contract?"
+    prompt: "Appendix B says the right of set-off should preferably be written into the contract that creates the debt. Why?"
     options:
       - text: "To shorten the procedures if there is a dispute"
         correct: true
         why: "Appendix B gives this reason."
       - text: "Because the right is void without it"
         correct: false
-        why: "Appendix B says the right does not require the debtor's consent."
+        why: "Appendix B gives a different reason."
       - text: "To allow the Institution to charge a fee for the set-off"
         correct: false
         why: "This is not in Appendix B."
       - text: "To let the Institution choose any exchange rate"
         correct: false
         why: "The then prevailing rate must be used (2/5/3)."
-    explanation: "Appendix B: the right of set-off should preferably be documented in the contract that creates the debt, to shorten the procedures in case of dispute."
+    explanation: "Appendix B advises writing the right of set-off into the contract that creates the debt, so that any dispute is quicker to settle."
 
   - id: SS03-L5-Q16
     type: mcq
@@ -274,7 +274,7 @@ questions:
       - text: "Customs can only be proved in court"
         correct: false
         why: "Appendix B does not say this."
-    explanation: "Appendix B: the extra is permissible only because it is discretionary and unstipulated; a customary practice of paying it would be inconsistent with that."
+    explanation: "Appendix B: the extra is allowed only because it is the debtor's free choice and unstipulated; a custom of paying it would contradict that."
 
   - id: SS03-L5-Q17
     type: which_clause
@@ -288,14 +288,14 @@ questions:
         why: "Clause 2/6 is headed 'Establishment of default in payment'."
       - text: "Clause 2/1/1"
         correct: false
-        why: "Clause 2/1/1 says default by a capable debtor is haram."
+        why: "Clause 2/1/1 says default by a capable debtor is ḥarām."
       - text: "Appendix C"
         correct: false
         why: "Appendix C defines terms; clause 2/6 says when default is established."
       - text: "Clause 2/4"
         correct: false
         why: "Clause 2/4 is about the black list."
-    explanation: "Clause 2/6: establishment of default in payment."
+    explanation: "Clause 2/6 is the clause on when default in payment is established."
 
   - id: SS03-L5-Q18
     type: which_clause
@@ -319,46 +319,46 @@ questions:
     explanation: "Clause 2/5/3 allows recovery from current or investment accounts, with conditions on currency."
 
   - id: SS03-L5-Q19
-    type: which_clause
-    difficulty: medium
-    clause: "2/5/2"
-    section: extra
-    prompt: "Which clause allows an Institution to accept a payment above the debt from a debtor in default, if there was no condition, custom or agreement about it?"
+    type: mcq
+    difficulty: hard
+    clause: "2/6"
+    section: established
+    prompt: "After the bank's normal demand, a customer misses his due date and then proves to the bank that he is insolvent. Which statement is correct?"
     options:
-      - text: "Clause 2/5/2"
+      - text: "Default is established, so the bank may black-list him and claim recovery costs"
+        correct: false
+        why: "Clause 2/6 needs a debtor who has not proved insolvency."
+      - text: "Default is not established: he is outside SS 3 and should be given time"
         correct: true
-        why: "This is the clause on extra payments."
-      - text: "Clause 2/1/8"
+        why: "He has proved insolvency, so clause 2/6 is not met (Appendix B: give time)."
+      - text: "Default is established, because the demand was made and the date passed"
         correct: false
-        why: "Clause 2/1/8 is about a charity undertaking."
-      - text: "Clause 2/1/4"
+        why: "The third condition, no proof of insolvency, is not met."
+      - text: "Default is not established until a court confirms that he is insolvent"
         correct: false
-        why: "Clause 2/1/4 is about recovery expenses."
-      - text: "Clause 2/5/1"
-        correct: false
-        why: "Clause 2/5/1 is about investigating the debtor."
-    explanation: "Clause 2/5/2 deals with accepting an extra payment from a debtor in default."
+        why: "Clause 2/6 does not require a court."
+    explanation: "Clause 2/6 needs all three: a normal demand, non-payment on the due date and no proof of insolvency. He has proved insolvency, so he is not in default; Appendix B says an insolvent debtor is given time."
 
   - id: SS03-L5-Q20
-    type: which_clause
-    difficulty: easy
+    type: scenario
+    difficulty: hard
     clause: "2/5/1"
     section: monitor
-    prompt: "A bank checks public company and land records to find assets that a defaulting customer has not declared. Which clause of SS 3 allows this?"
+    prompt: "Bank T thinks a defaulting company has moved assets out of sight. Which plan stays within clause 2/5/1?"
     options:
-      - text: "Clause 2/5/1"
+      - text: "Investigate every customer's finances now, in case some of them default later"
+        correct: false
+        why: "Clause 2/5/1 is about debtors in default."
+      - text: "Ask a staff member at the company's other bank to pass on its statements quietly"
+        correct: false
+        why: "This is not a lawful means."
+      - text: "Search public land, company and court records for assets it has not declared"
         correct: true
-        why: "Clause 2/5/1 allows investigating a defaulter's financial status and activities by permissible means."
-      - text: "Clause 2/4"
+        why: "A permissible and lawful means (2/5/1)."
+      - text: "Threaten the directors' families until they say where the assets are"
         correct: false
-        why: "Clause 2/4 is about black lists and warnings."
-      - text: "Clause 2/6"
-        correct: false
-        why: "Clause 2/6 is about establishing default."
-      - text: "Clause 2/5/3"
-        correct: false
-        why: "Clause 2/5/3 is about set-off from accounts."
-    explanation: "Clause 2/5/1: the Institution may monitor and investigate the financial status and activities of a defaulting debtor through all permissible and legitimate means."
+        why: "This is not a permissible means."
+    explanation: "Clause 2/5/1 allows a defaulting debtor to be investigated by permissible and lawful means only. Appendix B: monitoring his affairs aims to find assets he may have hidden."
 
   - id: SS03-L5-Q21
     type: scenario
@@ -367,19 +367,19 @@ questions:
     section: extra
     prompt: "Puan Sarah settles her overdue Murabahah debt and, entirely of her own accord, adds RM 200 to thank the bank. Nothing was said or agreed about it, and it is not a custom. May the bank accept it?"
     options:
-      - text: "Yes, as there is no condition, custom or agreement about the extra"
+      - text: "Yes, as nothing lies behind the extra"
         correct: true
         why: "Clause 2/5/2 allows this."
-      - text: "No, any extra payment is riba"
+      - text: "No, because any extra payment on a debt is riba"
         correct: false
         why: "A truly voluntary extra is good settlement, not riba."
-      - text: "No, unless a court approves"
+      - text: "No, unless a court first approves the payment"
         correct: false
         why: "No court approval is needed."
-      - text: "Yes, but only if it is written into the contract"
+      - text: "Yes, but only if the contract allows it in writing"
         correct: false
         why: "A contractual condition would make it unacceptable."
-    explanation: "Clause 2/5/2: the Institution may accept an extra payment where there is no contractual condition, written or verbal, custom or mutual agreement about it."
+    explanation: "Clause 2/5/2: with no condition, custom or agreement about it, a voluntary extra may be accepted. Appendix B calls it good settlement."
 
   - id: SS03-L5-Q22
     type: scenario
@@ -388,19 +388,19 @@ questions:
     section: accounts
     prompt: "Encik Ravi's financing contract has a set-off clause. He is late with an RM 3,000 instalment and has RM 10,000 in his ringgit investment account with the bank. What may the bank do?"
     options:
-      - text: "Take RM 3,000 from the account without asking him again"
+      - text: "Take RM 3,000 without asking him again"
         correct: true
         why: "Same currency, stipulated in the contract: no further consent is needed (2/5/3)."
-      - text: "Take RM 3,000 only after he signs a new consent"
+      - text: "Take RM 3,000, but only after he signs a new consent form"
         correct: false
         why: "Clause 2/5/3 needs no further consent in the same currency."
-      - text: "Take the whole RM 10,000"
+      - text: "Take the whole RM 10,000 to cover future instalments"
         correct: false
         why: "Only the amount due may be recovered."
-      - text: "Nothing, as investment accounts cannot be touched"
+      - text: "Nothing, because investment accounts cannot be touched"
         correct: false
         why: "Clause 2/5/3 names investment accounts."
-    explanation: "Clause 2/5/3: the Institution may recoup the amount due from any of the customer's accounts, current or investment, without further consent if the currency is the same."
+    explanation: "Clause 2/5/3: with the stipulation in the contract and the same currency, the amount due may be taken from a current or investment account with no further consent."
 
   - id: SS03-L5-Q23
     type: scenario
@@ -409,40 +409,40 @@ questions:
     section: established
     prompt: "A customer's instalment fell due on 1 May. The bank has not yet sent any demand. On 3 May the customer has still not paid. Is default established under clause 2/6?"
     options:
-      - text: "Not yet: clause 2/6 requires a normal demand for payment first"
+      - text: "Not yet, as no normal demand has been made"
         correct: true
         why: "Default is established following a normal demand."
-      - text: "Yes, since the due date has passed"
+      - text: "Yes, since the due date has already passed"
         correct: false
         why: "A due date alone is not enough under clause 2/6."
-      - text: "Yes, after two days"
+      - text: "Yes, once two days have gone by without payment"
         correct: false
         why: "SS 3 sets no such period."
-      - text: "No, because only bankruptcy establishes default"
+      - text: "No, because only bankruptcy can establish default"
         correct: false
         why: "Bankruptcy is outside SS 3."
-    explanation: "Clause 2/6: default is established when, following a normal demand for payment, a debtor who has not proved insolvency fails to pay on the due date."
+    explanation: "Clause 2/6: default needs a normal demand for payment as well as an unpaid due date. The bank has not yet made one."
 
   - id: SS03-L5-Q24
     type: scenario
     difficulty: hard
     clause: "2/5/3"
     section: accounts
-    prompt: "A customer owes USD 2,000, now overdue, and his contract has a set-off clause. His only account with the bank is in ringgit. At the contract date the rate was USD 1 = RM 4.20; today it is USD 1 = RM 4.60. How much may the bank take?"
+    prompt: "A customer owes RM 6,000, now overdue, and his contract has a set-off clause. He has RM 2,000 in a ringgit current account and USD 3,000 in an investment account with the bank. Today USD 1 = RM 4.00. If the bank empties the current account and recovers the rest from the dollar account under clause 2/5/3, how much does it take from the dollar account?"
     options:
-      - text: "RM 9,200"
+      - text: "USD 1,000"
         correct: true
-        why: "The then prevailing rate applies: 2,000 x 4.60 = RM 9,200."
-      - text: "RM 8,400"
+        why: "RM 4,000 is still due; at RM 4.00 that is USD 1,000."
+      - text: "USD 1,500"
         correct: false
-        why: "That uses the old contract-date rate."
-      - text: "RM 9,200 plus a charge for the delay"
+        why: "That converts the whole RM 6,000 without using the current account."
+      - text: "USD 3,000"
         correct: false
-        why: "No charge for delay is allowed (2/1/2)."
-      - text: "Nothing, because the currencies differ"
+        why: "Only the amount due may be recovered."
+      - text: "USD 1,000 plus a charge for the delay"
         correct: false
-        why: "A different currency is allowed at the prevailing rate."
-    explanation: "Clause 2/5/3: if the currency differs, the then prevailing rate must be used. USD 2,000 x 4.60 = RM 9,200."
+        why: "Nothing may be added for the delay (2/1/2)."
+    explanation: "Clause 2/5/3: RM 2,000 comes from the ringgit account, leaving RM 4,000. The dollar account is converted at today's rate: RM 4,000 ÷ 4.00 = USD 1,000."
 
   - id: SS03-L5-Q25
     type: scenario
@@ -463,4 +463,4 @@ questions:
       - text: "Default can only be established by a court"
         correct: false
         why: "Clause 2/6 does not require a court."
-    explanation: "Clause 2/6: default is established when, following a normal demand, a debtor who has not proved that he is insolvent fails to settle on the due date."
+    explanation: "Clause 2/6: a claim of hardship without proof is not enough. After a normal demand and an unpaid due date, a debtor who has not proved insolvency is in default."

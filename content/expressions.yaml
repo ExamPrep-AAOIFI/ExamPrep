@@ -40,6 +40,81 @@ expressions:
     meaning: "Not paid by the date it was due; late."
     example: "An instalment due on 1 May and still unpaid on 10 May is overdue."
 
+  - id: bankruptcy-order
+    phrase: bankruptcy order
+    search: [bankruptcy order]
+    meaning: "A court's decision that a person cannot pay his debts, after which his property is shared out among his creditors."
+    example: "Instead of applying for a bankruptcy order, the seller takes back the machine it sold."
+
+  - id: public-hearing
+    phrase: public hearing
+    search: [public hearing]
+    meaning: "A meeting where a draft is presented and experts and other interested people may comment on it before it is finalised."
+
+  - id: cost-of-funds
+    phrase: cost of funds
+    search: [cost of funds]
+    meaning: "What it costs a bank to obtain the money it lends or invests, for example the returns it pays its depositors."
+
+  - id: stage-payment
+    phrase: stage payment
+    search: [stage payment, stage payments]
+    meaning: "One part of a price paid when a stage of a project is reached, instead of the whole price at once."
+    example: "The bank pays a stage payment when the building's roof is finished."
+
+  - id: backbiting
+    phrase: backbiting
+    search: [backbiting]
+    meaning: "Saying something bad about a person behind his back."
+
+  - id: slander
+    phrase: slander
+    search: [slander]
+    meaning: "Saying something harmful about a person to damage his good name."
+
+  - id: repossess
+    phrase: repossess
+    search: [repossess, repossesses, repossessed]
+    meaning: "To take back goods that were sold to someone."
+
+  - id: trainee
+    phrase: trainee
+    search: [trainee, trainees]
+    meaning: "A new employee who is still learning the job."
+
+  - id: sdn-bhd
+    phrase: Sdn Bhd
+    search: [Sdn Bhd]
+    meaning: "Short for 'Sendirian Berhad', a private limited company in Malaysia."
+    example: "Bina Teguh Sdn Bhd is a private building company."
+
+  - id: null-and-void
+    phrase: null and void
+    search: [null and void]
+    meaning: "Having no legal effect at all, as if it had never been agreed."
+
+  - id: lorry
+    phrase: lorry
+    search: [lorry, lorries]
+    meaning: "A large motor vehicle for carrying goods; a truck."
+
+  - id: encik-puan
+    phrase: Encik / Puan
+    search: [Encik, Puan]
+    meaning: "Malaysian polite titles, like 'Mr' and 'Mrs' or 'Ms', used before a person's name."
+    example: "Encik Daud and Puan Siti are customers of the bank."
+
+  - id: sale-proceeds
+    phrase: proceeds (of a sale)
+    search: [the proceeds, sale proceeds]
+    meaning: "The money received from selling something."
+
+  - id: liable
+    phrase: liable (for something)
+    search: [liable]
+    meaning: "Legally responsible for paying or doing something."
+    example: "The guarantor is liable for whatever the debtor owes."
+
   - id: pay-off
     phrase: pay off (a debt)
     search: [pay off, pays off, paid off]

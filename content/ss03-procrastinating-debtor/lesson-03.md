@@ -5,12 +5,12 @@ order: 3
 title: Securing and recovering the debt
 covers: ["2/1/5", "2/1/6", "2/1/7", "2/1/8"]
 status: published
-estimated_minutes: 18
+estimated_minutes: 21
 goals:
   - Explain how a creditor may use a mortgaged asset to recover a debt
   - Explain when all outstanding instalments may be made due at once
-  - State when a seller may take back a sold asset from a bankrupt buyer
-  - Explain the debtor's undertaking to give to charity if he delays
+  - State when a seller may take back a sold asset from a bankrupt buyer, and explain the undertaking to give to charity
+  - Check whether a bank may apply a protection clause now, and name the condition that decides it
 ---
 
 <!-- card: overview -->
@@ -20,6 +20,39 @@ goals:
 
 > [!link] Where this lesson fits
 > Lesson 2 showed that a creditor may not charge for delay. This lesson shows four things a creditor **may** do to protect itself and recover the debt.
+>
+> The examples use **Murabahah**: a sale at cost plus an agreed profit, with the price paid later, often in instalments. You will study it fully in SS 8.
+
+<!-- card: checkpoint -->
+
+## Before you start
+
+```checkpoint
+type: true_false
+question: "A bank may write into a Murabahah contract that a late customer pays the bank a set amount for each month of delay, as long as the amount is small."
+answer: false
+explanation: "Lesson 2: clause 2/1/2 rules out compensation for delay, whatever its size, in cash or in kind, fixed or not."
+```
+
+```checkpoint
+type: fill_blank
+question: "Clause 2/1/4 says the procrastinating debtor bears the creditor's legal and other ___."
+options:
+  - text: "lost profit"
+    correct: false
+  - text: "currency losses"
+    correct: false
+  - text: "recovery costs"
+    correct: true
+explanation: "Lesson 2: the debtor bears the costs of recovering the debt, because he caused them (clause 2/1/4; Appendix B). Lost profit and currency loss are compensation for delay, which clause 2/1/2 rules out."
+```
+
+```checkpoint
+type: short_answer
+question: "If a bank may not charge for delay, what is the difference between that and making the debtor pay its lawyer's fees?"
+model_answer: "A charge for delay is an amount for the time the debt was late, which is riba (clause 2/1/2). Lawyer's fees are costs of recovering the debt, which the procrastinating debtor caused and bears (clause 2/1/4)."
+explanation: "Lesson 2. This lesson shows four more things a creditor may do."
+```
 
 <!-- card: case -->
 
@@ -31,7 +64,7 @@ goals:
 > - If Delima misses an instalment, **all** remaining instalments fall due.
 > - If Delima delays, it will **donate 5%** of the overdue amount to charity through the bank.
 >
-> Delima is solvent but stops paying after the 6th instalment.
+> Delima is solvent but stops paying after the 6th instalment, and ignores the bank's usual demands for payment.
 >
 > **Question:** What can the bank do?
 >
@@ -43,14 +76,11 @@ goals:
 
 *SS 3, clause 2/1/5*
 
-The creditor may apply for the **sale** of any asset **mortgaged** (rahn, رهن) as security for the debt, so that the debt can be paid from the proceeds.
+If the debtor has given an asset as **security** for the debt (a **mortgage**, rahn, رهن), the creditor may ask for it to be **sold** and the debt paid from the proceeds.
 
 The creditor may also stipulate that the debtor gives it a **mandate** (wakālah, وكالة), the authority to act on the debtor's behalf, to **sell the mortgaged asset itself**, **without going to court**.
 
-**Why?** Appendix B explains that selling the asset is a right the creditor already has, and a mandate simply **speeds up** the sale. Appendix B adds that the creditor may ask for the sale of the mortgaged asset, and of other property belonging to the debtor, to recover the debt.
-
-> [!valid]
-> A home financing contract in which the customer authorises the bank to sell the mortgaged house without a court order if he defaults.
+**Why?** Appendix B explains that selling the asset is something the creditor is already allowed to do, and a mandate simply **speeds up** the sale.
 
 > [!mistake]
 > "A bank must always go to court before selling a mortgaged asset." It may stipulate a mandate to sell **without** going to court (clause 2/1/5).
@@ -61,7 +91,7 @@ The creditor may also stipulate that the debtor gives it a **mandate** (wakālah
 
 *SS 3, clause 2/1/6*
 
-A contract may stipulate that if a **procrastinating debtor** fails to pay **one** instalment, **all** the outstanding **instalments** (qisṭ, قسط), the parts in which the debt is paid over time, become due at once. This is **not** allowed if the failure to pay was caused by **force majeure**: an event beyond the debtor's control, such as a natural disaster.
+A contract may stipulate that if a **procrastinating debtor** fails to pay **one** instalment, **all** the outstanding **instalments** (qisṭ, قسط), the parts in which the debt is paid over time, become due at once. The exception: the clause may **not** be used when the instalment was missed because of **force majeure**, an event beyond the debtor's control, such as a natural disaster.
 
 It is **preferable** to apply this clause only **after**:
 
@@ -87,30 +117,27 @@ caption: "SS 3, clause 2/1/6; Appendix B. See also SS 5 (Guarantees), item 5/1."
 
 **Why?** Appendix B gives three reasons: the **International Islamic Fiqh Academy** (Resolution No. 51) allows a seller on credit to make instalments due early if the debtor delays, **as long as the debtor agreed to this when the contract was made**; there is **no Shari'ah text against it**; and it serves a **lawful purpose** of the creditor. Appendix B describes the prior notice as a **reminder** that gives the debtor reasonable time to pay.
 
-> [!example]
-> A customer owes **RM 120,000** in 12 instalments of RM 10,000. He has paid 4 and, with no force majeure, skips the 5th. Under the clause, after notice and a reasonable time, the remaining **RM 80,000** becomes due at once. The debt is **not increased**: only its **timing** changes.
-
 <!-- card: checkpoint -->
 
 ```checkpoint
-question: "A customer's factory is destroyed by an earthquake, and he misses an instalment. His contract says all instalments fall due if one is missed. What does SS 3 say?"
+question: "A customer owes RM 60,000 in remaining instalments and, with no excuse, skips one. The bank applies a valid 'all instalments due' clause. What does the customer now owe?"
 options:
-  - text: "The clause may not be applied, because the failure was caused by force majeure"
+  - text: "RM 60,000 plus a charge for paying sooner than planned"
+    correct: false
+  - text: "Only the one missed instalment, as before"
+    correct: false
+  - text: "The RM 60,000 at once, with nothing added for the delay"
     correct: true
-  - text: "All instalments fall due at once, whatever the cause"
+  - text: "RM 60,000 plus the bank's lost profit for the delay"
     correct: false
-  - text: "The bank may add a charge for the missed instalment"
-    correct: false
-  - text: "The clause applies only if a court agrees"
-    correct: false
-explanation: "Clause 2/1/6: the clause may be stipulated unless the failure to pay was caused by force majeure."
+explanation: "Clause 2/1/6 brings the outstanding instalments forward. Our explanation: only the timing changes, so adding anything for the delay would be compensation, which clause 2/1/2 rules out."
 ```
 
 ```checkpoint
 type: true_false
-question: "SS 3 says it is preferable to notify the debtor and allow a reasonable time before making all the instalments due."
-answer: true
-explanation: "Clause 2/1/6: it is preferable to implement the clause only after notifying the debtor and after a reasonable period of time."
+question: "Under clause 2/1/6, a bank must give notice and wait a reasonable time before making all instalments due, or the clause is void."
+answer: false
+explanation: "Clause 2/1/6 says notice and a reasonable time are preferable, not a condition of validity. Appendix B calls the notice a reminder that gives the debtor time to pay."
 ```
 
 <!-- card: content -->
@@ -121,10 +148,12 @@ explanation: "Clause 2/1/6: it is preferable to implement the clause only after 
 
 In a **cost-plus sale** (murābaḥah, مرابحة), a sale at cost plus an agreed profit with the price often paid in instalments, the seller (the Institution) may **take back** the asset it sold, **instead of** starting proceedings for a **bankruptcy order**, if:
 
-1. the asset is **still available**, in the **condition in which it was sold**, and
-2. the buyer **defaulted** on paying the price, and **later became bankrupt**.
+1. the seller can still find the asset, **unchanged** since the sale, and
+2. the buyer **failed to pay** the price and **later became bankrupt**.
 
-**Why?** Appendix B relies on a hadith reported by **Abu Hurayrah**: if someone sells an item and the buyer becomes bankrupt, and the seller finds his item still there, he has **more right to it** than the other creditors. Appendix B applies this to a sale by **Murabahah or another sales contract**.
+Our explanation: Lesson 1 said SS 3 does not cover bankrupt debtors; clause 2/1/7 deals with a buyer who **defaulted first** and became bankrupt only afterwards.
+
+**Why?** Appendix B relies on a hadith reported by **Abū Hurayrah**: if someone sells an item and the buyer becomes bankrupt, and the seller finds his item still there, he has **more right to it** than the other creditors. Appendix B applies this to a sale by **Murabahah or another sales contract**.
 
 ```diagram
 type: compare
@@ -133,8 +162,8 @@ columns:
   - title: "Yes (2/1/7)"
     tone: valid
     items:
-      - "The asset is still available"
-      - "It is in the condition in which it was sold"
+      - "The seller can still find the asset"
+      - "It is unchanged since the sale"
       - "The buyer defaulted, then became bankrupt"
   - title: Not under this clause
     tone: invalid
@@ -151,13 +180,13 @@ caption: "The right to take back a sold asset (SS 3, clause 2/1/7; Appendix B)."
 
 ```checkpoint
 type: fill_blank
-question: "Under clause 2/1/7, the seller may take back the sold asset if it is still available in the condition in which it was sold and the buyer defaulted and later became ___."
+question: "Under clause 2/1/7, a Murabahah seller may take back the asset, if it is unchanged, when the buyer failed to pay and later became ___."
 options:
-  - text: "bankrupt"
-    correct: true
   - text: "a guarantor"
     correct: false
-  - text: "a procrastinating debtor for one day"
+  - text: "bankrupt"
+    correct: true
+  - text: "late by one day"
     correct: false
 explanation: "Clause 2/1/7: the buyer has defaulted and has later become bankrupt; the seller may repossess instead of seeking a bankruptcy order."
 ```
@@ -168,14 +197,11 @@ explanation: "Clause 2/1/7: the buyer has defaulted and has later become bankrup
 
 *SS 3, clause 2/1/8*
 
-In contracts that create a **debt** (such as **Murabahah**), the contract may include an **undertaking** (iltizām, التزام), a promise that binds the debtor, that, if he **delays** payment, he will **donate** an amount, or a **percentage** of the debt, to be spent on **charitable causes** through the Institution.
+A contract that creates a **debt**, such as a **Murabahah** sale, may include the debtor's **undertaking** (iltizām, التزام), a promise that binds him: if he **delays**, he will **give to charity** a set sum or a **percentage** of the debt, which the Institution passes on to **charitable causes**.
 
-**Why?** Appendix B explains that this is a **commitment to make a donation**, which is well established in the **Mālikī** school. It is the view of two Mālikī jurists, **Abū 'Abdullāh Ibn Nāfi'** and **Muḥammad ibn Ibrāhīm ibn Dīnār**. Appendix B describes the donation as an amount **in addition to the debt**, spent by the creditor (the Institution) on charitable causes.
+**Why?** Appendix B treats this as the debtor binding himself to a **gift** (a donation), a kind of commitment the **Mālikī** school accepts. It names two Mālikī jurists who held this view: **Abū ʿAbdullāh Ibn Nāfiʿ** and **Muḥammad ibn Ibrāhīm ibn Dīnār**. The donation comes **on top of the debt**, and the Institution spends it on charity.
 
-**How is this different from Lesson 2?** In Lesson 2, the extra amount is **compensation for the creditor** for the delay, which is riba. Here, the debtor **commits to give to charity**, and the amount is spent on **charitable causes**.
-
-> [!valid]
-> A Murabahah contract in which the customer undertakes that, if he delays, he will donate **2%** of the overdue amount, to be spent on charitable causes through the bank.
+**How is this different from Lesson 2?** Our explanation: in Lesson 2, the extra amount is **compensation for the creditor** for the delay, which is riba. Here, the debtor **commits to give to charity**, and the amount is spent on **charitable causes**.
 
 > [!invalid]
 > A clause in which the customer pays **2%** of the overdue amount to the bank **as compensation for the delay** (clause 2/1/2).
@@ -199,6 +225,56 @@ explanation: "These are the four protections in clauses 2/1/5 to 2/1/8."
 
 <!-- card: content -->
 
+## Worked example: may the bank make all instalments due now?
+
+*SS 3, clause 2/1/6; Appendix B*
+
+**The facts.** Bank L, an Islamic bank in Ipoh, sold Kilang Seri a packing machine by Murabahah for **RM 360,000**, in 36 instalments of RM 10,000. The contract, signed by both sides, says all instalments fall due if one is missed. Kilang Seri has paid 20. A flood then destroys its factory, and it misses the 21st. Bank L wants the remaining **RM 160,000** at once.
+
+**The check, one condition at a time:**
+
+1. **The clause was agreed in the contract (clause 2/1/6; Appendix B):** it is written into the contract that both parties signed: **met**.
+2. **An instalment was missed (clause 2/1/6):** the 21st was not paid: **met**.
+3. **Not because of force majeure (clause 2/1/6):** a flood that destroyed the factory is an event beyond the debtor's control: **not met**.
+
+**Ruling:** Bank L may **not** apply the clause. Step 3 decided it. If the instalment had been missed with no such cause, Bank L could apply it, preferably after notice and a reasonable time.
+
+<!-- card: checkpoint -->
+
+```checkpoint
+type: scenario
+scenario: "Bank M's Murabahah contract with Restoran Cahaya says all instalments fall due if one is missed. Step 1, agreed in the contract: met. Step 2, an instalment missed: met. Restoran Cahaya has money, but chose to spend it on a new branch and skipped this month's instalment."
+question: "What is step 3, the force majeure exception (clause 2/1/6), and the ruling?"
+options:
+  - text: "Not met, because the clause can never be used against a solvent customer: may not apply"
+    correct: false
+  - text: "Not met, because spending on a new branch counts as force majeure: may not apply"
+    correct: false
+  - text: "Met, but the bank must also add a charge for the delay: may apply"
+    correct: false
+  - text: "Met, because no event beyond its control caused it: may apply, preferably after notice and time"
+    correct: true
+explanation: "Clause 2/1/6: the clause may be used unless the missed instalment was caused by force majeure. A choice to spend the money elsewhere is not force majeure. Notice and a reasonable time are preferable. Nothing may be added for the delay (clause 2/1/2)."
+```
+
+```checkpoint
+type: scenario
+scenario: "A trainee writes: 'Encik Halim bought a car from our bank by Murabahah and is two months late. He is not bankrupt. The car is still in the same condition, so under clause 2/1/7 we may take it back now instead of going to court.'"
+question: "What is the error in the note?"
+options:
+  - text: "Clause 2/1/7 covers only assets that have changed since the sale"
+    correct: false
+  - text: "Clause 2/1/7 needs the buyer to have later become bankrupt"
+    correct: true
+  - text: "Clause 2/1/7 lets the bank take the car back only with a court order"
+    correct: false
+  - text: "The note is right; any late Murabahah buyer loses the asset"
+    correct: false
+explanation: "Clause 2/1/7 applies when the buyer defaulted and later became bankrupt, and the asset is still available as sold. Being late alone does not give the right; the bank's tools for a late but solvent buyer include clauses 2/1/5, 2/1/6 and 2/1/8."
+```
+
+<!-- card: content -->
+
 ## In practice: protecting a Murabahah sale
 
 *SS 3, clauses 2/1/5 to 2/1/8*
@@ -212,7 +288,7 @@ explanation: "These are the four protections in clauses 2/1/5 to 2/1/8."
 | The customer pays the bank a percentage of an overdue amount as compensation | No | 2/1/2 (Lesson 2) |
 
 > [!link] Related standards
-> - **SS 5** (Guarantees), item 5/1: on making instalments due early.
+> - **SS 5** (Guarantees), item 5/1, which clause 2/1/6 refers to.
 > - **SS 8** (Murabahah): the sale most of these protections are used with.
 
 <!-- card: content -->
@@ -229,7 +305,25 @@ explanation: "These are the four protections in clauses 2/1/5 to 2/1/8."
 | The debtor may undertake to donate to charity, through the Institution, if he delays | SS 3, clause 2/1/8 |
 
 > [!basis]
-> Selling a pledge is the creditor's right, and a mandate speeds it up. **IIFA Resolution No. 51** allows instalments to fall due early if the debtor agreed when the contract was made; there is no text against it and it serves a lawful purpose. The hadith of **Abu Hurayrah** gives the seller more right to his item, if found with a bankrupt buyer, than other creditors. The undertaking to donate is a **commitment to make a donation**, well established in the **Mālikī** school (SS 3, Appendix B).
+> Selling the mortgaged asset (the pledge) is the creditor's right, and a mandate speeds it up. **IIFA Resolution No. 51** allows instalments to fall due early if the debtor agreed when the contract was made; there is no text against it and it serves a lawful purpose. The hadith of **Abū Hurayrah** gives the seller more right to his item, if found with a bankrupt buyer, than other creditors. The undertaking to donate is a **commitment to make a donation**, well established in the **Mālikī** school (SS 3, Appendix B).
+
+<!-- card: checkpoint -->
+
+```checkpoint
+type: scenario
+scenario: "A bank's Murabahah contract says: 'If the customer delays, the customer undertakes to donate 3% of the overdue amount. The bank will keep this amount to cover its costs of funds during the delay.'"
+question: "May the bank rely on this term under clause 2/1/8?"
+options:
+  - text: "Yes, because the customer gave the undertaking freely"
+    correct: false
+  - text: "No, because the money goes to the bank for the delay"
+    correct: true
+  - text: "Yes, because it is called a donation in the contract"
+    correct: false
+  - text: "No, because no undertaking about delay is ever allowed"
+    correct: false
+explanation: "Clause 2/1/8 allows an undertaking to donate, spent on charitable causes through the Institution. Here the bank keeps the money, so it is not spent on charitable causes as clause 2/1/8 requires. Our explanation: money the creditor keeps because of the delay is compensation for delay (clause 2/1/2), whatever it is called. Choosing 'no undertaking is ever allowed' forgets clause 2/1/8."
+```
 
 <!-- card: summary -->
 
@@ -241,7 +335,7 @@ explanation: "These are the four protections in clauses 2/1/5 to 2/1/8."
 > - If Delima misses an instalment, **all** remaining instalments fall due.
 > - If Delima delays, it will **donate 5%** of the overdue amount to charity through the bank.
 >
-> Delima is solvent but stops paying after the 6th instalment.
+> Delima is solvent but stops paying after the 6th instalment, and ignores the bank's usual demands for payment.
 >
 > **Question:** What can the bank do?
 
@@ -252,14 +346,15 @@ explanation: "These are the four protections in clauses 2/1/5 to 2/1/8."
 > - Taking back the **lorry** under clause 2/1/7 applies only if Delima **becomes bankrupt** and the lorry is still available as it was sold.
 
 > [!mistake]
-> "Making all instalments due increases the debt." It changes only **when** the debt is paid, not **how much** is owed.
+> "Making all instalments due increases the debt." Clause 2/1/6 brings the outstanding instalments forward. Our explanation: it changes only **when** the debt is paid, not **how much** is owed.
 
 > [!mistake]
 > "A charity undertaking is the same as a late-payment charge." A late-payment charge is compensation for the creditor (not allowed, 2/1/2); the undertaking is the debtor's commitment to donate to charitable causes (allowed, 2/1/8).
 
 **Summary**
 
-- A creditor may apply for the sale of a mortgaged asset, and may stipulate a mandate to sell it without going to court (2/1/5).
-- A contract may make all instalments due when one is missed, except in force majeure; preferably after notice and a reasonable time (2/1/6).
-- A Murabahah seller may take back the asset from a buyer who defaulted and later became bankrupt, if it is still available as sold (2/1/7).
-- A debtor may undertake to donate an amount or a percentage of the debt to charitable causes, through the Institution, if he delays (2/1/8).
+1. **Mortgaged asset.** A creditor may ask for the sale of a mortgaged asset, and may stipulate a mandate to sell it without going to court (2/1/5).
+2. **All instalments due.** A contract may make every remaining instalment due when one is missed, except where force majeure caused it; preferably after notice and a reasonable time (2/1/6).
+3. **Nothing added for the delay.** Clause 2/1/6 brings the instalments forward; anything added for the delay would be compensation (2/1/2).
+4. **Taking the asset back.** A Murabahah seller may take back the asset from a buyer who failed to pay and later became bankrupt, if it is unchanged (2/1/7).
+5. **Charity undertaking.** A debtor may undertake to give a sum or a percentage of the debt to charitable causes through the Institution if he delays (2/1/8).

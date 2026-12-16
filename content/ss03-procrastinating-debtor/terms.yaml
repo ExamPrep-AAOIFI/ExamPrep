@@ -1,6 +1,6 @@
 # One card per term. A term used by several standards keeps one card; add the new standard to `appears_in`.
 # Shared terms already on other standards' cards list SS03 in their `appears_in` there:
-# Ribā (SS 2's file); Murābaḥah, Dayn, Ḍamān, Muqāṣṣah, Wakālah and 'Urf (SS 1's file).
+# Ribā (SS 2's file); Murābaḥah, Dayn, Muqāṣṣah, Wakālah, ʿUrf, Institution and Credit sale (SS 1's file).
 status: published
 terms:
   - id: procrastinating-debtor
@@ -8,7 +8,7 @@ terms:
     search: [procrastinating debtor, procrastinating, mumatil]
     arabic: مماطل
     category: arabic
-    meaning: "A debtor who is able to pay but refuses to pay a debt that is due, without a legitimate reason, after the normal demand for payment."
+    meaning: "A debtor who has the means to pay but, with no legitimate reason, does not settle a due debt after the creditor's normal demand."
     example: "A profitable company that ignores its bank's payment notices for an overdue Murabahah instalment."
     non_example: "A customer who lost everything in a flood and cannot pay."
     appears_in: [{standard: SS03, clause: "Appendix C, 2/1/4, 2/1/6"}]
@@ -16,21 +16,21 @@ terms:
 
   - id: default-in-payment
     term: "Default in payment (mumāṭalah)"
-    search: [default in payment, default, mumatalah]
+    search: [default in payment, mumatalah]
     arabic: مماطلة
     category: arabic
     meaning: "Delaying an obligation, or an amount that is due, without a legitimate reason. By a debtor who is able to pay, it is prohibited."
     example: "Holding back an RM 10,000 instalment that is due, while having the money to pay it."
-    non_example: "Paying late because a natural disaster destroyed the business."
+    non_example: "A debtor who has proved that he is insolvent and cannot pay."
     appears_in: [{standard: SS03, clause: "Appendix C, 2/1/1, 2/6"}]
     related: [procrastinating-debtor, force-majeure]
 
   - id: penalty-clause
     term: "Penalty clause (al-sharṭ al-jazā'ī)"
-    search: [penalty clause, penalty clauses, penalty]
+    search: [penalty clause, penalty clauses]
     arabic: الشرط الجزائي
     category: arabic
-    meaning: "A term agreed in a contract that sets the compensation due if a party is late in carrying out its obligation. In SS 3 it is allowed for non-financial obligations, such as construction, Istisna' and supply, but never for late payment of a debt."
+    meaning: "A term agreed in a contract that sets the compensation due if a party is late in carrying out its obligation. In SS 3 it is allowed for non-financial obligations, such as construction, Istisna'a and supply, but never for late payment of a debt."
     example: "A builder agrees to pay RM 5,000 for each week it finishes a warehouse late."
     non_example: "A clause making a customer pay RM 50 a day for a late Murabahah instalment."
     appears_in: [{standard: SS03, clause: "Appendix C, Section 1, 2/1/2, 2/3"}]
@@ -38,7 +38,7 @@ terms:
 
   - id: solvent-debtor
     term: "Solvent debtor (malī')"
-    search: [solvent debtor, solvent, mali]
+    search: [solvent debtor, solvent debtors, mali]
     arabic: مليء
     category: arabic
     meaning: "A debtor who is able to pay his debts."
@@ -48,8 +48,8 @@ terms:
     related: [insolvent-debtor, procrastinating-debtor]
 
   - id: insolvent-debtor
-    term: "Insolvent debtor (mu'sir)"
-    search: [insolvent debtor, insolvent, mu'sir]
+    term: "Insolvent debtor (muʿsir)"
+    search: [insolvent debtor, insolvent, muʿsir]
     arabic: معسر
     category: arabic
     meaning: "A debtor who is unable to pay his debts. SS 3 does not cover him; he should be given time to pay. Under clause 2/6 he must prove his insolvency."
@@ -60,14 +60,14 @@ terms:
 
   - id: kafalah
     term: "Guarantee (kafālah)"
-    search: [guarantor, guarantors, guarantee, suretyship, kafalah]
+    search: [suretyship, kafalah]
     arabic: كفالة
     category: arabic
     meaning: "Adding the guarantor's responsibility to the debtor's for the same debt. The creditor may claim from either, unless the guarantor stipulated that the debtor be asked first."
     example: "A father guarantees his son's home financing; if the son does not pay, the bank may ask the father."
     non_example: "A friend who only promises to remind the debtor to pay."
     appears_in: [{standard: SS03, clause: "Section 1, 2/2"}, {standard: SS05, clause: "whole standard"}]
-    related: [penalty-clause]
+    related: [procrastinating-debtor]
 
   - id: rahn
     term: "Mortgage or pledge (rahn)"
@@ -96,7 +96,7 @@ terms:
     search: [force majeure]
     arabic: null
     category: finance
-    meaning: "An event beyond a person's control that prevents him from doing what he agreed. Under SS 3, all instalments may not be made due when a missed payment was caused by force majeure."
+    meaning: "An event beyond a person's control that prevents him from doing what he agreed. Under SS 3, all instalments cannot be made due when a missed payment was caused by force majeure."
     example: "An earthquake destroys a debtor's factory, and he misses an instalment."
     non_example: "A debtor who chooses to spend his money elsewhere."
     appears_in: [{standard: SS03, clause: "2/1/6"}]
@@ -125,11 +125,11 @@ terms:
     related: [procrastinating-debtor]
 
   - id: undertaking-to-donate
-    term: "Undertaking to donate (iltizām bi-l-tabarru')"
-    search: [undertaking to donate, donate]
+    term: "Undertaking to donate (iltizām bi-l-tabarruʿ)"
+    search: [undertaking to donate]
     arabic: التزام بالتبرع
     category: arabic
-    meaning: "A binding promise to give something away. In SS 3, the debtor may undertake that, if he delays, he will donate an amount or a percentage of the debt to charitable causes through the Institution."
+    meaning: "A binding promise to give something away. In SS 3, the debtor may undertake that, if he delays, he will give a sum, or a share of the debt, to charitable causes through the Institution."
     example: "A Murabahah customer undertakes to donate 2% of any overdue amount, spent on charitable causes through the bank."
     non_example: "A customer paying the bank 2% of an overdue amount as compensation for the delay."
     appears_in: [{standard: SS03, clause: "2/1/8"}]
@@ -162,20 +162,20 @@ terms:
     search: [haram]
     arabic: حرام
     category: arabic
-    meaning: "Prohibited by the Shari'ah; doing it is a sin."
-    example: "A solvent debtor who refuses to pay a debt that is due commits something ḥarām."
+    meaning: "Prohibited by the Shari'ah."
+    example: "A solvent debtor who will not settle a due debt commits something ḥarām."
     non_example: "Something permitted, such as paying a debt early."
     appears_in: [{standard: SS03, clause: "2/1/1"}]
     related: [procrastinating-debtor]
 
   - id: tawid
-    term: "Compensation (ta'wīḍ)"
-    search: [compensation, tawid]
+    term: "Compensation (taʿwīḍ)"
+    search: [compensation, taʿwid]
     arabic: تعويض
     category: arabic
-    meaning: "An amount paid to make up for a loss or harm someone has suffered."
+    meaning: "An amount paid to make up for a loss or harm someone has suffered. SS 3 does not allow compensation for a debtor's delay in payment (2/1/2)."
     example: "A contractor pays the agreed amount for each week a building is late."
-    non_example: "An extra amount charged on a debt for late payment, which is riba."
+    non_example: "A gift made freely, with no loss or harm behind it."
     appears_in: [{standard: SS03, clause: "2/1/2, 2/3"}]
     related: [penalty-clause]
 
@@ -206,8 +206,8 @@ terms:
     search: [bankrupt, bankruptcy]
     arabic: null
     category: finance
-    meaning: "Declared unable to pay one's debts, so that one's property is divided among one's creditors."
-    example: "A court declares a trader bankrupt and his assets are shared among the banks he owes."
+    meaning: "Unable to pay one's debts, so that one's property may be shared out among one's creditors. In clause 2/1/7, a buyer who defaulted and later became bankrupt."
+    example: "A trader's debts grow far beyond everything he owns, and the banks he owes look to share out his assets."
     non_example: "A debtor who has the money but refuses to pay."
     appears_in: [{standard: SS03, clause: "2/1/7"}]
     related: [insolvent-debtor]

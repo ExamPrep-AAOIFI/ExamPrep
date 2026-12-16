@@ -158,3 +158,27 @@ L1 and L2 are description lessons: no worked example.
 ### SS 3 (branch `ccr-20b13a36-qhcglc-ss03`, from main)
 
 - Not started. On main the script flags 43 problems (longest-correct share, easy 40%, 4 which_clause per lesson, T/F balance, no combined mock options, 3 quiz≈checkpoint and 3 mock≈quiz pairs, 16 overlaps). Lessons have no v5 cards yet (Before you start, worked example, hinge).
+
+each in its own pull request, never merged by the session. SS 2 is on branch
+`ccr-20b13a36-qhcglc` (PR #90, reviewed: ready to publish); its log is on that branch.
+SS 3 is on this branch, `ccr-20b13a36-qhcglc-ss03`, made from main. PDF text for the
+overlap check is kept outside the repository (session scratchpad). A read-only database
+check (15 Dec 2026) found no bookmark, note or highlight on any SS 3 card.
+
+### SS 3 (branch `ccr-20b13a36-qhcglc-ss03`)
+
+Core tests: L1 "Does SS 3 apply to this late payer?"; L2 "May the creditor take this
+amount from the debtor?"; L3 "May the creditor use this remedy (2/1/5–2/1/8)?";
+L4 "Whom may the creditor claim from, and is this penalty allowed?"; L5 "Is default
+established, and what may the Institution then do?".
+
+- Lesson 1: Before you start not needed (first lesson); scope T/F, hinge, numbered summary; bank 8/10/7, which_clause 2; script ✓.
+- Lesson 2: Before you start, worked example (recovery costs), complete-the-last-step, spot-the-error, hinge; bank 8/10/7; script ✓.
+- Lesson 3: Before you start, worked example (2/1/6 checks), complete-the-last-step, spot-the-error, hinge; 14 explanations reworded off the PDF; script ✓.
+- Lesson 4: Before you start, worked example (two penalty clauses), complete-the-last-step, spot-the-error, hinge; script ✓.
+- Lesson 5: Before you start, worked example (is default established?), complete-the-last-step (verbal agreement on an extra), spot-the-error (exchange rate), hinge; bank 8/10/7, which_clause 4→2; script ✓.
+- Mock: 20 questions, 2 per paper 1–10; 4 T/F (one reviewer's view), 3 combined (combined right in 2), 6/8/6; Q06, Q13, Q19 new situations.
+- Key points and terms: overlaps reworded. REVIEW.md: v5 section added.
+- Final script run with `--pdf-text`: all checks passed; overlap at 8 words only the IIFA resolution name.
+- Next: lint, test, build, PR "SS 3: v5 rewrite", then the Shari'ah review.
+- PR #91 "SS 3: v5 rewrite" opened. Shari'ah review passes 1–4: 0 blockers each time; majors 5, 1, 4, 1, all fixed; no wrong ruling or key. Pass 5 (to confirm "ready to publish") **not yet run**: the session stopped near the weekly usage limit. Next: run `shariah-reviewer` on this branch with the SS 3 PDF, fix anything it raises, then record the verdict here, in REVIEW.md and on PR #91.
