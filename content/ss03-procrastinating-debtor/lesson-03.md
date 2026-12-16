@@ -20,6 +20,8 @@ goals:
 
 > [!link] Where this lesson fits
 > Lesson 2 showed that a creditor may not charge for delay. This lesson shows four things a creditor **may** do to protect itself and recover the debt.
+>
+> The examples use **Murabahah**: a sale at cost plus an agreed profit, with the price paid later, often in instalments. You will study it fully in SS 8.
 
 <!-- card: checkpoint -->
 
@@ -78,7 +80,7 @@ If the debtor has given an asset as **security** for the debt (a **mortgage**, r
 
 The creditor may also stipulate that the debtor gives it a **mandate** (wakālah, وكالة), the authority to act on the debtor's behalf, to **sell the mortgaged asset itself**, **without going to court**.
 
-**Why?** Appendix B explains that selling the asset is something the creditor is already allowed to do, and a mandate simply **speeds up** the sale. It adds that the creditor may ask for the sale of the mortgaged asset, and of other property of the debtor's, to recover the debt.
+**Why?** Appendix B explains that selling the asset is something the creditor is already allowed to do, and a mandate simply **speeds up** the sale.
 
 > [!mistake]
 > "A bank must always go to court before selling a mortgaged asset." It may stipulate a mandate to sell **without** going to court (clause 2/1/5).
@@ -128,7 +130,7 @@ options:
     correct: true
   - text: "RM 60,000 plus the bank's lost profit for the delay"
     correct: false
-explanation: "Clause 2/1/6 changes when the debt is paid, not how much is owed. Adding anything for the delay would be compensation, which clause 2/1/2 rules out."
+explanation: "Clause 2/1/6 makes the outstanding instalments due; it adds nothing to them. Our explanation: only the timing changes, so adding anything for the delay would be compensation, which clause 2/1/2 rules out."
 ```
 
 ```checkpoint
@@ -147,7 +149,9 @@ explanation: "Clause 2/1/6 says notice and a reasonable time are preferable, not
 In a **cost-plus sale** (murābaḥah, مرابحة), a sale at cost plus an agreed profit with the price often paid in instalments, the seller (the Institution) may **take back** the asset it sold, **instead of** starting proceedings for a **bankruptcy order**, if:
 
 1. the seller can still find the asset, **unchanged** since the sale, and
-2. the buyer **failed to pay** the price and was **later declared bankrupt**.
+2. the buyer **failed to pay** the price and **later became bankrupt**.
+
+This fits Lesson 1: SS 3 does not cover a debtor who is bankrupt, but clause 2/1/7 is about a buyer who **defaulted first**, while still able to pay, and became bankrupt only afterwards.
 
 **Why?** Appendix B relies on a hadith reported by **Abu Hurayrah**: if someone sells an item and the buyer becomes bankrupt, and the seller finds his item still there, he has **more right to it** than the other creditors. Appendix B applies this to a sale by **Murabahah or another sales contract**.
 
@@ -176,7 +180,7 @@ caption: "The right to take back a sold asset (SS 3, clause 2/1/7; Appendix B)."
 
 ```checkpoint
 type: fill_blank
-question: "Under clause 2/1/7, a Murabahah seller may take back the asset, if it is unchanged, when the buyer failed to pay and was later declared ___."
+question: "Under clause 2/1/7, a Murabahah seller may take back the asset, if it is unchanged, when the buyer failed to pay and later became ___."
 options:
   - text: "a guarantor"
     correct: false
@@ -195,7 +199,7 @@ explanation: "Clause 2/1/7: the buyer has defaulted and has later become bankrup
 
 A contract that creates a **debt**, such as a **Murabahah** sale, may include the debtor's **undertaking** (iltizām, التزام), a promise that binds him: if he **delays**, he will **give to charity** a set sum or a **percentage** of the debt, which the Institution passes on to **charitable causes**.
 
-**Why?** Appendix B treats this as the debtor binding himself to a **gift** (a donation), a kind of commitment the **Mālikī** school accepts. It names two Mālikī jurists who held this view: **Abū 'Abdullāh Ibn Nāfi'** and **Muḥammad ibn Ibrāhīm ibn Dīnār**. The donation comes **on top of the debt**, and the Institution spends it on charity.
+**Why?** Appendix B treats this as the debtor binding himself to a **gift** (a donation), a kind of commitment the **Mālikī** school accepts. It names two Mālikī jurists who held this view: **Abū ʿAbdullāh Ibn Nāfiʿ** and **Muḥammad ibn Ibrāhīm ibn Dīnār**. The donation comes **on top of the debt**, and the Institution spends it on charity.
 
 **How is this different from Lesson 2?** Our explanation: in Lesson 2, the extra amount is **compensation for the creditor** for the delay, which is riba. Here, the debtor **commits to give to charity**, and the amount is spent on **charitable causes**.
 
@@ -260,7 +264,7 @@ question: "What is the error in the note?"
 options:
   - text: "Clause 2/1/7 covers only assets that have changed since the sale"
     correct: false
-  - text: "Clause 2/1/7 needs the buyer to have been declared bankrupt"
+  - text: "Clause 2/1/7 needs the buyer to have later become bankrupt"
     correct: true
   - text: "Clause 2/1/7 lets the bank take the car back only with a court order"
     correct: false
@@ -318,7 +322,7 @@ options:
     correct: false
   - text: "No, because no undertaking about delay is ever allowed"
     correct: false
-explanation: "Clause 2/1/8 allows an undertaking to donate, spent on charitable causes through the Institution. Here the bank keeps the money for the delay, which makes it compensation for delay (clause 2/1/2), whatever it is called. Choosing 'no undertaking is ever allowed' forgets clause 2/1/8."
+explanation: "Clause 2/1/8 allows an undertaking to donate, spent on charitable causes through the Institution. Here the bank keeps the money, so it is not spent on charitable causes as clause 2/1/8 requires. Our explanation: money the creditor keeps because of the delay is compensation for delay (clause 2/1/2), whatever it is called. Choosing 'no undertaking is ever allowed' forgets clause 2/1/8."
 ```
 
 <!-- card: summary -->
@@ -342,7 +346,7 @@ explanation: "Clause 2/1/8 allows an undertaking to donate, spent on charitable 
 > - Taking back the **lorry** under clause 2/1/7 applies only if Delima **becomes bankrupt** and the lorry is still available as it was sold.
 
 > [!mistake]
-> "Making all instalments due increases the debt." It changes only **when** the debt is paid, not **how much** is owed.
+> "Making all instalments due increases the debt." Clause 2/1/6 makes the outstanding instalments due and adds nothing to them. Our explanation: it changes only **when** the debt is paid, not **how much** is owed.
 
 > [!mistake]
 > "A charity undertaking is the same as a late-payment charge." A late-payment charge is compensation for the creditor (not allowed, 2/1/2); the undertaking is the debtor's commitment to donate to charitable causes (allowed, 2/1/8).
@@ -351,6 +355,6 @@ explanation: "Clause 2/1/8 allows an undertaking to donate, spent on charitable 
 
 1. **Mortgaged asset.** A creditor may ask for the sale of a mortgaged asset, and may stipulate a mandate to sell it without going to court (2/1/5).
 2. **All instalments due.** A contract may make every remaining instalment due when one is missed, except where force majeure caused it; preferably after notice and a reasonable time (2/1/6).
-3. **Only the timing changes.** The debt is not increased; anything added for the delay would be compensation (2/1/2).
-4. **Taking the asset back.** A Murabahah seller may take back the asset from a buyer who failed to pay and was later declared bankrupt, if it is unchanged (2/1/7).
+3. **Nothing is added.** Clause 2/1/6 makes the instalments due and adds nothing to them; anything added for the delay would be compensation (2/1/2).
+4. **Taking the asset back.** A Murabahah seller may take back the asset from a buyer who failed to pay and later became bankrupt, if it is unchanged (2/1/7).
 5. **Charity undertaking.** A debtor may undertake to give a sum or a percentage of the debt to charitable causes through the Institution if he delays (2/1/8).

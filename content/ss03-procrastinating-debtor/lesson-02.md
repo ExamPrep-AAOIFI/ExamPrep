@@ -20,6 +20,8 @@ goals:
 
 > [!link] Where this lesson fits
 > Lesson 1 showed that default by a debtor who can pay is ḥarām. This lesson explains what a creditor may **not** do about it: charge extra for the delay. Lesson 3 turns to what it **may** do.
+>
+> The examples use **Murabahah**: a sale at cost plus an agreed profit, with the price paid later, often in instalments. You will study it fully in SS 8.
 
 <!-- card: checkpoint -->
 
@@ -73,7 +75,7 @@ explanation: "Lesson 1, Section 1. This lesson turns to what a creditor may not 
 
 *SS 3, clause 2/1/2*
 
-A contract may **not** require a debtor who delays payment to pay **financial compensation** (ta'wīḍ, تعويض), an amount meant to make up for a loss, for the delay. This applies:
+A contract may **not** require a debtor who delays payment to pay **financial compensation** (taʿwīḍ, تعويض), an amount meant to make up for a loss, for the delay. This applies:
 
 - whether the compensation is **cash** or **something else** (for example, goods or a service), and
 - whether the amount is **fixed in advance** or **left to be worked out later**.

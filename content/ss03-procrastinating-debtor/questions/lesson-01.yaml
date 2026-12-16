@@ -28,7 +28,7 @@ questions:
     difficulty: easy
     clause: "Section 1 (Scope)"
     section: not-covered
-    prompt: SS 3 covers debtors who have been declared bankrupt.
+    prompt: SS 3 covers debtors who are bankrupt.
     answer: false
     explanation: Section 1 leaves insolvent and bankrupt debtors outside the scope of SS 3.
 

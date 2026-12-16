@@ -84,7 +84,7 @@ questions:
       - text: "Asking the guarantor to give permission first"
         correct: false
         why: "Clause 2/1/6 says nothing about a guarantor's permission."
-    explanation: "Clause 2/1/6: it is preferable to implement the clause only after notifying the debtor and after a reasonable period."
+    explanation: "Clause 2/1/6: notice first, then a reasonable wait, is the better practice. It is advice, not a condition of the clause."
 
   - id: SS03-L3-Q08
     type: mcq
@@ -126,7 +126,7 @@ questions:
       - text: "That the debtor pays interest until the asset is sold"
         correct: false
         why: "Interest is riba and not allowed."
-    explanation: "Clause 2/1/5: the creditor may apply for the sale of the mortgaged asset, and may stipulate a mandate to sell it without recourse to the courts."
+    explanation: "Clause 2/1/5: the creditor may ask for the asset held as security to be sold to pay the debt. It may also agree in the contract that the debtor authorises it to sell, so no court is needed."
 
   - id: SS03-L3-Q10
     type: mcq
@@ -252,7 +252,7 @@ questions:
       - text: "It stays the same; only the timing changes"
         correct: true
         why: "The outstanding instalments become due; nothing is added to them."
-    explanation: "Clause 2/1/6 makes all outstanding instalments due; the debt is the same, but it is payable at once."
+    explanation: "Clause 2/1/6 makes all outstanding instalments due and adds nothing to them. Our explanation: the amount owed is the same; only the time of payment changes."
 
   - id: SS03-L3-Q16
     type: mcq
@@ -294,7 +294,7 @@ questions:
       - text: "Clause 2/1/8"
         correct: false
         why: "Clause 2/1/8 is about the charity undertaking."
-    explanation: "Clause 2/1/6 permits stipulating that all outstanding instalments become due, unless the failure was caused by force majeure."
+    explanation: "Clause 2/1/6 allows the contract to bring forward every remaining instalment when one is missed. Force majeure is the exception."
 
   - id: SS03-L3-Q18
     type: which_clause
@@ -322,7 +322,7 @@ questions:
     difficulty: medium
     clause: "2/1/7"
     section: repossess
-    prompt: "A Murabahah buyer failed to pay and was then declared bankrupt. The asset is unchanged. Instead of what may the seller take it back, under clause 2/1/7?"
+    prompt: "A Murabahah buyer failed to pay and then became bankrupt. The asset is unchanged. Instead of what may the seller take it back, under clause 2/1/7?"
     options:
       - text: "Selling a mortgaged asset"
         correct: false
@@ -385,7 +385,7 @@ questions:
     difficulty: hard
     clause: "2/1/7"
     section: repossess
-    prompt: "An Islamic bank sold a packing machine by Murabahah. The buyer stopped paying and was later declared bankrupt. The machine is still in his factory, unused and as it was sold. What may the bank do?"
+    prompt: "An Islamic bank sold a packing machine by Murabahah. The buyer stopped paying and later became bankrupt. The machine is still in his factory, unused and as it was sold. What may the bank do?"
     options:
       - text: "Only join the other creditors in the bankruptcy"
         correct: false

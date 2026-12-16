@@ -11,17 +11,18 @@ papers 1–10). About 20 minutes to check.
 | 1 | Section 1 (p. 88) | SS 3 covers solvent debtors and guarantors, and a late contractor or concessionaire who becomes a debtor under a penalty clause. Insolvent or bankrupt debtors, and those delayed by an established Shari'ah reason, are outside it. | The scope sentence is long; please confirm our split into "covered" and "not covered" (L1, Q1–Q8). |
 | 2 | 2/1/2 (p. 88) | No compensation for delay, in cash or in kind, fixed in advance or not, including opportunity loss and loss from a fall in the currency's value. | Central rule of the standard; many questions rest on it (L2, mock papers 1–3). |
 | 3 | 2/1/4 (p. 88), App. B (p. 96) | The procrastinating debtor bears the legal and other expenses the creditor incurs to recover the debt. | We do **not** say whether a fixed recovery fee set in advance is allowed. The text speaks only of expenses incurred because of the default. Open question 2 below. |
-| 4 | 2/1/5 (p. 89), App. B (p. 96) | The creditor may apply for the sale of the mortgaged asset, and may stipulate a mandate to sell without court. App. B: it may also seek the sale of other property belonging to the debtor. | App. B says the other property is "in his possession". It is not clear whether "his" is the debtor or the creditor. The lesson says only "other property belonging to the debtor". |
+| 4 | 2/1/5 (p. 89), App. B (p. 96) | The creditor may apply for the sale of the mortgaged asset, and may stipulate a mandate to sell without court. (After the Shari'ah review, the lesson no longer mentions App. B's point on the sale of other property belonging to the debtor.) | App. B says the other property is "in his possession". It is not clear whether "his" is the debtor or the creditor, so the point is left out (open question 3). |
 | 5 | 2/1/6 (p. 89), App. B (p. 96) | All instalments may fall due when one is missed, except in force majeure; giving notice and a reasonable time first is preferable. The debtor's consent at the time of contract (IIFA Resolution 51) is from App. B. | The consent condition is from App. B, not from the clause. It is shown as a diagram step in L3. |
 | 6 | 2/1/7 (p. 89), App. B (p. 97) | In Murabahah, the seller may take the asset back instead of seeking a bankruptcy order, if the asset is still as it was sold. | The clause says Murabahah; App. B says "Murabahah or another sales contract". The lesson teaches the clause and mentions App. B's wider wording; no question depends on the wider wording. |
 | 7 | 2/1/8 (p. 89), App. B (p. 97) | The debtor may undertake to give an amount or percentage of the debt to charitable causes, through the Institution, if he pays late. The amount is in addition to the debt. | We add no rule on whether the Institution may benefit from it. App. B says it is spent on charitable causes but does not say "the Institution may not benefit". Open question 1 below. |
 | 8 | 2/3 and App. B (pp. 89, 98) | Penalty clauses are allowed in construction, Istiṣnā' and supply contracts; only for non-financial obligations. L4 adds: once due, the penalty is a debt, so it cannot grow for late payment. | The last sentence is our reasoning from 2/3 with 2/1/2, not words of the standard. Please confirm (L4, spot-the-error checkpoint and quiz). |
 | 9 | 2/5/2 (p. 90), App. B (p. 99) | The Institution may accept an extra paid at settlement only if there was no condition (written or spoken), custom or agreement about it. | We give the standard's reason (the extra must be voluntary and unstipulated) and do not call a customary extra "riba" ourselves. Please confirm the wording in L5. |
-| 10 | 2/5/3 and App. B (d) (pp. 90, 100) | The Institution may stipulate set-off from the customer's current or investment accounts: same currency without further consent; another currency at the then prevailing rate. App. B: the right needs no consent but is better written into the contract. | Both statements are taught side by side; we do not try to reconcile them further. |
+| 10 | 2/5/3 and App. B (d) (pp. 90, 100) | The Institution may stipulate set-off from the customer's current or investment accounts: same currency without further consent; another currency at the then prevailing rate. App. B: the right needs no consent but is better written into the contract. | After the Shari'ah review, the lessons and questions test **consent only for the same currency** and **only the rate** for another currency. Whether a different-currency set-off needs the debtor's further consent is left out: 2/5/3 links "no further consent" to the same currency, while App. B (d) says the right needs no consent in general terms. Open question 4. |
 
 ## Left out because the text was unclear
 
-- **2/5/1 square brackets** (p. 90): part of the English clause is in square brackets. The lesson says only that it is bracketed and does not explain why.
+- **2/5/1 square brackets** (p. 90): part of the English clause is in square brackets. The lesson says it is bracketed, that the standard does not say why, and teaches only the words outside the brackets (investigation by permissible and lawful means).
+- **Set-off from an account in another currency** (2/5/3, App. B (d)): whether further consent is needed. See point 10.
 - **"In his possession"** (App. B, p. 96): see point 4.
 - **Most dates of the committee meetings in Appendix A** (pp. 91–92): summarised only.
 - **Footnote sources in Appendix B** (book editions and page numbers): not taught.
@@ -37,6 +38,34 @@ papers 1–10). About 20 minutes to check.
 1. **2/1/8**: may the Institution benefit in any way from the donation the debtor undertakes to pay (for example by using it before passing it on)? We teach that it goes to charitable causes through the Institution, and (L3 hinge, mock Q19) that the Institution may not keep it as its own income, since that would make it compensation for delay. Please confirm this reading.
 2. **2/1/4**: may the Institution charge a **fixed** recovery fee set in advance, or only the actual expenses incurred? We teach only "the expenses the creditor incurs".
 3. **2/1/5, App. B**: in the phrase about the debtor's other property "in his possession", whose possession is meant?
+
+4. **2/5/3, App. B (d)**: when the customer's account is in a different currency from the debt, may the Institution set off without his further consent (as App. B (d) suggests), or only with it (as a literal reading of 2/5/3 might suggest)?
+
+## Arabic to check
+
+The PDF has no Arabic. Every Arabic form below is ours; please confirm the spelling (with or without shaddah).
+
+| Term | Arabic | Where |
+| --- | --- | --- |
+| Procrastinating debtor (mumāṭil) | مماطل | L1, terms |
+| Default (mumāṭalah) | مماطلة | L1, terms |
+| Solvent (malī') | مليء | L1, terms |
+| Insolvent (muʿsir) | معسر | L1, terms |
+| Guarantor (kafīl) | كفيل | L1 |
+| Guarantee (kafālah) | كفالة | L4, terms |
+| Penalty clause (al-sharṭ al-jazā'ī) | الشرط الجزائي | L1, terms |
+| Prohibited (ḥarām) | حرام | L1, terms |
+| Compensation (taʿwīḍ) | تعويض | L2, terms |
+| Riba (ribā) | ربا | L2 |
+| Manufacturing contract (istiṣnā') | استصناع | L2, L4, terms |
+| Mortgage (rahn) | رهن | L3, terms |
+| Mandate (wakālah) | وكالة | L3 |
+| Instalment (qisṭ) | قسط | L3, terms |
+| Cost-plus sale (murābaḥah) | مرابحة | L3 |
+| Undertaking (iltizām) | التزام | L3, terms |
+| Undertaking to donate (iltizām bi-l-tabarruʿ) | التزام بالتبرع | terms |
+| Set-off (muqāṣṣah) | مقاصة | L5 |
+| Title of SS 3 | المدين المماطل | standard.yaml |
 
 ## Other notes
 

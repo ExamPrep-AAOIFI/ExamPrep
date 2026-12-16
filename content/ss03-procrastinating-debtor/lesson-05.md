@@ -21,6 +21,8 @@ goals:
 
 > [!link] Where this lesson fits
 > This is the last lesson of SS 3. It covers the general rulings in clause 2/5, then clause 2/6, which says when a debtor is in default. That decides when the rulings in Lessons 1 to 4 begin to apply.
+>
+> The examples use **Murabahah**: a sale at cost plus an agreed profit, with the price paid later, often in instalments. You will study it fully in SS 8.
 
 <!-- card: checkpoint -->
 
@@ -61,7 +63,7 @@ explanation: "Lesson 4. This lesson ends SS 3 with its general rulings and the r
 > Encik Daud has a Murabahah debt with an Islamic bank. His contract lets the bank recover overdue amounts from any of his accounts with it. He has:
 >
 > - a **current account** in **ringgit** with **RM 8,000**, and
-> - an **investment account** in **US dollars** with **USD 5,000**.
+> - an **investment account** in **ringgit** with **RM 20,000**.
 >
 > An instalment of **RM 12,000** fell due last week. The bank sent its usual demand. Encik Daud has not paid and has not shown that he cannot pay. Later, when he settles, he offers the bank an extra **RM 500** "as thanks for its patience".
 >
@@ -78,7 +80,7 @@ explanation: "Lesson 4. This lesson ends SS 3 with its general rulings and the r
 An Institution may **monitor** and **investigate** the **financial position** and **activities** of a debtor in default, using **all permissible and lawful means**.
 
 > [!deeper] Words in square brackets
-> In the English text of the revised standard, the words "monitor and" and "the financial status and activities" appear **in square brackets**. The ruling is the same either way: lawful investigation of a defaulter is allowed.
+> In the English text of the revised standard, the words "monitor and" and "the financial status and activities" appear **in square brackets**. The standard does not say why. The words outside the brackets already allow a defaulting debtor to be investigated by permissible and lawful means.
 
 **Why?** Appendix B explains that the jurists recognised this kind of **pursuit** of a defaulting debtor. Its aim is to recover the debt from **assets he may have hidden** from the creditor. In these circumstances, it is **not** improper interference in other people's affairs.
 
@@ -169,7 +171,7 @@ In a contract that creates a debt, the Institution may stipulate that, if the de
 > Appendix B says this right of set-off does **not** need the debtor's consent. Even so, it advises writing it into the contract that creates the debt, so that any dispute can be settled with fewer steps.
 
 > [!example]
-> A debtor owes **USD 1,000**, now overdue. His only account with the Institution is in ringgit. If the prevailing rate today is **USD 1 = RM 4.50**, the Institution may take **RM 4,500** from that account.
+> A debtor owes **USD 1,000**, now overdue. His only account with the Institution is in ringgit. The conversion uses today's rate, not the rate on the day of the contract: at **USD 1 = RM 4.50**, the amount due is **RM 4,500**.
 
 <!-- card: checkpoint -->
 
@@ -283,7 +285,7 @@ type: scenario
 scenario: "A trainee writes: 'Encik Tan owes USD 3,000, now overdue, and his contract has a set-off clause. His only account with us is in ringgit. When he signed, USD 1 = RM 4.10; today USD 1 = RM 4.40. So we take RM 12,300 from his account.'"
 question: "What is the error in the note?"
 options:
-  - text: "The bank may not take from his account without his fresh consent"
+  - text: "The bank may recover the debt only in dollars, never from a ringgit account"
     correct: false
   - text: "Set-off is allowed only from current accounts in the same currency"
     correct: false
@@ -334,7 +336,7 @@ options:
     correct: false
   - text: "He is in default, and the bank may convert at the contract-day rate"
     correct: false
-  - text: "He is in default, but the bank needs his fresh consent to touch an investment account"
+  - text: "He is in default, but investment accounts are outside any set-off clause"
     correct: false
   - text: "He is in default, and the bank must convert at today's rate"
     correct: true
@@ -349,7 +351,7 @@ explanation: "Clause 2/6: after a normal demand, he has not paid and has not pro
 > Encik Daud has a Murabahah debt with an Islamic bank. His contract lets the bank recover overdue amounts from any of his accounts with it. He has:
 >
 > - a **current account** in **ringgit** with **RM 8,000**, and
-> - an **investment account** in **US dollars** with **USD 5,000**.
+> - an **investment account** in **ringgit** with **RM 20,000**.
 >
 > An instalment of **RM 12,000** fell due last week. The bank sent its usual demand. Encik Daud has not paid and has not shown that he cannot pay. Later, when he settles, he offers the bank an extra **RM 500** "as thanks for its patience".
 >
@@ -357,7 +359,7 @@ explanation: "Clause 2/6: after a normal demand, he has not paid and has not pro
 
 > [!case] The answer
 > - **In default?** Yes. The instalment is due, the bank made its usual demand, and he has not paid or proved that he is insolvent (**clause 2/6**).
-> - **His accounts:** under the contract's set-off clause, the bank may take **RM 8,000** from his ringgit **current account** without further consent. For the remaining **RM 4,000** it may use his dollar **investment account**, converting at the **rate prevailing at the time** (**clause 2/5/3**).
+> - **His accounts:** under the contract's set-off clause, the bank may take **RM 8,000** from his ringgit **current account** without further consent. The remaining **RM 4,000** may come from his ringgit **investment account** in the same way: both accounts are in the same currency as the debt (**clause 2/5/3**).
 > - **The extra RM 500:** the bank may accept it, as long as there was **no condition** (written or verbal), **custom** or **agreement** about it (**clause 2/5/2**).
 
 > [!mistake]

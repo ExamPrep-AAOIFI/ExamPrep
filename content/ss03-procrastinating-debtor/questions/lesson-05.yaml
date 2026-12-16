@@ -175,7 +175,7 @@ questions:
     difficulty: medium
     clause: "Appendix B"
     section: accounts
-    prompt: "Which hadith does Appendix B cite as the basis for the Institution's right of set-off against a defaulter's accounts?"
+    prompt: "On which hadith does Appendix B say the right of set-off itself rests?"
     options:
       - text: "His words to the wife of Abu Sufyan on taking fairly"
         correct: true
@@ -439,9 +439,9 @@ questions:
       - text: "USD 3,000"
         correct: false
         why: "Only the amount due may be recovered."
-      - text: "Nothing without his fresh consent"
+      - text: "USD 1,000 plus a charge for the delay"
         correct: false
-        why: "The set-off clause covers investment accounts; a different currency is converted at the prevailing rate."
+        why: "Nothing may be added for the delay (2/1/2)."
     explanation: "Clause 2/5/3: RM 2,000 comes from the ringgit account, leaving RM 4,000. The dollar account is converted at today's rate: RM 4,000 ÷ 4.00 = USD 1,000."
 
   - id: SS03-L5-Q25

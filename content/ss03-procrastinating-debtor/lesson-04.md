@@ -8,7 +8,7 @@ status: published
 estimated_minutes: 21
 goals:
   - Explain whom a creditor may ask to pay when a debt is guaranteed, and apply the rules on default to a guarantor
-  - Explain why penalty clauses are allowed in construction, Istisna' and supply contracts
+  - Explain why penalty clauses are allowed in construction, Istisna'a and supply contracts
   - Describe the non-material penalties an Institution may use against a defaulter
   - Check a penalty clause and name the point that decides whether it is allowed
 ---
@@ -16,10 +16,12 @@ goals:
 <!-- card: overview -->
 
 > [!exam] Exam focus
-> Expect questions on: the creditor's right to claim from **the debtor or the guarantor**, **unless** the guarantor stipulated that the **debtor** be asked first (clause 2/2 a); that every rule on defaulting debtors also applies to **defaulting guarantors** (2/2 b); **penalty clauses** in **construction, Istiṣnā' and supply** contracts, and **deducting** the penalty from amounts owed to the contractor (2/3); and the **black list** and **warnings** to other companies (2/4).
+> Expect questions on: the creditor's right to claim from **the debtor or the guarantor**, **unless** the guarantor stipulated that the **debtor** be asked first (clause 2/2 a); that every rule on defaulting debtors also applies to **defaulting guarantors** (2/2 b); **penalty clauses** in **construction, Istisna'a and supply** contracts, and **deducting** the penalty from amounts owed to the contractor (2/3); and the **black list** and **warnings** to other companies (2/4).
 
 > [!link] Where this lesson fits
 > Lessons 2 and 3 dealt with the debtor. This lesson applies SS 3 to two more people named in its scope (Lesson 1): the **guarantor** and the **contractor**. It ends with the **non-material** penalties.
+>
+> The examples use **Murabahah**: a sale at cost plus an agreed profit, with the price paid later, often in instalments. You will study it fully in SS 8.
 
 <!-- card: checkpoint -->
 
@@ -57,7 +59,7 @@ explanation: "Lesson 3. This lesson turns to the guarantor, the contractor and n
 ## Case study
 
 > [!case] The late warehouse
-> An Islamic bank in Shah Alam ordered a warehouse from **Bina Teguh Sdn Bhd** under an **Istiṣnā'** contract for **RM 2,000,000**. The contract says Bina Teguh pays **RM 5,000 for each week** it finishes late. The bank still owes Bina Teguh the last **RM 200,000** of the price.
+> An Islamic bank in Shah Alam ordered a warehouse from **Bina Teguh Sdn Bhd** under an **Istisna'a** contract for **RM 2,000,000**. The contract says Bina Teguh pays **RM 5,000 for each week** it finishes late. The bank still owes Bina Teguh the last **RM 200,000** of the price.
 >
 > Bina Teguh finishes **six weeks late** and refuses to pay the penalty.
 >
@@ -146,7 +148,7 @@ explanation: "Clause 2/2 (b): all rulings on debtors in default apply equally to
 **Penalty clauses** are allowed in:
 
 - **construction** contracts,
-- **manufacturing contracts** (istiṣnā', استصناع), to make or build something to an agreed description for an agreed price, and
+- **manufacturing contracts** (Istisna'a; istiṣnā', استصناع), to make or build something to an agreed description for an agreed price, and
 - **supply contracts**, to deliver goods, often in batches, on agreed dates.
 
 Recall from Lesson 1: a penalty clause sets in advance the **compensation** due if a party is **late** in carrying out its obligation (Appendix C).
@@ -157,7 +159,7 @@ Appendix B gives more support:
 
 - The hadith that Muslims are bound by their conditions, except those that make the prohibited allowed or the allowed prohibited. A penalty for late work does **neither**.
 - The judge **Shurayḥ** said that whoever binds himself to a condition willingly, without being forced, is bound by it.
-- The **International Islamic Fiqh Academy**, Resolution No. 56 (3/7), allows a penalty clause in an Istiṣnā' contract as the parties agree, **provided there are no unusual circumstances**.
+- The **International Islamic Fiqh Academy**, Resolution No. 56 (3/7), allows a penalty clause in an Istisna'a contract as the parties agree, **provided there are no unusual circumstances**.
 - It is a principle in the **Ḥanbalī** school, and the **Council of Eminent Scholars** of Saudi Arabia agreed by consensus that a penalty clause in a contract is valid and binding.
 
 ```diagram
@@ -168,7 +170,7 @@ columns:
     tone: valid
     items:
       - "Late completion of construction work"
-      - "Late delivery under an Istisna' contract"
+      - "Late delivery under an Istisna'a contract"
       - "Late delivery under a supply contract"
   - title: Not allowed
     tone: invalid
@@ -188,7 +190,7 @@ Once the penalty is due, the contractor **owes** it. If the contractor **refuses
 The Institution may also **deduct** the penalty from amounts it **still owes** the contractor.
 
 > [!mistake]
-> "The penalty may grow for each week the contractor delays **paying** it." No: once the penalty is due it is a **debt**, and the rules on debtors apply, including the ban on compensation for late payment (2/1/2).
+> "The penalty may grow for each week the contractor delays **paying** it." No: clause 2/3 treats a contractor who will not pay as a debtor in default, so the rules on debtors apply, including the ban on compensation for late payment (2/1/2). Our explanation: once the penalty is due, it is a **debt**.
 
 <!-- card: checkpoint -->
 
@@ -204,7 +206,7 @@ pairs:
     right: "Treated as a debtor in default"
   - left: "Deducting the penalty from what is owed to the contractor"
     right: "Allowed (2/3)"
-explanation: "Clause 2/3 allows penalty clauses for construction, Istisna' and supply contracts, applies the debtor rules to a contractor who refuses to pay, and allows deduction. Appendix B explains that penalty clauses apply only to non-financial obligations."
+explanation: "Clause 2/3 allows penalty clauses for construction, Istisna'a and supply contracts, applies the debtor rules to a contractor who refuses to pay, and allows deduction. Appendix B explains that penalty clauses apply only to non-financial obligations."
 ```
 
 <!-- card: content -->
@@ -246,14 +248,14 @@ explanation: "Clause 2/4: a warning may go out when another company asks about t
 
 *SS 3, clause 2/3; Appendix B*
 
-**The contract.** Bank N, an Islamic bank in Seremban, orders a clinic building from Teguh Bina under an **istiṣnā'** contract for **RM 3,000,000**, with the price paid in stages. The contractor's draft has two penalty clauses:
+**The contract.** Bank N, an Islamic bank in Seremban, orders a clinic building from Teguh Bina under an **Istisna'a** contract for **RM 3,000,000**, with the price paid in stages. The contractor's draft has two penalty clauses:
 
 - (a) "Teguh Bina pays **RM 6,000 for each week** that it hands over the building late."
 - (b) "Bank N pays **1% a month** on any stage payment of the price that it makes late."
 
 **The check, clause by clause:**
 
-1. **A contract type where penalty clauses are allowed (clause 2/3):** istiṣnā' is named: **met** for both (a) and (b).
+1. **A contract type where penalty clauses are allowed (clause 2/3):** Istisna'a is named: **met** for both (a) and (b).
 2. **A non-financial obligation (Appendix B):** (a) penalises late **work**: **met**. (b) penalises late **payment of the price**, which is a **debt** owed by the bank: **not met**. Any increase in a debt is riba (Appendix B; clause 2/1/2).
 
 **Ruling:** clause (a) is **allowed**; clause (b) is **not**. Step 2 decided it. The same contract may carry both, but only the penalty for late work is valid.
@@ -289,7 +291,7 @@ options:
     correct: true
   - text: "The note is right; a contractor's debt is not a debt in SS 3"
     correct: false
-explanation: "Clause 2/3: a contractor who refuses to pay the penalty is treated under the rules on debtors in default. Those rules rule out compensation for delay (2/1/2). The bank may claim the RM 20,000 or deduct it from what it owes Bina Maju."
+explanation: "Clause 2/3: a contractor who refuses to pay the penalty is treated under the rules on debtors in default. Those rules rule out compensation for delay (2/1/2). The bank may claim the RM 20,000, or deduct it from any amount it still owes Bina Maju."
 ```
 
 <!-- card: content -->
@@ -315,7 +317,7 @@ explanation: "Clause 2/3: a contractor who refuses to pay the penalty is treated
 | --- | --- |
 | The creditor may ask the debtor or the guarantor, unless the guarantor stipulated "debtor first" | SS 3, clause 2/2 (a) |
 | All rulings on defaulting debtors apply to defaulting guarantors | SS 3, clause 2/2 (b) |
-| Penalty clauses are allowed in construction, Istiṣnā' and supply contracts | SS 3, clause 2/3 |
+| Penalty clauses are allowed in construction, Istisna'a and supply contracts | SS 3, clause 2/3 |
 | A contractor who refuses to pay the penalty is treated as a debtor in default | SS 3, clause 2/3 |
 | The penalty may be deducted from amounts due to the contractor | SS 3, clause 2/3 |
 | Black list, and warnings to other companies on inquiry or by exchanging lists | SS 3, clause 2/4 |
@@ -346,7 +348,7 @@ explanation: "Clause 2/4 allows a warning when another company makes an inquiry.
 ## Case study resolved, and summary
 
 > [!case] The late warehouse: the case again
-> An Islamic bank in Shah Alam ordered a warehouse from **Bina Teguh Sdn Bhd** under an **Istiṣnā'** contract for **RM 2,000,000**. The contract says Bina Teguh pays **RM 5,000 for each week** it finishes late. The bank still owes Bina Teguh the last **RM 200,000** of the price.
+> An Islamic bank in Shah Alam ordered a warehouse from **Bina Teguh Sdn Bhd** under an **Istisna'a** contract for **RM 2,000,000**. The contract says Bina Teguh pays **RM 5,000 for each week** it finishes late. The bank still owes Bina Teguh the last **RM 200,000** of the price.
 >
 > Bina Teguh finishes **six weeks late** and refuses to pay the penalty.
 >
@@ -355,7 +357,7 @@ explanation: "Clause 2/4 allows a warning when another company makes an inquiry.
 > **Question:** What may the bank do about Bina Teguh and Encik Lim?
 
 > [!case] The answer
-> - **Bina Teguh**: the penalty clause in the Istiṣnā' contract is valid (**clause 2/3**). Six weeks late gives **RM 30,000**. As the bank still owes Bina Teguh **RM 200,000**, it may **deduct** the RM 30,000 and pay **RM 170,000**. Since Bina Teguh refuses to pay, the rules on debtors in default apply to it (**clause 2/3**).
+> - **Bina Teguh**: the penalty clause in the Istisna'a contract is valid (**clause 2/3**). Six weeks late gives **RM 30,000**. As the bank still owes Bina Teguh **RM 200,000**, it may **deduct** the RM 30,000 and pay **RM 170,000**. Since Bina Teguh refuses to pay, the rules on debtors in default apply to it (**clause 2/3**).
 > - **Encik Lim**: the bank may ask him to pay, unless he stipulated that the debtor be asked first (**clause 2/2 a**). As a solvent guarantor in default, **every** rule on defaulting debtors applies to him (**clause 2/2 b**), and the bank may put him on its black list (**clause 2/4**).
 
 > [!mistake]
@@ -365,6 +367,6 @@ explanation: "Clause 2/4 allows a warning when another company makes an inquiry.
 
 1. **Debtor or guarantor.** A creditor may ask either, unless the guarantor stipulated that the debtor be asked first (2/2 a).
 2. **Guarantors in default.** Every ruling on debtors in default applies to guarantors in default (2/2 b).
-3. **Penalty clauses.** Allowed in construction, istiṣnā' and supply contracts, and only for non-financial obligations; never for late payment of a debt (2/3; Appendix B).
+3. **Penalty clauses.** Allowed in construction, Istisna'a and supply contracts, and only for non-financial obligations; never for late payment of a debt (2/3; Appendix B).
 4. **A contractor who will not pay.** He is treated as a debtor in default, and the penalty may be deducted from what he is owed (2/3).
 5. **Non-material penalties.** An Institution may black-list a defaulter and warn other companies on inquiry or by exchanging lists (2/4).

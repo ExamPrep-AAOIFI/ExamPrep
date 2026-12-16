@@ -20,6 +20,8 @@ goals:
 
 > [!link] Where this lesson fits
 > This lesson sets out who SS 3 is about. Lesson 2 explains what a creditor may **not** do about late payment (no compensation). Lessons 3 to 5 explain what a creditor **may** do.
+>
+> The examples use **Murabahah**: a sale at cost plus an agreed profit, with the price paid later, often in instalments. You will study it fully in SS 8.
 
 <!-- card: case -->
 
@@ -46,7 +48,7 @@ SS 3 explains the Shari'ah rulings for an **Institution** (an Islamic financial 
 - **solvent debtors** or **guarantors** put off paying what they owe, and
 - **contractors** are late in completing their work, which triggers a **penalty** agreed in the contract.
 
-**Why a standard on late payers?** Islamic banks sell and lease on credit, so they are often owed money. A conventional bank answers late payment with **late-payment interest**. An Islamic bank may not. SS 3 shows what an Institution **may** and **may not** do to protect itself, without falling into riba.
+**Why a standard on late payers?** Islamic banks sell and lease on credit, so they are often owed money. Our note: a conventional bank often answers late payment with **late-payment interest**; SS 3 rules out any such compensation for delay (clause 2/1/2). SS 3 shows what an Institution **may** and **may not** do to protect itself, without falling into riba.
 
 Throughout, the **debtor** owes money and the **creditor** is owed it. When an Islamic bank sells by Murabahah on credit, the customer is the debtor and the bank is the creditor.
 
@@ -72,7 +74,7 @@ SS 3 covers three cases:
 
 SS 3 does **not** cover:
 
-- debtors who are **insolvent** (mu'sir, معسر), unable to pay their debts, or **bankrupt**, and
+- debtors who are **insolvent** (muʿsir, معسر), unable to pay their debts, or **bankrupt**, and
 - debtors who delay payment for a **reason the Shari'ah accepts**.
 
 ```diagram
@@ -93,7 +95,7 @@ columns:
 caption: "SS 3 is about people who can pay but do not (SS 3, Section 1)."
 ```
 
-**Why leave them out?** Their delay is not the wrongdoing that SS 3 deals with. Appendix B notes that an **insolvent** debtor should be **given time** to pay (SS 3, Appendix B).
+**Why leave them out?** Our explanation: their delay is not the wrongdoing that SS 3 deals with. Appendix B notes that an **insolvent** debtor should be **given time** to pay (SS 3, Appendix B).
 
 > [!mistake]
 > "SS 3 is about every customer who pays late." No. It is about debtors who **can** pay. A customer who truly cannot pay is outside its scope.
@@ -103,7 +105,7 @@ caption: "SS 3 is about people who can pay but do not (SS 3, Section 1)."
 ```checkpoint
 question: "Which of these falls within the scope of SS 3?"
 options:
-  - text: "A debtor who has been declared bankrupt"
+  - text: "A debtor who is bankrupt"
     correct: false
   - text: "A debtor whose business collapsed and who has no means to pay"
     correct: false
@@ -212,7 +214,7 @@ explanation: "SS 3, clause 2/1/1: default by a debtor capable of paying is ḥar
 
 **Date of issuance** *(Section 3):* SS 3 was issued on **27 Ṣafar 1421 AH (31 May 2000)**.
 
-**A revised standard.** The version taught here is the **revised** standard. The **Shari'ah Standards Review Committee** reviewed SS 3 in **November 2011** (Muḥarram 1433 AH) in Qatar and proposed amendments: additions, deletions and rewording. The Shari'ah Board approved the amendments at its meeting No. (38) in Al-Madīnah Al-Munawwarah, **26–28 June 2014** (28 Sha'bān–1 Ramaḍān 1435 AH), and the standard was adopted in its amended form.
+**A revised standard.** The version taught here is the **revised** standard. In **November 2011** (Muḥarram 1433 AH), meeting in Qatar, AAOIFI's **Shari'ah Standards Review Committee** looked at SS 3 again and suggested changes to its wording, adding some points and removing others. The Shari'ah Board accepted these changes at its meeting No. (38), held in Al-Madīnah Al-Munawwarah on **26–28 June 2014** (28 Shaʿbān–1 Ramaḍān 1435 AH), and the amended standard took effect.
 
 > [!deeper] How the original standard was prepared
 > *SS 3, Adoption of the Standard and Appendix A*
@@ -233,7 +235,7 @@ explanation: "SS 3, clause 2/1/1: default by a debtor capable of paying is ḥar
 | A profitable company that ignores payment notices | Yes | Solvent, debt due, demand made, no legitimate reason |
 | A guarantor with savings who refuses to pay a guaranteed debt | Yes | A solvent guarantor in default |
 | A builder who finishes late and refuses to pay the agreed penalty | Yes | A contractor who has become a debtor under a penalty clause |
-| A customer declared bankrupt | No | Bankrupt debtors are outside the scope |
+| A customer who is bankrupt | No | Bankrupt debtors are outside the scope |
 | A customer who has lost everything and cannot pay | No | Insolvent debtors are outside the scope; they should be given time |
 
 > [!link] Related standards
@@ -271,7 +273,7 @@ options:
     correct: false
   - text: "Yes, because even one day's delay makes any debtor procrastinating"
     correct: false
-explanation: "Appendix C needs all the elements: the debt is due, the debtor can pay, the usual request has been made, and the debtor still refuses with no legitimate reason. The request has not been made yet. Choosing 'able to pay and due' leaves out the request; choosing 'savings' confuses being able to pay with having paid."
+explanation: "Appendix C needs all the elements: the debt is due, the debtor can pay, the usual request has been made, and the debtor still refuses with no legitimate reason. The request has not been made yet. Choosing 'able to pay and due' leaves out the request; choosing 'savings' treats having money as enough for default, but the usual request is still missing."
 ```
 
 <!-- card: summary -->

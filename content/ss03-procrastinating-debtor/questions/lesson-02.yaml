@@ -212,7 +212,7 @@ questions:
       - text: "Because the expenses are a form of charity"
         correct: false
         why: "They are a liability of the debtor, not charity."
-    explanation: "Appendix B: the defaulting debtor bears litigation and other expenses relating to his default, since he is their cause."
+    explanation: "Appendix B: his default is what caused the court and other costs, so he is the one who bears them."
 
   - id: SS03-L2-Q14
     type: mcq
@@ -345,21 +345,21 @@ questions:
     difficulty: hard
     clause: "Appendix B"
     section: riba
-    prompt: "Appendix B contrasts late payment of a debt with a late construction or istiṣnā' contract. What is the contrast?"
+    prompt: "Appendix B contrasts late payment of a debt with a late construction or Istisna'a contract. What is the contrast?"
     options:
       - text: "A penalty clause may apply to the late debt, but not to the late work"
         correct: false
         why: "It is the other way round."
       - text: "Neither may carry a penalty clause of any kind"
         correct: false
-        why: "Appendix B allows penalty clauses for delay in construction or istiṣnā'."
+        why: "Appendix B allows penalty clauses for delay in construction or Istisna'a."
       - text: "A penalty clause may apply to the late work, but not to the late debt"
         correct: true
         why: "Appendix B: any increase in a debt is riba, while other delays may carry a penalty clause."
       - text: "Both may carry one, if the amount is set in advance"
         correct: false
         why: "Fixing the amount does not make an increase on a debt allowed (clause 2/1/2)."
-    explanation: "Appendix B explains that no penalty clause may apply to delay in paying a debt, since any increase in a debt is riba, unlike delay in construction or istiṣnā' contracts (Lesson 4)."
+    explanation: "Appendix B explains that no penalty clause may apply to delay in paying a debt, since any increase in a debt is riba, unlike delay in construction or Istisna'a contracts (Lesson 4)."
 
   - id: SS03-L2-Q21
     type: scenario
@@ -446,7 +446,7 @@ questions:
     explanation: "Clause 2/1/3: the creditor may not ask a court to make a defaulting debtor pay compensation for the delay."
 
   - id: SS03-L2-Q25
-    type: scenario
+    type: mcq
     difficulty: hard
     clause: "2/1/4"
     section: practice

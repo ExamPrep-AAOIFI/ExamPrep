@@ -240,7 +240,7 @@ terms:
     meaning: Responsibility for loss. Also a commitment to cover someone else's loss (a guarantee).
     example: After you receive currency, its loss is your loss.
     non_example: Money still held by the seller, whose loss is the seller's.
-    appears_in: [{standard: SS01, clause: "2/6, 2/9/3"}, {standard: SS05, clause: "whole standard"}, {standard: SS03, clause: "2/2"}]
+    appears_in: [{standard: SS01, clause: "2/6, 2/9/3"}, {standard: SS05, clause: "whole standard"}]
     related: [qabd]
 
   - id: wakalah
@@ -359,7 +359,7 @@ terms:
 
   - id: dayn
     term: "Debt (dayn)"
-    search: [dayn, debt]
+    search: [dayn]
     arabic: دين
     category: arabic
     meaning: An amount someone owes and must pay.

@@ -30,7 +30,7 @@ status: published
 
 - The creditor may claim from the debtor or the guarantor, unless the guarantor stipulated that the debtor be asked first (2/2 a).
 - All rulings on debtors in default apply to guarantors in default (2/2 b).
-- Penalty clauses are allowed in construction, Istiṣnā' and supply contracts; a contractor who refuses to pay is treated as a debtor in default; the penalty may be deducted from amounts due to him (2/3).
+- Penalty clauses are allowed in construction, Istisna'a and supply contracts; a contractor who refuses to pay is treated as a debtor in default; the penalty may be deducted from amounts due to him (2/3).
 - Penalty clauses apply only to non-financial obligations; any increase in a debt is riba (Appendix B).
 
 ## Non-material penalties (clause 2/4)
