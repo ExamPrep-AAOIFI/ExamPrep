@@ -42,6 +42,8 @@ papers 1–10). About 20 minutes to check.
 4. **2/5/3, App. B (d)**: when the customer's account is in a different currency from the debt, may the Institution set off without his further consent (as App. B (d) suggests), or only with it (as a literal reading of 2/5/3 might suggest)?
 
 5. **2/5/1**: do the bracketed words ("monitor and", "the financial status and activities") form part of the ruling? If so, the lesson can name them again.
+6. **2/5/3, App. B (d)**: is set-off allowed at all without a stipulation in the contract? 2/5/3 speaks of the Institution stipulating the right; App. B (d) says the right needs no consent and is only preferably written into the contract. The lessons teach only the stipulated right.
+7. **Section 1 and 2/1/7**: the standard does not say how 2/1/7 (a buyer who defaulted and later became bankrupt) fits with Section 1, which leaves bankrupt debtors out of SS 3. L3 gives our own explanation, labelled as such (the buyer defaulted first).
 
 Open question 1 (2/1/8), narrow reading: the Shari'ah review agreed that, because the clause says the amount is to be spent for charitable causes, the Institution may not keep it as its own income (L3 hinge, mock Q19). Only wider uses (for example holding it for a time before passing it on) remain open.
 

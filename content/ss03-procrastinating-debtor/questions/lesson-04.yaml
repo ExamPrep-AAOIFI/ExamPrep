@@ -190,7 +190,7 @@ questions:
       - text: "As a form of compensation to the creditor"
         correct: false
         why: "It is a non-material penalty; no money is taken."
-    explanation: "Appendix B: making the default known is not forbidden slander; warning others is advice that one is obliged to give."
+    explanation: "Appendix B treats the warning as sincere advice owed to other companies, which is a duty, and not as forbidden slander."
 
   - id: SS03-L4-Q13
     type: mcq
@@ -264,17 +264,17 @@ questions:
     options:
       - text: "Salmān al-Fārisī"
         correct: false
-        why: "Salman's saying is 'Give everyone their due'."
+        why: "Salmān's saying is \"Give everyone their due\"."
       - text: "Shurayḥ"
         correct: true
-        why: "Appendix B quotes Shurayh for penalty clauses."
+        why: "Appendix B quotes Shurayḥ for penalty clauses."
       - text: "Abū Qatādah"
         correct: false
         why: "Abū Qatādah is mentioned for guarantees."
-      - text: "Ibn ʿĀbidīn"
+      - text: "Abū Hurayrah"
         correct: false
-        why: "Ibn Abidin is quoted on instalments falling due."
-    explanation: "Appendix B cites Shurayh's statement in support of penalty clauses in construction, Istisna'a and supply contracts."
+        why: "Abū Hurayrah reported the hadith on a bankrupt buyer's goods (2/1/7)."
+    explanation: "Appendix B cites Shurayḥ's statement in support of penalty clauses in construction, Istisna'a and supply contracts."
 
   - id: SS03-L4-Q17
     type: which_clause
@@ -344,21 +344,21 @@ questions:
     difficulty: hard
     clause: "2/2 (a)"
     section: claim
-    prompt: "A guarantor says: 'Under my guarantee, you must ask the debtor first.' What does SS 3 say about such a stipulation?"
+    prompt: "A guarantee says the bank must ask the debtor first. The bank asked the debtor, who refused to pay. May the bank now ask the guarantor?"
     options:
-      - text: "It is void, since a guarantor must always be asked first"
+      - text: "No: a guarantor who made this stipulation can never be asked"
         correct: false
-        why: "Without a stipulation the creditor may ask either; with one, it follows the order agreed."
-      - text: "It is valid: the creditor must ask the debtor first"
+        why: "The stipulation fixes the order, not a release from liability."
+      - text: "No, not until a court has ruled against the debtor"
+        correct: false
+        why: "SS 3 sets no such condition."
+      - text: "Yes: the debtor was asked first and refused"
         correct: true
-        why: "Clause 2/2 (a) gives effect to this stipulation, and Appendix B upholds it."
-      - text: "It is valid only if a court approves it later"
+        why: "The agreed order has been followed (2/2 a; Appendix B)."
+      - text: "Yes, but only for half of the guaranteed debt"
         correct: false
-        why: "SS 3 sets no such requirement."
-      - text: "It is void, since it weakens the guarantee"
-        correct: false
-        why: "Appendix B says believers keep the terms they agree to, so the order is valid."
-    explanation: "Clause 2/2 (a): the creditor may claim from the debtor or the guarantor, unless the guarantor stipulated that the debtor be asked first. Appendix B treats the stipulation as valid."
+        why: "The guarantor is liable for the same debt as the debtor."
+    explanation: "Clause 2/2 (a) respects a guarantor's stipulation that the debtor be asked first. Appendix B describes it as asking the debtor first, then the guarantor if the debtor refuses."
 
   - id: SS03-L4-Q21
     type: scenario

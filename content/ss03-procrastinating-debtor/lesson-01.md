@@ -131,9 +131,9 @@ explanation: "Section 1 brings the late contractor or concessionaire into SS 3: 
 
 Appendix C defines three terms used throughout SS 3:
 
-1. **Default in payment** (mumāṭalah, مماطلة): delaying the settlement of an obligation, or the payment of an amount due, **without a legitimate reason**.
+1. **Default in payment** (mumāṭalah, مماطلة): holding back what one owes, money or another obligation, past its time, when there is **no legitimate reason** for the delay.
 2. **Procrastinating debtor** (mumāṭil, مماطل): a debtor who **can pay** and has had the **usual request** to pay a debt that has **fallen due**, yet **refuses**, with **no legitimate reason**.
-3. **Penalty clause** (al-sharṭ al-jazā'ī, الشرط الجزائي): an agreement between the parties to a contract that a **set amount of compensation** will be due to the party owed the obligation if the other party is **late** in carrying it out.
+3. **Penalty clause** (al-sharṭ al-jazā'ī, الشرط الجزائي): a term that fixes **in advance** what one party pays the other if it performs **late**: the parties agree the **amount of compensation** when they make the contract.
 
 ```diagram
 type: flow
@@ -214,12 +214,12 @@ explanation: "SS 3, clause 2/1/1: default by a debtor capable of paying is ḥar
 
 **Date of issuance** *(Section 3):* SS 3 was issued on **27 Ṣafar 1421 AH (31 May 2000)**.
 
-**A revised standard.** The version taught here is the **revised** standard. In **November 2011** (Muḥarram 1433 AH), meeting in Qatar, AAOIFI's **Shari'ah Standards Review Committee** looked at SS 3 again and suggested changes to its wording, adding some points and removing others. The Shari'ah Board accepted these changes at its meeting No. (38), held in Al-Madīnah Al-Munawwarah on **26–28 June 2014** (28 Shaʿbān–1 Ramaḍān 1435 AH), and the amended standard took effect.
+**A revised standard.** The version taught here is the **revised** standard. In **November 2011** (Muḥarram 1433 AH), meeting in Qatar, AAOIFI's **Shari'ah Standards Review Committee** looked at SS 3 again and suggested changes to its wording, adding some points and removing others. The Shari'ah Board accepted these changes at its meeting No. (38), held in Al-Madīnah Al-Munawwarah on **26–28 June 2014** (28 Shaʿbān–1 Ramaḍān 1435 AH), and adopted the amended version.
 
 > [!deeper] How the original standard was prepared
 > *SS 3, Adoption of the Standard and Appendix A*
 >
-> - The Shari'ah Board chose to prepare this standard **early**. A Shari'ah consultant then wrote a **juristic study** (a study of the fiqh) and a first draft for comment, called an **exposure draft**.
+> - The Shari'ah Board gave this standard **priority**. A Shari'ah consultant then wrote a **juristic study** (a study of the fiqh) and a first draft for comment, called an **exposure draft**.
 > - The **Shari'ah Studies Committee** discussed the study and the draft and asked for changes; the Shari'ah Board made further changes and sent the draft to specialists for comments.
 > - A **public hearing** was held in Bahrain in **April 2000**. More than 30 people took part, among them central banks, Institutions, accounting firms, academics and Shari'ah scholars.
 > - The Shari'ah Board adopted the standard at its meeting No. (4) in Al-Madīnah Al-Munawwarah, **25–27 Ṣafar 1421 AH**. Some paragraphs were adopted **unanimously**, others **by majority**.

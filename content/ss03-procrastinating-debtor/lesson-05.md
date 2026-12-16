@@ -82,7 +82,7 @@ Clause 2/5/1 allows an Institution to **investigate** a debtor in default, using
 > [!deeper] Words in square brackets
 > In the English text of the revised standard, the words "monitor and" and "the financial status and activities" appear **in square brackets**. The standard does not say why, so this lesson teaches the words outside the brackets, with Appendix B's description of monitoring.
 
-**Why?** Appendix B explains that the jurists recognised this kind of **pursuit** of a defaulting debtor. Its aim is to recover the debt from **assets he may have hidden** from the creditor. In these circumstances, it is **not** improper interference in other people's affairs.
+**Why?** Following a defaulter's affairs helps the creditor find **assets he may have hidden** and recover the debt from them; Appendix B notes that the jurists accepted this, and that for this purpose it is **not** prying into other people's business.
 
 > [!valid]
 > Checking public land and company records for assets that a defaulting company has not declared.
@@ -167,7 +167,7 @@ In a contract that creates a debt, the Institution may stipulate that, if the de
 
 **Why?** Appendix B explains that this stipulation is **valid**, because **believers are bound by their stipulations**. It rests on the right to take what one is owed **fairly**, shown in the hadith in which the Prophet ﷺ told the **wife of Abū Sufyān** to take from his wealth what was enough for her and her child, in a fair way (reported by al-Bukhārī and Muslim).
 
-> [!deeper] Consent and the contract
+> [!deeper] Writing set-off into the contract
 > Appendix B advises writing this right of set-off into the contract that creates the debt, so that any dispute can be settled with fewer steps.
 
 > [!example]

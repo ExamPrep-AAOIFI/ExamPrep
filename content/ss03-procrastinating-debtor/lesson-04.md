@@ -77,7 +77,7 @@ explanation: "Lesson 3. This lesson turns to the guarantor, the contractor and n
 
 Under a **guarantee** (kafālah, كفالة), the guarantor's responsibility is added to the debtor's for the same debt. So a creditor may ask **either** the **debtor** **or** the debtor's **guarantor** to settle the debt. The exception: if the guarantor **stipulated** that payment must **first** be sought from the debtor, the creditor must ask the debtor first.
 
-**Why?** Appendix B explains that a guarantee **adds one person's liability to another's**, so the guarantor is liable for whatever the debtor is liable for. Being able to ask either of them is the **essence** of a guarantee. If the guarantor stipulated an order (the debtor first, then the guarantor if the debtor refuses), that stipulation is valid, because **believers are bound by their stipulations**.
+**Why?** A guarantor may agree that the creditor must go to the debtor first and come to him only if the debtor refuses. Appendix B upholds such a term, since **believers are bound by their stipulations**. Without it, the creditor may choose: Appendix B explains that the guarantor takes on the **same liability** as the debtor, alongside him, and that this choice is the whole **point** of a guarantee.
 
 ```diagram
 type: compare
@@ -222,7 +222,7 @@ An Institution may use two **non-material penalties** (penalties that take no mo
    - when another company **asks** about the debtor, or
    - when companies **exchange** such black lists directly.
 
-**Why?** Appendix B rests on the jurists' reading of the hadith that delay by a solvent debtor makes it lawful to **publicly criticise and punish** him. Making his default known is **not** forbidden slander. In fact, there is a **duty** to warn other companies about him, as part of the **advice** that it is a duty to give.
+**Why?** Appendix B rests on the jurists' reading of the hadith that delay by a solvent debtor makes it lawful to **publicly criticise and punish** him. It treats warning other companies as **sincere advice** owed to them, not as **slander** or backbiting; giving that advice is a **duty**.
 
 > [!mistake]
 > "Telling other banks about a defaulter is backbiting." Appendix B says it is not forbidden slander; warning others is advice that is a duty.
@@ -248,9 +248,9 @@ explanation: "Clause 2/4: a warning may go out when another company asks about t
 
 *SS 3, clause 2/3; Appendix B*
 
-**The contract.** Bank N, an Islamic bank in Seremban, orders a clinic building from Teguh Bina under an **Istisna'a** contract for **RM 3,000,000**, with the price paid in stages. The contractor's draft has two penalty clauses:
+**The contract.** Bank N, an Islamic bank in Seremban, orders a clinic building from Mega Binaan under an **Istisna'a** contract for **RM 3,000,000**, with the price paid in stages. The contractor's draft has two penalty clauses:
 
-- (a) "Teguh Bina pays **RM 6,000 for each week** that it hands over the building late."
+- (a) "Mega Binaan pays **RM 6,000 for each week** that it hands over the building late."
 - (b) "Bank N pays **1% a month** on any stage payment of the price that it makes late."
 
 **The check, clause by clause:**

@@ -60,7 +60,7 @@ terms:
 
   - id: kafalah
     term: "Guarantee (kafālah)"
-    search: [guarantor, guarantors, suretyship, kafalah]
+    search: [suretyship, kafalah]
     arabic: كفالة
     category: arabic
     meaning: "Adding the guarantor's responsibility to the debtor's for the same debt. The creditor may claim from either, unless the guarantor stipulated that the debtor be asked first."

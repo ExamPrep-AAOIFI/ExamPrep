@@ -158,7 +158,7 @@ questions:
     options:
       - text: "Al-Tawbah 9:91 and the hadith on the best in settling debts"
         correct: true
-        why: "Appendix B cites these, with al-Tawbah 9:91."
+        why: "Appendix B cites both for good settlement."
       - text: "IIFA Resolution No. 51 on compensation for delay"
         correct: false
         why: "Resolution No. 51 is cited against compensation for delay and for instalments falling due."
@@ -246,14 +246,14 @@ questions:
         why: "Appendix B gives this reason."
       - text: "Because the right is void without it"
         correct: false
-        why: "Appendix B does not make the right depend on this."
+        why: "Appendix B gives a different reason."
       - text: "To allow the Institution to charge a fee for the set-off"
         correct: false
         why: "This is not in Appendix B."
       - text: "To let the Institution choose any exchange rate"
         correct: false
         why: "The then prevailing rate must be used (2/5/3)."
-    explanation: "Appendix B: the right does not depend on consent, but writing it into the contract that creates the debt makes any dispute quicker to settle."
+    explanation: "Appendix B advises writing the right of set-off into the contract that creates the debt, so that any dispute is quicker to settle."
 
   - id: SS03-L5-Q16
     type: mcq

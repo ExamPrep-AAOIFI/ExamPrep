@@ -261,21 +261,21 @@ questions:
     difficulty: hard
     clause: "2/1/2"
     section: no-comp
-    prompt: "A bank argues: 'Our late-payment charge is not riba, because we will only decide the amount after the delay, based on our actual loss.' What does SS 3 say?"
+    prompt: "A bank's draft contract with a shop owner says that for each month he pays late, he must give the bank free advertising space in his shop. The bank says no money is charged, so this is not compensation. What does SS 3 say?"
     options:
-      - text: "Allowed, because the amount is not fixed in advance"
+      - text: "Allowed, because no money is added to the debt"
         correct: false
-        why: "Clause 2/1/2 rejects exactly this argument."
-      - text: "Allowed, as long as a court approves the amount"
+        why: "Clause 2/1/2 covers compensation in cash or in any other form."
+      - text: "Allowed, if the shop owner agreed to it when signing"
         correct: false
-        why: "A judicial claim for such compensation is also forbidden (2/1/3)."
-      - text: "Still not allowed, fixed in advance or not"
+        why: "Agreement does not make a compensation clause valid (2/1/2)."
+      - text: "Not allowed: a benefit in any form for the delay is compensation"
         correct: true
-        why: "Clause 2/1/2 says 'whether or not' the amount is fixed in advance."
-      - text: "Allowed, if the loss claimed is only a currency loss"
+        why: "Clause 2/1/2 bans compensation for delay in cash or in kind."
+      - text: "Allowed, if the space is worth less than the overdue amount"
         correct: false
-        why: "Currency loss is expressly included in the ban."
-    explanation: "Clause 2/1/2: no compensation for delay may be stipulated, whether or not its amount is predetermined, for opportunity loss or currency loss."
+        why: "The size of the benefit does not matter (2/1/2)."
+    explanation: "Clause 2/1/2: no compensation for delay may be stipulated, whether in cash or in another form such as goods or a service."
 
   - id: SS03-L2-Q17
     type: which_clause

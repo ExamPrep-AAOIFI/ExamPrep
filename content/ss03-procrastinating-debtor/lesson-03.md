@@ -64,7 +64,7 @@ explanation: "Lesson 2. This lesson shows four more things a creditor may do."
 > - If Delima misses an instalment, **all** remaining instalments fall due.
 > - If Delima delays, it will **donate 5%** of the overdue amount to charity through the bank.
 >
-> Delima is solvent but stops paying after the 6th instalment.
+> Delima is solvent but stops paying after the 6th instalment, and ignores the bank's usual demands for payment.
 >
 > **Question:** What can the bank do?
 >
@@ -151,7 +151,7 @@ In a **cost-plus sale** (murābaḥah, مرابحة), a sale at cost plus an agr
 1. the seller can still find the asset, **unchanged** since the sale, and
 2. the buyer **failed to pay** the price and **later became bankrupt**.
 
-This fits Lesson 1: SS 3 does not cover a debtor who is bankrupt, but clause 2/1/7 is about a buyer who **defaulted first** and became bankrupt only afterwards.
+Our explanation: Lesson 1 said SS 3 does not cover bankrupt debtors; clause 2/1/7 deals with a buyer who **defaulted first** and became bankrupt only afterwards.
 
 **Why?** Appendix B relies on a hadith reported by **Abū Hurayrah**: if someone sells an item and the buyer becomes bankrupt, and the seller finds his item still there, he has **more right to it** than the other creditors. Appendix B applies this to a sale by **Murabahah or another sales contract**.
 
@@ -305,7 +305,7 @@ explanation: "Clause 2/1/7 applies when the buyer defaulted and later became ban
 | The debtor may undertake to donate to charity, through the Institution, if he delays | SS 3, clause 2/1/8 |
 
 > [!basis]
-> Selling a pledge is the creditor's right, and a mandate speeds it up. **IIFA Resolution No. 51** allows instalments to fall due early if the debtor agreed when the contract was made; there is no text against it and it serves a lawful purpose. The hadith of **Abū Hurayrah** gives the seller more right to his item, if found with a bankrupt buyer, than other creditors. The undertaking to donate is a **commitment to make a donation**, well established in the **Mālikī** school (SS 3, Appendix B).
+> Selling the mortgaged asset (the pledge) is the creditor's right, and a mandate speeds it up. **IIFA Resolution No. 51** allows instalments to fall due early if the debtor agreed when the contract was made; there is no text against it and it serves a lawful purpose. The hadith of **Abū Hurayrah** gives the seller more right to his item, if found with a bankrupt buyer, than other creditors. The undertaking to donate is a **commitment to make a donation**, well established in the **Mālikī** school (SS 3, Appendix B).
 
 <!-- card: checkpoint -->
 
@@ -335,7 +335,7 @@ explanation: "Clause 2/1/8 allows an undertaking to donate, spent on charitable 
 > - If Delima misses an instalment, **all** remaining instalments fall due.
 > - If Delima delays, it will **donate 5%** of the overdue amount to charity through the bank.
 >
-> Delima is solvent but stops paying after the 6th instalment.
+> Delima is solvent but stops paying after the 6th instalment, and ignores the bank's usual demands for payment.
 >
 > **Question:** What can the bank do?
 
