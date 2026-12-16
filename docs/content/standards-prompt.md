@@ -63,7 +63,7 @@ Each lesson has, in this order (see `content/README.md` for formats):
 2. **"Before you start" checkpoint card**, from Lesson 2 on: 2–3 quick recall checkpoints on earlier lessons of this standard, or on a published standard it builds on. Never recall a standard that isn't published.
 3. `case` card.
 4. Content cards, one idea each, with checkpoint cards after every 2–3 content cards.
-5. **Worked example**, in lessons whose core test weighs several conditions (not in scope or history lessons): one card that **replaces** one valid/invalid pair (writing rule 15). Then a checkpoint with a new case where the learner completes the last step, and a **spot-the-error** checkpoint (writing rule 16).
+5. **Worked example**, in lessons whose core test weighs several conditions (not in scope or history lessons): one card that **replaces** one valid/invalid pair (writing rule 15). Then an "explain why" `short_answer`, a checkpoint with a new case where the learner completes the last step, and a **spot-the-error** checkpoint (writing rule 16). In later lessons that repeat the same core test, start from a half-done case instead of a full worked example.
 6. "In practice", then "Summary table and Shari'ah basis".
 7. **One hinge checkpoint** just before the summary: a single question on the core test whose wrong options each match a known misconception.
 8. `summary` card (case again, answer, common mistakes, numbered summary).
@@ -75,7 +75,7 @@ Record each pass in the log ("Lesson 2: pass 1 ✓, pass 2 ✓ (fixed 3), pass 3
 
 - **Pass 1, coverage:** every clause of this lesson taught, in order, cited correctly; nothing skipped, nothing extra.
 - **Pass 2, accuracy:** every sentence against its clause: conditions, exceptions, numbers, must / may / may not, valid / void / disliked match exactly; no rule stronger, weaker or broader; examples apply the rule correctly; own words, not close paraphrase; hard rules 4–5 kept. Then run the **overlap check** against the PDF text (`scripts/check-content-quality.mjs --pdf-text <file>`, the extracted text kept outside the repo) and rewrite any sentence it flags.
-- **Pass 3, questions:** for every question in the lesson pool and the mock bank, follow the **question rules** in `content/README.md` (Q1–Q8): one defensible answer, wrong options from real misconceptions, `why` naming the misconception, difficulty by definition, similar option lengths, a fresh surface, nothing from a later lesson.
+- **Pass 3, questions:** for every question in the lesson pool and the mock bank, follow the **question rules** in `content/README.md` (Q1–Q9): one defensible answer, wrong options from real misconceptions, `why` naming the misconception, difficulty by definition, similar option lengths, a fresh surface, nothing from a later lesson.
 - **Pass 4, readability:** read the lesson as a beginner whose first language is not English, with writing rules 1–18 beside you, including the measurable limits in rule 18.
 - **Script:** run `node scripts/check-content-quality.mjs content/ssNN-…` and fix everything it flags: option lengths and positions, near-duplicate items, difficulty mix, checkpoint kinds, card and lesson length, mock paper spread.
 

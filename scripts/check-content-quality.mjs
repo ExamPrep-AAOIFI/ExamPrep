@@ -74,7 +74,7 @@ for (const f of lessonFiles) {
   const cards = body.split(/<!-- card: (\w+) -->/).slice(1);
   let lessonWords = 0;
   const kinds = new Set();
-  let firstPos = 0, mcqs = 0, hasWorked = false;
+  let firstPos = 0, mcqs = 0, hasWorked = false, explained = false;
   for (let i = 0; i < cards.length; i += 2) {
     const type = cards[i];
     const text = cards[i + 1];
@@ -94,12 +94,17 @@ for (const f of lessonFiles) {
       const kind = cp.type ?? "mcq";
       kinds.add(kind);
       checkpoints.push({ lesson: f, text: qText(cp) });
+      if (hasWorked && kind === "short_answer") explained = true;
+      const refs = String(cp.scenario ?? "").match(/\b\d+\/\d+(?:\/\d+)*\b/g) ?? [];
+      if (refs.length >= 3)
+        fail(`${f} · "${heading}"`, `a checkpoint case lists ${refs.length} clause numbers; it shows as one paragraph, so give the steps briefly in words`);
       if ((kind === "mcq" || kind === "scenario") && Array.isArray(cp.options) && cp.options.length >= 3) {
         mcqs++;
         if (cp.options[0]?.correct) firstPos++;
       }
     }
   }
+  if (hasWorked && !explained) fail(f, 'no "explain why" short_answer checkpoint after the worked example');
   if (lessonWords > LIMITS.lessonWords) fail(f, `${lessonWords} words outside checkpoints (budget ${LIMITS.lessonWords})`);
   if (kinds.size < LIMITS.checkpointKinds) fail(f, `only ${kinds.size} checkpoint kind(s) (${[...kinds].join(", ") || "none"}); need ${LIMITS.checkpointKinds}`);
   if (mcqs >= 4 && firstPos / mcqs > LIMITS.firstPositionShare)
